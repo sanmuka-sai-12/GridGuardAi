@@ -1,0 +1,1995 @@
+GRIDGUARDAI DATASET FOLDERS & COLUMN HEADERS INDEX
+================================================================================
+Data Root: d:\GridGuardAi\data
+Total Folders in data/: 27
+Folders Containing Dataset Files: 21
+Total Dataset Files: 314
+Total Column Entries (in dataset_headers.csv): 5261
+
+FOLDER PLACES (ALL DATA FOLDERS)
+--------------------------------------------------------------------------------
+- d:\GridGuardAi\data  (data) -> 0 direct file(s)
+- d:\GridGuardAi\data\raw  (data\raw) -> 0 direct file(s)
+- d:\GridGuardAi\data\raw\demand  (data\raw\demand) -> 2 direct file(s)
+- d:\GridGuardAi\data\raw\demand\Electricity Demand, Solar and Wind Generation Data  (data\raw\demand\Electricity Demand, Solar and Wind Generation Data) -> 0 direct file(s)
+- d:\GridGuardAi\data\raw\demand\Electricity Demand, Solar and Wind Generation Data\Electricity Demand, Solar and Wind Generation Data  (data\raw\demand\Electricity Demand, Solar and Wind Generation Data\Electricity Demand, Solar and Wind Generation Data) -> 29 direct file(s)
+- d:\GridGuardAi\data\raw\grid_network  (data\raw\grid_network) -> 0 direct file(s)
+- d:\GridGuardAi\data\raw\grid_network\simbench  (data\raw\grid_network\simbench) -> 20 direct file(s)
+- d:\GridGuardAi\data\raw\india  (data\raw\india) -> 0 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference  (data\raw\india\battery_reference) -> 0 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\02.February  (data\raw\india\battery_reference\02.February) -> 16 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\03.March  (data\raw\india\battery_reference\03.March) -> 30 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\04.April  (data\raw\india\battery_reference\04.April) -> 22 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\05.May  (data\raw\india\battery_reference\05.May) -> 19 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\06.June  (data\raw\india\battery_reference\06.June) -> 27 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\07.July  (data\raw\india\battery_reference\07.July) -> 24 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\08.August  (data\raw\india\battery_reference\08.August) -> 27 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\09.September  (data\raw\india\battery_reference\09.September) -> 26 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\10.October  (data\raw\india\battery_reference\10.October) -> 26 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\11.November  (data\raw\india\battery_reference\11.November) -> 23 direct file(s)
+- d:\GridGuardAi\data\raw\india\battery_reference\12.December  (data\raw\india\battery_reference\12.December) -> 15 direct file(s)
+- d:\GridGuardAi\data\raw\india\diesel_reference  (data\raw\india\diesel_reference) -> 2 direct file(s)
+- d:\GridGuardAi\data\raw\india\generation  (data\raw\india\generation) -> 1 direct file(s)
+- d:\GridGuardAi\data\raw\india\weather  (data\raw\india\weather) -> 1 direct file(s)
+- d:\GridGuardAi\data\raw\india\weather\humidity  (data\raw\india\weather\humidity) -> 1 direct file(s)
+- d:\GridGuardAi\data\raw\india\weather\solar  (data\raw\india\weather\solar) -> 1 direct file(s)
+- d:\GridGuardAi\data\raw\india\weather\temperature  (data\raw\india\weather\temperature) -> 1 direct file(s)
+- d:\GridGuardAi\data\raw\india\weather\wind  (data\raw\india\weather\wind) -> 1 direct file(s)
+
+COLUMN HEADERS BY FOLDER AND FILE
+================================================================================
+
+FOLDER: d:\GridGuardAi\data\raw\demand
+RELATIVE PATH: data\raw\demand
+--------------------------------------------------------------------------------
+  FILE: corrected_daily_energy_met_MU.csv (csv, ,, 40 columns)
+      1. Date
+      2. Andaman and Nicobar Islands
+      3. Andhra Pradesh
+      4. Arunachal Pradesh
+      5. Assam
+      6. Bihar
+      7. Chandigarh
+      8. Chhattisgarh
+      9. Dadra and Nagar Haveli
+     10. Daman and Diu
+     11. Delhi
+     12. Goa
+     13. Gujarat
+     14. Haryana
+     15. Himachal Pradesh
+     16. Jammu and Kashmir
+     17. Jharkhand
+     18. Karnataka
+     19. Kerala
+     20. Lakshadweep
+     21. Madhya Pradesh
+     22. Maharashtra
+     23. Manipur
+     24. Meghalaya
+     25. Mizoram
+     26. Nagaland
+     27. Odisha
+     28. Puducherry
+     29. Punjab
+     30. Rajasthan
+     31. Sikkim
+     32. Tamil Nadu
+     33. Telangana
+     34. Tripura
+     35. Uttar Pradesh
+     36. Uttarakhand
+     37. West Bengal
+     38. AMNSIL
+     39. Damodar Valley Corporation
+     40. Total
+
+  FILE: corrected_peak_met_MW.csv (csv, ,, 40 columns)
+      1. Date
+      2. Andaman and Nicobar Islands
+      3. Andhra Pradesh
+      4. Arunachal Pradesh
+      5. Assam
+      6. Bihar
+      7. Chandigarh
+      8. Chhattisgarh
+      9. Dadra and Nagar Haveli
+     10. Daman and Diu
+     11. Delhi
+     12. Goa
+     13. Gujarat
+     14. Haryana
+     15. Himachal Pradesh
+     16. Jammu and Kashmir
+     17. Jharkhand
+     18. Karnataka
+     19. Kerala
+     20. Lakshadweep
+     21. Madhya Pradesh
+     22. Maharashtra
+     23. Manipur
+     24. Meghalaya
+     25. Mizoram
+     26. Nagaland
+     27. Odisha
+     28. Puducherry
+     29. Punjab
+     30. Rajasthan
+     31. Sikkim
+     32. Tamil Nadu
+     33. Telangana
+     34. Tripura
+     35. Uttar Pradesh
+     36. Uttarakhand
+     37. West Bengal
+     38. AMNSIL
+     39. Damodar Valley Corporation
+     40. Total
+
+FOLDER: d:\GridGuardAi\data\raw\demand\Electricity Demand, Solar and Wind Generation Data\Electricity Demand, Solar and Wind Generation Data
+RELATIVE PATH: data\raw\demand\Electricity Demand, Solar and Wind Generation Data\Electricity Demand, Solar and Wind Generation Data
+--------------------------------------------------------------------------------
+  FILE: April 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: April 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: April 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: April 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: August 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: August 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: August 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: August 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: December 2021.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: December 2021.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: December 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: December 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: December 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: December 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: February 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: February 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: February 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Wind+Solar
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: February 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Wind+Solar
+
+  FILE: January 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: January 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: January 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: January 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: January 2024- June 2025.xlsx (xlsx, Sheet: Report, 5 columns)
+      1. Timestamp
+      2. Demand (MW)
+      3. Wind (MW)
+      4. Solar (MW)
+      5. Total Generation (MW)
+
+  FILE: July 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: July 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: July 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: July 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: June 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: June 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: June 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: June 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: March 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: March 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: March 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: March 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: May 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: May 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: May 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Wind+Solar
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: May 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Wind+Solar
+
+  FILE: November 2021.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: November 2021.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: November 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: November 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: Novemeber 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: Novemeber 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: October 2021.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: October 2021.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: October 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: October 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: October 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: October 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: September 2021.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: September 2021.xlsx (xlsx, Sheet: Sheet2, 3 columns)
+      1. Time
+      2. Solar+Wind
+      3. Every Hourly Timestamps
+
+  FILE: September 2022.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: September 2022.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+  FILE: September 2023.xlsx (xlsx, Sheet: Sheet1, 15 columns)
+      1. Time
+      2. TOTAL_THM_ONLY|P [SCADA/ANALOG/044MQ068/0]
+      3. TOTAL_NLDC_HYD|P [SCADA/ANALOG/044MQ062/0]
+      4. TOTAL_NLDC_GAS|P [SCADA/ANALOG/044MQ063/0]
+      5. TOTAL_NLDC_NPC|P [SCADA/ANALOG/044MQ064/0]
+      6. ALL_INDIA_WIND|P [SCADA/ANALOG/044MQ070/0]
+      7. ALL_IND_SOLAR|P [SCADA/ANALOG/044MQ206/0]
+      8. Solar
+      9. Solar+Wind
+     10. Total
+     11. NLDC_DEMAND|P [SCADA/ANALOG/044MQ067/0]
+     12. INTRA_SYSTEM_INTERTIA|P [SCADA/ANALOG/030K90IF/0]
+     13. ER_Total_Inertia|P [SCADA/ANALOG/031E3193/0]
+     14. SYS_IN|P [SCADA/ANALOG/034MT227/0]
+     15. SPARE 05 [SCADA/ANALOG/044MW005/0]
+
+  FILE: September 2023.xlsx (xlsx, Sheet: Sheet2, 2 columns)
+      1. Time
+      2. Solar+Wind
+
+FOLDER: d:\GridGuardAi\data\raw\grid_network\simbench
+RELATIVE PATH: data\raw\grid_network\simbench
+--------------------------------------------------------------------------------
+  FILE: Coordinates.csv (csv, ;, 5 columns)
+      1. id
+      2. x
+      3. y
+      4. subnet
+      5. voltLvl
+
+  FILE: DCLineType.csv (csv, ;, 9 columns)
+      1. id
+      2. pDCLine
+      3. relPLosses
+      4. fixPLosses
+      5. pMax
+      6. qMinA
+      7. qMinB
+      8. qMaxA
+      9. qMaxB
+
+  FILE: ExternalNet.csv (csv, ;, 13 columns)
+      1. id
+      2. node
+      3. calc_type
+      4. dspf
+      5. pExtNet
+      6. qExtNet
+      7. pWardShunt
+      8. qWardShunt
+      9. rXWard
+     10. xXWard
+     11. vmXWard
+     12. subnet
+     13. voltLvl
+
+  FILE: Line.csv (csv, ;, 8 columns)
+      1. id
+      2. nodeA
+      3. nodeB
+      4. type
+      5. length
+      6. loadingMax
+      7. subnet
+      8. voltLvl
+
+  FILE: LineType.csv (csv, ;, 6 columns)
+      1. id
+      2. r
+      3. x
+      4. b
+      5. iMax
+      6. type
+
+  FILE: Load.csv (csv, ;, 8 columns)
+      1. id
+      2. node
+      3. profile
+      4. pLoad
+      5. qLoad
+      6. sR
+      7. subnet
+      8. voltLvl
+
+  FILE: LoadProfile.csv (csv, ;, 189 columns)
+      1. time
+      2. BL-H_qload
+      3. BL-H_pload
+      4. G0-A_qload
+      5. G0-A_pload
+      6. G0-M_qload
+      7. G0-M_pload
+      8. G1-A_qload
+      9. G1-A_pload
+     10. G1-B_qload
+     11. G1-B_pload
+     12. G1-C_qload
+     13. G1-C_pload
+     14. G2-A_qload
+     15. G2-A_pload
+     16. G3-A_qload
+     17. G3-A_pload
+     18. G3-H_qload
+     19. G3-H_pload
+     20. G3-M_qload
+     21. G3-M_pload
+     22. G4-A_qload
+     23. G4-A_pload
+     24. G4-B_qload
+     25. G4-B_pload
+     26. G4-M_qload
+     27. G4-M_pload
+     28. G5-A_qload
+     29. G5-A_pload
+     30. G6-A_qload
+     31. G6-A_pload
+     32. H0-A_qload
+     33. H0-A_pload
+     34. H0-B_qload
+     35. H0-B_pload
+     36. H0-C_qload
+     37. H0-C_pload
+     38. H0-G_qload
+     39. H0-G_pload
+     40. H0-L_qload
+     41. H0-L_pload
+     42. L0-A_qload
+     43. L0-A_pload
+     44. L1-A_qload
+     45. L1-A_pload
+     46. L2-A_qload
+     47. L2-A_pload
+     48. L2-M_qload
+     49. L2-M_pload
+     50. WB-H_qload
+     51. WB-H_pload
+     52. lv_rural1_pload
+     53. lv_rural1_qload
+     54. lv_rural2_pload
+     55. lv_rural2_qload
+     56. lv_rural3_pload
+     57. lv_rural3_qload
+     58. lv_semiurb4_pload
+     59. lv_semiurb4_qload
+     60. lv_semiurb5_pload
+     61. lv_semiurb5_qload
+     62. lv_urban6_pload
+     63. lv_urban6_qload
+     64. mv_comm_qload
+     65. mv_comm_pload
+     66. mv_rural_qload
+     67. mv_rural_pload
+     68. mv_semiurb_qload
+     69. mv_semiurb_pload
+     70. mv_urban_pload
+     71. mv_urban_qload
+     72. mv_add1_qload
+     73. mv_add1_pload
+     74. mv_add2_qload
+     75. mv_add2_pload
+     76. hv_mixed1_pload
+     77. hv_mixed2_pload
+     78. hv_mixed3_pload
+     79. hv_mixed1_qload
+     80. hv_mixed2_qload
+     81. hv_mixed3_qload
+     82. hv_urban_qload
+     83. hv_urban_pload
+     84. HLS_A_3.7_pload
+     85. HLS_A_3.7_qload
+     86. HLS_B_3.7_pload
+     87. HLS_B_3.7_qload
+     88. HLS_C_3.7_pload
+     89. HLS_C_3.7_qload
+     90. HLS_A_11.0_pload
+     91. HLS_A_11.0_qload
+     92. HLS_B_11.0_pload
+     93. HLS_B_11.0_qload
+     94. HLS_A_22.0_pload
+     95. HLS_A_22.0_qload
+     96. APLS_A_3.7_pload
+     97. APLS_A_3.7_qload
+     98. APLS_B_3.7_pload
+     99. APLS_B_3.7_qload
+    100. APLS_A_11.0_pload
+    101. APLS_A_11.0_qload
+    102. APLS_B_11.0_pload
+    103. APLS_B_11.0_qload
+    104. APLS_A_22.0_pload
+    105. APLS_A_22.0_qload
+    106. APLS_A_50.0_pload
+    107. APLS_A_50.0_qload
+    108. APLS_0.033_pload
+    109. APLS_0.033_qload
+    110. APLS_0.1014_pload
+    111. APLS_0.1014_qload
+    112. APLS_0.5202_pload
+    113. APLS_0.5202_qload
+    114. Air_Alternative_1_pload
+    115. Air_Parallel_1_pload
+    116. Air_Semi-Parallel_1_pload
+    117. Soil_Alternative_1_pload
+    118. Air_Alternative_2_pload
+    119. Air_Parallel_2_pload
+    120. Air_Semi-Parallel_2_pload
+    121. Soil_Alternative_2_pload
+    122. Air_Alternative_1_qload
+    123. Air_Parallel_1_qload
+    124. Air_Semi-Parallel_1_qload
+    125. Soil_Alternative_1_qload
+    126. Air_Alternative_2_qload
+    127. Air_Parallel_2_qload
+    128. Air_Semi-Parallel_2_qload
+    129. Soil_Alternative_2_qload
+    130. HS0_pload
+    131. HS0_qload
+    132. HS1_pload
+    133. HS1_qload
+    134. HS2_pload
+    135. HS2_qload
+    136. HS3_pload
+    137. HS3_qload
+    138. HS4_pload
+    139. HS4_qload
+    140. HS5_pload
+    141. HS5_qload
+    142. HS6_pload
+    143. HS6_qload
+    144. HS7_pload
+    145. HS7_qload
+    146. HS8_pload
+    147. HS8_qload
+    148. HS9_pload
+    149. HS9_qload
+    150. HS10_pload
+    151. HS10_qload
+    152. HS11_pload
+    153. HS11_qload
+    154. HS12_pload
+    155. HS12_qload
+    156. HS13_pload
+    157. HS13_qload
+    158. HS14_pload
+    159. HS14_qload
+    160. HS15_pload
+    161. HS15_qload
+    162. HS16_pload
+    163. HS16_qload
+    164. HS17_pload
+    165. HS17_qload
+    166. HS18_pload
+    167. HS18_qload
+    168. HS19_pload
+    169. HS19_qload
+    170. HS20_pload
+    171. HS20_qload
+    172. HS21_pload
+    173. HS21_qload
+    174. HS22_pload
+    175. HS22_qload
+    176. HS23_pload
+    177. HS23_qload
+    178. HS24_pload
+    179. HS24_qload
+    180. HS25_pload
+    181. HS25_qload
+    182. HS26_pload
+    183. HS26_qload
+    184. HS27_pload
+    185. HS27_qload
+    186. HSexp0_pload
+    187. HSexp0_qload
+    188. HSexp1_pload
+    189. HSexp1_qload
+
+  FILE: Measurement.csv (csv, ;, 6 columns)
+      1. id
+      2. element1
+      3. element2
+      4. variable
+      5. subnet
+      6. voltLvl
+
+  FILE: Node.csv (csv, ;, 11 columns)
+      1. id
+      2. type
+      3. vmSetp
+      4. vaSetp
+      5. vmR
+      6. vmMin
+      7. vmMax
+      8. substation
+      9. coordID
+     10. subnet
+     11. voltLvl
+
+  FILE: PowerPlant.csv (csv, ;, 15 columns)
+      1. id
+      2. node
+      3. type
+      4. profile
+      5. calc_type
+      6. dspf
+      7. pPP
+      8. qPP
+      9. sR
+     10. pMin
+     11. pMax
+     12. qMin
+     13. qMax
+     14. subnet
+     15. voltLvl
+
+  FILE: PowerPlantProfile.csv (csv, ;, 321 columns)
+      1. time
+      2. imp0
+      3. imp1
+      4. pp_1
+      5. pp_10
+      6. pp_100
+      7. pp_101
+      8. pp_102
+      9. pp_103
+     10. pp_104
+     11. pp_105
+     12. pp_106
+     13. pp_107
+     14. pp_108
+     15. pp_109
+     16. pp_11
+     17. pp_110
+     18. pp_111
+     19. pp_112
+     20. pp_113
+     21. pp_114
+     22. pp_115
+     23. pp_116
+     24. pp_117
+     25. pp_118
+     26. pp_119
+     27. pp_12
+     28. pp_120
+     29. pp_121
+     30. pp_122
+     31. pp_123
+     32. pp_124
+     33. pp_125
+     34. pp_126
+     35. pp_127
+     36. pp_128
+     37. pp_129
+     38. pp_13
+     39. pp_130
+     40. pp_131
+     41. pp_132
+     42. pp_133
+     43. pp_134
+     44. pp_135
+     45. pp_136
+     46. pp_137
+     47. pp_138
+     48. pp_139
+     49. pp_14
+     50. pp_140
+     51. pp_141
+     52. pp_142
+     53. pp_143
+     54. pp_144
+     55. pp_145
+     56. pp_146
+     57. pp_147
+     58. pp_148
+     59. pp_149
+     60. pp_15
+     61. pp_150
+     62. pp_151
+     63. pp_152
+     64. pp_153
+     65. pp_154
+     66. pp_155
+     67. pp_156
+     68. pp_157
+     69. pp_158
+     70. pp_159
+     71. pp_16
+     72. pp_160
+     73. pp_161
+     74. pp_162
+     75. pp_163
+     76. pp_164
+     77. pp_165
+     78. pp_166
+     79. pp_167
+     80. pp_168
+     81. pp_169
+     82. pp_17
+     83. pp_170
+     84. pp_171
+     85. pp_172
+     86. pp_173
+     87. pp_174
+     88. pp_175
+     89. pp_176
+     90. pp_177
+     91. pp_178
+     92. pp_179
+     93. pp_18
+     94. pp_180
+     95. pp_181
+     96. pp_182
+     97. pp_183
+     98. pp_184
+     99. pp_185
+    100. pp_186
+    101. pp_187
+    102. pp_188
+    103. pp_189
+    104. pp_19
+    105. pp_190
+    106. pp_191
+    107. pp_192
+    108. pp_193
+    109. pp_194
+    110. pp_195
+    111. pp_196
+    112. pp_197
+    113. pp_198
+    114. pp_199
+    115. pp_2
+    116. pp_20
+    117. pp_200
+    118. pp_201
+    119. pp_202
+    120. pp_203
+    121. pp_204
+    122. pp_205
+    123. pp_206
+    124. pp_207
+    125. pp_208
+    126. pp_209
+    127. pp_21
+    128. pp_210
+    129. pp_211
+    130. pp_212
+    131. pp_213
+    132. pp_214
+    133. pp_215
+    134. pp_216
+    135. pp_217
+    136. pp_218
+    137. pp_219
+    138. pp_22
+    139. pp_220
+    140. pp_221
+    141. pp_222
+    142. pp_223
+    143. pp_224
+    144. pp_225
+    145. pp_226
+    146. pp_227
+    147. pp_228
+    148. pp_229
+    149. pp_23
+    150. pp_230
+    151. pp_231
+    152. pp_232
+    153. pp_233
+    154. pp_234
+    155. pp_235
+    156. pp_236
+    157. pp_237
+    158. pp_238
+    159. pp_239
+    160. pp_24
+    161. pp_240
+    162. pp_241
+    163. pp_242
+    164. pp_243
+    165. pp_244
+    166. pp_245
+    167. pp_246
+    168. pp_247
+    169. pp_248
+    170. pp_249
+    171. pp_25
+    172. pp_250
+    173. pp_251
+    174. pp_252
+    175. pp_253
+    176. pp_254
+    177. pp_255
+    178. pp_256
+    179. pp_257
+    180. pp_258
+    181. pp_259
+    182. pp_26
+    183. pp_260
+    184. pp_261
+    185. pp_262
+    186. pp_263
+    187. pp_264
+    188. pp_265
+    189. pp_266
+    190. pp_267
+    191. pp_268
+    192. pp_269
+    193. pp_27
+    194. pp_270
+    195. pp_271
+    196. pp_272
+    197. pp_273
+    198. pp_274
+    199. pp_275
+    200. pp_276
+    201. pp_277
+    202. pp_278
+    203. pp_279
+    204. pp_28
+    205. pp_280
+    206. pp_281
+    207. pp_282
+    208. pp_283
+    209. pp_284
+    210. pp_285
+    211. pp_286
+    212. pp_287
+    213. pp_288
+    214. pp_289
+    215. pp_29
+    216. pp_290
+    217. pp_291
+    218. pp_292
+    219. pp_293
+    220. pp_294
+    221. pp_295
+    222. pp_296
+    223. pp_297
+    224. pp_298
+    225. pp_299
+    226. pp_3
+    227. pp_30
+    228. pp_300
+    229. pp_301
+    230. pp_302
+    231. pp_303
+    232. pp_304
+    233. pp_305
+    234. pp_306
+    235. pp_307
+    236. pp_308
+    237. pp_309
+    238. pp_31
+    239. pp_310
+    240. pp_311
+    241. pp_312
+    242. pp_313
+    243. pp_314
+    244. pp_315
+    245. pp_316
+    246. pp_317
+    247. pp_318
+    248. pp_32
+    249. pp_33
+    250. pp_34
+    251. pp_35
+    252. pp_36
+    253. pp_37
+    254. pp_38
+    255. pp_39
+    256. pp_4
+    257. pp_40
+    258. pp_41
+    259. pp_42
+    260. pp_43
+    261. pp_44
+    262. pp_45
+    263. pp_46
+    264. pp_47
+    265. pp_48
+    266. pp_49
+    267. pp_5
+    268. pp_50
+    269. pp_51
+    270. pp_52
+    271. pp_53
+    272. pp_54
+    273. pp_55
+    274. pp_56
+    275. pp_57
+    276. pp_58
+    277. pp_59
+    278. pp_6
+    279. pp_60
+    280. pp_61
+    281. pp_62
+    282. pp_63
+    283. pp_64
+    284. pp_65
+    285. pp_66
+    286. pp_67
+    287. pp_68
+    288. pp_69
+    289. pp_7
+    290. pp_70
+    291. pp_71
+    292. pp_72
+    293. pp_73
+    294. pp_74
+    295. pp_75
+    296. pp_76
+    297. pp_77
+    298. pp_78
+    299. pp_79
+    300. pp_8
+    301. pp_80
+    302. pp_81
+    303. pp_82
+    304. pp_83
+    305. pp_84
+    306. pp_85
+    307. pp_86
+    308. pp_87
+    309. pp_88
+    310. pp_89
+    311. pp_9
+    312. pp_90
+    313. pp_91
+    314. pp_92
+    315. pp_93
+    316. pp_94
+    317. pp_95
+    318. pp_96
+    319. pp_97
+    320. pp_98
+    321. pp_99
+
+  FILE: RES.csv (csv, ;, 10 columns)
+      1. id
+      2. node
+      3. type
+      4. profile
+      5. calc_type
+      6. pRES
+      7. qRES
+      8. sR
+      9. subnet
+     10. voltLvl
+
+  FILE: RESProfile.csv (csv, ;, 42 columns)
+      1. time
+      2. PV1
+      3. PV2
+      4. PV3
+      5. PV4
+      6. PV5
+      7. PV6
+      8. PV7
+      9. PV8
+     10. WP1
+     11. WP2
+     12. WP3
+     13. WP4
+     14. WP5
+     15. WP6
+     16. WP7
+     17. WP8
+     18. WP9
+     19. WP10
+     20. WP11
+     21. BM1
+     22. BM2
+     23. BM3
+     24. BM4
+     25. BM5
+     26. Hydro1
+     27. Hydro2
+     28. Hydro3
+     29. lv_rural1
+     30. lv_rural2
+     31. lv_rural3
+     32. lv_semiurb4
+     33. lv_semiurb5
+     34. lv_urban6
+     35. mv_comm
+     36. mv_rural
+     37. mv_semiurb
+     38. mv_urban
+     39. mv_add1
+     40. mv_add2
+     41. hv_mixed
+     42. hv_urban
+
+  FILE: Storage.csv (csv, ;, 17 columns)
+      1. id
+      2. node
+      3. type
+      4. profile
+      5. pStor
+      6. qStor
+      7. chargeLevel
+      8. sR
+      9. eStore
+     10. etaStore
+     11. sdStore
+     12. pMin
+     13. pMax
+     14. qMin
+     15. qMax
+     16. subnet
+     17. voltLvl
+
+  FILE: StorageProfile.csv (csv, ;, 61 columns)
+      1. time
+      2. Storage_PV8_L1-A
+      3. Storage_PV5_L2-A
+      4. Storage_PV5_L1-A
+      5. Storage_PV8_L2-A
+      6. Storage_PV3_H0-A
+      7. Storage_PV7_H0-G
+      8. Storage_PV4_H0-A
+      9. Storage_PV3_G1-B
+     10. Storage_PV7_H0-C
+     11. Storage_PV1_H0-B
+     12. Storage_PV3_G6-A
+     13. Storage_PV3_H0-G
+     14. Storage_PV4_H0-G
+     15. Storage_PV3_H0-B
+     16. Storage_PV4_H0-L
+     17. Storage_PV1_H0-C
+     18. Storage_PV7_H0-B
+     19. Storage_PV7_H0-L
+     20. Storage_PV4_H0-C
+     21. Storage_PV5_H0-A
+     22. Storage_PV5_G2-A
+     23. Storage_PV5_H0-G
+     24. Storage_PV5_G4-A
+     25. Storage_PV6_H0-C
+     26. Storage_PV5_H0-L
+     27. Storage_PV5_G4-B
+     28. Storage_PV8_H0-B
+     29. Storage_PV2_H0-G
+     30. Storage_PV2_H0-B
+     31. Storage_PV5_H0-B
+     32. Storage_PV8_G5-A
+     33. Storage_PV5_G1-C
+     34. Storage_PV2_H0-A
+     35. Storage_PV2_G3-A
+     36. Storage_PV8_H0-L
+     37. Storage_PV6_H0-B
+     38. Storage_PV8_H0-C
+     39. Storage_PV4_G4-M
+     40. Storage_PV1_G3-M
+     41. Storage_PV4_G2-A
+     42. Storage_PV4_3%_e_MWh
+     43. Storage_PV6_3%_e_MWh
+     44. Storage_WP10_3%_e_MWh
+     45. Storage_WP4_3%_e_MWh
+     46. Storage_WP7_3%_e_MWh
+     47. Storage_WP11_3%_e_MWh
+     48. Storage_WP5_3%_e_MWh
+     49. Storage_WP2_3%_e_MWh
+     50. lv_rural1
+     51. lv_rural2
+     52. lv_rural3
+     53. lv_semiurb4
+     54. lv_semiurb5
+     55. lv_urban6
+     56. mv_comm
+     57. mv_rural
+     58. mv_semiurb
+     59. mv_urban
+     60. hv_mixed
+     61. hv_urban
+
+  FILE: StudyCases.csv (csv, ;, 7 columns)
+      1. Study Case
+      2. pload
+      3. qload
+      4. Wind_p
+      5. PV_p
+      6. RES_p
+      7. Slack_vm
+
+  FILE: Substation.csv (csv, ;, 3 columns)
+      1. id
+      2. subnet
+      3. voltLvl
+
+  FILE: Switch.csv (csv, ;, 8 columns)
+      1. id
+      2. nodeA
+      3. nodeB
+      4. type
+      5. cond
+      6. substation
+      7. subnet
+      8. voltLvl
+
+  FILE: Transformer.csv (csv, ;, 11 columns)
+      1. id
+      2. nodeHV
+      3. nodeLV
+      4. type
+      5. tappos
+      6. autoTap
+      7. autoTapSide
+      8. loadingMax
+      9. substation
+     10. subnet
+     11. voltLvl
+
+  FILE: TransformerType.csv (csv, ;, 16 columns)
+      1. id
+      2. sR
+      3. vmHV
+      4. vmLV
+      5. va0
+      6. vmImp
+      7. pCu
+      8. pFe
+      9. iNoLoad
+     10. tapable
+     11. tapside
+     12. dVm
+     13. dVa
+     14. tapNeutr
+     15. tapMin
+     16. tapMax
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\02.February
+RELATIVE PATH: data\raw\india\battery_reference\02.February
+--------------------------------------------------------------------------------
+Files (16): 20190213.csv, 20190214.csv, 20190215.csv, 20190216.csv, 20190217.csv, 20190218.csv, 20190219.csv, 20190220.csv, 20190221.csv, 20190222.csv, 20190223.csv, 20190224.csv, 20190225.csv, 20190226.csv, 20190227.csv, 20190228.csv
+  Header Variant (14 file(s), csv, delimiter=',', 15 columns):
+    Applies to: 20190213.csv, 20190214.csv, 20190215.csv, 20190216.csv, 20190218.csv, 20190220.csv, 20190221.csv, 20190222.csv, 20190223.csv, 20190224.csv, 20190225.csv, 20190226.csv, 20190227.csv, 20190228.csv
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+  Header Variant (2 file(s), csv, delimiter=',', 15 columns):
+    Applies to: 20190217.csv, 20190219.csv
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 9
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\03.March
+RELATIVE PATH: data\raw\india\battery_reference\03.March
+--------------------------------------------------------------------------------
+Files (30): 20190301.csv, 20190302.csv, 20190304.csv, 20190305.csv, 20190306.csv, 20190307.csv, 20190308.csv, 20190309.csv, 20190310.csv, 20190311.csv, 20190312.csv, 20190313.csv, 20190314.csv, 20190315.csv, 20190316.csv, 20190317.csv, 20190318.csv, 20190319.csv, 20190320.csv, 20190321.csv, 20190322.csv, 20190323.csv, 20190324.csv, 20190325.csv, 20190326.csv, 20190327.csv, 20190328.csv, 20190329.csv, 20190330.csv, 20190331.csv
+  Header Variant (28 file(s), csv, delimiter=',', 15 columns):
+    Applies to: 20190301.csv, 20190302.csv, 20190304.csv, 20190305.csv, 20190306.csv, 20190307.csv, 20190308.csv, 20190309.csv, 20190311.csv, 20190312.csv, 20190314.csv, 20190315.csv, 20190316.csv, 20190317.csv, 20190318.csv, 20190319.csv, 20190320.csv, 20190321.csv, 20190322.csv, 20190323.csv, 20190324.csv, 20190325.csv, 20190326.csv, 20190327.csv, 20190328.csv, 20190329.csv, 20190330.csv, 20190331.csv
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+  Header Variant (1 file(s), csv, delimiter=',', 15 columns):
+    Applies to: 20190310.csv
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 9
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+  Header Variant (1 file(s), csv, delimiter=',', 15 columns):
+    Applies to: 20190313.csv
+      1. 9
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\04.April
+RELATIVE PATH: data\raw\india\battery_reference\04.April
+--------------------------------------------------------------------------------
+Files (22): 20190401.csv, 20190402.csv, 20190403.csv, 20190404.csv, 20190405.csv, 20190406.csv, 20190407.csv, 20190408.csv, 20190409.csv, 20190410.csv, 20190411.csv, 20190412.csv, 20190413.csv, 20190414.csv, 20190416.csv, 20190417.csv, 20190418.csv, 20190419.csv, 20190420.csv, 20190421.csv, 20190422.csv, 20190423.csv
+  Header Variant (21 file(s), csv, delimiter=',', 15 columns):
+    Applies to: 20190401.csv, 20190402.csv, 20190403.csv, 20190404.csv, 20190405.csv, 20190406.csv, 20190407.csv, 20190408.csv, 20190410.csv, 20190411.csv, 20190412.csv, 20190413.csv, 20190414.csv, 20190416.csv, 20190417.csv, 20190418.csv, 20190419.csv, 20190420.csv, 20190421.csv, 20190422.csv, 20190423.csv
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+  Header Variant (1 file(s), csv, delimiter=',', 15 columns):
+    Applies to: 20190409.csv
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 9
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\05.May
+RELATIVE PATH: data\raw\india\battery_reference\05.May
+--------------------------------------------------------------------------------
+Files (19): 20190502.csv, 20190503.csv, 20190506.csv, 20190507.csv, 20190508.csv, 20190509.csv, 20190510.csv, 20190511.csv, 20190512.csv, 20190513.csv, 20190514.csv, 20190524.csv, 20190525.csv, 20190526.csv, 20190527.csv, 20190528.csv, 20190529.csv, 20190530.csv, 20190531.csv
+  Header Variant (19 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 19 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\06.June
+RELATIVE PATH: data\raw\india\battery_reference\06.June
+--------------------------------------------------------------------------------
+Files (27): 20190601.csv, 20190602.csv, 20190604.csv, 20190605.csv, 20190606.csv, 20190607.csv, 20190608.csv, 20190610.csv, 20190611.csv, 20190612.csv, 20190613.csv, 20190614.csv, 20190615.csv, 20190616.csv, 20190617.csv, 20190618.csv, 20190619.csv, 20190620.csv, 20190621.csv, 20190622.csv, 20190623.csv, 20190624.csv, 20190625.csv, 20190626.csv, 20190627.csv, 20190628.csv, 20190629.csv
+  Header Variant (27 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 27 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\07.July
+RELATIVE PATH: data\raw\india\battery_reference\07.July
+--------------------------------------------------------------------------------
+Files (24): 20190701.csv, 20190702.csv, 20190703.csv, 20190704.csv, 20190705.csv, 20190708.csv, 20190709.csv, 20190710.csv, 20190711.csv, 20190712.csv, 20190713.csv, 20190715.csv, 20190716.csv, 20190717.csv, 20190718.csv, 20190719.csv, 20190722.csv, 20190723.csv, 20190724.csv, 20190725.csv, 20190726.csv, 20190729.csv, 20190730.csv, 20190731.csv
+  Header Variant (24 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 24 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\08.August
+RELATIVE PATH: data\raw\india\battery_reference\08.August
+--------------------------------------------------------------------------------
+Files (27): 20190801.csv, 20190802.csv, 20190803.csv, 20190804.csv, 20190805.csv, 20190806.csv, 20190808.csv, 20190809.csv, 20190810.csv, 20190812.csv, 20190813.csv, 20190814.csv, 20190815.csv, 20190816.csv, 20190817.csv, 20190820.csv, 20190821.csv, 20190822.csv, 20190823.csv, 20190824.csv, 20190825.csv, 20190826.csv, 20190827.csv, 20190828.csv, 20190829.csv, 20190830.csv, 20190831.csv
+  Header Variant (27 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 27 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\09.September
+RELATIVE PATH: data\raw\india\battery_reference\09.September
+--------------------------------------------------------------------------------
+Files (26): 20190902.csv, 20190903.csv, 20190904.csv, 20190905.csv, 20190906.csv, 20190907.csv, 20190909.csv, 20190910.csv, 20190911.csv, 20190912.csv, 20190913.csv, 20190914.csv, 20190916.csv, 20190917.csv, 20190918.csv, 20190919.csv, 20190920.csv, 20190921.csv, 20190922.csv, 20190923.csv, 20190924.csv, 20190925.csv, 20190926.csv, 20190927.csv, 20190928.csv, 20190930.csv
+  Header Variant (26 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 26 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\10.October
+RELATIVE PATH: data\raw\india\battery_reference\10.October
+--------------------------------------------------------------------------------
+Files (26): 20191001.csv, 20191002.csv, 20191003.csv, 20191004.csv, 20191005.csv, 20191007.csv, 20191008.csv, 20191009.csv, 20191010.csv, 20191011.csv, 20191012.csv, 20191015.csv, 20191016.csv, 20191017.csv, 20191018.csv, 20191019.csv, 20191021.csv, 20191022.csv, 20191023.csv, 20191024.csv, 20191025.csv, 20191026.csv, 20191028.csv, 20191029.csv, 20191030.csv, 20191031.csv
+  Header Variant (26 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 26 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\11.November
+RELATIVE PATH: data\raw\india\battery_reference\11.November
+--------------------------------------------------------------------------------
+Files (23): 20191101.csv, 20191102.csv, 20191105.csv, 20191106.csv, 20191107.csv, 20191108.csv, 20191109.csv, 20191112.csv, 20191113.csv, 20191114.csv, 20191115.csv, 20191116.csv, 20191118.csv, 20191119.csv, 20191120.csv, 20191121.csv, 20191122.csv, 20191123.csv, 20191125.csv, 20191126.csv, 20191127.csv, 20191128.csv, 20191129.csv
+  Header Variant (23 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 23 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\battery_reference\12.December
+RELATIVE PATH: data\raw\india\battery_reference\12.December
+--------------------------------------------------------------------------------
+Files (15): 20191202.csv, 20191203.csv, 20191204.csv, 20191205.csv, 20191206.csv, 20191209.csv, 20191210.csv, 20191211.csv, 20191212.csv, 20191213.csv, 20191218.csv, 20191219.csv, 20191220.csv, 20191221.csv, 20191222.csv
+  Header Variant (15 file(s), csv, delimiter=',', 15 columns):
+    Applies to: all 15 files in this folder
+      1. TIME
+      2. P_PV
+      3. LOAD
+      4. P_BAT
+      5. P_GRID
+      6. P_BAT_kWh
+      7. DELTA_ESS
+      8. SOC_REAL
+      9. ESS_MAX
+     10. ESS_INI
+     11. Unnamed: 10
+     12. BDR (Kwh)
+     13. BDR_Min
+     14. BDR_Max
+     15. DOD(%)
+
+FOLDER: d:\GridGuardAi\data\raw\india\diesel_reference
+RELATIVE PATH: data\raw\india\diesel_reference
+--------------------------------------------------------------------------------
+  FILE: CHETNA_Power_Plants_daily.csv (csv, ,, 15 columns)
+      1. state
+      2. date
+      3. plant_name
+      4. unit
+      5. type
+      6. fiscal_year
+      7. actual_GWh
+      8. net_generation
+      9. outage_flag
+     10. emissions_tons
+     11. prediction_flag
+     12. emissions_tons_lower_95
+     13. emissions_tons_upper_95
+     14. emissions_tons_knn_q05
+     15. emissions_tons_knn_q95
+
+  FILE: CHETNA_Power_Plants_inventory.csv (csv, ,, 40 columns)
+      1. zone_name
+      2. type
+      3. state_id
+      4. fiscal_year
+      5. plant_name
+      6. unit
+      7. possible_names
+      8. latitude
+      9. longitude
+     10. unit_status
+     11. start_year
+     12. retired_year
+     13. fuel_gem
+     14. technology
+     15. fuel1
+     16. fuel2
+     17. installed_capacity_mw
+     18. monitored_capacity_mw
+     19. net_generation_mu
+     20. fuel_1_consumption_if_coal_only_national_coal
+     21. fuel_1_consumption_only_for_imported_coal
+     22. fuel_2_consumption
+     23. gcvkcal_kg_fuel_1_if_coal_only_national_coal
+     24. gcvkcal_kg_fuel_1_only_for_imported_coal
+     25. gcvkcal_kg_fuel_2
+     26. co2ton_fuel_1
+     27. co2ton_fuel_2
+     28. co2_fuel2_pct
+     29. total_co2ton
+     30. emission_factor_ton_mwh
+     31. auxilary_cons_pct_cal
+     32. is_emission_factor_predicted
+     33. daily_agg_gross_GWh
+     34. lower_95_prediction_emission_factor_ton_mwh
+     35. upper_95_prediction_emission_factor_ton_mwh
+     36. emission_factor_ton_mwh_knn_q05
+     37. emission_factor_ton_mwh_knn_q25
+     38. emission_factor_ton_mwh_knn_q75
+     39. emission_factor_ton_mwh_knn_q95
+     40. emission_factor_ton_mwh_knn_mean
+
+FOLDER: d:\GridGuardAi\data\raw\india\generation
+RELATIVE PATH: data\raw\india\generation
+--------------------------------------------------------------------------------
+  FILE: regional-generation.xls (xls, Sheet: OPM1_2 (multi-row header R3-R5), 11 columns)
+      1. C1-C7 (merged): POWER STATION
+      2. C8: MONITORED CAP. (MW)
+      3. C9: GENERATION (MU) | TODAY'S PROGRAM
+      4. C10: GENERATION (MU) | TODAY'S ACTUAL
+      5. C11: GENERATION (MU) | APRIL 1 TILL DATE (2026-27) | PROG.
+      6. C12: GENERATION (MU) | APRIL 1 TILL DATE (2026-27) | ACTUAL
+      7. C13: COAL STOCK IN DAYS | 23-11-2026
+      8. C14: CAP. UNDER OUTAGE (MW)
+      9. C15-C16 (merged): OUTAGE DATE (DD/MM/YYYY HH24:MI)
+     10. C17: EXPECTED DATE / SYNC. DATE
+     11. C18: REMARKS
+
+FOLDER: d:\GridGuardAi\data\raw\india\weather
+RELATIVE PATH: data\raw\india\weather
+--------------------------------------------------------------------------------
+  FILE: telangana.csv (csv, ,, 22 columns)
+      1. date
+      2. 10m_u_component_of_wind_min
+      3. 10m_u_component_of_wind_mean
+      4. 10m_u_component_of_wind_max
+      5. 10m_v_component_of_wind_min
+      6. 10m_v_component_of_wind_mean
+      7. 10m_v_component_of_wind_max
+      8. 2m_temperature_min
+      9. 2m_temperature_mean
+     10. 2m_temperature_max
+     11. 2m_dewpoint_temperature_min
+     12. 2m_dewpoint_temperature_mean
+     13. 2m_dewpoint_temperature_max
+     14. surface_solar_radiation_downwards_min
+     15. surface_solar_radiation_downwards_mean
+     16. surface_solar_radiation_downwards_max
+     17. total_cloud_cover_min
+     18. total_cloud_cover_mean
+     19. total_cloud_cover_max
+     20. utci_min
+     21. utci_mean
+     22. utci_max
+
+FOLDER: d:\GridGuardAi\data\raw\india\weather\humidity
+RELATIVE PATH: data\raw\india\weather\humidity
+--------------------------------------------------------------------------------
+  FILE: Humidity.csv (csv (NASA/POWER), ,, 5 columns)
+    Preamble: -BEGIN HEADER- | NASA/POWER Source Native Resolution Hourly Data | Dates (month/day/year): 01/01/2021 through 11/24/2026 in LST | Location: Latitude  17.3617   Longitude 78.4752 | Elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 494.59 meters | The value for missing source data that cannot be computed or is outside of the sources availability range: -999 | Parameter(s): | QV2M     MERRA-2 Specific Humidity at 2 Meters (g/kg) | -END HEADER-
+      1. YEAR
+      2. MO
+      3. DY
+      4. HR
+      5. QV2M
+
+FOLDER: d:\GridGuardAi\data\raw\india\weather\solar
+RELATIVE PATH: data\raw\india\weather\solar
+--------------------------------------------------------------------------------
+  FILE: Solar_radiation.csv (csv (NASA/POWER), ,, 5 columns)
+    Preamble: -BEGIN HEADER- | NASA/POWER Source Native Resolution Hourly Data | Dates (month/day/year): 01/01/2021 through 11/24/2026 in LST | Location: Latitude  17.3617   Longitude 78.4752 | Elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 494.59 meters | The value for missing source data that cannot be computed or is outside of the sources availability range: -999 | Parameter(s): | ALLSKY_SFC_SW_DWN     CERES SYN1deg All Sky Surface Shortwave Downward Irradiance (Wh/m^2) | -END HEADER-
+      1. YEAR
+      2. MO
+      3. DY
+      4. HR
+      5. ALLSKY_SFC_SW_DWN
+
+FOLDER: d:\GridGuardAi\data\raw\india\weather\temperature
+RELATIVE PATH: data\raw\india\weather\temperature
+--------------------------------------------------------------------------------
+  FILE: Temperature.csv (csv (NASA/POWER), ,, 5 columns)
+    Preamble: -BEGIN HEADER- | NASA/POWER Source Native Resolution Hourly Data | Dates (month/day/year): 01/01/2021 through 11/24/2026 in LST | Location: Latitude  17.3617   Longitude 78.4752 | Elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 494.59 meters | The value for missing source data that cannot be computed or is outside of the sources availability range: -999 | Parameter(s): | T2M     MERRA-2 Temperature at 2 Meters (C) | -END HEADER-
+      1. YEAR
+      2. MO
+      3. DY
+      4. HR
+      5. T2M
+
+FOLDER: d:\GridGuardAi\data\raw\india\weather\wind
+RELATIVE PATH: data\raw\india\weather\wind
+--------------------------------------------------------------------------------
+  FILE: wind.csv (csv (NASA/POWER), ,, 5 columns)
+    Preamble: -BEGIN HEADER- | NASA/POWER Source Native Resolution Hourly Data | Dates (month/day/year): 01/01/2021 through 11/24/2026 in LST | Location: Latitude  17.3617   Longitude 78.4752 | Elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 494.59 meters | The value for missing source data that cannot be computed or is outside of the sources availability range: -999 | Parameter(s): | WS10M     MERRA-2 Wind Speed at 10 Meters (m/s) | -END HEADER-
+      1. YEAR
+      2. MO
+      3. DY
+      4. HR
+      5. WS10M
+
