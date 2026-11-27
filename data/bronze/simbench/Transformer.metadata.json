@@ -1,0 +1,40 @@
+{
+  "source_file_id": "src_382657262526f306",
+  "dataset_id": "simbench_grid_and_profiles",
+  "source_path": "data/raw/grid_network/simbench/Transformer.csv",
+  "file_hash": "f179100cb354c91eb0599ce6256532315361f43a7727d5e584e1d8ee87c7b2b4",
+  "detected_encoding": "utf-8-sig",
+  "detected_delimiter": ";",
+  "original_columns": [
+    "id",
+    "nodeHV",
+    "nodeLV",
+    "type",
+    "tappos",
+    "autoTap",
+    "autoTapSide",
+    "loadingMax",
+    "substation",
+    "subnet",
+    "voltLvl"
+  ],
+  "bronze_columns": [
+    "id",
+    "nodeHV",
+    "nodeLV",
+    "type",
+    "tappos",
+    "autoTap",
+    "autoTapSide",
+    "loadingMax",
+    "substation",
+    "subnet",
+    "voltLvl"
+  ],
+  "row_count": 686,
+  "column_count": 11,
+  "preamble": [],
+  "units_row": [],
+  "sam_keys_row": [],
+  "chunked": false
+}

@@ -1,0 +1,32 @@
+{
+  "source_file_id": "src_594286d252a12146",
+  "dataset_id": "india_nldc_demand_solar_wind",
+  "source_path": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2024- June 2025.xlsx",
+  "file_hash": "482dad0c4d47a4e6ed284e41a3b1f5005c397ca149ea5bba121b111e7ed79467",
+  "sheet_name": "Report",
+  "original_columns": [
+    "Timestamp",
+    "Demand (MW)",
+    "Wind (MW)",
+    "Solar (MW)",
+    "Total Generation (MW)"
+  ],
+  "bronze_columns": [
+    "Timestamp",
+    "Demand (MW)",
+    "Wind (MW)",
+    "Solar (MW)",
+    "Total Generation (MW)"
+  ],
+  "row_count": 12990,
+  "column_count": 5,
+  "header_rows": [
+    [
+      "Timestamp",
+      "Demand (MW)",
+      "Wind (MW)",
+      "Solar (MW)",
+      "Total Generation (MW)"
+    ]
+  ]
+}

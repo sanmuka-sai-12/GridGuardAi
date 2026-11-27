@@ -1,0 +1,36 @@
+{
+  "source_file_id": "src_8832fa7e9a828cbc",
+  "dataset_id": "simbench_grid_and_profiles",
+  "source_path": "data/raw/grid_network/simbench/DCLineType.csv",
+  "file_hash": "c30157452c621256df7797d053d38ade37894b2c488e6cee59a46382fd78d286",
+  "detected_encoding": "utf-8-sig",
+  "detected_delimiter": ";",
+  "original_columns": [
+    "id",
+    "pDCLine",
+    "relPLosses",
+    "fixPLosses",
+    "pMax",
+    "qMinA",
+    "qMinB",
+    "qMaxA",
+    "qMaxB"
+  ],
+  "bronze_columns": [
+    "id",
+    "pDCLine",
+    "relPLosses",
+    "fixPLosses",
+    "pMax",
+    "qMinA",
+    "qMinB",
+    "qMaxA",
+    "qMaxB"
+  ],
+  "row_count": 2,
+  "column_count": 9,
+  "preamble": [],
+  "units_row": [],
+  "sam_keys_row": [],
+  "chunked": false
+}

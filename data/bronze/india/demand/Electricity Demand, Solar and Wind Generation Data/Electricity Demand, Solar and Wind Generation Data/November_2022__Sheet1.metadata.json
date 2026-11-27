@@ -1,0 +1,87 @@
+{
+  "source_file_id": "src_a88181ac16c68f81",
+  "dataset_id": "india_nldc_demand_solar_wind",
+  "source_path": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/November 2022.xlsx",
+  "file_hash": "5729f963ddd4f727cd2d6e600a14dd4542301ee1885dd1bd9ec87ede3a0df3b2",
+  "sheet_name": "Sheet1",
+  "original_columns": [
+    "Time",
+    "TOTAL_THM_ONLY|P",
+    "TOTAL_NLDC_HYD|P",
+    "TOTAL_NLDC_GAS|P",
+    "TOTAL_NLDC_NPC|P",
+    "ALL_INDIA_WIND|P",
+    "ALL_IND_SOLAR|P",
+    "Solar",
+    "Solar+Wind",
+    "Total",
+    "NLDC_DEMAND|P",
+    "INTRA_SYSTEM_INTERTIA|P",
+    "ER_Total_Inertia|P",
+    "SYS_IN|P",
+    "SPARE 05"
+  ],
+  "bronze_columns": [
+    "Time",
+    "TOTAL_THM_ONLY|P",
+    "TOTAL_NLDC_HYD|P",
+    "TOTAL_NLDC_GAS|P",
+    "TOTAL_NLDC_NPC|P",
+    "ALL_INDIA_WIND|P",
+    "ALL_IND_SOLAR|P",
+    "Solar",
+    "Solar+Wind",
+    "Total",
+    "NLDC_DEMAND|P",
+    "INTRA_SYSTEM_INTERTIA|P",
+    "ER_Total_Inertia|P",
+    "SYS_IN|P",
+    "SPARE 05"
+  ],
+  "row_count": 259200,
+  "column_count": 15,
+  "header_rows": [
+    [
+      "Time",
+      "SCADA/ANALOG/044MQ068/0",
+      "SCADA/ANALOG/044MQ062/0",
+      "SCADA/ANALOG/044MQ063/0",
+      "SCADA/ANALOG/044MQ064/0",
+      "SCADA/ANALOG/044MQ070/0",
+      "SCADA/ANALOG/044MQ206/0",
+      "",
+      "",
+      "",
+      "SCADA/ANALOG/044MQ067/0",
+      "SCADA/ANALOG/030K90IF/0",
+      "SCADA/ANALOG/031E3193/0",
+      "SCADA/ANALOG/034MT227/0",
+      "SCADA/ANALOG/044MW005/0"
+    ],
+    [
+      "",
+      "TOTAL_THM_ONLY|P",
+      "TOTAL_NLDC_HYD|P",
+      "TOTAL_NLDC_GAS|P",
+      "TOTAL_NLDC_NPC|P",
+      "ALL_INDIA_WIND|P",
+      "ALL_IND_SOLAR|P",
+      "Solar",
+      "Solar+Wind",
+      "Total",
+      "NLDC_DEMAND|P",
+      "INTRA_SYSTEM_INTERTIA|P",
+      "ER_Total_Inertia|P",
+      "SYS_IN|P",
+      "SPARE 05"
+    ]
+  ],
+  "osi_config": [
+    [
+      "3"
+    ],
+    [
+      "{\"r\":10.0,\"tc\":[{\"ck\":\"SCADA/ANALOG/044MQ068/0\",\"dn\":\"TOTAL_THM_ONLY|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rd\":{\"r\":3,\"c\":1},\"rv\":{\"r\":3,\"c\":2},\"tagid\":\"S9UsCjkK\"},{\"ck\":\"SCADA/ANALOG/044MQ062/0\",\"dn\":\"TOTAL_NLDC_HYD|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":3},\"tagid\":\"ZbJ31f2k\"},{\"ck\":\"SCADA/ANALOG/044MQ063/0\",\"dn\":\"TOTAL_NLDC_GAS|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":4},\"tagid\":\"0xyXcJUd\"},{\"ck\":\"SCADA/ANALOG/044MQ064/0\",\"dn\":\"TOTAL_NLDC_NPC|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":5},\"tagid\":\"wTC0C9df\"},{\"ck\":\"SCADA/ANALOG/044MQ070/0\",\"dn\":\"ALL_INDIA_WIND|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":6},\"tagid\":\"GO9A2MFo\"},{\"ck\":\"SCADA/ANALOG/044MQ206/0\",\"dn\":\"ALL_IND_SOLAR|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":7},\"tagid\":\"UWcAQm6R\"},{\"ck\":\"SCADA/ANALOG/044MQ067/0\",\"dn\":\"NLDC_DEMAND|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":8},\"tagid\":\"IbOpTeka\"},{\"ck\":\"SCADA/ANALOG/030K90IF/0\",\"dn\":\"INTRA_SYSTEM_INTERTIA|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":9},\"tagid\":\"REuqlbRk\"},{\"ck\":\"SCADA/ANALOG/031E3193/0\",\"dn\":\"ER_Total_Inertia|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":10},\"tagid\":\"htPe5g3o\"},{\"ck\":\"SCADA/ANALOG/034MT227/0\",\"dn\":\"SYS_IN|P\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":11},\"tagid\":\"U6M01oF9\"},{\"ck\":\"SCADA/ANALOG/044MW005/0\",\"dn\":\"SPARE 05\",\"fn\":\"CYC\",\"nv\":\"#N/A\",\"rv\":{\"r\":3,\"c\":12},\"tagid\":\"JESDZi_j\"}],\"st\":\"[0]-[-1]-1 0:0:0\",\"et\":\"[0]-[1]-1 [0]:[0]:[-1]\",\"secn\":\"Section-20220915152421\",\"shtn\":\"Sheet1\",\"ds\":\"TIMESERIES\",\"ss\":\"NONE\",\"l\":{},\"ra\":\"Y_AXIS\"}"
+    ]
+  ]
+}

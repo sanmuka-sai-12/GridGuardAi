@@ -1,0 +1,38 @@
+{
+  "source_file_id": "src_423809f3d1413c51",
+  "dataset_id": "india_weather_nasa_temperature",
+  "source_path": "data/raw/india/weather/temperature/Temperature.csv",
+  "file_hash": "33422783a70c7b591ffb4a3197afed8951db2c4b4c08c868f0d2db474b92fd9e",
+  "detected_encoding": "utf-8-sig",
+  "detected_delimiter": ",",
+  "original_columns": [
+    "YEAR",
+    "MO",
+    "DY",
+    "HR",
+    "T2M"
+  ],
+  "bronze_columns": [
+    "YEAR",
+    "MO",
+    "DY",
+    "HR",
+    "T2M"
+  ],
+  "row_count": 51696,
+  "column_count": 5,
+  "preamble": [
+    "-BEGIN HEADER-",
+    "NASA/POWER Source Native Resolution Hourly Data ",
+    "Dates (month/day/year): 01/01/2021 through 11/24/2026 in LST",
+    "Location: Latitude  17.3617   Longitude 78.4752 ",
+    "Elevation from MERRA-2: Average for 0.5 x 0.625 degree lat/lon region = 494.59 meters",
+    "The value for missing source data that cannot be computed or is outside of the sources availability range: -999 ",
+    "Parameter(s): ",
+    "T2M     MERRA-2 Temperature at 2 Meters (C) ",
+    "-END HEADER-"
+  ],
+  "units_row": [],
+  "sam_keys_row": [],
+  "chunked": false
+}

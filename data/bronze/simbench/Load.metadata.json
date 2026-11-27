@@ -1,0 +1,34 @@
+{
+  "source_file_id": "src_ab057fa7850f776a",
+  "dataset_id": "simbench_grid_and_profiles",
+  "source_path": "data/raw/grid_network/simbench/Load.csv",
+  "file_hash": "5a3371b42264875ba1c99c57315df3bab4423725d597146a75393b0d3abf5e12",
+  "detected_encoding": "utf-8-sig",
+  "detected_delimiter": ";",
+  "original_columns": [
+    "id",
+    "node",
+    "profile",
+    "pLoad",
+    "qLoad",
+    "sR",
+    "subnet",
+    "voltLvl"
+  ],
+  "bronze_columns": [
+    "id",
+    "node",
+    "profile",
+    "pLoad",
+    "qLoad",
+    "sR",
+    "subnet",
+    "voltLvl"
+  ],
+  "row_count": 45041,
+  "column_count": 8,
+  "preamble": [],
+  "units_row": [],
+  "sam_keys_row": [],
+  "chunked": false
+}
