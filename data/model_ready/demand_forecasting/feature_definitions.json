@@ -1,7 +1,13 @@
 {
   "task_name": "demand_forecasting",
   "task_type": "regression",
+  "prediction_horizon": "1h_ahead",
   "source_feature_file": "demand_hourly_features.parquet",
+  "train_file": "train.parquet",
+  "validation_file": "val.parquet",
+  "test_file": "test.parquet",
+  "dataset_version": "v1.0.0",
+  "preprocessing_version": "v1.0.0",
   "timestamp_column": "timestamp_hour",
   "target_column": "demand_mw",
   "feature_columns": [

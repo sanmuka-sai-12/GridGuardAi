@@ -29,16 +29,6 @@
     "mean": 6.623724,
     "std": 14.419881
   },
-  "pv_capacity_factor_modeled": {
-    "median": 0.00535,
-    "mean": 0.204666,
-    "std": 0.277996
-  },
-  "pv_100kw_modeled_kw": {
-    "median": 0.535,
-    "mean": 20.466643,
-    "std": 27.799559
-  },
   "day_of_week": {
     "median": 3.0,
     "mean": 2.999103,

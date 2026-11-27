@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T11:32:16Z",
+  "generated_at": "2026-11-27T18:53:28Z",
   "production_ready": true,
   "blocking_issues": {
     "failed_stages": [],
@@ -29,7 +29,7 @@
     "simulation_scenarios": 7
   },
   "observability_pillars": {
-    "freshness_latest_utc": "2026-11-27T11:32:16Z",
+    "freshness_latest_utc": "2026-11-27T18:53:28Z",
     "completeness_acceptance_ratio": 0.999989,
     "validity_contracts_passed": 345,
     "validity_contracts_total": 348,
@@ -38,58 +38,13 @@
     "referential_integrity_simbench_fk_failures": 0,
     "schema_drift_changes": 0,
     "pipeline_success_rate": 1.0,
-    "total_run_duration_seconds": 1118.077
+    "total_run_duration_seconds": 2.919
   },
   "stage_timings": [
     {
-      "stage": "discovery",
-      "status": "success",
-      "duration_seconds": 12.482
-    },
-    {
-      "stage": "ingestion",
-      "status": "success",
-      "duration_seconds": 0.619
-    },
-    {
-      "stage": "profiling",
-      "status": "success",
-      "duration_seconds": 215.159
-    },
-    {
-      "stage": "validation",
-      "status": "success",
-      "duration_seconds": 32.409
-    },
-    {
-      "stage": "cleaning",
-      "status": "success",
-      "duration_seconds": 747.228
-    },
-    {
-      "stage": "silver",
-      "status": "success",
-      "duration_seconds": 102.59
-    },
-    {
-      "stage": "reconciliation",
-      "status": "success",
-      "duration_seconds": 0.803
-    },
-    {
-      "stage": "gold",
-      "status": "success",
-      "duration_seconds": 1.294
-    },
-    {
       "stage": "features_and_models",
       "status": "success",
-      "duration_seconds": 4.81
-    },
-    {
-      "stage": "simulation_prep",
-      "status": "success",
-      "duration_seconds": 0.683
+      "duration_seconds": 2.919
     }
   ]
 }

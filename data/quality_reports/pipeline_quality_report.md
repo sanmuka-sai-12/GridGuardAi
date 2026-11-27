@@ -1,8 +1,8 @@
 # GridGuard Data Platform Quality & Observability Report
 
-- **Generated (UTC)**: `2026-11-27T11:32:16Z`
+- **Generated (UTC)**: `2026-11-27T18:53:28Z`
 - **Production Ready Gate**: `True`
-- **Pipeline Success Rate**: `1.0` (`1118.077s`)
+- **Pipeline Success Rate**: `1.0` (`2.919s`)
 
 ## Layer Summary
 - Source Discovery: `320` files across `9` dataset families
@@ -17,13 +17,4 @@
 
 ## Stage Execution Timings
 
-- `discovery`: `success` (`12.482s`)
-- `ingestion`: `success` (`0.619s`)
-- `profiling`: `success` (`215.159s`)
-- `validation`: `success` (`32.409s`)
-- `cleaning`: `success` (`747.228s`)
-- `silver`: `success` (`102.59s`)
-- `reconciliation`: `success` (`0.803s`)
-- `gold`: `success` (`1.294s`)
-- `features_and_models`: `success` (`4.81s`)
-- `simulation_prep`: `success` (`0.683s`)
+- `features_and_models`: `success` (`2.919s`)

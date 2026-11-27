@@ -1,12 +1,18 @@
 {
-  "generated_at": "2026-11-27T11:32:15Z",
+  "generated_at": "2026-11-27T18:53:28Z",
   "feature_datasets_count": 6,
   "model_ready_tasks_count": 5,
   "tasks": [
     {
       "task_name": "demand_forecasting",
       "task_type": "regression",
+      "prediction_horizon": "1h_ahead",
       "source_feature_file": "demand_hourly_features.parquet",
+      "train_file": "train.parquet",
+      "validation_file": "val.parquet",
+      "test_file": "test.parquet",
+      "dataset_version": "v1.0.0",
+      "preprocessing_version": "v1.0.0",
       "timestamp_column": "timestamp_hour",
       "target_column": "demand_mw",
       "feature_columns": [
@@ -45,8 +51,7 @@
         "source"
       ],
       "train_only_fit": true,
-      "dataset_version": "v1.0.0",
-      "generated_at": "2026-11-27T11:32:10Z",
+      "generated_at": "2026-11-27T18:53:25Z",
       "row_counts": {
         "total": 33431,
         "train": 23401,
@@ -88,7 +93,13 @@
     {
       "task_name": "solar_forecasting",
       "task_type": "regression",
+      "prediction_horizon": "1h_ahead",
       "source_feature_file": "solar_features.parquet",
+      "train_file": "train.parquet",
+      "validation_file": "val.parquet",
+      "test_file": "test.parquet",
+      "dataset_version": "v1.0.0",
+      "preprocessing_version": "v1.0.0",
       "timestamp_column": "timestamp_hour",
       "target_column": "solar_mw",
       "feature_columns": [
@@ -96,8 +107,6 @@
         "specific_humidity_g_kg",
         "solar_irradiance_wh_m2",
         "wind_speed_10m_ms",
-        "wind_3400kw_modeled_kw",
-        "wind_85kw_modeled_kw",
         "pv_capacity_factor_modeled",
         "pv_100kw_modeled_kw",
         "day_of_week",
@@ -127,11 +136,12 @@
         "renewable_total_mw",
         "renewable_share_pct",
         "wind_mw",
+        "wind_3400kw_modeled_kw",
+        "wind_85kw_modeled_kw",
         "data_origin"
       ],
       "train_only_fit": true,
-      "dataset_version": "v1.0.0",
-      "generated_at": "2026-11-27T11:32:10Z",
+      "generated_at": "2026-11-27T18:53:25Z",
       "row_counts": {
         "total": 33431,
         "train": 23401,
@@ -164,8 +174,8 @@
           "r2": 0.9421
         },
         "ridge_linear_test": {
-          "rmse": 3208.8842,
-          "mae": 1687.9709,
+          "rmse": 3208.9181,
+          "mae": 1687.7856,
           "r2": 0.9802
         }
       }
@@ -173,7 +183,13 @@
     {
       "task_name": "wind_forecasting",
       "task_type": "regression",
+      "prediction_horizon": "1h_ahead",
       "source_feature_file": "wind_features.parquet",
+      "train_file": "train.parquet",
+      "validation_file": "val.parquet",
+      "test_file": "test.parquet",
+      "dataset_version": "v1.0.0",
+      "preprocessing_version": "v1.0.0",
       "timestamp_column": "timestamp_hour",
       "target_column": "wind_mw",
       "feature_columns": [
@@ -183,8 +199,6 @@
         "wind_speed_10m_ms",
         "wind_3400kw_modeled_kw",
         "wind_85kw_modeled_kw",
-        "pv_capacity_factor_modeled",
-        "pv_100kw_modeled_kw",
         "day_of_week",
         "is_weekend",
         "month",
@@ -209,12 +223,13 @@
         "renewable_total_mw",
         "renewable_share_pct",
         "solar_mw",
+        "pv_capacity_factor_modeled",
+        "pv_100kw_modeled_kw",
         "data_origin",
         "wind_operating_region"
       ],
       "train_only_fit": true,
-      "dataset_version": "v1.0.0",
-      "generated_at": "2026-11-27T11:32:10Z",
+      "generated_at": "2026-11-27T18:53:25Z",
       "row_counts": {
         "total": 33431,
         "train": 23401,
@@ -247,16 +262,22 @@
           "r2": 0.7831
         },
         "ridge_linear_test": {
-          "rmse": 687.221,
-          "mae": 511.8699,
-          "r2": 0.9843
+          "rmse": 697.567,
+          "mae": 521.5093,
+          "r2": 0.9838
         }
       }
     },
     {
       "task_name": "renewable_forecasting",
       "task_type": "regression",
+      "prediction_horizon": "1h_ahead",
       "source_feature_file": "solar_features.parquet",
+      "train_file": "train.parquet",
+      "validation_file": "val.parquet",
+      "test_file": "test.parquet",
+      "dataset_version": "v1.0.0",
+      "preprocessing_version": "v1.0.0",
       "timestamp_column": "timestamp_hour",
       "target_column": "renewable_total_mw",
       "feature_columns": [
@@ -305,8 +326,7 @@
         "solar_rolling_24h_std_24"
       ],
       "train_only_fit": true,
-      "dataset_version": "v1.0.0",
-      "generated_at": "2026-11-27T11:32:10Z",
+      "generated_at": "2026-11-27T18:53:25Z",
       "row_counts": {
         "total": 33431,
         "train": 23401,
@@ -348,7 +368,13 @@
     {
       "task_name": "anomaly_detection",
       "task_type": "classification",
+      "prediction_horizon": "current_step",
       "source_feature_file": "battery_features.parquet",
+      "train_file": "train.parquet",
+      "validation_file": "val.parquet",
+      "test_file": "test.parquet",
+      "dataset_version": "v1.0.0",
+      "preprocessing_version": "v1.0.0",
       "timestamp_column": "timestamp",
       "target_column": "is_anomalous",
       "feature_columns": [
@@ -387,8 +413,7 @@
         "season"
       ],
       "train_only_fit": true,
-      "dataset_version": "v1.0.0",
-      "generated_at": "2026-11-27T11:32:10Z",
+      "generated_at": "2026-11-27T18:53:25Z",
       "row_counts": {
         "total": 367200,
         "train": 257039,
@@ -411,16 +436,16 @@
       },
       "baselines": {
         "majority_test": {
-          "accuracy": 0.9993,
-          "precision": 0.9993,
-          "recall": 1.0,
-          "f1": 0.9997
+          "accuracy": 0.7626,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
         },
         "linear_threshold_test": {
-          "accuracy": 0.9998,
-          "precision": 0.9998,
-          "recall": 1.0,
-          "f1": 0.9999
+          "accuracy": 0.769,
+          "precision": 0.7259,
+          "recall": 0.0437,
+          "f1": 0.0825
         }
       }
     }

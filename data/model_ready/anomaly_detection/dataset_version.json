@@ -1,6 +1,6 @@
 {
   "dataset_version": "v1.0.0",
-  "generated_at": "2026-11-27T11:32:10Z",
+  "generated_at": "2026-11-27T18:53:25Z",
   "row_counts": {
     "total": 367200,
     "train": 257039,
@@ -23,16 +23,16 @@
   },
   "baselines": {
     "majority_test": {
-      "accuracy": 0.9993,
-      "precision": 0.9993,
-      "recall": 1.0,
-      "f1": 0.9997
+      "accuracy": 0.7626,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
     },
     "linear_threshold_test": {
-      "accuracy": 0.9998,
-      "precision": 0.9998,
-      "recall": 1.0,
-      "f1": 0.9999
+      "accuracy": 0.769,
+      "precision": 0.7259,
+      "recall": 0.0437,
+      "f1": 0.0825
     }
   }
 }

@@ -26,6 +26,7 @@ class ModelTaskSpec:
     timestamp_col: str
     target_col: str
     task_type: str  # "regression" | "classification"
+    prediction_horizon: str
     leakage_cols: tuple[str, ...]
     persistence_col: str | None = None
     seasonal_col: str | None = None
@@ -38,6 +39,7 @@ TASK_SPECS: tuple[ModelTaskSpec, ...] = (
         timestamp_col="timestamp_hour",
         target_col="demand_mw",
         task_type="regression",
+        prediction_horizon="1h_ahead",
         leakage_cols=("total_generation_mw", "solar_mw", "wind_mw", "interval_samples", "source"),
         persistence_col="lag_1h",
         seasonal_col="lag_24h",
@@ -48,7 +50,8 @@ TASK_SPECS: tuple[ModelTaskSpec, ...] = (
         timestamp_col="timestamp_hour",
         target_col="solar_mw",
         task_type="regression",
-        leakage_cols=("renewable_total_mw", "renewable_share_pct", "wind_mw", "data_origin"),
+        prediction_horizon="1h_ahead",
+        leakage_cols=("renewable_total_mw", "renewable_share_pct", "wind_mw", "wind_3400kw_modeled_kw", "wind_85kw_modeled_kw", "data_origin"),
         persistence_col="solar_lag_1h",
         seasonal_col="solar_lag_24h",
     ),
@@ -58,7 +61,8 @@ TASK_SPECS: tuple[ModelTaskSpec, ...] = (
         timestamp_col="timestamp_hour",
         target_col="wind_mw",
         task_type="regression",
-        leakage_cols=("renewable_total_mw", "renewable_share_pct", "solar_mw", "data_origin", "wind_operating_region"),
+        prediction_horizon="1h_ahead",
+        leakage_cols=("renewable_total_mw", "renewable_share_pct", "solar_mw", "pv_capacity_factor_modeled", "pv_100kw_modeled_kw", "data_origin", "wind_operating_region"),
         persistence_col="wind_lag_1h",
         seasonal_col="wind_lag_24h",
     ),
@@ -68,6 +72,7 @@ TASK_SPECS: tuple[ModelTaskSpec, ...] = (
         timestamp_col="timestamp_hour",
         target_col="renewable_total_mw",
         task_type="regression",
+        prediction_horizon="1h_ahead",
         leakage_cols=("solar_mw", "wind_mw", "renewable_share_pct", "data_origin", "solar_lag_1h", "solar_lag_24h", "solar_rolling_24h_mean_24", "solar_rolling_24h_std_24"),
         persistence_col="ren_lag_1h",
         seasonal_col="ren_lag_24h",
@@ -78,6 +83,7 @@ TASK_SPECS: tuple[ModelTaskSpec, ...] = (
         timestamp_col="timestamp",
         target_col="is_anomalous",
         task_type="classification",
+        prediction_horizon="current_step",
         leakage_cols=("quality_flag", "outlier_flag", "season"),
     ),
 )
@@ -245,7 +251,13 @@ def _prepare_single_task(spec: ModelTaskSpec, config: PipelineConfig, generated_
     feature_defs = {
         "task_name": spec.task_name,
         "task_type": spec.task_type,
+        "prediction_horizon": spec.prediction_horizon,
         "source_feature_file": spec.feature_file,
+        "train_file": "train.parquet",
+        "validation_file": "val.parquet",
+        "test_file": "test.parquet",
+        "dataset_version": "v1.0.0",
+        "preprocessing_version": "v1.0.0",
         "timestamp_column": spec.timestamp_col,
         "target_column": spec.target_col,
         "feature_columns": usable_features,

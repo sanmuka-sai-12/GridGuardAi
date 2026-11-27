@@ -1,6 +1,6 @@
 {
   "dataset_version": "v1.0.0",
-  "generated_at": "2026-11-27T11:32:10Z",
+  "generated_at": "2026-11-27T18:53:25Z",
   "row_counts": {
     "total": 33431,
     "train": 23401,
@@ -33,9 +33,9 @@
       "r2": 0.7831
     },
     "ridge_linear_test": {
-      "rmse": 687.221,
-      "mae": 511.8699,
-      "r2": 0.9843
+      "rmse": 697.567,
+      "mae": 521.5093,
+      "r2": 0.9838
     }
   }
 }

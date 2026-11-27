@@ -130,8 +130,17 @@ def test_features_chronological_splits_no_leakage_and_baselines(tmp_path: Path) 
         assert leaked not in tr.columns
 
     ver = json.loads((df_dir / "dataset_version.json").read_text(encoding="utf-8"))
+    fdef = json.loads((df_dir / "feature_definitions.json").read_text(encoding="utf-8"))
     assert "persistence_test" in ver["baselines"]
     assert "ridge_linear_test" in ver["baselines"]
+    assert fdef["prediction_horizon"] == "1h_ahead"
+    assert fdef["train_file"] == "train.parquet"
+    assert fdef["dataset_version"] == "v1.0.0"
+
+    # Check anomaly label distinguishes benign has_optional_nulls from real outliers
+    bat_feat = pq.read_table(tmp_path / "data" / "features" / "battery_features.parquet").to_pandas()
+    assert (bat_feat["is_anomalous"] == 0).sum() > 0
+    assert (bat_feat["is_anomalous"] == 1).sum() > 0
 
     # Check SimBench stays isolated with benchmark_origin
     sb = pq.read_table(tmp_path / "data" / "features" / "simbench_grid_features.parquet").to_pandas()

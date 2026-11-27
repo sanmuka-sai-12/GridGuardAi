@@ -18,3 +18,5 @@
 2026-11-27T17:02:15+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=features_and_models duration_s=4.810
 2026-11-27T17:02:15+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=simulation_prep
 2026-11-27T17:02:16+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=simulation_prep duration_s=0.683
+2026-11-28T00:23:25+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=features_and_models
+2026-11-28T00:23:28+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=features_and_models duration_s=2.919

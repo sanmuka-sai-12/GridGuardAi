@@ -1,7 +1,13 @@
 {
   "task_name": "anomaly_detection",
   "task_type": "classification",
+  "prediction_horizon": "current_step",
   "source_feature_file": "battery_features.parquet",
+  "train_file": "train.parquet",
+  "validation_file": "val.parquet",
+  "test_file": "test.parquet",
+  "dataset_version": "v1.0.0",
+  "preprocessing_version": "v1.0.0",
   "timestamp_column": "timestamp",
   "target_column": "is_anomalous",
   "feature_columns": [

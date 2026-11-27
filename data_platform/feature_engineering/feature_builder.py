@@ -241,10 +241,11 @@ def build_battery_features(con: duckdb.DuckDBPyConnection, config: PipelineConfi
     df["load_lag_1"] = df["load_power_kw"].shift(1)
     df["pv_lag_1"] = df["pv_power_kw"].shift(1)
     df["net_load_rolling_12"] = df["net_microgrid_kw"].shift(1).rolling(12, min_periods=1).mean()
-    # Anomaly detection label derived from quality/outlier flags (removed as input feature during model prep!)
+    # Anomaly detection label uses genuine outliers / physical violations (ignoring benign has_optional_nulls)
     q_flag = df["quality_flag"].fillna("clean").astype(str)
     o_flag = df["outlier_flag"].fillna("").astype(str)
-    df["is_anomalous"] = ((q_flag != "clean") | (o_flag != "")).astype("int8")
+    has_critical_flag = q_flag.isin(["quarantined", "physical_violation", "structural_error"])
+    df["is_anomalous"] = (has_critical_flag | (o_flag != "")).astype("int8")
     _save_features(df, config.features_dir / "battery_features.parquet", ["battery_operations.parquet"], "battery", config, lineage)
 
 

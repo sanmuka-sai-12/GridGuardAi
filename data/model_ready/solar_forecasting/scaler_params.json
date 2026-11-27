@@ -19,16 +19,6 @@
     "mean": 3.421481,
     "std": 1.886208
   },
-  "wind_3400kw_modeled_kw": {
-    "median": 0.0,
-    "mean": 264.94898,
-    "std": 576.795221
-  },
-  "wind_85kw_modeled_kw": {
-    "median": 0.0,
-    "mean": 6.623724,
-    "std": 14.419881
-  },
   "pv_capacity_factor_modeled": {
     "median": 0.00535,
     "mean": 0.204666,
