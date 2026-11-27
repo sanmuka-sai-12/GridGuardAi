@@ -1,0 +1,20 @@
+2026-11-27T16:43:38+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=discovery
+2026-11-27T16:43:50+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=discovery duration_s=12.482
+2026-11-27T16:43:50+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=ingestion
+2026-11-27T16:43:51+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=ingestion duration_s=0.619
+2026-11-27T16:43:51+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=profiling
+2026-11-27T16:47:26+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=profiling duration_s=215.159
+2026-11-27T16:47:26+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=validation
+2026-11-27T16:47:58+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=validation duration_s=32.409
+2026-11-27T16:47:58+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=cleaning
+2026-11-27T17:00:26+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=cleaning duration_s=747.228
+2026-11-27T17:00:26+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=silver
+2026-11-27T17:02:08+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=silver duration_s=102.590
+2026-11-27T17:02:08+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=reconciliation
+2026-11-27T17:02:09+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=reconciliation duration_s=0.803
+2026-11-27T17:02:09+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=gold
+2026-11-27T17:02:10+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=gold duration_s=1.294
+2026-11-27T17:02:10+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=features_and_models
+2026-11-27T17:02:15+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=features_and_models duration_s=4.810
+2026-11-27T17:02:15+0530 | level=INFO | logger=gridguard.orchestration | stage_started name=simulation_prep
+2026-11-27T17:02:16+0530 | level=INFO | logger=gridguard.orchestration | stage_completed name=simulation_prep duration_s=0.683

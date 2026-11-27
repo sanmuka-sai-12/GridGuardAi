@@ -1,0 +1,72 @@
+{
+  "table_key": "data/reference/equipment_specs/diesel/CAT_C7.1_fuel_curve.csv",
+  "dataset_id": "equipment_diesel_cat_specs",
+  "dataset_family": "diesel_equipment",
+  "source_file_id": "src_31e163816236df7a",
+  "file_hash": "ca3225b7c40b9642a3c47e3448f92fbd71562ff504e074355f498b7d95553d54",
+  "bronze_output_path": "data/bronze/equipment/diesel_equipment/CAT_C7.1_fuel_curve.parquet",
+  "schema_fingerprint": "32bc3eb9e27842014633dd3a8908f806ab615e1a459d667a711f60ce3effe953",
+  "schema_evolution_status": "unchanged",
+  "row_count": 4,
+  "column_count": 4,
+  "duplicate_row_count": 0,
+  "null_cells_total": 0,
+  "columns": [
+    {
+      "name": "generator_model",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 1,
+      "min": "Caterpillar C7.1",
+      "max": "Caterpillar C7.1",
+      "mean": null,
+      "median": null,
+      "std_dev": null,
+      "q25": null,
+      "q75": null,
+      "inferred_type": "string"
+    },
+    {
+      "name": "rated_power_kW",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 1,
+      "min": 200.0,
+      "max": 200.0,
+      "mean": 200.0,
+      "median": 200.0,
+      "std_dev": 0.0,
+      "q25": 200.0,
+      "q75": 200.0,
+      "inferred_type": "integer"
+    },
+    {
+      "name": "load_percent",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 4,
+      "min": 25.0,
+      "max": 100.0,
+      "mean": 62.5,
+      "median": 62.5,
+      "std_dev": 32.274861,
+      "q25": 43.75,
+      "q75": 81.25,
+      "inferred_type": "integer"
+    },
+    {
+      "name": "fuel_L_per_hour",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 4,
+      "min": 13.8,
+      "max": 56.4,
+      "mean": 36.525,
+      "median": 37.95,
+      "std_dev": 18.222216,
+      "q25": 27.15,
+      "q75": 47.325,
+      "inferred_type": "integer"
+    }
+  ]
+}

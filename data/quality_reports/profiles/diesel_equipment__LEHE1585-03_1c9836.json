@@ -1,0 +1,58 @@
+{
+  "table_key": "data/reference/equipment_specs/diesel/LEHE1585-03.pdf::pages",
+  "dataset_id": "equipment_diesel_cat_specs",
+  "dataset_family": "diesel_equipment",
+  "source_file_id": "src_9db7da32361c9836",
+  "file_hash": "00e6757dcbba872bbc8360922672eb60f6be81355676545603b1227e66eae148",
+  "bronze_output_path": "data/bronze/equipment/diesel_equipment/LEHE1585-03.parquet",
+  "schema_fingerprint": "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7",
+  "schema_evolution_status": "unchanged",
+  "row_count": 3,
+  "column_count": 3,
+  "duplicate_row_count": 0,
+  "null_cells_total": 0,
+  "columns": [
+    {
+      "name": "page_number",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 3,
+      "min": 1.0,
+      "max": 3.0,
+      "mean": 2.0,
+      "median": 2.0,
+      "std_dev": 1.0,
+      "q25": 1.5,
+      "q75": 2.5,
+      "inferred_type": "integer"
+    },
+    {
+      "name": "char_count",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 3,
+      "min": 1028.0,
+      "max": 2472.0,
+      "mean": 1698.666667,
+      "median": 1596.0,
+      "std_dev": 727.454008,
+      "q25": 1312.0,
+      "q75": 2034.0,
+      "inferred_type": "integer"
+    },
+    {
+      "name": "text",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 3,
+      "min": "Cat\n\u00ae  C7.1 DIESEL GENERATOR SETS \n1/2 \nLEHE1585-03 \nStandby: 60Hz \nImage shown might not reflect actual configuration \nModel \nStandby \nEmission Strategy \nC7.1 \n250 kVA, 200 ekW \nUS EPA TIER III \nPACKAGE PERFORMANCE \nPerformance \nStandby \nFrequency \n60 Hz \nGenset power rating with fan @ 0.8 power factor \n200 ekW \nPerformance number \nP4364A \nFuel Consumption \n100% load with fan, L/hr (gal/hr) \n56.4 (14.4) \n75% load with fan, L/hr (gal/hr) \n44.3 (11.7) \n50% load with fan, L/hr (gal/hr) \n31.6 (8.3) \n25% load with fan, L/hr (gal/hr) \n13.8 (3.7) \nCooling System1 \nRadiator air flow restriction (system), kPa (in. water) \n0.12 (0.48) \nEngine coolant capacity, L (gal) \n9.5 (2.5) \nRadiator coolant capacity, L (gal) \n11.5 (3.0) \nInlet Air \nCombustion air inlet flow rate, m\u00b3/min (CFM) \n15.8 (558) \nMax. allowable combustion air inlet temp, \u00b0C (\u00b0F) \n51 (124) \nExhaust System \nExhaust stack gas temperature, \u00b0C (\u00b0F) \n533 (991) \nExhaust gas flow rate, m\u00b3/min (CFM) \n38.3 (1353) \nExhaust system back pressure (maximum allowable), kPa (in. water) \n15.0 (60.2) \nHeat Rejection \nHeat rejection to jacket water, kW (BTU/min) \n91.8 (5221) \nHeat rejection to exhaust (total), kW (BTU/min) \n183.0 (10407) \nHeat rejection to aftercooler, kW (BTU/min) \n45.0 (2559) \nHeat rejection to atmosphere from engine, kW (BTU/min) \n35.3 (2019) \nEngine Model \nCat\u00ae C7.1 In-line 6, 4-cycle Diesel \nBore x Stroke \n105 mm x 127 mm (4.1in x 5.0 in) \nDisplacement \n7.01 L (428 in\u00b3) \nCompression Ratio \n16.7:1 \nAspiration \nTurbocharged Air-to-Air-Aftercooled \nFuel Injection System \nCommon Rail \nGovernor \nElectronic ADEM\u2122 A4 \n",
+      "max": "Cat\n\u00ae  C7.1 DIESEL GENERATOR SETS \nWEIGHTS & DIMENSIONS \nC \nA \n B \nNote: General configuration not to be used for installation. See general dimension drawings for detail. \nDim \u201cA\u201d mm (in) \nDim \u201cB\u201d mm (in) \nDim \u201cC\u201d mm (in) \nDry Weight kg (lb) \n3039 (120) \n1110 (44) \n1476 (58) \n1500 (3307) \nAPPLICABLE CODES AND STANDARDS: \nCSA C22.2 No 100-04, UL142, UL489, UL869, cUL/UL2200, IBC, IEC60034-1, ISO \n3046, ISO 8528, NEMA MG 1-33 and facilitates compliance to NFPA 37, NFPA \n70, NFPA 99, NFPA 110. \nNote: Codes may not be available in all model configurations. Site level review \nneeded for NFPA70. Please consult your local Cat dealer for availability. \nSTANDBY: Output available with varying load for the duration of the \ninterruption of the normal source power. Average power output is 70% of the \nstandby power rating. Typical operation is 200 hours per year, with maximum \nexpected usage of 500 hours per year. \nRATINGS: Ratings are based on SAE J1349 standard conditions. These ratings \nalso apply at ISO3046 standard conditions. \nDEFINITIONS AND CONDITIONS \n1 For ambient and altitude capabilities consult your Cat dealer. Air flow restriction \n(system) is added to existing restriction from factory. \n2 Emissions data measurement procedures are consistent with those described \nin EPA CFR 40 Part 89, Subpart D & E and ISO8178-1 for measuring HC, CO, PM, \nNOx. Data shown is based on steady state operating conditions of 77\u00b0 F, 28.42 \nin HG and number 2 diesel fuel with 35\u00b0 API and LHV of 18,390 BTU/lb. The \nnominal emissions data shown is subject to instrumentation, measurement, \nfacility and engine to engine variations. Emissions data is based on 100% load \nand thus cannot be used to compare to EPA regulations which use values based \non a weighted cycle. \n3 UL 2200 Listed packages may have oversized generators with a different \ntemperature rise and motor starting characteristics. Generator temperature rise \nis based on a 40\u00b0 C ambient per NEMA MG1-32. \nLEHE1585-03 (07/25) \nwww.cat.com/electricpower \n\u00a92025 Caterpillar \nAll rights reserved. \nMaterials and specifications are subject to change without notice. \nThe International System of Units (SI) is used in this publication. CAT, CATERPILLAR, LET\u2019S DO THE WORK, \ntheir respective logos, \u201cCaterpillar Corporate Yellow\u201d, the \u201cPower Edge\u201d and Cat \u201cModern Hex\u201d trade dress as well \nas corporate and product identity used herein, are trademarks of Caterpillar and may not be used without permission. \n3/3 \n",
+      "mean": null,
+      "median": null,
+      "std_dev": null,
+      "q25": null,
+      "q75": null,
+      "inferred_type": "string"
+    }
+  ]
+}

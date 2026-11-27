@@ -1,0 +1,43 @@
+{
+  "task_name": "anomaly_detection",
+  "task_type": "classification",
+  "source_feature_file": "battery_features.parquet",
+  "timestamp_column": "timestamp",
+  "target_column": "is_anomalous",
+  "feature_columns": [
+    "pv_power_kw",
+    "load_power_kw",
+    "battery_power_kw",
+    "grid_power_kw",
+    "state_of_charge_pct",
+    "ess_max_kwh",
+    "available_charge_kwh",
+    "available_discharge_kwh",
+    "depth_of_discharge_pct",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "hour",
+    "sin_hour",
+    "cos_hour",
+    "remaining_energy_kwh",
+    "charge_efficiency",
+    "discharge_efficiency",
+    "roundtrip_efficiency",
+    "net_microgrid_kw",
+    "degradation_cycle_equiv",
+    "soc_lag_1",
+    "load_lag_1",
+    "pv_lag_1",
+    "net_load_rolling_12"
+  ],
+  "removed_leakage_columns": [
+    "quality_flag",
+    "outlier_flag",
+    "season"
+  ],
+  "train_only_fit": true
+}

@@ -1,0 +1,58 @@
+{
+  "table_key": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2022.xlsx::Sheet2",
+  "dataset_id": "india_nldc_demand_solar_wind",
+  "dataset_family": "demand",
+  "source_file_id": "src_a0ca937e4ab9739c",
+  "file_hash": "d0b338ca4d878c904e61d2d133ce1448c74439f7c5990a4648f6eb892beb7b78",
+  "bronze_output_path": "data/bronze/india/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September_2022__Sheet2.parquet",
+  "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
+  "schema_evolution_status": "unchanged",
+  "row_count": 8640,
+  "column_count": 3,
+  "duplicate_row_count": 0,
+  "null_cells_total": 0,
+  "columns": [
+    {
+      "name": "Time",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 8640,
+      "min": 44805.0,
+      "max": 44834.9965277778,
+      "mean": 44819.998264,
+      "median": 44819.998264,
+      "std_dev": 8.660755,
+      "q25": 44812.499132,
+      "q75": 44827.497396,
+      "inferred_type": "integer"
+    },
+    {
+      "name": "Solar+Wind",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 8640,
+      "min": 2004.732421875,
+      "max": 47683.83984375,
+      "mean": 18612.630563,
+      "median": 12770.66449,
+      "std_dev": 12458.702135,
+      "q25": 8923.120918,
+      "q75": 30620.989441,
+      "inferred_type": "integer"
+    },
+    {
+      "name": "col_2",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 721,
+      "min": 0.0,
+      "max": 47380.150390625,
+      "mean": 1551.742377,
+      "median": 0.0,
+      "std_dev": 6281.422837,
+      "q25": 0.0,
+      "q75": 0.0,
+      "inferred_type": "integer"
+    }
+  ]
+}

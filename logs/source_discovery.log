@@ -1,0 +1,18 @@
+2026-11-26T23:52:58+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_started project_root=D:\GridGuardAi created_dirs=58
+2026-11-26T23:53:10+0530 | level=INFO | logger=gridguard.milestone1 | discovery_completed files=320 unique_checksums=320 duplicate_groups=0 unclassified=0
+2026-11-26T23:53:10+0530 | level=INFO | logger=gridguard.milestone1 | registry_updated db=D:\GridGuardAi\metadata\dataset_registry.db datasets=16 files=320 run_id=1
+2026-11-26T23:53:10+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_finished run_id=1 total_files=320
+2026-11-26T23:53:10+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_started project_root=D:\GridGuardAi created_dirs=0
+2026-11-26T23:53:11+0530 | level=INFO | logger=gridguard.milestone1 | discovery_completed files=320 unique_checksums=320 duplicate_groups=0 unclassified=0
+2026-11-26T23:53:11+0530 | level=INFO | logger=gridguard.milestone1 | registry_updated db=D:\GridGuardAi\metadata\dataset_registry.db datasets=16 files=320 run_id=2
+2026-11-26T23:53:11+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_finished run_id=2 total_files=320
+2026-11-27T00:10:34+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_started project_root=D:\GridGuardAi created_dirs=0
+2026-11-27T00:10:35+0530 | level=INFO | logger=gridguard.milestone1 | discovery_completed files=320 unique_checksums=320 duplicate_groups=0 unclassified=0
+2026-11-27T00:10:36+0530 | level=INFO | logger=gridguard.milestone1 | registry_updated db=D:\GridGuardAi\metadata\dataset_registry.db datasets=16 files=320 run_id=3
+2026-11-27T00:10:36+0530 | level=INFO | logger=gridguard.milestone1 | postgres_registry_synced datasets=16 files=320 disc_runs=3 ing_runs=2 ing_records=348
+2026-11-27T00:10:36+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_finished run_id=3 pg_run_id=1 total_files=320
+2026-11-27T16:43:38+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_started project_root=D:\GridGuardAi created_dirs=0
+2026-11-27T16:43:50+0530 | level=INFO | logger=gridguard.milestone1 | discovery_completed files=320 unique_checksums=320 duplicate_groups=0 unclassified=0
+2026-11-27T16:43:50+0530 | level=INFO | logger=gridguard.milestone1 | registry_updated db=D:\GridGuardAi\metadata\dataset_registry.db datasets=16 files=320 run_id=4
+2026-11-27T16:43:50+0530 | level=INFO | logger=gridguard.milestone1 | postgres_registry_synced datasets=16 files=320 disc_runs=4 ing_runs=3 ing_records=348
+2026-11-27T16:43:50+0530 | level=INFO | logger=gridguard.milestone1 | milestone1_finished run_id=4 pg_run_id=43 total_files=320

@@ -1,0 +1,38 @@
+{
+  "dataset_version": "v1.0.0",
+  "generated_at": "2026-11-27T11:32:10Z",
+  "row_counts": {
+    "total": 367200,
+    "train": 257039,
+    "val": 55081,
+    "test": 55080
+  },
+  "time_ranges": {
+    "train": [
+      "2019-02-13 00:00:00",
+      "2019-09-17 11:58:00"
+    ],
+    "val": [
+      "2019-09-17 11:59:00",
+      "2019-10-31 17:59:00"
+    ],
+    "test": [
+      "2019-10-31 18:00:00",
+      "2019-12-22 23:59:00"
+    ]
+  },
+  "baselines": {
+    "majority_test": {
+      "accuracy": 0.9993,
+      "precision": 0.9993,
+      "recall": 1.0,
+      "f1": 0.9997
+    },
+    "linear_threshold_test": {
+      "accuracy": 0.9998,
+      "precision": 0.9998,
+      "recall": 1.0,
+      "f1": 0.9999
+    }
+  }
+}

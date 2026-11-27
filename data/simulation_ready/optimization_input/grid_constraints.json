@@ -1,0 +1,10 @@
+{
+  "network_origin": "SimBench_German_Benchmark",
+  "bus_count": 105814,
+  "line_count": 34772,
+  "switch_count": 73589,
+  "voltage_min_pu": 0.9,
+  "voltage_max_pu": 1.1,
+  "max_line_loading_pct": 100.0,
+  "candidate_outage_line_id": "dcline 5"
+}

@@ -1,0 +1,11 @@
+{
+  "package_version": "v1.0.0",
+  "generated_at": "2026-11-27T11:32:15Z",
+  "solvers_supported": [
+    "classical_milp",
+    "qubo_qaoa_discrete_recovery",
+    "pandapower_ac_pf"
+  ],
+  "fair_comparison_guarantee": "Identical constraints, scenario shocks, and 24h boundary vectors shared across MILP, QUBO/QAOA, and Pandapower.",
+  "data_separation_policy": "SimBench German benchmark topology kept distinct from India regional time-series profiles."
+}

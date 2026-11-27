@@ -1,0 +1,18 @@
+{
+  "simbench_total_storage_mwh": 4672.3681,
+  "reference_bess_unit": {
+    "origin": "India_BESS_Telemetry",
+    "ess_max_kwh": 30.72,
+    "max_charge_kw": 15.0,
+    "max_discharge_kw": 15.0,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "roundtrip_efficiency": 0.9025,
+    "soc_min_pct": 15.0,
+    "soc_max_pct": 95.0,
+    "soc_initial_pct": 41.88
+  },
+  "min_soc_ratio": 0.15,
+  "max_soc_ratio": 0.95,
+  "roundtrip_efficiency": 0.9025
+}

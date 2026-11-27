@@ -1,0 +1,132 @@
+{
+  "temperature_2m_c": {
+    "median": 25.26,
+    "mean": 25.721918,
+    "std": 5.925256
+  },
+  "specific_humidity_g_kg": {
+    "median": 13.02,
+    "mean": 13.088379,
+    "std": 4.080045
+  },
+  "solar_irradiance_wh_m2": {
+    "median": 5.35,
+    "mean": 209.623134,
+    "std": 286.195397
+  },
+  "wind_speed_10m_ms": {
+    "median": 2.95,
+    "mean": 3.421481,
+    "std": 1.886208
+  },
+  "day_of_week": {
+    "median": 3.0,
+    "mean": 2.999103,
+    "std": 1.998172
+  },
+  "is_weekend": {
+    "median": 0.0,
+    "mean": 0.285116,
+    "std": 0.45147
+  },
+  "month": {
+    "median": 7.0,
+    "mean": 6.52079,
+    "std": 3.635538
+  },
+  "quarter": {
+    "median": 3.0,
+    "mean": 2.507628,
+    "std": 1.171301
+  },
+  "sin_doy": {
+    "median": -0.004301,
+    "mean": 0.001645,
+    "std": 0.725694
+  },
+  "cos_doy": {
+    "median": 0.172236,
+    "mean": 0.101551,
+    "std": 0.68048
+  },
+  "hour": {
+    "median": 11.0,
+    "mean": 11.499551,
+    "std": 6.922379
+  },
+  "sin_hour": {
+    "median": 0.0,
+    "mean": 1.1e-05,
+    "std": 0.707094
+  },
+  "cos_hour": {
+    "median": 0.0,
+    "mean": 4.1e-05,
+    "std": 0.70712
+  },
+  "lag_1h": {
+    "median": 176398.637326,
+    "mean": 174318.616831,
+    "std": 22640.329779
+  },
+  "lag_24h": {
+    "median": 176366.020399,
+    "mean": 174287.556896,
+    "std": 22613.893312
+  },
+  "lag_168h": {
+    "median": 176202.552083,
+    "mean": 174096.81154,
+    "std": 22457.255659
+  },
+  "rolling_24h_mean_24": {
+    "median": 175587.76156,
+    "mean": 174292.59537,
+    "std": 17550.264718
+  },
+  "rolling_24h_std_24": {
+    "median": 10976.013125,
+    "mean": 13082.536321,
+    "std": 6458.792406
+  },
+  "rolling_168h_mean_168": {
+    "median": 175069.75889,
+    "mean": 174157.416431,
+    "std": 16710.442447
+  },
+  "rolling_168h_std_168": {
+    "median": 13025.567211,
+    "mean": 14188.548361,
+    "std": 5469.638317
+  },
+  "is_evening_peak_hour": {
+    "median": 0.0,
+    "mean": 0.208324,
+    "std": 0.40611
+  },
+  "is_morning_peak_hour": {
+    "median": 0.0,
+    "mean": 0.16666,
+    "std": 0.372672
+  },
+  "cooling_degree_c": {
+    "median": 1.26,
+    "mean": 3.238321,
+    "std": 4.291645
+  },
+  "heating_degree_c": {
+    "median": 0.0,
+    "mean": 0.197643,
+    "std": 0.797173
+  },
+  "is_monsoon_season": {
+    "median": 0.0,
+    "mean": 0.280971,
+    "std": 0.449473
+  },
+  "is_summer_season": {
+    "median": 0.0,
+    "mean": 0.253408,
+    "std": 0.434962
+  }
+}

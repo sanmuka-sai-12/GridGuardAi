@@ -1,0 +1,27 @@
+{
+  "benchmark_origin": "SimBench_German_Benchmark",
+  "network_tables": [
+    "Node",
+    "Line",
+    "LineType",
+    "Transformer",
+    "TransformerType",
+    "Switch",
+    "ExternalNet",
+    "Coordinates",
+    "Substation",
+    "Measurement",
+    "StudyCases"
+  ],
+  "asset_tables": [
+    "Load",
+    "RES",
+    "Storage",
+    "PowerPlant",
+    "DCLineType"
+  ],
+  "total_nominal_load_mw": 75435.7737,
+  "total_installed_res_mw": 22150.6834,
+  "total_storage_energy_mwh": 4672.3681,
+  "quality_status": "reconciled"
+}

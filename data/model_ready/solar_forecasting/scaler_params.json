@@ -1,0 +1,152 @@
+{
+  "temperature_2m_c": {
+    "median": 25.26,
+    "mean": 25.721918,
+    "std": 5.925256
+  },
+  "specific_humidity_g_kg": {
+    "median": 13.02,
+    "mean": 13.088379,
+    "std": 4.080045
+  },
+  "solar_irradiance_wh_m2": {
+    "median": 5.35,
+    "mean": 209.623134,
+    "std": 286.195397
+  },
+  "wind_speed_10m_ms": {
+    "median": 2.95,
+    "mean": 3.421481,
+    "std": 1.886208
+  },
+  "wind_3400kw_modeled_kw": {
+    "median": 0.0,
+    "mean": 264.94898,
+    "std": 576.795221
+  },
+  "wind_85kw_modeled_kw": {
+    "median": 0.0,
+    "mean": 6.623724,
+    "std": 14.419881
+  },
+  "pv_capacity_factor_modeled": {
+    "median": 0.00535,
+    "mean": 0.204666,
+    "std": 0.277996
+  },
+  "pv_100kw_modeled_kw": {
+    "median": 0.535,
+    "mean": 20.466643,
+    "std": 27.799559
+  },
+  "day_of_week": {
+    "median": 3.0,
+    "mean": 2.999103,
+    "std": 1.998172
+  },
+  "is_weekend": {
+    "median": 0.0,
+    "mean": 0.285116,
+    "std": 0.45147
+  },
+  "month": {
+    "median": 7.0,
+    "mean": 6.52079,
+    "std": 3.635538
+  },
+  "quarter": {
+    "median": 3.0,
+    "mean": 2.507628,
+    "std": 1.171301
+  },
+  "sin_doy": {
+    "median": -0.004301,
+    "mean": 0.001645,
+    "std": 0.725694
+  },
+  "cos_doy": {
+    "median": 0.172236,
+    "mean": 0.101551,
+    "std": 0.68048
+  },
+  "hour": {
+    "median": 11.0,
+    "mean": 11.499551,
+    "std": 6.922379
+  },
+  "sin_hour": {
+    "median": 0.0,
+    "mean": 1.1e-05,
+    "std": 0.707094
+  },
+  "cos_hour": {
+    "median": 0.0,
+    "mean": 4.1e-05,
+    "std": 0.70712
+  },
+  "irradiance_lag_1h": {
+    "median": 5.35,
+    "mean": 209.623134,
+    "std": 286.195397
+  },
+  "irradiance_rolling_3h": {
+    "median": 34.25,
+    "mean": 209.623134,
+    "std": 275.293572
+  },
+  "pv_cell_temp_c": {
+    "median": 27.507188,
+    "mean": 32.272641,
+    "std": 13.398694
+  },
+  "pv_temp_derate_factor": {
+    "median": 0.989971,
+    "mean": 0.970909,
+    "std": 0.053595
+  },
+  "inverter_efficiency": {
+    "median": 0.96,
+    "mean": 0.96,
+    "std": 1.0
+  },
+  "pv_clearness_proxy": {
+    "median": 0.00535,
+    "mean": 0.209623,
+    "std": 0.286195
+  },
+  "is_daylight": {
+    "median": 1.0,
+    "mean": 0.541644,
+    "std": 0.498263
+  },
+  "solar_lag_1h": {
+    "median": 1087.69,
+    "mean": 10616.30381,
+    "std": 13845.949864
+  },
+  "solar_lag_24h": {
+    "median": 1085.139819,
+    "mean": 10599.878136,
+    "std": 13832.795693
+  },
+  "solar_rolling_24h_mean_24": {
+    "median": 10490.401809,
+    "mean": 10609.787775,
+    "std": 2512.599372
+  },
+  "solar_rolling_24h_std_24": {
+    "median": 13393.053097,
+    "mean": 13583.91125,
+    "std": 2961.159506
+  },
+  "is_monsoon_season": {
+    "median": 0.0,
+    "mean": 0.280971,
+    "std": 0.449473
+  },
+  "is_summer_season": {
+    "median": 0.0,
+    "mean": 0.253408,
+    "std": 0.434962
+  }
+}

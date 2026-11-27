@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-11-27T11:32:09Z",
+  "total_checks": 12,
+  "passed": 10,
+  "uncertain": 2,
+  "failed": 0,
+  "checks": [
+    {
+      "check_id": "demand_energy_vs_peak_load_factor",
+      "domain": "demand",
+      "check_name": "Daily energy met (MWh) vs daily peak demand (MW) consistency",
+      "status": "passed",
+      "metrics": {
+        "overlap_days": 3933,
+        "valid_pairs": 3933,
+        "avg_load_factor": 0.862,
+        "implausible_lf_days": 0
+      },
+      "explanation": "Checks that daily all-India energy met (MU * 1000 MWh) does not exceed 24h * peak MW."
+    },
+    {
+      "check_id": "demand_state_sum_vs_total",
+      "domain": "demand",
+      "check_name": "State/UT sum vs All-India Total in daily_demand",
+      "status": "uncertain",
+      "metrics": {
+        "rows_checked": 3912,
+        "rows_within_5_mu": 3153,
+        "mean_abs_diff_mu": 7.7106,
+        "max_abs_diff_mu": 589.5
+      },
+      "explanation": "Compares sum of individual state/UT/utility columns against the reported Total column (minor rounding/coverage differences noted)."
+    },
+    {
+      "check_id": "nldc_solar_vs_all_ind_solar",
+      "domain": "generation",
+      "check_name": "NLDC Solar column vs ALL_IND_SOLAR|P consistency",
+      "status": "uncertain",
+      "metrics": {
+        "paired_rows": 4062240,
+        "mean_abs_diff_mw": 1.8671,
+        "rows_diff_gt_50mw": 29631
+      },
+      "explanation": "NLDC Sheet1 includes both 'ALL_IND_SOLAR|P' (SCADA raw tag, sometimes slightly negative at night) and clipped/adjusted 'Solar'."
+    },
+    {
+      "check_id": "diesel_daily_vs_inventory_annual",
+      "domain": "diesel",
+      "check_name": "CHETNA daily THER (DG) summed generation vs annual inventory",
+      "status": "passed",
+      "metrics": {
+        "matched_plant_year_pairs": 9,
+        "mean_abs_diff_gwh_vs_mu": 1.2367
+      },
+      "explanation": "Reconciles daily aggregated diesel generation (GWh) against annual CHETNA inventory net_generation_mu (1 MU = 1 GWh)."
+    },
+    {
+      "check_id": "weather_telangana_vs_nasa_hourly",
+      "domain": "weather",
+      "check_name": "Telangana ERA5 daily weather vs NASA POWER daily-aggregated weather",
+      "status": "passed",
+      "metrics": {
+        "overlap_days": 1213,
+        "temperature_correlation": 0.9545,
+        "temperature_mae_c": 1.7799,
+        "wind_speed_correlation": 0.8932
+      },
+      "explanation": "Cross-checks state-level ERA5 Telangana temperature/wind against Hyderabad NASA/POWER hourly observations."
+    },
+    {
+      "check_id": "diesel_fuel_curve_monotonicity",
+      "domain": "equipment",
+      "check_name": "CAT C7.1 diesel fuel curve monotonically increases with load%",
+      "status": "passed",
+      "metrics": {
+        "points": 4,
+        "monotonic": true
+      },
+      "explanation": "Ensures fuel consumption (L/hr) increases smoothly with generator loading (%)."
+    },
+    {
+      "check_id": "battery_soc_capacity_and_power_balance",
+      "domain": "battery",
+      "check_name": "Battery SOC bounds, positive capacity, and PV/Load/Grid/Bat power balance",
+      "status": "passed",
+      "metrics": {
+        "rows_checked": 367200,
+        "invalid_soc_rows": 0,
+        "invalid_capacity_rows": 0,
+        "mean_power_balance_residual_kw": 10.857
+      },
+      "explanation": "Verifies physical SOC [0,100]% and positive ESS capacity across consolidated battery observations."
+    },
+    {
+      "check_id": "simbench_load_profile_mapping",
+      "domain": "simbench",
+      "check_name": "SimBench Load.profile matches LoadProfile columns",
+      "status": "passed",
+      "metrics": {
+        "distinct_asset_profiles": 94,
+        "missing_profile_columns": 0,
+        "sample_missing": []
+      },
+      "explanation": "Confirms every referenced profile in Load exists as a column in LoadProfile."
+    },
+    {
+      "check_id": "simbench_res_profile_mapping",
+      "domain": "simbench",
+      "check_name": "SimBench RES.profile matches RESProfile columns",
+      "status": "passed",
+      "metrics": {
+        "distinct_asset_profiles": 41,
+        "missing_profile_columns": 0,
+        "sample_missing": []
+      },
+      "explanation": "Confirms every referenced profile in RES exists as a column in RESProfile."
+    },
+    {
+      "check_id": "simbench_powerplant_profile_mapping",
+      "domain": "simbench",
+      "check_name": "SimBench PowerPlant.profile matches PowerPlantProfile columns",
+      "status": "passed",
+      "metrics": {
+        "distinct_asset_profiles": 320,
+        "missing_profile_columns": 0,
+        "sample_missing": []
+      },
+      "explanation": "Confirms every referenced profile in PowerPlant exists as a column in PowerPlantProfile."
+    },
+    {
+      "check_id": "simbench_storage_profile_mapping",
+      "domain": "simbench",
+      "check_name": "SimBench Storage.profile matches StorageProfile columns",
+      "status": "passed",
+      "metrics": {
+        "distinct_asset_profiles": 60,
+        "missing_profile_columns": 0,
+        "sample_missing": []
+      },
+      "explanation": "Confirms every referenced profile in Storage exists as a column in StorageProfile."
+    },
+    {
+      "check_id": "simbench_profile_time_alignment",
+      "domain": "simbench",
+      "check_name": "SimBench Load/RES/PowerPlant/Storage profiles share identical time grid",
+      "status": "passed",
+      "metrics": {
+        "profiles": [
+          {
+            "table": "LoadProfile",
+            "rows": 35136,
+            "min": "2016-01-01 00:00:00",
+            "max": "2016-12-31 23:45:00"
+          },
+          {
+            "table": "RESProfile",
+            "rows": 35136,
+            "min": "2016-01-01 00:00:00",
+            "max": "2016-12-31 23:45:00"
+          },
+          {
+            "table": "PowerPlantProfile",
+            "rows": 35136,
+            "min": "2016-01-01 00:00:00",
+            "max": "2016-12-31 23:45:00"
+          },
+          {
+            "table": "StorageProfile",
+            "rows": 35136,
+            "min": "2016-01-01 00:00:00",
+            "max": "2016-12-31 23:45:00"
+          }
+        ],
+        "aligned": true
+      },
+      "explanation": "Verifies all SimBench time-series profile tables cover the exact same timestamps and interval count."
+    }
+  ]
+}

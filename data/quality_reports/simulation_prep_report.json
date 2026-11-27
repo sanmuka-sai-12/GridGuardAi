@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-27T11:32:16Z",
+  "simbench_package": {
+    "bus_count": 105814,
+    "line_count": 34772,
+    "switch_count": 73589,
+    "network_tables_count": 11,
+    "asset_tables_count": 5
+  },
+  "india_package": {
+    "diesel_units_count": 2,
+    "battery_ess_max_kwh": 30.72
+  },
+  "scenarios_count": 7,
+  "scenario_ids": [
+    "baseline_normal",
+    "solar_collapse",
+    "wind_failure",
+    "demand_spike",
+    "line_outage",
+    "battery_failure",
+    "diesel_limitation"
+  ],
+  "optimization_input_files": [
+    "demand.json",
+    "renewable.json",
+    "battery.json",
+    "diesel.json",
+    "grid_constraints.json",
+    "scenario.json",
+    "metadata.json"
+  ]
+}

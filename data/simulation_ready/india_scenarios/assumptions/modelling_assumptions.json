@@ -1,0 +1,6 @@
+{
+  "india_simbench_separation": "STRICT: SimBench is a German benchmark power grid; India demand/generation/weather are never merged as a physical Indian distribution bus model.",
+  "weather_geography": "NASA POWER hourly and Telangana daily weather are point/state proxies matched against regional NLDC demand.",
+  "wind_turbine_scaling": "Both 3.4 MW utility reference and 85 kW microgrid turbine power curves are preserved separately and labeled modeled_estimate.",
+  "battery_scale": "Lab/commercial 30.72 kWh BESS telemetry requires linear capacity scaling when paired with substation-scale MW scenarios."
+}

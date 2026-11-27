@@ -1,0 +1,142 @@
+{
+  "pv_power_kw": {
+    "median": 0.0,
+    "mean": 2.981561,
+    "std": 4.744957
+  },
+  "load_power_kw": {
+    "median": 0.0,
+    "mean": 6.743181,
+    "std": 8.385891
+  },
+  "battery_power_kw": {
+    "median": -0.211231,
+    "mean": 0.002162,
+    "std": 3.588276
+  },
+  "grid_power_kw": {
+    "median": 0.0,
+    "mean": -3.763782,
+    "std": 7.714483
+  },
+  "state_of_charge_pct": {
+    "median": 45.927084,
+    "mean": 46.108231,
+    "std": 29.857912
+  },
+  "ess_max_kwh": {
+    "median": 30.72,
+    "mean": 30.72,
+    "std": 1.0
+  },
+  "available_charge_kwh": {
+    "median": 18.8908,
+    "mean": 18.890241,
+    "std": 0.230094
+  },
+  "available_discharge_kwh": {
+    "median": 11.8292,
+    "mean": 11.829759,
+    "std": 0.230094
+  },
+  "depth_of_discharge_pct": {
+    "median": 33.136624,
+    "mean": 33.14032,
+    "std": 0.617576
+  },
+  "day_of_week": {
+    "median": 3.0,
+    "mean": 2.809531,
+    "std": 1.894299
+  },
+  "is_weekend": {
+    "median": 0.0,
+    "mean": 0.229693,
+    "std": 0.420635
+  },
+  "month": {
+    "median": 6.0,
+    "mean": 5.448165,
+    "std": 2.159132
+  },
+  "quarter": {
+    "median": 2.0,
+    "mean": 2.103638,
+    "std": 0.779939
+  },
+  "sin_doy": {
+    "median": 0.457531,
+    "mean": 0.257672,
+    "std": 0.690188
+  },
+  "cos_doy": {
+    "median": -0.565476,
+    "mean": -0.400954,
+    "std": 0.544501
+  },
+  "hour": {
+    "median": 11.0,
+    "mean": 11.483195,
+    "std": 6.92218
+  },
+  "sin_hour": {
+    "median": 0.0,
+    "mean": 0.001772,
+    "std": 0.707106
+  },
+  "cos_hour": {
+    "median": 0.0,
+    "mean": 0.000237,
+    "std": 0.707106
+  },
+  "remaining_energy_kwh": {
+    "median": 11.8292,
+    "mean": 11.829759,
+    "std": 0.230094
+  },
+  "charge_efficiency": {
+    "median": 0.95,
+    "mean": 0.95,
+    "std": 1.0
+  },
+  "discharge_efficiency": {
+    "median": 0.95,
+    "mean": 0.95,
+    "std": 1.0
+  },
+  "roundtrip_efficiency": {
+    "median": 0.9025,
+    "mean": 0.9025,
+    "std": 1.0
+  },
+  "net_microgrid_kw": {
+    "median": 0.0,
+    "mean": 3.76162,
+    "std": 7.531851
+  },
+  "degradation_cycle_equiv": {
+    "median": 260.518395,
+    "mean": 270.261002,
+    "std": 160.013384
+  },
+  "soc_lag_1": {
+    "median": 45.92705,
+    "mean": 46.108183,
+    "std": 29.857902
+  },
+  "load_lag_1": {
+    "median": 0.0,
+    "mean": 6.743112,
+    "std": 8.385874
+  },
+  "pv_lag_1": {
+    "median": 0.0,
+    "mean": 2.981542,
+    "std": 4.744959
+  },
+  "net_load_rolling_12": {
+    "median": 0.0,
+    "mean": 3.76131,
+    "std": 7.353772
+  }
+}

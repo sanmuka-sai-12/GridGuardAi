@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-11-27T11:32:10Z",
+  "domains_built": [
+    "battery",
+    "demand",
+    "diesel",
+    "grid",
+    "renewable",
+    "weather"
+  ],
+  "gold_outputs_count": 11,
+  "total_gold_rows": 584090,
+  "outputs": [
+    {
+      "domain": "demand",
+      "gold_path": "data/gold/demand/india_demand_daily.parquet",
+      "row_count": 3933,
+      "sources": [
+        "daily_demand.parquet",
+        "daily_peak.parquet"
+      ]
+    },
+    {
+      "domain": "demand",
+      "gold_path": "data/gold/demand/india_demand_hourly.parquet",
+      "row_count": 33432,
+      "sources": [
+        "nldc_generation_hourly.parquet"
+      ]
+    },
+    {
+      "domain": "weather",
+      "gold_path": "data/gold/weather/india_weather_hourly.parquet",
+      "row_count": 51696,
+      "sources": [
+        "nasa_weather_hourly.parquet"
+      ]
+    },
+    {
+      "domain": "weather",
+      "gold_path": "data/gold/weather/india_weather_daily.parquet",
+      "row_count": 16554,
+      "sources": [
+        "telangana_weather_daily.parquet"
+      ]
+    },
+    {
+      "domain": "renewable",
+      "gold_path": "data/gold/renewable/india_renewable_observations_hourly.parquet",
+      "row_count": 33432,
+      "sources": [
+        "india_demand_hourly.parquet"
+      ]
+    },
+    {
+      "domain": "renewable",
+      "gold_path": "data/gold/renewable/india_renewable_modeled_hourly.parquet",
+      "row_count": 51696,
+      "sources": [
+        "india_weather_hourly.parquet",
+        "wind_turbine_power_curves.parquet"
+      ]
+    },
+    {
+      "domain": "battery",
+      "gold_path": "data/gold/battery/battery_operations.parquet",
+      "row_count": 367200,
+      "sources": [
+        "battery_observations.parquet"
+      ]
+    },
+    {
+      "domain": "battery",
+      "gold_path": "data/gold/battery/battery_daily_summary.parquet",
+      "row_count": 255,
+      "sources": [
+        "battery_operations.parquet"
+      ]
+    },
+    {
+      "domain": "diesel",
+      "gold_path": "data/gold/diesel/diesel_fleet_daily.parquet",
+      "row_count": 24729,
+      "sources": [
+        "diesel_daily_generation.parquet",
+        "diesel_plant_inventory.parquet"
+      ]
+    },
+    {
+      "domain": "diesel",
+      "gold_path": "data/gold/diesel/diesel_generator_parameters.parquet",
+      "row_count": 4,
+      "sources": [
+        "diesel_fuel_curves.parquet"
+      ]
+    },
+    {
+      "domain": "grid",
+      "gold_path": "data/gold/grid/simbench_network_summary.parquet",
+      "row_count": 1159,
+      "sources": [
+        "simbench/Node.parquet",
+        "Load.parquet",
+        "RES.parquet",
+        "Storage.parquet"
+      ]
+    }
+  ]
+}
