@@ -1,0 +1,521 @@
+{
+  "dataset_family": "weather",
+  "generated_at": "2026-11-27T11:13:51Z",
+  "tables_count": 5,
+  "unique_schema_fingerprints": [
+    "0991b442b5d27885e91ec57e86cfa97cf2a71ef79f5e18dbe7750f48bb761099",
+    "0f227a6a2e606a30013e2b9898ee25aae25ab08f762c97e347d5157bbc173d17",
+    "410e77166f25ba98117a2ade00c6048f036d0a4c2146b07c07028f3156ecb67c",
+    "b33ac0a77f41d57c6784961616be63017e3b0c822e5f6414d573caeca67f6c88",
+    "fda5349efaa57e2fa8c5528cfbf34ac2eeacc82c8e132bcaa86b2ebd26876048"
+  ],
+  "tables": {
+    "data/raw/india/weather/humidity/Humidity.csv": {
+      "dataset_id": "india_weather_nasa_humidity",
+      "schema_fingerprint": "fda5349efaa57e2fa8c5528cfbf34ac2eeacc82c8e132bcaa86b2ebd26876048",
+      "evolution_status": "unchanged",
+      "row_count": 51696,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "YEAR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 6,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "MO",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "DY",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "HR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 24,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "QV2M",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1847,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/weather/solar/Solar_radiation.csv": {
+      "dataset_id": "india_weather_nasa_solar",
+      "schema_fingerprint": "0f227a6a2e606a30013e2b9898ee25aae25ab08f762c97e347d5157bbc173d17",
+      "evolution_status": "unchanged",
+      "row_count": 51696,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "YEAR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 6,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "MO",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "DY",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "HR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 24,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "ALLSKY_SFC_SW_DWN",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 18186,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/weather/telangana.csv": {
+      "dataset_id": "india_weather_telangana_daily",
+      "schema_fingerprint": "0991b442b5d27885e91ec57e86cfa97cf2a71ef79f5e18dbe7750f48bb761099",
+      "evolution_status": "unchanged",
+      "row_count": 16554,
+      "column_count": 22,
+      "columns": [
+        {
+          "name": "date",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 16554,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "10m_u_component_of_wind_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16551,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "10m_u_component_of_wind_mean",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16544,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "10m_u_component_of_wind_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16551,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "10m_v_component_of_wind_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16550,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "10m_v_component_of_wind_mean",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16553,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "10m_v_component_of_wind_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16548,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "2m_temperature_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16164,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "2m_temperature_mean",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16173,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "2m_temperature_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16154,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "2m_dewpoint_temperature_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16185,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "2m_dewpoint_temperature_mean",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16168,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "2m_dewpoint_temperature_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16052,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "surface_solar_radiation_downwards_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.0121,
+          "unique_count": 6,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "surface_solar_radiation_downwards_mean",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.0121,
+          "unique_count": 16533,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "surface_solar_radiation_downwards_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.0121,
+          "unique_count": 16530,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "total_cloud_cover_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 15221,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "total_cloud_cover_mean",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 16499,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "total_cloud_cover_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.006,
+          "unique_count": 14642,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "utci_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.5437,
+          "unique_count": 16141,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "utci_mean",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.5437,
+          "unique_count": 16230,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "utci_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.5437,
+          "unique_count": 16143,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/weather/temperature/Temperature.csv": {
+      "dataset_id": "india_weather_nasa_temperature",
+      "schema_fingerprint": "b33ac0a77f41d57c6784961616be63017e3b0c822e5f6414d573caeca67f6c88",
+      "evolution_status": "unchanged",
+      "row_count": 51696,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "YEAR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 6,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "MO",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "DY",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "HR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 24,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "T2M",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3218,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/weather/wind/wind.csv": {
+      "dataset_id": "india_weather_nasa_wind",
+      "schema_fingerprint": "410e77166f25ba98117a2ade00c6048f036d0a4c2146b07c07028f3156ecb67c",
+      "evolution_status": "unchanged",
+      "row_count": 51696,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "YEAR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 6,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "MO",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "DY",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "HR",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 24,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "WS10M",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1224,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

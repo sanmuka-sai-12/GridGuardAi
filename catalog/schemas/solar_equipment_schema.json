@@ -1,0 +1,546 @@
+{
+  "dataset_family": "solar_equipment",
+  "generated_at": "2026-11-27T11:13:51Z",
+  "tables_count": 2,
+  "unique_schema_fingerprints": [
+    "5fa64db7c695a43fe87a46fdd262db24b02644ba89c9aa39d8423d9fc0ab6257",
+    "65b5192176189305a4a98a85596975213f49ae2fedb4352b250f9ca8637ae019"
+  ],
+  "tables": {
+    "data/raw/india/weather/solar/pv_specs/CEC Inverters.csv": {
+      "dataset_id": "equipment_solar_pv_cec",
+      "schema_fingerprint": "65b5192176189305a4a98a85596975213f49ae2fedb4352b250f9ca8637ae019",
+      "evolution_status": "unchanged",
+      "row_count": 2343,
+      "column_count": 17,
+      "columns": [
+        {
+          "name": "Name",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2343,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Vac",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 45,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Pso",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1406,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Paco",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1122,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Pdco",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1437,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Vdco",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 224,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "C0",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1405,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "C1",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1453,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "C2",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1412,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "C3",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1416,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Pnt",
+          "inferred_type": "float",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 683,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Vdcmax",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 99,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Idcmax",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1440,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Mppt_low",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 245,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Mppt_high",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 99,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "CEC_Date",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 0.0427,
+          "unique_count": 135,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "CEC_hybrid",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/weather/solar/pv_specs/CEC Modules.csv": {
+      "dataset_id": "equipment_solar_pv_cec",
+      "schema_fingerprint": "5fa64db7c695a43fe87a46fdd262db24b02644ba89c9aa39d8423d9fc0ab6257",
+      "evolution_status": "unchanged",
+      "row_count": 21677,
+      "column_count": 30,
+      "columns": [
+        {
+          "name": "Name",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 21641,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Manufacturer",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 282,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Technology",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 7,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Bifacial",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "STC",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 238,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "PTC",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4530,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "A_c",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 501,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Length",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 73.8156,
+          "unique_count": 131,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Width",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 73.8156,
+          "unique_count": 80,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "N_s",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 0.0046,
+          "unique_count": 78,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "I_sc_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1391,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "V_oc_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2359,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "I_mp_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1398,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "V_mp_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2340,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "alpha_sc",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11461,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "beta_oc",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12586,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "T_NOCT",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 422,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "a_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14054,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "I_L_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14314,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "I_o_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14314,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "R_s",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14270,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "R_sh_ref",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14314,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Adjust",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14314,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "gamma_pmp",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1099,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "BIPV",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Version",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Date",
+          "inferred_type": "string",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_27",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_28",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_29",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

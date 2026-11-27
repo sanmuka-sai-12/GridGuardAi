@@ -1,0 +1,102 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "weather",
+  "tables": {
+    "telangana": {
+      "required_columns": [
+        "date",
+        "2m_temperature_mean",
+        "10m_u_component_of_wind_mean",
+        "10m_v_component_of_wind_mean",
+        "surface_solar_radiation_downwards_mean",
+        "total_cloud_cover_mean"
+      ],
+      "timestamp_columns": [
+        "date"
+      ],
+      "ranges": {
+        "2m_temperature_min": [
+          240.0,
+          340.0
+        ],
+        "2m_temperature_mean": [
+          240.0,
+          340.0
+        ],
+        "2m_temperature_max": [
+          240.0,
+          340.0
+        ],
+        "total_cloud_cover_min": [
+          0.0,
+          1.0
+        ],
+        "total_cloud_cover_mean": [
+          0.0,
+          1.0
+        ],
+        "total_cloud_cover_max": [
+          0.0,
+          1.0
+        ],
+        "surface_solar_radiation_downwards_min": [
+          0.0,
+          100000000.0
+        ],
+        "surface_solar_radiation_downwards_mean": [
+          0.0,
+          100000000.0
+        ],
+        "surface_solar_radiation_downwards_max": [
+          0.0,
+          100000000.0
+        ]
+      }
+    },
+    "nasa_power": {
+      "required_columns": [
+        "YEAR",
+        "MO",
+        "DY",
+        "HR"
+      ],
+      "sentinel_values": [
+        -999.0
+      ],
+      "ranges": {
+        "YEAR": [
+          1979,
+          2100
+        ],
+        "MO": [
+          1,
+          12
+        ],
+        "DY": [
+          1,
+          31
+        ],
+        "HR": [
+          0,
+          23
+        ],
+        "T2M": [
+          -50.0,
+          65.0
+        ],
+        "QV2M": [
+          0.0,
+          50.0
+        ],
+        "ALLSKY_SFC_SW_DWN": [
+          0.0,
+          1500.0
+        ],
+        "WS10M": [
+          0.0,
+          100.0
+        ]
+      }
+    }
+  }
+}

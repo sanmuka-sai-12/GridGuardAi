@@ -1,0 +1,35 @@
+version: "1.0.0"
+dataset_family: battery
+required_columns:
+  - TIME
+  - P_PV
+  - LOAD
+  - P_BAT
+  - P_GRID
+  - SOC_REAL
+  - ESS_MAX
+  - DOD(%)
+timestamp_columns:
+  - TIME
+numeric_columns:
+  - P_PV
+  - LOAD
+  - P_BAT
+  - P_GRID
+  - P_BAT_kWh
+  - DELTA_ESS
+  - SOC_REAL
+  - ESS_MAX
+  - ESS_INI
+  - BDR (Kwh)
+  - BDR_Min
+  - BDR_Max
+  - DOD(%)
+ranges:
+  SOC_REAL: [0.0, 100.0]
+  ESS_MAX: [0.0001, 100000.0]
+  DOD(%): [0.0, 100.0]
+cross_column_checks:
+  - left: BDR_Min
+    op: "<="
+    right: BDR_Max

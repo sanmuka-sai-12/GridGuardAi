@@ -1,0 +1,148 @@
+{
+  "dataset_family": "diesel_equipment",
+  "generated_at": "2026-11-27T11:13:51Z",
+  "tables_count": 3,
+  "unique_schema_fingerprints": [
+    "32bc3eb9e27842014633dd3a8908f806ab615e1a459d667a711f60ce3effe953",
+    "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7"
+  ],
+  "tables": {
+    "data/reference/equipment_specs/diesel/CAT_C7.1_fuel_curve.csv": {
+      "dataset_id": "equipment_diesel_cat_specs",
+      "schema_fingerprint": "32bc3eb9e27842014633dd3a8908f806ab615e1a459d667a711f60ce3effe953",
+      "evolution_status": "unchanged",
+      "row_count": 4,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "generator_model",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "rated_power_kW",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "load_percent",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "fuel_L_per_hour",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/reference/equipment_specs/diesel/LEHE1245-05.pdf::pages": {
+      "dataset_id": "equipment_diesel_cat_specs",
+      "schema_fingerprint": "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7",
+      "evolution_status": "unchanged",
+      "row_count": 9,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "page_number",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "char_count",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "text",
+          "inferred_type": "string",
+          "semantic_role": "text",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/reference/equipment_specs/diesel/LEHE1585-03.pdf::pages": {
+      "dataset_id": "equipment_diesel_cat_specs",
+      "schema_fingerprint": "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7",
+      "evolution_status": "unchanged",
+      "row_count": 3,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "page_number",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "char_count",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "text",
+          "inferred_type": "string",
+          "semantic_role": "text",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

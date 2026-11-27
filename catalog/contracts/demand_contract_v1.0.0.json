@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "demand",
+  "tables": {
+    "daily_state": {
+      "required_columns": [
+        "Date",
+        "Telangana",
+        "Total"
+      ],
+      "timestamp_columns": [
+        "Date"
+      ],
+      "non_negative_columns": [
+        "Telangana",
+        "Total"
+      ]
+    },
+    "nldc_report": {
+      "required_columns": [
+        "Timestamp",
+        "Demand (MW)",
+        "Wind (MW)",
+        "Solar (MW)",
+        "Total Generation (MW)"
+      ],
+      "timestamp_columns": [
+        "Timestamp"
+      ],
+      "non_negative_columns": [
+        "Demand (MW)",
+        "Total Generation (MW)"
+      ]
+    },
+    "nldc_sheet1": {
+      "required_columns": [
+        "Time",
+        "NLDC_DEMAND|P",
+        "ALL_INDIA_WIND|P",
+        "ALL_IND_SOLAR|P",
+        "Total"
+      ],
+      "non_negative_columns": [
+        "NLDC_DEMAND|P"
+      ]
+    },
+    "nldc_sheet2": {
+      "required_columns": [
+        "Time"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": 4,
+  "started_at": "2026-11-27T11:13:50Z",
+  "completed_at": "2026-11-27T11:13:51Z",
+  "files_considered": 320,
+  "files_processed": 0,
+  "files_skipped_incremental": 320,
+  "files_failed": 0,
+  "total_bronze_artifacts": 0,
+  "total_rows_ingested": 0,
+  "failed_files": [],
+  "results": []
+}

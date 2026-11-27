@@ -1,0 +1,22 @@
+dataset_family: weather
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: true
+drop_empty_unnamed_columns: true
+sentinel_values: ["-999", "-999.0", "-999.00", "NULL", "null", "None", ""]
+drop_exact_duplicate_rows: true
+essential_columns_by_table:
+  telangana: ["date"]
+  nasa_power: ["YEAR", "MO", "DY", "HR"]
+clamp_rules:
+  surface_solar_radiation_downwards_min:
+    min_allowed: -5.0
+    clamp_to: 0.0
+physical_bounds:
+  2m_temperature_mean: [240.0, 340.0]
+  T2M: [-50.0, 65.0]
+  QV2M: [0.0, 50.0]
+  ALLSKY_SFC_SW_DWN: [0.0, 1500.0]
+  WS10M: [0.0, 100.0]
+outlier_columns: ["2m_temperature_mean", "T2M", "ALLSKY_SFC_SW_DWN", "WS10M"]

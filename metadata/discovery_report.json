@@ -1,0 +1,31 @@
+{
+  "discovery_time": "2026-11-27T11:13:38Z",
+  "source_roots": [
+    "data/raw",
+    "data/reference"
+  ],
+  "total_files_discovered": 320,
+  "skipped_unsupported_files": 0,
+  "total_size_bytes": 1242011688,
+  "unique_checksums": 320,
+  "duplicate_content_groups_count": 0,
+  "duplicate_content_groups": [],
+  "counts_by_family": {
+    "battery": 255,
+    "demand": 31,
+    "diesel": 2,
+    "diesel_equipment": 3,
+    "generation": 1,
+    "simbench": 20,
+    "solar_equipment": 2,
+    "weather": 5,
+    "wind_equipment": 1
+  },
+  "counts_by_format": {
+    "CSV": 288,
+    "Excel": 30,
+    "PDF": 2
+  },
+  "unclassified_count": 0,
+  "unclassified_files": []
+}

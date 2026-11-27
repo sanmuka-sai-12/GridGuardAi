@@ -1,0 +1,290 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "simbench",
+  "tables": {
+    "Node": {
+      "required_columns": [
+        "id",
+        "type",
+        "vmR",
+        "vmMin",
+        "vmMax",
+        "subnet",
+        "voltLvl"
+      ],
+      "string_id_columns": [
+        "id",
+        "type",
+        "coordID",
+        "subnet",
+        "voltLvl"
+      ],
+      "ranges": {
+        "vmR": [
+          0.1,
+          1000.0
+        ],
+        "vmMin": [
+          0.5,
+          1.5
+        ],
+        "vmMax": [
+          0.5,
+          1.5
+        ]
+      },
+      "cross_column_checks": [
+        {
+          "left": "vmMin",
+          "op": "<=",
+          "right": "vmMax"
+        }
+      ]
+    },
+    "Line": {
+      "required_columns": [
+        "id",
+        "nodeA",
+        "nodeB",
+        "type",
+        "length",
+        "loadingMax",
+        "subnet",
+        "voltLvl"
+      ],
+      "string_id_columns": [
+        "id",
+        "nodeA",
+        "nodeB",
+        "type",
+        "subnet",
+        "voltLvl"
+      ],
+      "ranges": {
+        "length": [
+          0.0,
+          10000.0
+        ],
+        "loadingMax": [
+          0.001,
+          1000.0
+        ]
+      }
+    },
+    "Load": {
+      "required_columns": [
+        "id",
+        "node",
+        "profile",
+        "pLoad",
+        "qLoad",
+        "subnet",
+        "voltLvl"
+      ],
+      "string_id_columns": [
+        "id",
+        "node",
+        "profile",
+        "subnet",
+        "voltLvl"
+      ]
+    },
+    "RES": {
+      "required_columns": [
+        "id",
+        "node",
+        "type",
+        "profile",
+        "pRES",
+        "qRES",
+        "sR",
+        "subnet",
+        "voltLvl"
+      ],
+      "string_id_columns": [
+        "id",
+        "node",
+        "type",
+        "profile",
+        "subnet",
+        "voltLvl"
+      ]
+    },
+    "Storage": {
+      "required_columns": [
+        "id",
+        "node",
+        "type",
+        "profile",
+        "pStor",
+        "eStore",
+        "etaStore",
+        "pMin",
+        "pMax",
+        "subnet",
+        "voltLvl"
+      ],
+      "string_id_columns": [
+        "id",
+        "node",
+        "type",
+        "profile",
+        "subnet",
+        "voltLvl"
+      ]
+    },
+    "PowerPlant": {
+      "required_columns": [
+        "id",
+        "node",
+        "type",
+        "profile",
+        "pPP",
+        "pMin",
+        "pMax",
+        "subnet",
+        "voltLvl"
+      ],
+      "string_id_columns": [
+        "id",
+        "node",
+        "type",
+        "profile",
+        "subnet",
+        "voltLvl"
+      ]
+    },
+    "Transformer": {
+      "required_columns": [
+        "id",
+        "nodeHV",
+        "nodeLV",
+        "type",
+        "loadingMax",
+        "subnet",
+        "voltLvl"
+      ],
+      "string_id_columns": [
+        "id",
+        "nodeHV",
+        "nodeLV",
+        "type",
+        "subnet",
+        "voltLvl"
+      ],
+      "ranges": {
+        "loadingMax": [
+          0.001,
+          1000.0
+        ]
+      }
+    }
+  },
+  "referential_integrity": [
+    {
+      "source_table": "Load",
+      "source_col": "node",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "RES",
+      "source_col": "node",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Storage",
+      "source_col": "node",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "PowerPlant",
+      "source_col": "node",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "ExternalNet",
+      "source_col": "node",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Line",
+      "source_col": "nodeA",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Line",
+      "source_col": "nodeB",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Switch",
+      "source_col": "nodeA",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Switch",
+      "source_col": "nodeB",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Transformer",
+      "source_col": "nodeHV",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Transformer",
+      "source_col": "nodeLV",
+      "target_tables": [
+        "Node"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Line",
+      "source_col": "type",
+      "target_tables": [
+        "LineType",
+        "DCLineType"
+      ],
+      "target_col": "id"
+    },
+    {
+      "source_table": "Transformer",
+      "source_col": "type",
+      "target_tables": [
+        "TransformerType"
+      ],
+      "target_col": "id"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+dataset_family: demand
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: true
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: true
+essential_columns_by_table:
+  daily_state: ["Date"]
+  nldc_report: ["Timestamp", "Demand (MW)"]
+  nldc_sheet1: ["Time", "NLDC_DEMAND|P"]
+  nldc_sheet2: ["Time"]
+physical_bounds:
+  Demand (MW): [0.0, 1000000.0]
+  Total Generation (MW): [0.0, 1000000.0]
+  NLDC_DEMAND|P: [0.0, 1000000.0]
+  Telangana: [0.0, 1000000.0]
+  Total: [0.0, 10000000.0]
+outlier_columns: ["Demand (MW)", "NLDC_DEMAND|P", "Total"]

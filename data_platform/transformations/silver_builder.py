@@ -1,0 +1,575 @@
+"""Milestone 6 & 7: Standardization & Silver Parquet generation with full lineage."""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.db.postgres_sync import register_pipeline_run_pg
+from data_platform.logging_utils import get_logger
+from data_platform.profiling.schema_discovery import SIMBENCH_STRING_ID_COLS
+from data_platform.registry.sqlite_registry import SQLiteDatasetRegistry
+from data_platform.standardization.normalizer import (
+    StandardizationContext,
+    load_standardization_context,
+    normalize_snake_case,
+    parse_excel_serial_or_datetime,
+    standardize_dataframe,
+    standardize_state_name,
+)
+
+META_FLAGS = {"missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag"}
+
+SIMBENCH_NUMERIC_COLS = {
+    "x", "y", "pDCLine", "relPLosses", "fixPLosses", "pMax", "qMinA", "qMinB", "qMaxA", "qMaxB",
+    "dspf", "pExtNet", "qExtNet", "pWardShunt", "qWardShunt", "rXWard", "xXWard", "vmXWard",
+    "length", "loadingMax", "r", "b", "iMax", "pLoad", "qLoad", "sR", "vmSetp", "vaSetp",
+    "vmR", "vmMin", "vmMax", "pPP", "qPP", "pMin", "qMin", "qMax", "pRES", "qRES",
+    "pStor", "qStor", "chargeLevel", "eStore", "etaStore", "sdStore", "tappos",
+    "vmHV", "vmLV", "va0", "vmImp", "pCu", "pFe", "iNoLoad", "dVm", "dVa", "tapNeutr", "tapMin", "tapMax",
+    "pload", "qload", "Wind_p", "PV_p", "RES_p", "Slack_vm",
+}
+
+
+def _utc_now() -> str:
+    return datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _cleaned_path_for(config: PipelineConfig, rec: dict[str, object]) -> Path:
+    bronze_rel = Path(str(rec["bronze_output_path"]))
+    parts = bronze_rel.parts
+    sub = parts[2:] if len(parts) >= 2 and parts[:2] == ("data", "bronze") else parts
+    return config.cleaned_dir.joinpath(*sub)
+
+
+def _cast_numeric_cols(df: pd.DataFrame, cols: list[str] | set[str]) -> pd.DataFrame:
+    for col in cols:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce").astype("float64")
+    return df
+
+
+def _write_silver_parquet(df: pd.DataFrame, out_path: Path) -> int:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    table = pa.Table.from_pandas(df, preserve_index=False)
+    pq.write_table(table, out_path, compression="snappy")
+    return len(df)
+
+
+def _build_demand_silver(
+    config: PipelineConfig,
+    ctx: StandardizationContext,
+    records: list[dict[str, object]],
+    lineage: list[dict[str, Any]],
+) -> None:
+    out_dir = config.silver_dir / "india" / "demand"
+    gen_dir = config.silver_dir / "india" / "generation"
+    nldc_frames: list[pd.DataFrame] = []
+    nldc_sources: list[str] = []
+
+    for rec in records:
+        p = _cleaned_path_for(config, rec)
+        if not p.exists():
+            continue
+        rel = str(rec["relative_path"])
+        sheet = str(rec["sheet_name"] or "")
+        df = pq.read_table(p).to_pandas()
+
+        if rel.lower().endswith(".csv"):
+            df_std, col_map = standardize_dataframe(df, "demand_daily", ctx)
+            num_cols = [c for c in df_std.columns if c not in {"date", *META_FLAGS}]
+            df_std = _cast_numeric_cols(df_std, num_cols)
+            if "daily_energy_met" in rel.lower():
+                if "total" in df_std.columns:
+                    df_std["total_mwh"] = df_std["total"] * ctx.conversions["mu_to_mwh"]["factor"]
+                    col_map["total_mwh"] = "Total * 1000 (MU -> MWh)"
+                target = out_dir / "daily_demand.parquet"
+            else:
+                target = out_dir / "daily_peak.parquet"
+            rows = _write_silver_parquet(df_std, target)
+            lineage.append(
+                {
+                    "silver_path": target.relative_to(config.project_root).as_posix(),
+                    "source_files": [rel],
+                    "row_count": rows,
+                    "column_count": len(df_std.columns),
+                    "column_lineage": col_map,
+                }
+            )
+        elif sheet in {"Sheet1", "Report"}:
+            mkey = "nldc_report" if sheet == "Report" else "nldc_sheet1"
+            df_std, _ = standardize_dataframe(df, mkey, ctx)
+            num_cols = [c for c in df_std.columns if c not in {"timestamp", *META_FLAGS}]
+            df_std = _cast_numeric_cols(df_std, num_cols)
+            df_std["source_file"] = str(rec["file_name"])
+            df_std["source_sheet"] = sheet
+            nldc_frames.append(df_std)
+            nldc_sources.append(f"{rel}::{sheet}")
+
+    if nldc_frames:
+        combined = pd.concat(nldc_frames, ignore_index=True, sort=False)
+        if "timestamp" in combined.columns:
+            combined = combined.sort_values("timestamp").reset_index(drop=True)
+        target = gen_dir / "nldc_generation_hourly.parquet"
+        rows = _write_silver_parquet(combined, target)
+        lineage.append(
+            {
+                "silver_path": target.relative_to(config.project_root).as_posix(),
+                "source_files": nldc_sources,
+                "row_count": rows,
+                "column_count": len(combined.columns),
+                "notes": "Unified NLDC hourly/interval demand, solar, wind, and generation workbooks",
+            }
+        )
+
+
+def _build_weather_silver(
+    config: PipelineConfig,
+    ctx: StandardizationContext,
+    records: list[dict[str, object]],
+    lineage: list[dict[str, Any]],
+) -> None:
+    out_dir = config.silver_dir / "india" / "weather"
+    nasa_dfs: list[pd.DataFrame] = []
+    nasa_sources: list[str] = []
+
+    for rec in records:
+        p = _cleaned_path_for(config, rec)
+        if not p.exists():
+            continue
+        rel = str(rec["relative_path"])
+        fn = str(rec["file_name"]).lower()
+        df = pq.read_table(p).to_pandas()
+
+        if fn == "telangana.csv":
+            df_std, col_map = standardize_dataframe(df, "weather_telangana", ctx)
+            num_cols = [c for c in df_std.columns if c not in {"date", *META_FLAGS}]
+            df_std = _cast_numeric_cols(df_std, num_cols)
+            k_offset = ctx.conversions["kelvin_to_celsius"]["offset"]
+            for kcol in [c for c in df_std.columns if "temperature" in c or c.startswith("utci_")]:
+                c_name = f"{kcol}_c"
+                df_std[c_name] = df_std[kcol] + k_offset
+                col_map[c_name] = f"{col_map.get(kcol, kcol)} + ({k_offset}) [K -> degC]"
+            if {"10m_u_component_of_wind_mean", "10m_v_component_of_wind_mean"}.issubset(df_std.columns):
+                df_std["wind_speed_10m_mean_ms"] = np.sqrt(
+                    df_std["10m_u_component_of_wind_mean"] ** 2 + df_std["10m_v_component_of_wind_mean"] ** 2
+                )
+                col_map["wind_speed_10m_mean_ms"] = "sqrt(u_mean^2 + v_mean^2)"
+            if "surface_solar_radiation_downwards_mean" in df_std.columns:
+                df_std["ssrd_mean_wh_m2"] = (
+                    df_std["surface_solar_radiation_downwards_mean"] * ctx.conversions["j_m2_day_to_wh_m2"]["factor"]
+                )
+                col_map["ssrd_mean_wh_m2"] = "surface_solar_radiation_downwards_mean / 3600 [J/m2 -> Wh/m2]"
+
+            target = out_dir / "telangana_weather_daily.parquet"
+            rows = _write_silver_parquet(df_std, target)
+            lineage.append(
+                {
+                    "silver_path": target.relative_to(config.project_root).as_posix(),
+                    "source_files": [rel],
+                    "row_count": rows,
+                    "column_count": len(df_std.columns),
+                    "column_lineage": col_map,
+                }
+            )
+        else:
+            df_std, _ = standardize_dataframe(df, "weather_nasa", ctx)
+            rename_param = {
+                "t2m": "temperature_2m_c",
+                "qv2m": "specific_humidity_g_kg",
+                "allsky_sfc_sw_dwn": "solar_irradiance_wh_m2",
+                "ws10m": "wind_speed_10m_ms",
+            }
+            df_std = df_std.rename(columns={k: v for k, v in rename_param.items() if k in df_std.columns})
+            val_cols = [v for v in rename_param.values() if v in df_std.columns]
+            df_std = _cast_numeric_cols(df_std, val_cols)
+            keep_cols = ["timestamp", *val_cols]
+            nasa_dfs.append(df_std[keep_cols])
+            nasa_sources.append(rel)
+
+    if nasa_dfs:
+        merged = nasa_dfs[0]
+        for nxt in nasa_dfs[1:]:
+            merged = pd.merge(merged, nxt, on="timestamp", how="outer")
+        merged = merged.sort_values("timestamp").reset_index(drop=True)
+        target = out_dir / "nasa_weather_hourly.parquet"
+        rows = _write_silver_parquet(merged, target)
+        lineage.append(
+            {
+                "silver_path": target.relative_to(config.project_root).as_posix(),
+                "source_files": nasa_sources,
+                "row_count": rows,
+                "column_count": len(merged.columns),
+                "notes": "Merged NASA/POWER hourly Temperature, Humidity, Solar_radiation, Wind on timestamp",
+            }
+        )
+
+
+def _build_battery_silver(
+    config: PipelineConfig,
+    ctx: StandardizationContext,
+    records: list[dict[str, object]],
+    lineage: list[dict[str, Any]],
+) -> None:
+    if not records:
+        return
+    target = config.silver_dir / "india" / "battery" / "battery_observations.parquet"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    writer: pq.ParquetWriter | None = None
+    total_rows = 0
+    sources: list[str] = []
+    col_map_sample: dict[str, str] = {}
+
+    num_cols = {
+        "pv_power_kw", "load_power_kw", "battery_power_kw", "grid_power_kw",
+        "battery_energy_kwh", "delta_ess_kwh", "state_of_charge_pct", "ess_max_kwh",
+        "ess_initial_kwh", "bdr_kwh", "bdr_min_kwh", "bdr_max_kwh", "depth_of_discharge_pct",
+    }
+
+    try:
+        for rec in records:
+            p = _cleaned_path_for(config, rec)
+            if not p.exists():
+                continue
+            df = pq.read_table(p).to_pandas()
+            df_std, col_map = standardize_dataframe(df, "battery", ctx)
+            if not col_map_sample:
+                col_map_sample = col_map
+            df_std = _cast_numeric_cols(df_std, num_cols)
+            df_std["source_file"] = str(rec["file_name"])
+            for c in ("quality_flag", "outlier_flag", "source_file"):
+                if c in df_std.columns:
+                    df_std[c] = df_std[c].astype(str)
+            if "missing_fields_count" in df_std.columns:
+                df_std["missing_fields_count"] = pd.to_numeric(df_std["missing_fields_count"], errors="coerce").fillna(0).astype("int64")
+            if "is_business_key_duplicate" in df_std.columns:
+                df_std["is_business_key_duplicate"] = df_std["is_business_key_duplicate"].astype(bool)
+
+            table = pa.Table.from_pandas(df_std, preserve_index=False)
+            if writer is None:
+                writer = pq.ParquetWriter(target, table.schema, compression="snappy")
+            else:
+                table = table.cast(writer.schema)
+            writer.write_table(table)
+            total_rows += len(df_std)
+            sources.append(str(rec["relative_path"]))
+    finally:
+        if writer is not None:
+            writer.close()
+
+    if total_rows > 0 or target.exists():
+        lineage.append(
+            {
+                "silver_path": target.relative_to(config.project_root).as_posix(),
+                "source_files": sources,
+                "row_count": total_rows,
+                "column_count": len(col_map_sample) + 1,
+                "column_lineage": col_map_sample,
+            }
+        )
+
+
+def _build_diesel_and_generation_silver(
+    config: PipelineConfig,
+    ctx: StandardizationContext,
+    diesel_records: list[dict[str, object]],
+    gen_records: list[dict[str, object]],
+    lineage: list[dict[str, Any]],
+) -> None:
+    out_dir = config.silver_dir / "india" / "diesel"
+    for rec in diesel_records:
+        p = _cleaned_path_for(config, rec)
+        if not p.exists():
+            continue
+        rel = str(rec["relative_path"])
+        if "daily" in rel.lower():
+            target = out_dir / "diesel_daily_generation.parquet"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            pf = pq.ParquetFile(p)
+            writer: pq.ParquetWriter | None = None
+            total_rows = 0
+            col_map_saved: dict[str, str] = {}
+            num_cols = {
+                "actual_gwh", "net_generation_gwh", "emissions_tonnes",
+                "emissions_tonnes_lower_95", "emissions_tonnes_upper_95",
+                "emissions_tonnes_knn_q05", "emissions_tonnes_knn_q95",
+            }
+            try:
+                for batch in pf.iter_batches(batch_size=100_000):
+                    df = batch.to_pandas()
+                    df_std, col_map = standardize_dataframe(df, "diesel_daily", ctx)
+                    if not col_map_saved:
+                        col_map_saved = col_map
+                    df_std = _cast_numeric_cols(df_std, num_cols)
+                    if "actual_gwh" in df_std.columns:
+                        df_std["actual_mwh"] = df_std["actual_gwh"] * ctx.conversions["gwh_to_mwh"]["factor"]
+                    if "plant_type" in df_std.columns:
+                        df_std["is_diesel_unit"] = df_std["plant_type"].astype(str).str.upper() == "THER (DG)"
+                    for c in ("state_name", "date", "plant_name", "unit", "plant_type", "fiscal_year", "outage_flag", "prediction_flag", "quality_flag", "outlier_flag"):
+                        if c in df_std.columns:
+                            df_std[c] = df_std[c].where(df_std[c].notna(), "").astype(str)
+                    if "missing_fields_count" in df_std.columns:
+                        df_std["missing_fields_count"] = pd.to_numeric(df_std["missing_fields_count"], errors="coerce").fillna(0).astype("int64")
+                    if "is_business_key_duplicate" in df_std.columns:
+                        df_std["is_business_key_duplicate"] = df_std["is_business_key_duplicate"].astype(bool)
+                    table = pa.Table.from_pandas(df_std, preserve_index=False)
+                    if writer is None:
+                        writer = pq.ParquetWriter(target, table.schema, compression="snappy")
+                    else:
+                        table = table.cast(writer.schema)
+                    writer.write_table(table)
+                    total_rows += len(df_std)
+            finally:
+                if writer is not None:
+                    writer.close()
+
+            lineage.append(
+                {
+                    "silver_path": target.relative_to(config.project_root).as_posix(),
+                    "source_files": [rel],
+                    "row_count": total_rows,
+                    "column_count": len(col_map_saved) + 2,
+                    "column_lineage": col_map_saved,
+                }
+            )
+        else:
+            df = pq.read_table(p).to_pandas()
+            df_std, col_map = standardize_dataframe(df, "diesel_inventory", ctx)
+            num_cols = [
+                c for c in df_std.columns
+                if any(tok in c for tok in ("mw", "mu", "consumption", "gcv", "co2", "emission", "pct", "gwh", "latitude", "longitude", "year"))
+                and c not in {"fiscal_year"}
+            ]
+            df_std = _cast_numeric_cols(df_std, num_cols)
+            if "type" in df_std.columns:
+                df_std["is_diesel_unit"] = df_std["type"].astype(str).str.upper().str.contains("DG|DIESEL", regex=True)
+            target = out_dir / "diesel_plant_inventory.parquet"
+            rows = _write_silver_parquet(df_std, target)
+            lineage.append(
+                {
+                    "silver_path": target.relative_to(config.project_root).as_posix(),
+                    "source_files": [rel],
+                    "row_count": rows,
+                    "column_count": len(df_std.columns),
+                    "column_lineage": col_map,
+                }
+            )
+
+    for rec in gen_records:
+        p = _cleaned_path_for(config, rec)
+        if not p.exists():
+            continue
+        df = pq.read_table(p).to_pandas()
+        cea_names = [
+            "power_station", "col_2", "col_3", "col_4", "col_5", "col_6", "col_7",
+            "monitored_cap_mw", "today_prog_mu", "today_actual_mu", "fy_prog_mu", "fy_actual_mu",
+            "coal_stock_days", "cap_under_outage_mw", "outage_date", "col_16", "expected_sync_date", "remarks",
+        ]
+        if len(df.columns) >= 18:
+            rename = {df.columns[i]: cea_names[i] for i in range(18)}
+            df = df.rename(columns=rename)
+            df = df.drop(columns=[c for c in ("col_2", "col_3", "col_4", "col_5", "col_6", "col_7", "col_16") if c in df.columns])
+        df = _cast_numeric_cols(df, ["monitored_cap_mw", "today_prog_mu", "today_actual_mu", "fy_prog_mu", "fy_actual_mu", "coal_stock_days", "cap_under_outage_mw"])
+        target = config.silver_dir / "india" / "generation" / "regional_generation_reference.parquet"
+        rows = _write_silver_parquet(df, target)
+        lineage.append(
+            {
+                "silver_path": target.relative_to(config.project_root).as_posix(),
+                "source_files": [str(rec["relative_path"])],
+                "row_count": rows,
+                "column_count": len(df.columns),
+            }
+        )
+
+
+def _build_equipment_silver(
+    config: PipelineConfig,
+    ctx: StandardizationContext,
+    records: list[dict[str, object]],
+    lineage: list[dict[str, Any]],
+) -> None:
+    out_dir = config.silver_dir / "equipment"
+    pdf_frames: list[pd.DataFrame] = []
+    pdf_sources: list[str] = []
+
+    for rec in records:
+        p = _cleaned_path_for(config, rec)
+        if not p.exists():
+            continue
+        rel = str(rec["relative_path"])
+        low = rel.lower()
+        df = pq.read_table(p).to_pandas()
+
+        if low.endswith(".pdf"):
+            df["source_file"] = str(rec["file_name"])
+            pdf_frames.append(df)
+            pdf_sources.append(rel)
+            continue
+
+        df_std, col_map = standardize_dataframe(df, "equipment", ctx)
+        if "cec modules" in low:
+            num_cols = [c for c in df_std.columns if c not in {"name", "manufacturer", "technology", "bipv", "version", "date", *META_FLAGS}]
+            target = out_dir / "pv_modules.parquet"
+        elif "cec inverters" in low:
+            num_cols = [c for c in df_std.columns if c not in {"name", "cec_date", "cec_hybrid", *META_FLAGS}]
+            target = out_dir / "pv_inverters.parquet"
+        elif "iea_reference" in low:
+            num_cols = [c for c in df_std.columns if c not in META_FLAGS]
+            target = out_dir / "wind_turbine_power_curves.parquet"
+        else:
+            num_cols = ["rated_power_kw", "load_percent", "fuel_l_per_hour"]
+            target = out_dir / "diesel_fuel_curves.parquet"
+
+        df_std = _cast_numeric_cols(df_std, num_cols)
+        rows = _write_silver_parquet(df_std, target)
+        lineage.append(
+            {
+                "silver_path": target.relative_to(config.project_root).as_posix(),
+                "source_files": [rel],
+                "row_count": rows,
+                "column_count": len(df_std.columns),
+                "column_lineage": col_map,
+            }
+        )
+
+    if pdf_frames:
+        pdf_all = pd.concat(pdf_frames, ignore_index=True)
+        target = out_dir / "diesel_datasheet_pages.parquet"
+        rows = _write_silver_parquet(pdf_all, target)
+        lineage.append(
+            {
+                "silver_path": target.relative_to(config.project_root).as_posix(),
+                "source_files": pdf_sources,
+                "row_count": rows,
+                "column_count": len(pdf_all.columns),
+            }
+        )
+
+
+def _build_simbench_silver(
+    config: PipelineConfig,
+    ctx: StandardizationContext,
+    records: list[dict[str, object]],
+    lineage: list[dict[str, Any]],
+) -> None:
+    sb_dir = config.silver_dir / "simbench"
+    prof_dir = sb_dir / "profiles"
+
+    for rec in records:
+        p = _cleaned_path_for(config, rec)
+        if not p.exists():
+            continue
+        rel = str(rec["relative_path"])
+        stem = Path(rel).stem
+        df = pq.read_table(p).to_pandas()
+        df_std, col_map = standardize_dataframe(df, "simbench", ctx, preserve_exact_columns=True)
+
+        if "Profile" in stem:
+            if "time" in df_std.columns:
+                df_std["timestamp"] = parse_excel_serial_or_datetime(df_std["time"])
+                col_map["timestamp"] = "time (%d.%m.%Y %H:%M -> datetime64)"
+            num_cols = [c for c in df_std.columns if c not in {"time", "timestamp", *META_FLAGS}]
+            df_std = _cast_numeric_cols(df_std, num_cols)
+            target = prof_dir / f"{stem}.parquet"
+        else:
+            for id_col in SIMBENCH_STRING_ID_COLS:
+                if id_col in df_std.columns:
+                    df_std[id_col] = df_std[id_col].astype(str)
+            num_cols = [c for c in df_std.columns if c in SIMBENCH_NUMERIC_COLS]
+            df_std = _cast_numeric_cols(df_std, num_cols)
+            target = sb_dir / f"{stem}.parquet"
+
+        rows = _write_silver_parquet(df_std, target)
+        lineage.append(
+            {
+                "silver_path": target.relative_to(config.project_root).as_posix(),
+                "source_files": [rel],
+                "row_count": rows,
+                "column_count": len(df_std.columns),
+                "column_lineage": col_map,
+            }
+        )
+
+
+def run_milestone6_7(
+    project_root: Path | None = None,
+    config_path: Path | None = None,
+    sync_postgres: bool | None = None,
+) -> dict[str, object]:
+    """Execute Milestone 6 standardization & Milestone 7 Silver Parquet generation."""
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    ensure_platform_directories(config)
+    logger = get_logger("gridguard.milestone6_7", log_file=config.silver_log)
+    registry = SQLiteDatasetRegistry(config.registry_db)
+    ctx = load_standardization_context(config.unit_mappings_yaml, config.geography_dict_yaml)
+
+    started_at = _utc_now()
+    records = registry.fetch_ingested_records()
+    if not records:
+        raise RuntimeError("No ingested records found. Run Milestones 2 and 5 first.")
+
+    by_family: dict[str, list[dict[str, object]]] = defaultdict(list)
+    for rec in records:
+        by_family[str(rec["dataset_family"])].append(rec)
+
+    lineage: list[dict[str, Any]] = []
+    _build_demand_silver(config, ctx, by_family["demand"], lineage)
+    _build_weather_silver(config, ctx, by_family["weather"], lineage)
+    _build_battery_silver(config, ctx, by_family["battery"], lineage)
+    _build_diesel_and_generation_silver(config, ctx, by_family["diesel"], by_family["generation"], lineage)
+    _build_equipment_silver(
+        config,
+        ctx,
+        by_family["solar_equipment"] + by_family["wind_equipment"] + by_family["diesel_equipment"],
+        lineage,
+    )
+    _build_simbench_silver(config, ctx, by_family["simbench"], lineage)
+
+    completed_at = _utc_now()
+    total_rows = sum(int(item["row_count"]) for item in lineage)
+    lineage_payload = {
+        "generated_at": completed_at,
+        "standard_units": ctx.standard_units,
+        "silver_outputs_count": len(lineage),
+        "total_silver_rows": total_rows,
+        "outputs": lineage,
+    }
+    config.silver_lineage_json.parent.mkdir(parents=True, exist_ok=True)
+    config.silver_lineage_json.write_text(json.dumps(lineage_payload, indent=2), encoding="utf-8")
+    config.silver_report_json.write_text(json.dumps(lineage_payload, indent=2), encoding="utf-8")
+
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
+    pg_run_id = None
+    if should_sync:
+        pg_run_id = register_pipeline_run_pg(
+            stage_name="milestone6_7_standardization_and_silver",
+            started_at=started_at,
+            completed_at=completed_at,
+            status="success",
+            summary={
+                "silver_outputs_count": len(lineage),
+                "total_silver_rows": total_rows,
+            },
+        )
+
+    logger.info(
+        "milestone6_7_completed pg_run_id=%s silver_outputs=%d total_rows=%d",
+        pg_run_id,
+        len(lineage),
+        total_rows,
+    )
+    return {
+        "pg_run_id": pg_run_id,
+        "silver_outputs_count": len(lineage),
+        "total_silver_rows": total_rows,
+        "outputs": [item["silver_path"] for item in lineage],
+    }

@@ -1,0 +1,74 @@
+{
+  "dataset_family": "wind_equipment",
+  "generated_at": "2026-11-27T11:13:51Z",
+  "tables_count": 1,
+  "unique_schema_fingerprints": [
+    "f7e7b8e72553301ad51a19429bd9ad57206078c372ae5f17e79830ce806d71e5"
+  ],
+  "tables": {
+    "data/raw/india/weather/wind/turbine_specs/IEA_Reference_3.4MW_130.csv": {
+      "dataset_id": "equipment_wind_iea_curve",
+      "schema_fingerprint": "f7e7b8e72553301ad51a19429bd9ad57206078c372ae5f17e79830ce806d71e5",
+      "evolution_status": "unchanged",
+      "row_count": 50,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "Wind Speed [m/s]",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 50,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Power [kW]",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 50,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Cp [-]",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Thrust [kN]",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 50,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Ct [-]",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

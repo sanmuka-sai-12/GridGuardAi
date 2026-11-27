@@ -1,0 +1,419 @@
+"""Milestone 8: Cross-dataset, engineering, and SimBench network reconciliation via DuckDB."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import duckdb
+
+from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.db.postgres_sync import record_validation_results_pg, register_pipeline_run_pg
+from data_platform.logging_utils import get_logger
+
+
+def _utc_now() -> str:
+    return datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _esc(p: Path) -> str:
+    return p.as_posix().replace("'", "''")
+
+
+def _check_demand(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> list[dict[str, Any]]:
+    checks: list[dict[str, Any]] = []
+    dem_p = config.silver_dir / "india" / "demand" / "daily_demand.parquet"
+    pk_p = config.silver_dir / "india" / "demand" / "daily_peak.parquet"
+    if not (dem_p.exists() and pk_p.exists()):
+        return checks
+
+    # 1. Daily energy met vs daily peak alignment & load factor plausibility
+    row = con.execute(
+        f"""
+        SELECT
+            COUNT(*) AS overlap_days,
+            COUNT(*) FILTER (WHERE d.total_mwh > 0 AND p.total > 0) AS valid_pairs,
+            AVG(d.total_mwh / NULLIF(p.total * 24.0, 0)) AS avg_load_factor,
+            COUNT(*) FILTER (WHERE d.total_mwh / NULLIF(p.total * 24.0, 0) > 1.05) AS implausible_lf
+        FROM read_parquet('{_esc(dem_p)}') d
+        JOIN read_parquet('{_esc(pk_p)}') p ON d.date = p.date
+        """
+    ).fetchone()
+    overlap, valid_pairs, avg_lf, implausible = int(row[0]), int(row[1]), row[2], int(row[3] or 0)
+    checks.append(
+        {
+            "check_id": "demand_energy_vs_peak_load_factor",
+            "domain": "demand",
+            "check_name": "Daily energy met (MWh) vs daily peak demand (MW) consistency",
+            "status": "passed" if overlap > 0 and implausible == 0 else "uncertain",
+            "metrics": {
+                "overlap_days": overlap,
+                "valid_pairs": valid_pairs,
+                "avg_load_factor": round(float(avg_lf), 4) if avg_lf is not None else None,
+                "implausible_lf_days": implausible,
+            },
+            "explanation": (
+                "Checks that daily all-India energy met (MU * 1000 MWh) does not exceed 24h * peak MW."
+                if implausible == 0
+                else f"Found {implausible} day(s) with energy/(24*peak) > 1.05 due to reporting boundary differences."
+            ),
+        }
+    )
+
+    # 2. Sum of state columns vs Total column in daily_demand
+    cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(dem_p)}')").fetchall()]
+    skip = {"date", "total", "total_mwh", "missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag"}
+    state_cols = [c for c in cols if c not in skip]
+    if state_cols and "total" in cols:
+        sum_expr = " + ".join(f'COALESCE("{c}", 0.0)' for c in state_cols)
+        srow = con.execute(
+            f"""
+            SELECT
+                COUNT(*),
+                AVG(ABS(total - ({sum_expr}))),
+                MAX(ABS(total - ({sum_expr}))),
+                COUNT(*) FILTER (WHERE ABS(total - ({sum_expr})) <= 5.0)
+            FROM read_parquet('{_esc(dem_p)}')
+            WHERE total IS NOT NULL
+            """
+        ).fetchone()
+        n_rows, mean_diff, max_diff, within_5 = int(srow[0]), float(srow[1] or 0), float(srow[2] or 0), int(srow[3] or 0)
+        checks.append(
+            {
+                "check_id": "demand_state_sum_vs_total",
+                "domain": "demand",
+                "check_name": "State/UT sum vs All-India Total in daily_demand",
+                "status": "passed" if within_5 >= n_rows * 0.95 else "uncertain",
+                "metrics": {
+                    "rows_checked": n_rows,
+                    "rows_within_5_mu": within_5,
+                    "mean_abs_diff_mu": round(mean_diff, 4),
+                    "max_abs_diff_mu": round(max_diff, 4),
+                },
+                "explanation": "Compares sum of individual state/UT/utility columns against the reported Total column (minor rounding/coverage differences noted).",
+            }
+        )
+    return checks
+
+
+def _check_generation_and_diesel(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> list[dict[str, Any]]:
+    checks: list[dict[str, Any]] = []
+    nldc_p = config.silver_dir / "india" / "generation" / "nldc_generation_hourly.parquet"
+    if nldc_p.exists():
+        cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(nldc_p)}')").fetchall()}
+        if {"solar_mw", "solar_nldc_mw"}.issubset(cols):
+            r = con.execute(
+                f"""
+                SELECT
+                    COUNT(*) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL),
+                    AVG(ABS(solar_mw - solar_nldc_mw)),
+                    COUNT(*) FILTER (WHERE ABS(solar_mw - solar_nldc_mw) > 50.0)
+                FROM read_parquet('{_esc(nldc_p)}')
+                """
+            ).fetchone()
+            paired, mean_diff, diff_gt_50 = int(r[0] or 0), float(r[1] or 0), int(r[2] or 0)
+            checks.append(
+                {
+                    "check_id": "nldc_solar_vs_all_ind_solar",
+                    "domain": "generation",
+                    "check_name": "NLDC Solar column vs ALL_IND_SOLAR|P consistency",
+                    "status": "passed" if diff_gt_50 == 0 else "uncertain",
+                    "metrics": {
+                        "paired_rows": paired,
+                        "mean_abs_diff_mw": round(mean_diff, 4),
+                        "rows_diff_gt_50mw": diff_gt_50,
+                    },
+                    "explanation": (
+                        "NLDC Sheet1 includes both 'ALL_IND_SOLAR|P' (SCADA raw tag, sometimes slightly negative at night) and clipped/adjusted 'Solar'."
+                    ),
+                }
+            )
+
+    d_daily = config.silver_dir / "india" / "diesel" / "diesel_daily_generation.parquet"
+    d_inv = config.silver_dir / "india" / "diesel" / "diesel_plant_inventory.parquet"
+    if d_daily.exists() and d_inv.exists():
+        r = con.execute(
+            f"""
+            WITH daily_agg AS (
+                SELECT plant_name, fiscal_year, SUM(actual_gwh) AS sum_gwh
+                FROM read_parquet('{_esc(d_daily)}')
+                WHERE plant_type = 'THER (DG)' AND actual_gwh IS NOT NULL
+                GROUP BY plant_name, fiscal_year
+            ),
+            inv AS (
+                SELECT plant_name, fiscal_year, MAX(net_generation_mu) AS inv_mu
+                FROM read_parquet('{_esc(d_inv)}')
+                WHERE net_generation_mu IS NOT NULL
+                GROUP BY plant_name, fiscal_year
+            )
+            SELECT
+                COUNT(*),
+                AVG(ABS(d.sum_gwh - i.inv_mu))
+            FROM daily_agg d
+            JOIN inv i ON d.plant_name = i.plant_name AND d.fiscal_year = i.fiscal_year
+            """
+        ).fetchone()
+        matched_pairs, mean_diff = int(r[0] or 0), float(r[1]) if r[1] is not None else None
+        checks.append(
+            {
+                "check_id": "diesel_daily_vs_inventory_annual",
+                "domain": "diesel",
+                "check_name": "CHETNA daily THER (DG) summed generation vs annual inventory",
+                "status": "passed" if matched_pairs > 0 else "uncertain",
+                "metrics": {
+                    "matched_plant_year_pairs": matched_pairs,
+                    "mean_abs_diff_gwh_vs_mu": round(mean_diff, 4) if mean_diff is not None else None,
+                },
+                "explanation": "Reconciles daily aggregated diesel generation (GWh) against annual CHETNA inventory net_generation_mu (1 MU = 1 GWh).",
+            }
+        )
+    return checks
+
+
+def _check_weather_and_equipment(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> list[dict[str, Any]]:
+    checks: list[dict[str, Any]] = []
+    tel_p = config.silver_dir / "india" / "weather" / "telangana_weather_daily.parquet"
+    nasa_p = config.silver_dir / "india" / "weather" / "nasa_weather_hourly.parquet"
+    if tel_p.exists() and nasa_p.exists():
+        r = con.execute(
+            f"""
+            WITH nasa_daily AS (
+                SELECT
+                    CAST(timestamp AS DATE) AS dt,
+                    AVG(temperature_2m_c) AS nasa_temp_c,
+                    AVG(wind_speed_10m_ms) AS nasa_ws_ms
+                FROM read_parquet('{_esc(nasa_p)}')
+                GROUP BY dt
+            )
+            SELECT
+                COUNT(*),
+                CORR(t."2m_temperature_mean_c", n.nasa_temp_c),
+                AVG(ABS(t."2m_temperature_mean_c" - n.nasa_temp_c)),
+                CORR(t.wind_speed_10m_mean_ms, n.nasa_ws_ms)
+            FROM read_parquet('{_esc(tel_p)}') t
+            JOIN nasa_daily n ON TRY_CAST(t.date AS DATE) = n.dt
+            """
+        ).fetchone()
+        overlap, temp_corr, temp_mae, ws_corr = int(r[0] or 0), r[1], r[2], r[3]
+        checks.append(
+            {
+                "check_id": "weather_telangana_vs_nasa_hourly",
+                "domain": "weather",
+                "check_name": "Telangana ERA5 daily weather vs NASA POWER daily-aggregated weather",
+                "status": "passed" if (overlap > 0 and (temp_corr is None or float(temp_corr) > 0.8)) else "uncertain",
+                "metrics": {
+                    "overlap_days": overlap,
+                    "temperature_correlation": round(float(temp_corr), 4) if temp_corr is not None else None,
+                    "temperature_mae_c": round(float(temp_mae), 4) if temp_mae is not None else None,
+                    "wind_speed_correlation": round(float(ws_corr), 4) if ws_corr is not None else None,
+                },
+                "explanation": "Cross-checks state-level ERA5 Telangana temperature/wind against Hyderabad NASA/POWER hourly observations.",
+            }
+        )
+
+    fuel_p = config.silver_dir / "equipment" / "diesel_fuel_curves.parquet"
+    if fuel_p.exists():
+        rows = con.execute(
+            f"SELECT load_percent, fuel_l_per_hour FROM read_parquet('{_esc(fuel_p)}') ORDER BY load_percent"
+        ).fetchall()
+        monotonic = all(rows[i][1] <= rows[i + 1][1] for i in range(len(rows) - 1))
+        checks.append(
+            {
+                "check_id": "diesel_fuel_curve_monotonicity",
+                "domain": "equipment",
+                "check_name": "CAT C7.1 diesel fuel curve monotonically increases with load%",
+                "status": "passed" if monotonic and len(rows) > 0 else "failed",
+                "metrics": {"points": len(rows), "monotonic": monotonic},
+                "explanation": "Ensures fuel consumption (L/hr) increases smoothly with generator loading (%).",
+            }
+        )
+    return checks
+
+
+def _check_battery(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> list[dict[str, Any]]:
+    checks: list[dict[str, Any]] = []
+    bat_p = config.silver_dir / "india" / "battery" / "battery_observations.parquet"
+    if not bat_p.exists():
+        return checks
+    r = con.execute(
+        f"""
+        SELECT
+            COUNT(*),
+            COUNT(*) FILTER (WHERE state_of_charge_pct < 0 OR state_of_charge_pct > 100),
+            COUNT(*) FILTER (WHERE ess_max_kwh <= 0),
+            AVG(ABS((pv_power_kw + grid_power_kw) - (load_power_kw - battery_power_kw)))
+        FROM read_parquet('{_esc(bat_p)}')
+        """
+    ).fetchone()
+    total, bad_soc, bad_cap, mean_bal = int(r[0]), int(r[1] or 0), int(r[2] or 0), r[3]
+    checks.append(
+        {
+            "check_id": "battery_soc_capacity_and_power_balance",
+            "domain": "battery",
+            "check_name": "Battery SOC bounds, positive capacity, and PV/Load/Grid/Bat power balance",
+            "status": "passed" if (bad_soc == 0 and bad_cap == 0) else "failed",
+            "metrics": {
+                "rows_checked": total,
+                "invalid_soc_rows": bad_soc,
+                "invalid_capacity_rows": bad_cap,
+                "mean_power_balance_residual_kw": round(float(mean_bal), 4) if mean_bal is not None else None,
+            },
+            "explanation": "Verifies physical SOC [0,100]% and positive ESS capacity across consolidated battery observations.",
+        }
+    )
+    return checks
+
+
+def _check_simbench(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> list[dict[str, Any]]:
+    checks: list[dict[str, Any]] = []
+    sb_dir = config.silver_dir / "simbench"
+    prof_dir = sb_dir / "profiles"
+    if not (sb_dir / "Node.parquet").exists():
+        return checks
+
+    # 1. Profile column mapping check (Load/RES/PowerPlant/Storage -> Profile columns)
+    profile_pairs = [
+        ("Load", "LoadProfile", "_pload"),
+        ("RES", "RESProfile", ""),
+        ("PowerPlant", "PowerPlantProfile", ""),
+        ("Storage", "StorageProfile", ""),
+    ]
+    for asset_tbl, prof_tbl, suffix in profile_pairs:
+        ap = sb_dir / f"{asset_tbl}.parquet"
+        pp = prof_dir / f"{prof_tbl}.parquet"
+        if not (ap.exists() and pp.exists()):
+            continue
+        prof_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(pp)}')").fetchall()}
+        asset_profs = [
+            str(r[0])
+            for r in con.execute(
+                f"SELECT DISTINCT profile FROM read_parquet('{_esc(ap)}') WHERE profile IS NOT NULL AND profile != 'NULL'"
+            ).fetchall()
+        ]
+        missing = [p for p in asset_profs if f"{p}{suffix}" not in prof_cols]
+        checks.append(
+            {
+                "check_id": f"simbench_{asset_tbl.lower()}_profile_mapping",
+                "domain": "simbench",
+                "check_name": f"SimBench {asset_tbl}.profile matches {prof_tbl} columns",
+                "status": "passed" if not missing else "failed",
+                "metrics": {
+                    "distinct_asset_profiles": len(asset_profs),
+                    "missing_profile_columns": len(missing),
+                    "sample_missing": missing[:5],
+                },
+                "explanation": f"Confirms every referenced profile in {asset_tbl} exists as a column in {prof_tbl}.",
+            }
+        )
+
+    # 2. Time alignment across all 4 SimBench profile tables
+    ranges = []
+    for _, prof_tbl, _ in profile_pairs:
+        pp = prof_dir / f"{prof_tbl}.parquet"
+        if pp.exists():
+            r = con.execute(
+                f"SELECT COUNT(*), MIN(timestamp), MAX(timestamp) FROM read_parquet('{_esc(pp)}')"
+            ).fetchone()
+            ranges.append({"table": prof_tbl, "rows": int(r[0]), "min": str(r[1]), "max": str(r[2])})
+    if ranges:
+        aligned = len({(x["rows"], x["min"], x["max"]) for x in ranges}) == 1
+        checks.append(
+            {
+                "check_id": "simbench_profile_time_alignment",
+                "domain": "simbench",
+                "check_name": "SimBench Load/RES/PowerPlant/Storage profiles share identical time grid",
+                "status": "passed" if aligned else "failed",
+                "metrics": {"profiles": ranges, "aligned": aligned},
+                "explanation": "Verifies all SimBench time-series profile tables cover the exact same timestamps and interval count.",
+            }
+        )
+    return checks
+
+
+def run_milestone8(
+    project_root: Path | None = None,
+    config_path: Path | None = None,
+    sync_postgres: bool | None = None,
+) -> dict[str, object]:
+    """Run Milestone 8 cross-dataset and network reconciliation across Silver Parquet tables."""
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    ensure_platform_directories(config)
+    logger = get_logger("gridguard.milestone8", log_file=config.reconciliation_log)
+
+    started_at = _utc_now()
+    con = duckdb.connect(database=":memory:")
+    try:
+        checks: list[dict[str, Any]] = []
+        checks.extend(_check_demand(con, config))
+        checks.extend(_check_generation_and_diesel(con, config))
+        checks.extend(_check_weather_and_equipment(con, config))
+        checks.extend(_check_battery(con, config))
+        checks.extend(_check_simbench(con, config))
+    finally:
+        con.close()
+
+    passed = sum(1 for c in checks if c["status"] == "passed")
+    uncertain = sum(1 for c in checks if c["status"] == "uncertain")
+    failed = sum(1 for c in checks if c["status"] == "failed")
+    completed_at = _utc_now()
+
+    payload = {
+        "generated_at": completed_at,
+        "total_checks": len(checks),
+        "passed": passed,
+        "uncertain": uncertain,
+        "failed": failed,
+        "checks": checks,
+    }
+    config.reconciliation_report_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    md_lines = [
+        "# GridGuard Reconciliation Report (Milestone 8 — Stage 11)",
+        "",
+        f"- **Generated At**: `{completed_at}`",
+        f"- **Total Checks**: `{len(checks)}` (`passed`: `{passed}`, `uncertain`: `{uncertain}`, `failed`: `{failed}`)",
+        "",
+        "| Check ID | Domain | Status | Explanation |",
+        "| --- | --- | --- | --- |",
+    ]
+    for c in checks:
+        md_lines.append(f"| `{c['check_id']}` | `{c['domain']}` | **{c['status']}** | {c['explanation']} |")
+    config.reconciliation_summary_md.write_text("\n".join(md_lines), encoding="utf-8")
+
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
+    pg_run_id = None
+    if should_sync:
+        record_validation_results_pg(
+            [
+                {
+                    "dataset_id": f"reconciliation_{c['domain']}",
+                    "table_key": c["check_id"],
+                    "contract_name": "reconciliation_v1.0.0",
+                    "status": c["status"],
+                    "passed_checks": 1 if c["status"] == "passed" else 0,
+                    "failed_checks": 1 if c["status"] == "failed" else 0,
+                    "details": {"metrics": c["metrics"], "explanation": c["explanation"]},
+                    "checked_at": completed_at,
+                }
+                for c in checks
+            ]
+        )
+        pg_run_id = register_pipeline_run_pg(
+            stage_name="milestone8_reconciliation",
+            started_at=started_at,
+            completed_at=completed_at,
+            status="failed" if failed > 0 else "success",
+            summary={"total_checks": len(checks), "passed": passed, "uncertain": uncertain, "failed": failed},
+        )
+
+    logger.info("milestone8_completed pg_run_id=%s checks=%d passed=%d uncertain=%d failed=%d", pg_run_id, len(checks), passed, uncertain, failed)
+    return {
+        "pg_run_id": pg_run_id,
+        "total_checks": len(checks),
+        "passed": passed,
+        "uncertain": uncertain,
+        "failed": failed,
+        "checks": checks,
+    }

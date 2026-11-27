@@ -1,0 +1,330 @@
+"""Stage 15: Model-ready chronological splits, leakage removal, and baselines."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.db.postgres_sync import register_pipeline_run_pg
+from data_platform.feature_engineering.feature_builder import build_all_features
+from data_platform.logging_utils import get_logger
+
+
+@dataclass(frozen=True)
+class ModelTaskSpec:
+    task_name: str
+    feature_file: str
+    timestamp_col: str
+    target_col: str
+    task_type: str  # "regression" | "classification"
+    leakage_cols: tuple[str, ...]
+    persistence_col: str | None = None
+    seasonal_col: str | None = None
+
+
+TASK_SPECS: tuple[ModelTaskSpec, ...] = (
+    ModelTaskSpec(
+        task_name="demand_forecasting",
+        feature_file="demand_hourly_features.parquet",
+        timestamp_col="timestamp_hour",
+        target_col="demand_mw",
+        task_type="regression",
+        leakage_cols=("total_generation_mw", "solar_mw", "wind_mw", "interval_samples", "source"),
+        persistence_col="lag_1h",
+        seasonal_col="lag_24h",
+    ),
+    ModelTaskSpec(
+        task_name="solar_forecasting",
+        feature_file="solar_features.parquet",
+        timestamp_col="timestamp_hour",
+        target_col="solar_mw",
+        task_type="regression",
+        leakage_cols=("renewable_total_mw", "renewable_share_pct", "wind_mw", "data_origin"),
+        persistence_col="solar_lag_1h",
+        seasonal_col="solar_lag_24h",
+    ),
+    ModelTaskSpec(
+        task_name="wind_forecasting",
+        feature_file="wind_features.parquet",
+        timestamp_col="timestamp_hour",
+        target_col="wind_mw",
+        task_type="regression",
+        leakage_cols=("renewable_total_mw", "renewable_share_pct", "solar_mw", "data_origin", "wind_operating_region"),
+        persistence_col="wind_lag_1h",
+        seasonal_col="wind_lag_24h",
+    ),
+    ModelTaskSpec(
+        task_name="renewable_forecasting",
+        feature_file="solar_features.parquet",
+        timestamp_col="timestamp_hour",
+        target_col="renewable_total_mw",
+        task_type="regression",
+        leakage_cols=("solar_mw", "wind_mw", "renewable_share_pct", "data_origin", "solar_lag_1h", "solar_lag_24h", "solar_rolling_24h_mean_24", "solar_rolling_24h_std_24"),
+        persistence_col="ren_lag_1h",
+        seasonal_col="ren_lag_24h",
+    ),
+    ModelTaskSpec(
+        task_name="anomaly_detection",
+        feature_file="battery_features.parquet",
+        timestamp_col="timestamp",
+        target_col="is_anomalous",
+        task_type="classification",
+        leakage_cols=("quality_flag", "outlier_flag", "season"),
+    ),
+)
+
+
+def _utc_now() -> str:
+    return datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _regression_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
+    diff = y_true - y_pred
+    rmse = float(np.sqrt(np.mean(diff ** 2)))
+    mae = float(np.mean(np.abs(diff)))
+    denom = float(np.sum((y_true - np.mean(y_true)) ** 2))
+    r2 = float(1.0 - (np.sum(diff ** 2) / denom)) if denom > 1e-12 else 0.0
+    return {"rmse": round(rmse, 4), "mae": round(mae, 4), "r2": round(r2, 4)}
+
+
+def _fit_ridge_regression(X_train: np.ndarray, y_train: np.ndarray, alpha: float = 1.0) -> tuple[np.ndarray, float]:
+    """Fit closed-form Ridge regression via SVD/solve on standardized train matrix."""
+    y_mean = float(np.mean(y_train))
+    y_centered = y_train - y_mean
+    n_features = X_train.shape[1]
+    if n_features == 0 or len(y_train) == 0:
+        return np.zeros(n_features), y_mean
+    gram = X_train.T @ X_train + alpha * np.eye(n_features)
+    weights = np.linalg.solve(gram, X_train.T @ y_centered)
+    return weights, y_mean
+
+
+def _classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
+    acc = float(np.mean(y_true == y_pred))
+    tp = int(np.sum((y_true == 1) & (y_pred == 1)))
+    fp = int(np.sum((y_true == 0) & (y_pred == 1)))
+    fn = int(np.sum((y_true == 1) & (y_pred == 0)))
+    prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+    return {"accuracy": round(acc, 4), "precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4)}
+
+
+def _prepare_single_task(spec: ModelTaskSpec, config: PipelineConfig, generated_at: str) -> dict[str, Any] | None:
+    feat_path = config.features_dir / spec.feature_file
+    if not feat_path.exists():
+        return None
+    df = pq.read_table(feat_path).to_pandas()
+    if df.empty or spec.target_col not in df.columns:
+        return None
+
+    # Sort strictly chronologically before any lag/split operation
+    df[spec.timestamp_col] = pd.to_datetime(df[spec.timestamp_col], errors="coerce")
+    df = df.dropna(subset=[spec.timestamp_col, spec.target_col]).sort_values(spec.timestamp_col).reset_index(drop=True)
+
+    # For renewable_forecasting, enrich safely with wind + causal renewable total lags without leaking components
+    if spec.task_name == "renewable_forecasting":
+        ren_s = pd.to_numeric(df[spec.target_col], errors="coerce")
+        df["ren_lag_1h"] = ren_s.shift(1)
+        df["ren_lag_24h"] = ren_s.shift(24)
+        df["ren_rolling_24h_mean"] = ren_s.shift(1).rolling(24, min_periods=1).mean()
+        wind_p = config.features_dir / "wind_features.parquet"
+        if wind_p.exists():
+            wdf = pq.read_table(wind_p, columns=["timestamp_hour", "wind_speed_sq", "wind_speed_cube", "wind_speed_lag_1h", "wind_speed_rolling_6h"]).to_pandas()
+            wdf["timestamp_hour"] = pd.to_datetime(wdf["timestamp_hour"], errors="coerce")
+            df = df.merge(wdf.drop_duplicates(subset=["timestamp_hour"]), on="timestamp_hour", how="left")
+
+    # Remove explicit leakage and non-numeric string helper columns (e.g. season kept only as one-hot or dropped)
+    removed_leakage: list[str] = []
+    for col in spec.leakage_cols:
+        if col in df.columns:
+            removed_leakage.append(col)
+            df = df.drop(columns=[col])
+
+    # Convert low-cardinality season string if present into deterministic indicator ints (no data leakage)
+    if "season" in df.columns:
+        df["is_monsoon_season"] = (df["season"] == "Monsoon").astype("int8")
+        df["is_summer_season"] = (df["season"] == "Summer").astype("int8")
+        df = df.drop(columns=["season"])
+
+    # Drop any row lacking persistence lag when dataset has >= 10 rows so lag baselines are valid
+    if spec.persistence_col and spec.persistence_col in df.columns and len(df) >= 10:
+        df = df.dropna(subset=[spec.persistence_col]).reset_index(drop=True)
+
+    n = len(df)
+    if n < 6:
+        return None
+
+    # Chronological split: 70% train / 15% val / 15% test
+    train_end = max(1, int(n * 0.70))
+    val_end = max(train_end + 1, int(n * 0.85))
+    if val_end >= n:
+        val_end = n - 1
+        train_end = max(1, val_end - 1)
+
+    numeric_cols = [
+        c for c in df.columns
+        if c not in (spec.timestamp_col, spec.target_col)
+        and pd.api.types.is_numeric_dtype(df[c])
+    ]
+    keep_cols = [spec.timestamp_col, *numeric_cols, spec.target_col]
+    df = df[keep_cols].copy()
+
+    train_df = df.iloc[:train_end].copy()
+    val_df = df.iloc[train_end:val_end].copy()
+    test_df = df.iloc[val_end:].copy()
+
+    # Verify strict chronological ordering
+    assert train_df[spec.timestamp_col].max() <= val_df[spec.timestamp_col].min()
+    assert val_df[spec.timestamp_col].max() <= test_df[spec.timestamp_col].min()
+
+    # Fit imputer (median) and scaler (mean/std) on TRAINING DATA ONLY
+    train_medians: dict[str, float] = {}
+    scaler_stats: dict[str, dict[str, float]] = {}
+    usable_features: list[str] = []
+    for col in numeric_cols:
+        med = float(train_df[col].median()) if not train_df[col].dropna().empty else 0.0
+        train_medians[col] = med
+        tr_vals = train_df[col].fillna(med).astype(float)
+        mean_v = float(tr_vals.mean())
+        std_v = float(tr_vals.std(ddof=0))
+        if std_v < 1e-12:
+            std_v = 1.0
+        scaler_stats[col] = {"median": round(med, 6), "mean": round(mean_v, 6), "std": round(std_v, 6)}
+        usable_features.append(col)
+
+    for split_df in (train_df, val_df, test_df):
+        for col in usable_features:
+            split_df[col] = split_df[col].fillna(train_medians[col]).astype(float)
+
+    # Write unscaled clean chronological splits (with standardized baseline check computed in memory or saved scaler)
+    task_dir = config.model_ready_dir / spec.task_name
+    task_dir.mkdir(parents=True, exist_ok=True)
+    for split_name, split_df in (("train", train_df), ("val", val_df), ("test", test_df)):
+        pq.write_table(pa.Table.from_pandas(split_df, preserve_index=False), task_dir / f"{split_name}.parquet", compression="snappy")
+
+    # Baseline evaluations (on test split using train-only fitted transforms!)
+    baselines: dict[str, Any] = {}
+    X_tr = np.column_stack([
+        (train_df[c].to_numpy(dtype=float) - scaler_stats[c]["mean"]) / scaler_stats[c]["std"]
+        for c in usable_features
+    ]) if usable_features else np.zeros((len(train_df), 0))
+    X_te = np.column_stack([
+        (test_df[c].to_numpy(dtype=float) - scaler_stats[c]["mean"]) / scaler_stats[c]["std"]
+        for c in usable_features
+    ]) if usable_features else np.zeros((len(test_df), 0))
+    y_tr = train_df[spec.target_col].to_numpy(dtype=float)
+    y_te = test_df[spec.target_col].to_numpy(dtype=float)
+
+    if spec.task_type == "regression":
+        if spec.persistence_col and spec.persistence_col in test_df.columns:
+            baselines["persistence_test"] = _regression_metrics(y_te, test_df[spec.persistence_col].to_numpy(dtype=float))
+        if spec.seasonal_col and spec.seasonal_col in test_df.columns:
+            baselines["seasonal_naive_test"] = _regression_metrics(y_te, test_df[spec.seasonal_col].to_numpy(dtype=float))
+        w, intercept = _fit_ridge_regression(X_tr, y_tr, alpha=1.0)
+        y_pred_ridge = (X_te @ w) + intercept
+        baselines["ridge_linear_test"] = _regression_metrics(y_te, y_pred_ridge)
+    else:
+        majority_class = int(pd.Series(y_tr).mode().iloc[0]) if len(y_tr) else 0
+        baselines["majority_test"] = _classification_metrics(y_te, np.full_like(y_te, majority_class))
+        w, intercept = _fit_ridge_regression(X_tr, y_tr, alpha=5.0)
+        y_score = (X_te @ w) + intercept
+        baselines["linear_threshold_test"] = _classification_metrics(y_te, (y_score >= 0.5).astype(int))
+
+    # Save scaler params & feature/version metadata
+    (task_dir / "scaler_params.json").write_text(json.dumps(scaler_stats, indent=2), encoding="utf-8")
+    feature_defs = {
+        "task_name": spec.task_name,
+        "task_type": spec.task_type,
+        "source_feature_file": spec.feature_file,
+        "timestamp_column": spec.timestamp_col,
+        "target_column": spec.target_col,
+        "feature_columns": usable_features,
+        "removed_leakage_columns": removed_leakage,
+        "train_only_fit": True,
+    }
+    (task_dir / "feature_definitions.json").write_text(json.dumps(feature_defs, indent=2), encoding="utf-8")
+
+    version_meta = {
+        "dataset_version": "v1.0.0",
+        "generated_at": generated_at,
+        "row_counts": {"total": n, "train": len(train_df), "val": len(val_df), "test": len(test_df)},
+        "time_ranges": {
+            "train": [str(train_df[spec.timestamp_col].min()), str(train_df[spec.timestamp_col].max())],
+            "val": [str(val_df[spec.timestamp_col].min()), str(val_df[spec.timestamp_col].max())],
+            "test": [str(test_df[spec.timestamp_col].min()), str(test_df[spec.timestamp_col].max())],
+        },
+        "baselines": baselines,
+    }
+    (task_dir / "dataset_version.json").write_text(json.dumps(version_meta, indent=2), encoding="utf-8")
+    return {**feature_defs, **version_meta}
+
+
+def run_milestone10(
+    project_root: Path | None = None,
+    config_path: Path | None = None,
+    sync_postgres: bool | None = None,
+) -> dict[str, object]:
+    """Run Stages 14 & 15: feature engineering + chronological model-ready prep."""
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    ensure_platform_directories(config)
+    logger = get_logger("gridguard.milestone10", log_file=config.model_ready_log)
+
+    started_at = _utc_now()
+    feature_lineage = build_all_features(config)
+    config.features_lineage_json.write_text(
+        json.dumps({"generated_at": started_at, "feature_datasets": feature_lineage}, indent=2),
+        encoding="utf-8",
+    )
+    config.features_report_json.write_text(
+        json.dumps({
+            "generated_at": started_at,
+            "feature_datasets_count": len(feature_lineage),
+            "total_feature_rows": sum(item["row_count"] for item in feature_lineage),
+            "feature_datasets": feature_lineage,
+        }, indent=2),
+        encoding="utf-8",
+    )
+
+    tasks_summary: list[dict[str, Any]] = []
+    for spec in TASK_SPECS:
+        res = _prepare_single_task(spec, config, started_at)
+        if res is not None:
+            tasks_summary.append(res)
+
+    completed_at = _utc_now()
+    report = {
+        "generated_at": completed_at,
+        "feature_datasets_count": len(feature_lineage),
+        "model_ready_tasks_count": len(tasks_summary),
+        "tasks": tasks_summary,
+    }
+    config.model_ready_report_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+    do_pg = sync_postgres if sync_postgres is not None else (project_root is None)
+    pg_run_id = None
+    if do_pg:
+        pg_run_id = register_pipeline_run_pg(
+            stage_name="milestone10_features_and_models",
+            started_at=started_at,
+            completed_at=completed_at,
+            status="success",
+            summary={"feature_datasets": len(feature_lineage), "model_ready_tasks": len(tasks_summary)},
+        )
+
+    logger.info("milestone10_completed pg_run_id=%s features=%d model_tasks=%d", pg_run_id, len(feature_lineage), len(tasks_summary))
+    return {
+        "feature_datasets": len(feature_lineage),
+        "model_ready_tasks": len(tasks_summary),
+        "task_names": [t["task_name"] for t in tasks_summary],
+        "pg_run_id": pg_run_id,
+    }

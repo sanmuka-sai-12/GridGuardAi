@@ -1,0 +1,465 @@
+"""Milestone 9: Build 6 integrated Gold energy-domain data products via DuckDB & PyArrow."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.db.postgres_sync import record_gold_products_pg, register_pipeline_run_pg
+from data_platform.logging_utils import get_logger
+
+
+def _utc_now() -> str:
+    return datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _esc(p: Path) -> str:
+    return p.as_posix().replace("'", "''")
+
+
+def _copy_query_to_parquet(con: duckdb.DuckDBPyConnection, query: str, out_path: Path) -> int:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    con.execute(f"COPY ({query}) TO '{_esc(out_path)}' (FORMAT PARQUET, COMPRESSION SNAPPY)")
+    return int(pq.ParquetFile(out_path).metadata.num_rows)
+
+
+def _write_df(df: pd.DataFrame, out_path: Path) -> int:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.Table.from_pandas(df, preserve_index=False), out_path, compression="snappy")
+    return len(df)
+
+
+def _build_gold_demand(
+    con: duckdb.DuckDBPyConnection,
+    config: PipelineConfig,
+    published_at: str,
+    lineage: list[dict[str, Any]],
+    pg_summaries: list[dict[str, Any]],
+) -> None:
+    dem_p = config.silver_dir / "india" / "demand" / "daily_demand.parquet"
+    pk_p = config.silver_dir / "india" / "demand" / "daily_peak.parquet"
+    nldc_p = config.silver_dir / "india" / "generation" / "nldc_generation_hourly.parquet"
+    out_dir = config.gold_dir / "demand"
+
+    if dem_p.exists() and pk_p.exists():
+        out_daily = out_dir / "india_demand_daily.parquet"
+        q = f"""
+            SELECT
+                d.date,
+                d.total AS total_energy_mu,
+                d.total_mwh AS total_energy_mwh,
+                p.total AS peak_demand_mw,
+                d.telangana AS telangana_energy_mu,
+                p.telangana AS telangana_peak_mw,
+                CASE
+                    WHEN p.total > 0 THEN d.total_mwh / (p.total * 24.0)
+                    ELSE NULL
+                END AS load_factor,
+                'india_daily_energy_and_peak' AS source,
+                d.quality_flag
+            FROM read_parquet('{_esc(dem_p)}') d
+            LEFT JOIN read_parquet('{_esc(pk_p)}') p ON d.date = p.date
+            ORDER BY d.date
+        """
+        rows = _copy_query_to_parquet(con, q, out_daily)
+        rel = out_daily.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "demand", "gold_path": rel, "row_count": rows, "sources": ["daily_demand.parquet", "daily_peak.parquet"]})
+        pg_summaries.append({"domain": "demand", "dataset_id": "gold_india_demand_daily", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
+
+    if nldc_p.exists():
+        out_hourly = out_dir / "india_demand_hourly.parquet"
+        q = f"""
+            SELECT
+                DATE_TRUNC('hour', timestamp) AS timestamp_hour,
+                AVG(demand_mw) AS demand_mw,
+                AVG(wind_mw) AS wind_mw,
+                AVG(COALESCE(solar_mw, solar_nldc_mw)) AS solar_mw,
+                AVG(total_generation_mw) AS total_generation_mw,
+                COUNT(*) AS interval_samples,
+                'nldc_scada_hourly_agg' AS source
+            FROM read_parquet('{_esc(nldc_p)}')
+            WHERE timestamp IS NOT NULL
+            GROUP BY DATE_TRUNC('hour', timestamp)
+            ORDER BY timestamp_hour
+        """
+        rows = _copy_query_to_parquet(con, q, out_hourly)
+        rel = out_hourly.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "demand", "gold_path": rel, "row_count": rows, "sources": ["nldc_generation_hourly.parquet"]})
+        pg_summaries.append({"domain": "demand", "dataset_id": "gold_india_demand_hourly", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
+
+
+def _build_gold_weather(
+    con: duckdb.DuckDBPyConnection,
+    config: PipelineConfig,
+    published_at: str,
+    lineage: list[dict[str, Any]],
+    pg_summaries: list[dict[str, Any]],
+) -> None:
+    nasa_p = config.silver_dir / "india" / "weather" / "nasa_weather_hourly.parquet"
+    tel_p = config.silver_dir / "india" / "weather" / "telangana_weather_daily.parquet"
+    out_dir = config.gold_dir / "weather"
+
+    if nasa_p.exists():
+        cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(nasa_p)}')").fetchall()}
+        sel = [
+            "timestamp",
+            "temperature_2m_c" if "temperature_2m_c" in cols else "NULL::DOUBLE AS temperature_2m_c",
+            "specific_humidity_g_kg" if "specific_humidity_g_kg" in cols else "NULL::DOUBLE AS specific_humidity_g_kg",
+            "solar_irradiance_wh_m2" if "solar_irradiance_wh_m2" in cols else "NULL::DOUBLE AS solar_irradiance_wh_m2",
+            "wind_speed_10m_ms" if "wind_speed_10m_ms" in cols else "NULL::DOUBLE AS wind_speed_10m_ms",
+            "'Hyderabad_Telangana_NASA' AS location",
+        ]
+        out_h = out_dir / "india_weather_hourly.parquet"
+        rows = _copy_query_to_parquet(con, f"SELECT {', '.join(sel)} FROM read_parquet('{_esc(nasa_p)}') ORDER BY timestamp", out_h)
+        rel = out_h.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "weather", "gold_path": rel, "row_count": rows, "sources": ["nasa_weather_hourly.parquet"]})
+        pg_summaries.append({"domain": "weather", "dataset_id": "gold_india_weather_hourly", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
+
+    if tel_p.exists():
+        out_d = out_dir / "india_weather_daily.parquet"
+        q = f"""
+            SELECT
+                date,
+                "2m_temperature_mean_c" AS temp_mean_c,
+                "10m_u_component_of_wind_mean" AS wind_u_mean_ms,
+                "10m_v_component_of_wind_mean" AS wind_v_mean_ms,
+                wind_speed_10m_mean_ms,
+                ssrd_mean_wh_m2,
+                total_cloud_cover_mean AS cloud_cover_mean,
+                'Telangana_ERA5' AS location,
+                quality_flag
+            FROM read_parquet('{_esc(tel_p)}')
+            ORDER BY date
+        """
+        rows = _copy_query_to_parquet(con, q, out_d)
+        rel = out_d.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "weather", "gold_path": rel, "row_count": rows, "sources": ["telangana_weather_daily.parquet"]})
+        pg_summaries.append({"domain": "weather", "dataset_id": "gold_india_weather_daily", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
+
+
+def _build_gold_renewable(
+    con: duckdb.DuckDBPyConnection,
+    config: PipelineConfig,
+    published_at: str,
+    lineage: list[dict[str, Any]],
+    pg_summaries: list[dict[str, Any]],
+    eq_refs: list[dict[str, Any]],
+) -> None:
+    out_dir = config.gold_dir / "renewable"
+    dem_h = out_dir.parent / "demand" / "india_demand_hourly.parquet"
+    if dem_h.exists():
+        out_obs = out_dir / "india_renewable_observations_hourly.parquet"
+        q = f"""
+            SELECT
+                timestamp_hour,
+                wind_mw,
+                solar_mw,
+                COALESCE(wind_mw, 0.0) + COALESCE(solar_mw, 0.0) AS renewable_total_mw,
+                CASE
+                    WHEN total_generation_mw > 0
+                    THEN ((COALESCE(wind_mw, 0.0) + COALESCE(solar_mw, 0.0)) / total_generation_mw) * 100.0
+                    ELSE NULL
+                END AS renewable_share_pct,
+                'NLDC_observed' AS data_origin
+            FROM read_parquet('{_esc(dem_h)}')
+            ORDER BY timestamp_hour
+        """
+        rows = _copy_query_to_parquet(con, q, out_obs)
+        rel = out_obs.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "renewable", "gold_path": rel, "row_count": rows, "sources": ["india_demand_hourly.parquet"]})
+        pg_summaries.append({"domain": "renewable", "dataset_id": "gold_india_renewable_observed", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
+
+    wx_h = out_dir.parent / "weather" / "india_weather_hourly.parquet"
+    wt_p = config.silver_dir / "equipment" / "wind_turbine_power_curves.parquet"
+    if wx_h.exists():
+        wx_df = pq.read_table(wx_h).to_pandas()
+        if wt_p.exists():
+            wt_df = pq.read_table(wt_p).to_pandas().sort_values("wind_speed_m_s")
+            ws = wx_df["wind_speed_10m_ms"].fillna(0.0).to_numpy(dtype=float)
+            ws_curve = wt_df["wind_speed_m_s"].to_numpy(dtype=float)
+            pw_curve = wt_df["power_kw"].to_numpy(dtype=float)
+            # Zero output below cut-in or above cut-out
+            wind_3400_kw = np.where((ws < ws_curve.min()) | (ws > ws_curve.max()), 0.0, np.interp(ws, ws_curve, pw_curve))
+            wx_df["wind_3400kw_modeled_kw"] = wind_3400_kw
+            wx_df["wind_85kw_modeled_kw"] = wind_3400_kw * (85.0 / 3400.0)
+            eq_refs.append({
+                "reference_id": "iea_reference_3.4mw_130",
+                "equipment_type": "wind_turbine",
+                "model_name": "IEA Reference 3.4MW 130 (scaled option: 85 kW)",
+                "rated_capacity_kw": 3400.0,
+                "specs": {"cut_in_ms": float(ws_curve.min()), "cut_out_ms": float(ws_curve.max()), "points": len(wt_df)},
+            })
+
+        irr = wx_df["solar_irradiance_wh_m2"].fillna(0.0).clip(lower=0.0)
+        temp = wx_df["temperature_2m_c"].fillna(25.0)
+        pv_cf = ((irr / 1000.0) * (1.0 - 0.004 * np.maximum(0.0, temp - 25.0))).clip(0.0, 1.0)
+        wx_df["pv_capacity_factor_modeled"] = pv_cf
+        wx_df["pv_100kw_modeled_kw"] = pv_cf * 100.0
+        wx_df["data_origin"] = "modelled_estimate"
+
+        out_mod = out_dir / "india_renewable_modeled_hourly.parquet"
+        rows = _write_df(wx_df, out_mod)
+        rel = out_mod.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "renewable", "gold_path": rel, "row_count": rows, "sources": ["india_weather_hourly.parquet", "wind_turbine_power_curves.parquet"]})
+        pg_summaries.append({"domain": "renewable", "dataset_id": "gold_india_renewable_modeled", "gold_parquet_path": rel, "metrics": {"rows": rows, "data_origin": "modelled_estimate"}, "published_at": published_at})
+
+
+def _build_gold_battery(
+    con: duckdb.DuckDBPyConnection,
+    config: PipelineConfig,
+    published_at: str,
+    lineage: list[dict[str, Any]],
+    pg_summaries: list[dict[str, Any]],
+    eq_refs: list[dict[str, Any]],
+) -> None:
+    bat_p = config.silver_dir / "india" / "battery" / "battery_observations.parquet"
+    if not bat_p.exists():
+        return
+    out_dir = config.gold_dir / "battery"
+    out_ops = out_dir / "battery_operations.parquet"
+    q_ops = f"""
+        SELECT
+            timestamp,
+            pv_power_kw,
+            load_power_kw,
+            battery_power_kw,
+            grid_power_kw,
+            state_of_charge_pct,
+            ess_max_kwh,
+            ess_max_kwh * (1.0 - state_of_charge_pct / 100.0) AS available_charge_kwh,
+            ess_max_kwh * (state_of_charge_pct / 100.0) AS available_discharge_kwh,
+            depth_of_discharge_pct,
+            quality_flag,
+            outlier_flag
+        FROM read_parquet('{_esc(bat_p)}')
+        ORDER BY timestamp
+    """
+    rows = _copy_query_to_parquet(con, q_ops, out_ops)
+    rel = out_ops.relative_to(config.project_root).as_posix()
+    lineage.append({"domain": "battery", "gold_path": rel, "row_count": rows, "sources": ["battery_observations.parquet"]})
+    pg_summaries.append({"domain": "battery", "dataset_id": "gold_battery_operations", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
+
+    out_daily = out_dir / "battery_daily_summary.parquet"
+    q_daily = f"""
+        SELECT
+            CAST(timestamp AS DATE) AS date,
+            COUNT(*) AS observations,
+            MIN(state_of_charge_pct) AS min_soc_pct,
+            MAX(state_of_charge_pct) AS max_soc_pct,
+            AVG(state_of_charge_pct) AS mean_soc_pct,
+            MIN(battery_power_kw) AS min_battery_power_kw,
+            MAX(battery_power_kw) AS max_battery_power_kw,
+            MAX(ess_max_kwh) AS ess_max_kwh
+        FROM read_parquet('{_esc(out_ops)}')
+        GROUP BY CAST(timestamp AS DATE)
+        ORDER BY date
+    """
+    d_rows = _copy_query_to_parquet(con, q_daily, out_daily)
+    d_rel = out_daily.relative_to(config.project_root).as_posix()
+    lineage.append({"domain": "battery", "gold_path": d_rel, "row_count": d_rows, "sources": ["battery_operations.parquet"]})
+
+    eq_refs.append({
+        "reference_id": "india_battery_ess_reference",
+        "equipment_type": "battery_storage",
+        "model_name": "Reference BESS (30.72 kWh nominal)",
+        "rated_capacity_kw": 30.72,
+        "specs": {"observations": rows, "days": d_rows},
+    })
+
+
+def _build_gold_diesel(
+    con: duckdb.DuckDBPyConnection,
+    config: PipelineConfig,
+    published_at: str,
+    lineage: list[dict[str, Any]],
+    pg_summaries: list[dict[str, Any]],
+    eq_refs: list[dict[str, Any]],
+) -> None:
+    d_daily = config.silver_dir / "india" / "diesel" / "diesel_daily_generation.parquet"
+    d_inv = config.silver_dir / "india" / "diesel" / "diesel_plant_inventory.parquet"
+    fuel_p = config.silver_dir / "equipment" / "diesel_fuel_curves.parquet"
+    out_dir = config.gold_dir / "diesel"
+
+    if d_daily.exists():
+        out_fleet = out_dir / "diesel_fleet_daily.parquet"
+        inv_join = ""
+        inv_cols = "NULL::DOUBLE AS installed_capacity_mw, NULL::DOUBLE AS emission_factor_ton_mwh"
+        if d_inv.exists():
+            inv_join = f"""
+                LEFT JOIN (
+                    SELECT plant_name, fiscal_year,
+                           MAX(installed_capacity_mw) AS installed_capacity_mw,
+                           MAX(emission_factor_ton_mwh) AS emission_factor_ton_mwh
+                    FROM read_parquet('{_esc(d_inv)}')
+                    GROUP BY plant_name, fiscal_year
+                ) inv ON d.plant_name = inv.plant_name AND d.fiscal_year = inv.fiscal_year
+            """
+            inv_cols = "inv.installed_capacity_mw, inv.emission_factor_ton_mwh"
+
+        q = f"""
+            SELECT
+                d.date,
+                d.state_name,
+                d.plant_name,
+                d.unit,
+                d.plant_type,
+                d.fiscal_year,
+                d.actual_gwh,
+                d.actual_mwh,
+                d.net_generation_gwh,
+                d.outage_flag,
+                d.emissions_tonnes,
+                d.prediction_flag,
+                {inv_cols}
+            FROM read_parquet('{_esc(d_daily)}') d
+            {inv_join}
+            WHERE d.is_diesel_unit = TRUE
+            ORDER BY d.date, d.plant_name, d.unit
+        """
+        rows = _copy_query_to_parquet(con, q, out_fleet)
+        rel = out_fleet.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "diesel", "gold_path": rel, "row_count": rows, "sources": ["diesel_daily_generation.parquet", "diesel_plant_inventory.parquet"]})
+        pg_summaries.append({"domain": "diesel", "dataset_id": "gold_diesel_fleet_daily", "gold_parquet_path": rel, "metrics": {"rows": rows, "plant_type": "THER (DG)"}, "published_at": published_at})
+
+    if fuel_p.exists():
+        out_params = out_dir / "diesel_generator_parameters.parquet"
+        rows = _copy_query_to_parquet(con, f"SELECT * FROM read_parquet('{_esc(fuel_p)}') ORDER BY load_percent", out_params)
+        rel = out_params.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "diesel", "gold_path": rel, "row_count": rows, "sources": ["diesel_fuel_curves.parquet"]})
+        eq_refs.append({
+            "reference_id": "cat_c7_1_200kw",
+            "equipment_type": "diesel_generator",
+            "model_name": "Caterpillar C7.1 (Standby 200 ekW)",
+            "rated_capacity_kw": 200.0,
+            "specs": {"fuel_curve_points": rows, "source_datasheet": "LEHE1585-03.pdf"},
+        })
+        eq_refs.append({
+            "reference_id": "cat_3512b_1400kw",
+            "equipment_type": "diesel_generator",
+            "model_name": "Caterpillar 3512B (Standby 1400 ekW / Prime 1280 ekW)",
+            "rated_capacity_kw": 1400.0,
+            "specs": {"source_datasheet": "LEHE1245-05.pdf"},
+        })
+
+
+def _build_gold_grid(
+    con: duckdb.DuckDBPyConnection,
+    config: PipelineConfig,
+    published_at: str,
+    lineage: list[dict[str, Any]],
+    pg_summaries: list[dict[str, Any]],
+) -> None:
+    sb_dir = config.silver_dir / "simbench"
+    if not (sb_dir / "Node.parquet").exists():
+        return
+    out_dir = config.gold_dir / "grid"
+
+    # Summarize SimBench subnets & asset counts cleanly (kept strictly separate from India data)
+    node_p = sb_dir / "Node.parquet"
+    load_p = sb_dir / "Load.parquet"
+    res_p = sb_dir / "RES.parquet"
+    stor_p = sb_dir / "Storage.parquet"
+
+    def _agg_join(path: Path, alias: str, cnt_col: str, sum_expr: str, sum_col: str) -> str:
+        if path.exists():
+            return f"LEFT JOIN (SELECT subnet, COUNT(*) AS {cnt_col}, {sum_expr} AS {sum_col} FROM read_parquet('{_esc(path)}') GROUP BY subnet) {alias} ON n.subnet = {alias}.subnet"
+        return f"LEFT JOIN (SELECT CAST(NULL AS VARCHAR) AS subnet, 0 AS {cnt_col}, 0.0 AS {sum_col} WHERE FALSE) {alias} ON n.subnet = {alias}.subnet"
+
+    load_join = _agg_join(load_p, "l", "load_count", "SUM(pLoad)", "total_load_mw")
+    res_join = _agg_join(res_p, "r", "res_count", "SUM(pRES)", "total_res_mw")
+    stor_join = _agg_join(stor_p, "s", "storage_count", "SUM(eStore)", "total_storage_mwh")
+
+    q = f"""
+        SELECT
+            n.subnet,
+            MIN(n.voltLvl) AS voltage_level,
+            COUNT(*) AS bus_count,
+            COALESCE(MAX(l.load_count), 0) AS load_count,
+            COALESCE(MAX(l.total_load_mw), 0.0) AS total_load_mw,
+            COALESCE(MAX(r.res_count), 0) AS res_count,
+            COALESCE(MAX(r.total_res_mw), 0.0) AS total_res_mw,
+            COALESCE(MAX(s.storage_count), 0) AS storage_count,
+            COALESCE(MAX(s.total_storage_mwh), 0.0) AS total_storage_mwh,
+            'SimBench_German_Benchmark' AS benchmark_origin
+        FROM read_parquet('{_esc(node_p)}') n
+        {load_join}
+        {res_join}
+        {stor_join}
+        GROUP BY n.subnet
+        ORDER BY n.subnet
+    """
+    out_sum = out_dir / "simbench_network_summary.parquet"
+    rows = _copy_query_to_parquet(con, q, out_sum)
+    rel = out_sum.relative_to(config.project_root).as_posix()
+    lineage.append({"domain": "grid", "gold_path": rel, "row_count": rows, "sources": ["simbench/Node.parquet", "Load.parquet", "RES.parquet", "Storage.parquet"]})
+    pg_summaries.append({"domain": "grid", "dataset_id": "gold_simbench_network_summary", "gold_parquet_path": rel, "metrics": {"subnets": rows, "benchmark_origin": "SimBench_German_Benchmark"}, "published_at": published_at})
+
+
+def run_milestone9(
+    project_root: Path | None = None,
+    config_path: Path | None = None,
+    sync_postgres: bool | None = None,
+) -> dict[str, object]:
+    """Build all 6 Gold energy-domain products and publish summaries to PostgreSQL."""
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    ensure_platform_directories(config)
+    logger = get_logger("gridguard.milestone9", log_file=config.gold_log)
+
+    started_at = _utc_now()
+    con = duckdb.connect(database=":memory:")
+    lineage: list[dict[str, Any]] = []
+    pg_summaries: list[dict[str, Any]] = []
+    eq_refs: list[dict[str, Any]] = []
+
+    try:
+        _build_gold_demand(con, config, started_at, lineage, pg_summaries)
+        _build_gold_weather(con, config, started_at, lineage, pg_summaries)
+        _build_gold_renewable(con, config, started_at, lineage, pg_summaries, eq_refs)
+        _build_gold_battery(con, config, started_at, lineage, pg_summaries, eq_refs)
+        _build_gold_diesel(con, config, started_at, lineage, pg_summaries, eq_refs)
+        _build_gold_grid(con, config, started_at, lineage, pg_summaries)
+    finally:
+        con.close()
+
+    completed_at = _utc_now()
+    total_rows = sum(int(x["row_count"]) for x in lineage)
+    domains = sorted({str(x["domain"]) for x in lineage})
+    payload = {
+        "generated_at": completed_at,
+        "domains_built": domains,
+        "gold_outputs_count": len(lineage),
+        "total_gold_rows": total_rows,
+        "outputs": lineage,
+    }
+    config.gold_lineage_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    config.gold_report_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
+    pg_run_id = None
+    if should_sync:
+        record_gold_products_pg(pg_summaries, eq_refs)
+        pg_run_id = register_pipeline_run_pg(
+            stage_name="milestone9_gold_products",
+            started_at=started_at,
+            completed_at=completed_at,
+            status="success",
+            summary={"domains_built": domains, "gold_outputs_count": len(lineage), "total_gold_rows": total_rows},
+        )
+
+    logger.info("milestone9_completed pg_run_id=%s outputs=%d rows=%d", pg_run_id, len(lineage), total_rows)
+    return {
+        "pg_run_id": pg_run_id,
+        "domains_built": domains,
+        "gold_outputs_count": len(lineage),
+        "total_gold_rows": total_rows,
+        "outputs": [x["gold_path"] for x in lineage],
+    }

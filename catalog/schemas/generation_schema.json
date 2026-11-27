@@ -1,0 +1,217 @@
+{
+  "dataset_family": "generation",
+  "generated_at": "2026-11-27T11:13:51Z",
+  "tables_count": 1,
+  "unique_schema_fingerprints": [
+    "f6744aea7bd81af0505919454e7760bff3a665b61d6bdac32b4bdb05dcd443ff"
+  ],
+  "tables": {
+    "data/raw/india/generation/regional-generation.xls::OPM1_2": {
+      "dataset_id": "india_cea_regional_generation",
+      "schema_fingerprint": "f6744aea7bd81af0505919454e7760bff3a665b61d6bdac32b4bdb05dcd443ff",
+      "evolution_status": "unchanged",
+      "row_count": 1500,
+      "column_count": 18,
+      "columns": [
+        {
+          "name": "col_1",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 0.2,
+          "unique_count": 579,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_2",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 99.8667,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_3",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 54.7333,
+          "unique_count": 15,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_4",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_5",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 86.6,
+          "unique_count": 8,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_6",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 89.1333,
+          "unique_count": 4,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_7",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_8",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 3.0,
+          "unique_count": 363,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_9",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 3.0,
+          "unique_count": 590,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_10",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 3.0,
+          "unique_count": 806,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_11",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 3.0,
+          "unique_count": 1095,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_12",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 3.0,
+          "unique_count": 1211,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_13",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 87.3333,
+          "unique_count": 27,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_14",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 3.0,
+          "unique_count": 209,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_15",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 89.1333,
+          "unique_count": 152,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_16",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_17",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 97.6667,
+          "unique_count": 27,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "col_18",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.7333,
+          "unique_count": 54,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

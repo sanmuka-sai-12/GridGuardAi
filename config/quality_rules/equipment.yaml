@@ -1,0 +1,16 @@
+version: "1.0.0"
+dataset_family: equipment
+tables:
+  cec_modules:
+    required_columns: [Name, Manufacturer, Technology, STC, A_c]
+  cec_inverters:
+    required_columns: [Name, Vac, Paco, Pdco, Vdco]
+  iea_wind_curve:
+    required_columns: ["Wind Speed [m/s]", "Power [kW]", "Cp [-]", "Thrust [kN]", "Ct [-]"]
+    non_negative_columns: ["Wind Speed [m/s]", "Power [kW]"]
+  cat_fuel_curve:
+    required_columns: [generator_model, rated_power_kW, load_percent, fuel_L_per_hour]
+    ranges:
+      rated_power_kW: [1.0, 50000.0]
+      load_percent: [0.0, 110.0]
+      fuel_L_per_hour: [0.0, 5000.0]

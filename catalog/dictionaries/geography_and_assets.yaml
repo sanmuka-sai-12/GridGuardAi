@@ -1,0 +1,48 @@
+version: "1.0.0"
+state_aliases:
+  ANDAMAN & NICOBAR ISLANDS: Andaman and Nicobar Islands
+  ANDAMAN AND NICOBAR ISLANDS: Andaman and Nicobar Islands
+  ANDHRA PRADESH: Andhra Pradesh
+  ARUNACHAL PRADESH: Arunachal Pradesh
+  ASSAM: Assam
+  BIHAR: Bihar
+  CHANDIGARH: Chandigarh
+  CHHATTISGARH: Chhattisgarh
+  DADRA & NAGAR HAVELI: Dadra and Nagar Haveli
+  DADRA AND NAGAR HAVELI: Dadra and Nagar Haveli
+  DAMAN & DIU: Daman and Diu
+  DAMAN AND DIU: Daman and Diu
+  DELHI: Delhi
+  GOA: Goa
+  GUJARAT: Gujarat
+  HARYANA: Haryana
+  HIMACHAL PRADESH: Himachal Pradesh
+  JAMMU & KASHMIR: Jammu and Kashmir
+  JAMMU AND KASHMIR: Jammu and Kashmir
+  JHARKHAND: Jharkhand
+  KARNATAKA: Karnataka
+  KERALA: Kerala
+  LADAKH: Ladakh
+  LAKSHADWEEP: Lakshadweep
+  MADHYA PRADESH: Madhya Pradesh
+  MAHARASHTRA: Maharashtra
+  MANIPUR: Manipur
+  MEGHALAYA: Meghalaya
+  MIZORAM: Mizoram
+  NAGALAND: Nagaland
+  ODISHA: Odisha
+  ORISSA: Odisha
+  PUDUCHERRY: Puducherry
+  PONDICHERRY: Puducherry
+  PUNJAB: Punjab
+  RAJASTHAN: Rajasthan
+  SIKKIM: Sikkim
+  TAMIL NADU: Tamil Nadu
+  TELANGANA: Telangana
+  TRIPURA: Tripura
+  UTTAR PRADESH: Uttar Pradesh
+  UTTARAKHAND: Uttarakhand
+  UTTARANCHAL: Uttarakhand
+  WEST BENGAL: West Bengal
+  DVC: Damodar Valley Corporation
+  DAMODAR VALLEY CORPORATION: Damodar Valley Corporation

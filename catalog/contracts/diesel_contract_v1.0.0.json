@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "diesel",
+  "tables": {
+    "chetna_daily": {
+      "required_columns": [
+        "state",
+        "date",
+        "plant_name",
+        "unit",
+        "type",
+        "fiscal_year",
+        "actual_GWh",
+        "net_generation",
+        "outage_flag"
+      ],
+      "timestamp_columns": [
+        "date"
+      ],
+      "non_negative_columns": [
+        "actual_GWh"
+      ]
+    },
+    "chetna_inventory": {
+      "required_columns": [
+        "zone_name",
+        "type",
+        "state_id",
+        "fiscal_year",
+        "plant_name",
+        "installed_capacity_mw",
+        "monitored_capacity_mw"
+      ],
+      "non_negative_columns": [
+        "installed_capacity_mw",
+        "monitored_capacity_mw"
+      ]
+    }
+  }
+}

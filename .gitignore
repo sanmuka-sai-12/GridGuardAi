@@ -14,4 +14,9 @@ frontend/.vite/
 .env.*
 !.env.example
 
-/data
+# Data & runtime artifacts (preserve raw/lakehouse outputs locally, keep repo clean)
+/data/
+logs/
+.pytest_cache/
+metadata/*.db
+metadata/*.db-*
