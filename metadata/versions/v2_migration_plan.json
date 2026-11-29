@@ -1,0 +1,33 @@
+{
+  "target_version": "v2",
+  "baseline_manifest": "metadata/versions/v1_manifest.json",
+  "commands": {
+    "freeze_v1": ".venv\\Scripts\\python.exe -m data_platform.versioning --freeze-v1",
+    "verify_v1": ".venv\\Scripts\\python.exe -m data_platform.versioning --verify-v1",
+    "generate_v2": ".venv\\Scripts\\python.exe -m data_platform.run_pipeline --from-stage silver --dataset-version v2 --skip-postgres"
+  },
+  "stages_to_regenerate": [
+    "silver",
+    "reconciliation",
+    "gold",
+    "features_and_models",
+    "reporting"
+  ],
+  "reused_readonly_inputs": [
+    "data/raw",
+    "data/reference",
+    "data/bronze",
+    "data/cleaned"
+  ],
+  "estimated_resources": {
+    "measured_v1_silver_gold_features_bytes": 441474320,
+    "estimated_additional_v2_disk_mb": 460,
+    "estimated_peak_ram_gb": 2.5,
+    "notes": "Reuses v1 Bronze (616 MB) and Cleaned (656 MB) read-only without copying."
+  },
+  "unresolved_assumptions": [
+    "Exact vendor definitions of CHETNA prediction_flag values (S, PS, P) remain unverified.",
+    "Battery reference site identity and DOD(%) formula remain unverified.",
+    "NLDC hourly demand timezone (inferred IST) and Jan 2024 SCADA-to-Report definition equivalence remain unverified."
+  ]
+}

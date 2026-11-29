@@ -3,10 +3,16 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
+import posixpath
+import re
+import stat
 from typing import Any
 
 import yaml
+
+_VERSION_RE = re.compile(r"^v[1-9][0-9]*$")
 
 
 @dataclass(frozen=True)
@@ -94,11 +100,78 @@ class PipelineConfig:
     checksum_chunk_size_bytes: int
     classification_rules: tuple[ClassificationRule, ...]
     ingestion: IngestionConfig = IngestionConfig()
+    dataset_version: str = "v1"
 
 
-def _resolve(project_root: Path, raw_path: str) -> Path:
+def _is_symlink_or_junction(path: Path) -> bool:
+    """Return True if ``path`` is a POSIX symlink or Windows junction/reparse point."""
+    try:
+        if path.is_symlink():
+            return True
+        if hasattr(os.path, "isjunction") and os.path.isjunction(path):
+            return True
+        st = os.lstat(path)
+        attrs = getattr(st, "st_file_attributes", 0)
+        if attrs & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400):
+            return True
+    except OSError:
+        return False
+    return False
+
+
+def _assert_no_symlinks_in_hierarchy(base: Path, target: Path) -> None:
+    """Reject symlinks or Windows junctions on ``target`` or any ancestor up to ``base``."""
+    cur = target
+    base_abs = base.absolute()
+    while True:
+        if _is_symlink_or_junction(cur):
+            raise ValueError(f"Symlink or junction not permitted in versioned path: {cur}")
+        if cur.absolute() == base_abs or cur.parent == cur:
+            break
+        cur = cur.parent
+
+
+def _resolve(
+    project_root: Path,
+    raw_path: str,
+    *,
+    required_base: Path | None = None,
+    frozen_dirs: tuple[Path, ...] = (),
+) -> Path:
     path = Path(raw_path)
-    return path if path.is_absolute() else project_root / path
+    resolved = path if path.is_absolute() else (project_root / path)
+    if required_base is not None:
+        _assert_no_symlinks_in_hierarchy(project_root, required_base)
+        _assert_no_symlinks_in_hierarchy(project_root, resolved)
+    resolved_real = resolved.resolve()
+    root_real = project_root.resolve()
+    if not resolved_real.is_relative_to(root_real):
+        raise ValueError(f"Configured path escapes project_root: {raw_path!r}")
+    if required_base is not None:
+        req_real = required_base.resolve()
+        if not resolved_real.is_relative_to(req_real):
+            raise ValueError(f"Configured path {raw_path!r} escapes versioned directory {required_base}")
+        for fdir in frozen_dirs:
+            f_real = fdir.resolve()
+            if resolved_real == f_real or resolved_real.is_relative_to(f_real) or f_real.is_relative_to(resolved_real):
+                raise ValueError(f"Versioned path {raw_path!r} overlaps protected frozen/shared path {fdir}")
+    return resolved
+
+
+def _versioned_rel(raw_path: str, dataset_version: str) -> str:
+    raw_posix = raw_path.replace("\\", "/")
+    if raw_posix.startswith("/") or (len(raw_posix) >= 2 and raw_posix[1] == ":"):
+        raise ValueError(f"Absolute path not permitted for versioned path: {raw_path!r}")
+    norm = posixpath.normpath(raw_posix)
+    if norm == ".." or norm.startswith("../") or norm == ".":
+        raise ValueError(f"Path traversal escapes versioned root: {raw_path!r}")
+    if dataset_version == "v1":
+        return norm
+    for prefix in ("data/", "metadata/", "logs/"):
+        if norm.startswith(prefix):
+            rest = norm[len(prefix):]
+            return f"{prefix}versions/{dataset_version}/{rest}"
+    raise ValueError(f"Versioned path {raw_path!r} must reside under data/, metadata/, or logs/")
 
 
 def load_classification_rules(rules_path: Path) -> tuple[ClassificationRule, ...]:
@@ -123,8 +196,11 @@ def load_classification_rules(rules_path: Path) -> tuple[ClassificationRule, ...
 def load_pipeline_config(
     project_root: Path | None = None,
     config_path: Path | None = None,
+    dataset_version: str = "v1",
 ) -> PipelineConfig:
     """Load and validate ``config/pipeline.yaml`` into a ``PipelineConfig``."""
+    if not _VERSION_RE.match(dataset_version):
+        raise ValueError(f"Invalid dataset_version {dataset_version!r}; expected format like 'v1' or 'v2'.")
     root = (project_root or Path(__file__).resolve().parents[1]).resolve()
     cfg_file = config_path or (root / "config" / "pipeline.yaml")
     if not cfg_file.exists():
@@ -152,88 +228,94 @@ def load_pipeline_config(
         for k, v in discovery.get("extension_to_format", {}).items()
     }
 
+    frozen_protected_dirs = tuple(
+        root / rel
+        for rel in (
+            "data/raw", "data/bronze", "data/cleaned", "data/silver", "data/gold",
+            "data/features", "data/model_ready", "data/simulation_ready",
+            "data/quarantine", "metadata/dataset_registry.db",
+        )
+    )
+
+    def _vpath(key: str, default: str) -> Path:
+        raw_val = paths.get(key, default)
+        v_rel = _versioned_rel(raw_val, dataset_version)
+        if dataset_version == "v1":
+            return _resolve(root, v_rel)
+        top = v_rel.split("/", 1)[0]
+        return _resolve(
+            root,
+            v_rel,
+            required_base=root / top / "versions" / dataset_version,
+            frozen_dirs=frozen_protected_dirs,
+        )
+
     return PipelineConfig(
         project_root=root,
+        dataset_version=dataset_version,
         source_roots=tuple(_resolve(root, p) for p in paths.get("source_roots", ["data/raw"])),
         bronze_dir=_resolve(root, paths.get("bronze_dir", "data/bronze")),
         cleaned_dir=_resolve(root, paths.get("cleaned_dir", "data/cleaned")),
-        silver_dir=_resolve(root, paths.get("silver_dir", "data/silver")),
-        gold_dir=_resolve(root, paths.get("gold_dir", "data/gold")),
-        features_dir=_resolve(root, paths.get("features_dir", "data/features")),
-        model_ready_dir=_resolve(root, paths.get("model_ready_dir", "data/model_ready")),
-        simulation_ready_dir=_resolve(root, paths.get("simulation_ready_dir", "data/simulation_ready")),
-        quarantine_dir=_resolve(root, paths.get("quarantine_dir", "data/quarantine")),
+        silver_dir=_vpath("silver_dir", "data/silver"),
+        gold_dir=_vpath("gold_dir", "data/gold"),
+        features_dir=_vpath("features_dir", "data/features"),
+        model_ready_dir=_vpath("model_ready_dir", "data/model_ready"),
+        simulation_ready_dir=_vpath("simulation_ready_dir", "data/simulation_ready"),
+        quarantine_dir=_vpath("quarantine_dir", "data/quarantine"),
         cleaning_rules_dir=_resolve(root, paths.get("cleaning_rules_dir", "config/cleaning_rules")),
-        cleaning_report_json=_resolve(
-            root, paths.get("cleaning_report_json", "data/quality_reports/cleaning_report.json")
-        ),
-        cleaning_summary_md=_resolve(
-            root, paths.get("cleaning_summary_md", "data/quality_reports/cleaning_summary.md")
-        ),
-        cleaning_log=_resolve(root, paths.get("cleaning_log", "logs/cleaning.log")),
+        cleaning_report_json=_vpath("cleaning_report_json", "data/quality_reports/cleaning_report.json"),
+        cleaning_summary_md=_vpath("cleaning_summary_md", "data/quality_reports/cleaning_summary.md"),
+        cleaning_log=_vpath("cleaning_log", "logs/cleaning.log"),
         unit_mappings_yaml=_resolve(root, paths.get("unit_mappings_yaml", "config/unit_mappings/units.yaml")),
         geography_dict_yaml=_resolve(
             root, paths.get("geography_dict_yaml", "catalog/dictionaries/geography_and_assets.yaml")
         ),
-        silver_lineage_json=_resolve(root, paths.get("silver_lineage_json", "metadata/silver_lineage.json")),
-        silver_report_json=_resolve(root, paths.get("silver_report_json", "data/quality_reports/silver_report.json")),
-        silver_log=_resolve(root, paths.get("silver_log", "logs/silver.log")),
-        reconciliation_report_json=_resolve(
-            root, paths.get("reconciliation_report_json", "data/quality_reports/reconciliation_report.json")
-        ),
-        reconciliation_summary_md=_resolve(
-            root, paths.get("reconciliation_summary_md", "data/quality_reports/reconciliation_summary.md")
-        ),
-        reconciliation_log=_resolve(root, paths.get("reconciliation_log", "logs/reconciliation.log")),
-        gold_lineage_json=_resolve(root, paths.get("gold_lineage_json", "metadata/gold_lineage.json")),
-        gold_report_json=_resolve(root, paths.get("gold_report_json", "data/quality_reports/gold_report.json")),
-        gold_log=_resolve(root, paths.get("gold_log", "logs/gold.log")),
-        features_lineage_json=_resolve(root, paths.get("features_lineage_json", "metadata/features_lineage.json")),
-        features_report_json=_resolve(root, paths.get("features_report_json", "data/quality_reports/features_report.json")),
-        features_log=_resolve(root, paths.get("features_log", "logs/features.log")),
-        model_ready_report_json=_resolve(
-            root, paths.get("model_ready_report_json", "data/quality_reports/model_ready_report.json")
-        ),
-        model_ready_log=_resolve(root, paths.get("model_ready_log", "logs/model_ready.log")),
-        simulation_report_json=_resolve(
-            root, paths.get("simulation_report_json", "data/quality_reports/simulation_prep_report.json")
-        ),
-        simulation_log=_resolve(root, paths.get("simulation_log", "logs/simulation_prep.log")),
-        master_quality_report_json=_resolve(
-            root, paths.get("master_quality_report_json", "data/quality_reports/pipeline_quality_report.json")
-        ),
-        master_quality_report_md=_resolve(
-            root, paths.get("master_quality_report_md", "data/quality_reports/pipeline_quality_report.md")
-        ),
-        master_lineage_json=_resolve(root, paths.get("master_lineage_json", "metadata/pipeline_lineage.json")),
-        orchestration_log=_resolve(root, paths.get("orchestration_log", "logs/pipeline.log")),
-        manifest_csv=_resolve(root, paths.get("source_manifest_csv", "metadata/manifests/source_manifest.csv")),
-        manifest_json=_resolve(root, paths.get("source_manifest_json", "metadata/manifests/source_manifest.json")),
-        discovery_report_json=_resolve(root, paths.get("discovery_report_json", "metadata/discovery_report.json")),
-        ingestion_report_json=_resolve(root, paths.get("ingestion_report_json", "metadata/ingestion_report.json")),
-        registry_db=_resolve(root, paths.get("registry_db", "metadata/dataset_registry.db")),
-        discovery_log=_resolve(root, paths.get("discovery_log", "logs/source_discovery.log")),
-        ingestion_log=_resolve(root, paths.get("ingestion_log", "logs/ingestion.log")),
+        silver_lineage_json=_vpath("silver_lineage_json", "metadata/silver_lineage.json"),
+        silver_report_json=_vpath("silver_report_json", "data/quality_reports/silver_report.json"),
+        silver_log=_vpath("silver_log", "logs/silver.log"),
+        reconciliation_report_json=_vpath("reconciliation_report_json", "data/quality_reports/reconciliation_report.json"),
+        reconciliation_summary_md=_vpath("reconciliation_summary_md", "data/quality_reports/reconciliation_summary.md"),
+        reconciliation_log=_vpath("reconciliation_log", "logs/reconciliation.log"),
+        gold_lineage_json=_vpath("gold_lineage_json", "metadata/gold_lineage.json"),
+        gold_report_json=_vpath("gold_report_json", "data/quality_reports/gold_report.json"),
+        gold_log=_vpath("gold_log", "logs/gold.log"),
+        features_lineage_json=_vpath("features_lineage_json", "metadata/features_lineage.json"),
+        features_report_json=_vpath("features_report_json", "data/quality_reports/features_report.json"),
+        features_log=_vpath("features_log", "logs/features.log"),
+        model_ready_report_json=_vpath("model_ready_report_json", "data/quality_reports/model_ready_report.json"),
+        model_ready_log=_vpath("model_ready_log", "logs/model_ready.log"),
+        simulation_report_json=_vpath("simulation_report_json", "data/quality_reports/simulation_prep_report.json"),
+        simulation_log=_vpath("simulation_log", "logs/simulation_prep.log"),
+        master_quality_report_json=_vpath("master_quality_report_json", "data/quality_reports/pipeline_quality_report.json"),
+        master_quality_report_md=_vpath("master_quality_report_md", "data/quality_reports/pipeline_quality_report.md"),
+        master_lineage_json=_vpath("master_lineage_json", "metadata/pipeline_lineage.json"),
+        orchestration_log=_vpath("orchestration_log", "logs/pipeline.log"),
+        manifest_csv=_vpath("source_manifest_csv", "metadata/manifests/source_manifest.csv"),
+        manifest_json=_vpath("source_manifest_json", "metadata/manifests/source_manifest.json"),
+        discovery_report_json=_vpath("discovery_report_json", "metadata/discovery_report.json"),
+        ingestion_report_json=_vpath("ingestion_report_json", "metadata/ingestion_report.json"),
+        registry_db=_vpath("registry_db", "metadata/dataset_registry.db"),
+        discovery_log=_vpath("discovery_log", "logs/source_discovery.log"),
+        ingestion_log=_vpath("ingestion_log", "logs/ingestion.log"),
         catalog_schemas_dir=_resolve(root, paths.get("catalog_schemas_dir", "catalog/schemas")),
-        quality_reports_dir=_resolve(root, paths.get("quality_reports_dir", "data/quality_reports")),
-        profiles_dir=_resolve(root, paths.get("profiles_dir", "data/quality_reports/profiles")),
-        consolidated_profile_json=_resolve(
-            root, paths.get("consolidated_profile_json", "data/quality_reports/consolidated_profiling_report.json")
-        ),
-        consolidated_profile_md=_resolve(
-            root, paths.get("consolidated_profile_md", "data/quality_reports/consolidated_profiling_summary.md")
-        ),
-        profiling_log=_resolve(root, paths.get("profiling_log", "logs/profiling.log")),
+        quality_reports_dir=_vpath("quality_reports_dir", "data/quality_reports"),
+        profiles_dir=_vpath("profiles_dir", "data/quality_reports/profiles"),
+        consolidated_profile_json=_vpath("consolidated_profile_json", "data/quality_reports/consolidated_profiling_report.json"),
+        consolidated_profile_md=_vpath("consolidated_profile_md", "data/quality_reports/consolidated_profiling_summary.md"),
+        profiling_log=_vpath("profiling_log", "logs/profiling.log"),
         quality_rules_dir=_resolve(root, paths.get("quality_rules_dir", "config/quality_rules")),
         catalog_contracts_dir=_resolve(root, paths.get("catalog_contracts_dir", "catalog/contracts")),
-        validation_report_json=_resolve(
-            root, paths.get("validation_report_json", "data/quality_reports/validation_report.json")
+        validation_report_json=_vpath("validation_report_json", "data/quality_reports/validation_report.json"),
+        validation_summary_md=_vpath("validation_summary_md", "data/quality_reports/validation_summary.md"),
+        validation_log=_vpath("validation_log", "logs/validation.log"),
+        platform_directories=tuple(
+            _resolve(
+                root,
+                p if (dataset_version == "v1" or not p.replace("\\", "/").startswith(("data/", "metadata/", "logs/")))
+                else _versioned_rel(p, dataset_version),
+            )
+            for p in raw.get("platform_directories", [])
         ),
-        validation_summary_md=_resolve(
-            root, paths.get("validation_summary_md", "data/quality_reports/validation_summary.md")
-        ),
-        validation_log=_resolve(root, paths.get("validation_log", "logs/validation.log")),
-        platform_directories=tuple(_resolve(root, p) for p in raw.get("platform_directories", [])),
         supported_extensions=extensions,
         extension_to_format=ext_map,
         checksum_chunk_size_bytes=int(discovery.get("checksum_chunk_size_bytes", 1_048_576)),

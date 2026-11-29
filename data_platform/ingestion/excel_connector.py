@@ -17,6 +17,9 @@ import xlrd
 from data_platform.discovery.scanner import SourceFileRecord
 from data_platform.ingestion.base import (
     BaseConnector,
+    atomic_output_path,
+    atomic_write_text,
+    ensure_within_directory,
     resolve_bronze_target_dir,
     run_with_retries,
     sanitize_name,
@@ -186,11 +189,12 @@ class ExcelConnector(BaseConnector):
                 ]
                 df = pd.DataFrame(normalized_rows, columns=safe_cols, dtype=str)
                 sheet_tag = sanitize_name(sname)
-                bronze_parquet = bronze_dir / f"{file_stem}__{sheet_tag}.parquet"
-                metadata_json = bronze_dir / f"{file_stem}__{sheet_tag}.metadata.json"
+                bronze_parquet = ensure_within_directory(bronze_dir / f"{file_stem}__{sheet_tag}.parquet", self.config.bronze_dir)
+                metadata_json = ensure_within_directory(bronze_dir / f"{file_stem}__{sheet_tag}.metadata.json", self.config.bronze_dir)
 
                 table = pa.Table.from_pandas(df, preserve_index=False)
-                pq.write_table(table, bronze_parquet, compression="snappy")
+                with atomic_output_path(bronze_parquet) as tmp_pq:
+                    pq.write_table(table, tmp_pq, compression="snappy")
 
                 meta_payload = {
                     "source_file_id": record.source_file_id,
@@ -205,7 +209,7 @@ class ExcelConnector(BaseConnector):
                     **hdr_meta,
                     **extra_meta,
                 }
-                metadata_json.write_text(json.dumps(meta_payload, indent=2), encoding="utf-8")
+                atomic_write_text(metadata_json, json.dumps(meta_payload, indent=2), encoding="utf-8")
 
                 results.append(
                     IngestionResult(
