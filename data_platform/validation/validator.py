@@ -19,7 +19,7 @@ from data_platform.contracts.pandera_contracts import (
     export_contract_catalog,
     load_quality_rules,
 )
-from data_platform.db.postgres_sync import record_validation_results_pg, register_pipeline_run_pg, resolve_pg_sync_mode
+from data_platform.db.postgres_sync import record_validation_results_pg, register_pipeline_run_pg
 from data_platform.logging_utils import get_logger
 from data_platform.registry.sqlite_registry import SQLiteDatasetRegistry
 
@@ -231,10 +231,10 @@ def run_milestone4(
         )
     config.validation_summary_md.write_text("\n".join(md_lines), encoding="utf-8")
 
-    should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
     pg_run_id = None
     if should_sync:
-        record_validation_results_pg(pg_entries, required=pg_required)
+        record_validation_results_pg(pg_entries)
         pg_run_id = register_pipeline_run_pg(
             stage_name="milestone4_pandera_contracts",
             started_at=started_at,
@@ -246,7 +246,6 @@ def run_milestone4(
                 "tables_failed": failed_tables,
                 "simbench_referential_failures": ref_failed,
             },
-            required=pg_required,
         )
 
     logger.info(

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from data_platform.config import ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import register_pipeline_run_pg, resolve_pg_sync_mode, sync_sqlite_registry_to_postgres
+from data_platform.db.postgres_sync import register_pipeline_run_pg, sync_sqlite_registry_to_postgres
 from data_platform.discovery.scanner import discover_sources, write_discovery_outputs
 from data_platform.logging_utils import get_logger
 from data_platform.registry.sqlite_registry import SQLiteDatasetRegistry
@@ -40,10 +40,10 @@ def run_milestone1(
         logger=logger,
     )
 
-    should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
     pg_run_id = None
     if should_sync:
-        sync_sqlite_registry_to_postgres(config.registry_db, logger=logger, required=pg_required)
+        sync_sqlite_registry_to_postgres(config.registry_db, logger=logger)
         pg_run_id = register_pipeline_run_pg(
             stage_name="milestone1_discovery",
             started_at=started_at,
@@ -55,7 +55,6 @@ def run_milestone1(
                 "duplicate_groups": report.get("duplicate_content_groups_count", 0),
                 "unclassified_count": report.get("unclassified_count", 0),
             },
-            required=pg_required,
         )
 
     logger.info("milestone1_finished run_id=%d pg_run_id=%s total_files=%d", run_id, pg_run_id, len(records))

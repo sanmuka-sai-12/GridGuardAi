@@ -14,7 +14,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import register_pipeline_run_pg, resolve_pg_sync_mode
+from data_platform.db.postgres_sync import register_pipeline_run_pg
 from data_platform.logging_utils import get_logger
 from data_platform.profiling.schema_discovery import SIMBENCH_STRING_ID_COLS
 from data_platform.registry.sqlite_registry import SQLiteDatasetRegistry
@@ -26,7 +26,6 @@ from data_platform.standardization.normalizer import (
     standardize_dataframe,
     standardize_state_name,
 )
-from data_platform.standardization.timezone_geo import normalize_timestamp_to_utc
 
 META_FLAGS = {"missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag"}
 
@@ -96,8 +95,6 @@ def _build_demand_silver(
                 target = out_dir / "daily_demand.parquet"
             else:
                 target = out_dir / "daily_peak.parquet"
-            if config.dataset_version != "v1":
-                df_std["dataset_version"] = config.dataset_version
             rows = _write_silver_parquet(df_std, target)
             lineage.append(
                 {
@@ -173,15 +170,7 @@ def _build_weather_silver(
                 )
                 col_map["ssrd_mean_wh_m2"] = "surface_solar_radiation_downwards_mean / 3600 [J/m2 -> Wh/m2]"
 
-            if config.dataset_version != "v1":
-                df_std["dataset_version"] = config.dataset_version
-                df_std["source_tz"] = "date_only"
-                df_std["interval_convention"] = "calendar_day"
-                df_std["wind_speed_method"] = "vector_mean_sqrt_u2_v2"
-
             target = out_dir / "telangana_weather_daily.parquet"
-            if config.dataset_version != "v1":
-                df_std["dataset_version"] = config.dataset_version
             rows = _write_silver_parquet(df_std, target)
             lineage.append(
                 {
@@ -212,12 +201,6 @@ def _build_weather_silver(
         for nxt in nasa_dfs[1:]:
             merged = pd.merge(merged, nxt, on="timestamp", how="outer")
         merged = merged.sort_values("timestamp").reset_index(drop=True)
-        if config.dataset_version != "v1":
-            merged["dataset_version"] = config.dataset_version
-            merged["source_tz"] = "NASA_LST_78E"
-            merged["interval_convention"] = "interval_start_1h"
-            merged["ts_utc"] = normalize_timestamp_to_utc(merged["timestamp"], source_tz="NASA_LST_78E")
-            merged["ts_ist"] = merged["ts_utc"].dt.tz_convert("Asia/Kolkata")
         target = out_dir / "nasa_weather_hourly.parquet"
         rows = _write_silver_parquet(merged, target)
         lineage.append(
@@ -253,9 +236,6 @@ def _build_battery_silver(
     }
 
     try:
-        prev_last_ts: pd.Timestamp | None = None
-        prev_last_stored_energy_kwh: float | None = None
-        running_seg_id = 0
         for rec in records:
             p = _cleaned_path_for(config, rec)
             if not p.exists():
@@ -273,41 +253,6 @@ def _build_battery_silver(
                 df_std["missing_fields_count"] = pd.to_numeric(df_std["missing_fields_count"], errors="coerce").fillna(0).astype("int64")
             if "is_business_key_duplicate" in df_std.columns:
                 df_std["is_business_key_duplicate"] = df_std["is_business_key_duplicate"].astype(bool)
-            if config.dataset_version != "v1":
-                df_std["dataset_version"] = config.dataset_version
-                df_std["source_tz"] = "unidentified_local"
-                df_std["interval_convention"] = "instantaneous_1min"
-                if {"state_of_charge_pct", "ess_max_kwh"}.issubset(df_std.columns):
-                    df_std["ess_stored_energy_kwh"] = (df_std["state_of_charge_pct"] / 100.0) * df_std["ess_max_kwh"]
-                ts_bat = pd.to_datetime(df_std["timestamp"], errors="coerce")
-                dt_bat = ts_bat.diff().dt.total_seconds()
-                if len(ts_bat) > 0 and prev_last_ts is not None and pd.notna(ts_bat.iloc[0]):
-                    dt_bat.iloc[0] = (ts_bat.iloc[0] - prev_last_ts).total_seconds()
-                is_dup = ts_bat.duplicated(keep="first")
-                if len(ts_bat) > 0 and prev_last_ts is not None and pd.notna(ts_bat.iloc[0]) and ts_bat.iloc[0] == prev_last_ts:
-                    is_dup.iloc[0] = True
-                is_break = dt_bat.isna() | (dt_bat != 60.0) | is_dup
-                seg_offsets = is_break.cumsum().astype("int64")
-                if running_seg_id > 0 and len(seg_offsets) > 0 and not bool(is_break.iloc[0]):
-                    # Continuous 60s transition from previous file retains running_seg_id
-                    df_std["segment_id"] = running_seg_id + seg_offsets
-                else:
-                    df_std["segment_id"] = running_seg_id + seg_offsets
-                running_seg_id = int(df_std["segment_id"].max()) if len(df_std) > 0 else running_seg_id
-                df_std["gap_flag"] = ((dt_bat.notna() & (dt_bat != 60.0)) | is_dup).astype("int8")
-                if "ess_stored_energy_kwh" in df_std.columns:
-                    prev_energy = df_std["ess_stored_energy_kwh"].shift(1)
-                    if len(prev_energy) > 0 and prev_last_stored_energy_kwh is not None:
-                        prev_energy.iloc[0] = prev_last_stored_energy_kwh
-                    df_std["true_delta_ess_kwh"] = (
-                        df_std["ess_stored_energy_kwh"] - prev_energy
-                    ).where((dt_bat == 60.0) & (~is_dup))
-                    if len(df_std) > 0 and pd.notna(df_std["ess_stored_energy_kwh"].iloc[-1]):
-                        prev_last_stored_energy_kwh = float(df_std["ess_stored_energy_kwh"].iloc[-1])
-                    else:
-                        prev_last_stored_energy_kwh = None
-                if len(ts_bat) > 0 and pd.notna(ts_bat.iloc[-1]):
-                    prev_last_ts = ts_bat.iloc[-1]
 
             table = pa.Table.from_pandas(df_std, preserve_index=False)
             if writer is None:
@@ -369,11 +314,6 @@ def _build_diesel_and_generation_silver(
                         df_std["actual_mwh"] = df_std["actual_gwh"] * ctx.conversions["gwh_to_mwh"]["factor"]
                     if "plant_type" in df_std.columns:
                         df_std["is_diesel_unit"] = df_std["plant_type"].astype(str).str.upper() == "THER (DG)"
-                    if config.dataset_version != "v1":
-                        df_std["dataset_version"] = config.dataset_version
-                        df_std["data_granularity"] = "daily_generation"
-                        pflag = df_std["prediction_flag"].fillna("").astype(str).str.strip() if "prediction_flag" in df_std.columns else pd.Series("", index=df_std.index)
-                        df_std["value_origin"] = np.where(pflag == "", "unknown", "flagged_source_indicator")
                     for c in ("state_name", "date", "plant_name", "unit", "plant_type", "fiscal_year", "outage_flag", "prediction_flag", "quality_flag", "outlier_flag"):
                         if c in df_std.columns:
                             df_std[c] = df_std[c].where(df_std[c].notna(), "").astype(str)
@@ -413,8 +353,6 @@ def _build_diesel_and_generation_silver(
             if "type" in df_std.columns:
                 df_std["is_diesel_unit"] = df_std["type"].astype(str).str.upper().str.contains("DG|DIESEL", regex=True)
             target = out_dir / "diesel_plant_inventory.parquet"
-            if config.dataset_version != "v1":
-                df_std["dataset_version"] = config.dataset_version
             rows = _write_silver_parquet(df_std, target)
             lineage.append(
                 {
@@ -566,11 +504,9 @@ def run_milestone6_7(
     project_root: Path | None = None,
     config_path: Path | None = None,
     sync_postgres: bool | None = None,
-    dataset_version: str = "v1",
-    pipeline_run_id: str | None = None,
 ) -> dict[str, object]:
     """Execute Milestone 6 standardization & Milestone 7 Silver Parquet generation."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone6_7", log_file=config.silver_log)
     registry = SQLiteDatasetRegistry(config.registry_db)
@@ -578,10 +514,6 @@ def run_milestone6_7(
 
     started_at = _utc_now()
     records = registry.fetch_ingested_records()
-    if not records and config.dataset_version != "v1":
-        v1_cfg = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version="v1")
-        if v1_cfg.registry_db.exists():
-            records = SQLiteDatasetRegistry(v1_cfg.registry_db, read_only=True).fetch_ingested_records()
     if not records:
         raise RuntimeError("No ingested records found. Run Milestones 2 and 5 first.")
 
@@ -606,8 +538,6 @@ def run_milestone6_7(
     total_rows = sum(int(item["row_count"]) for item in lineage)
     lineage_payload = {
         "generated_at": completed_at,
-        "dataset_version": config.dataset_version,
-        "pipeline_run_id": pipeline_run_id,
         "standard_units": ctx.standard_units,
         "silver_outputs_count": len(lineage),
         "total_silver_rows": total_rows,
@@ -617,7 +547,7 @@ def run_milestone6_7(
     config.silver_lineage_json.write_text(json.dumps(lineage_payload, indent=2), encoding="utf-8")
     config.silver_report_json.write_text(json.dumps(lineage_payload, indent=2), encoding="utf-8")
 
-    should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
     pg_run_id = None
     if should_sync:
         pg_run_id = register_pipeline_run_pg(
@@ -629,7 +559,6 @@ def run_milestone6_7(
                 "silver_outputs_count": len(lineage),
                 "total_silver_rows": total_rows,
             },
-            required=pg_required,
         )
 
     logger.info(

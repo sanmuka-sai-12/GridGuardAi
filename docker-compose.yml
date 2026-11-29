@@ -4,15 +4,15 @@ services:
     container_name: gridguard-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-gridguard}
-      POSTGRES_USER: ${POSTGRES_USER:-gridguard_admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: gridguard
+      POSTGRES_USER: gridguard_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "${POSTGRES_BIND_HOST:-127.0.0.1}:${POSTGRES_PORT:-5433}:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-gridguard_admin} -d $${POSTGRES_DB:-gridguard}"]
+      test: ["CMD-SHELL", "pg_isready -U gridguard_admin -d gridguard"]
       interval: 10s
       timeout: 5s
       retries: 5
