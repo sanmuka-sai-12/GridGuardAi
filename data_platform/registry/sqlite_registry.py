@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS source_files (
     ingestion_status TEXT NOT NULL,
     is_duplicate_content INTEGER NOT NULL DEFAULT 0,
     duplicate_group_id TEXT NOT NULL DEFAULT '',
+    is_active INTEGER NOT NULL DEFAULT 1,
     first_discovered_at TEXT NOT NULL,
     last_seen_at TEXT NOT NULL,
     FOREIGN KEY (dataset_id) REFERENCES logical_datasets(dataset_id)
@@ -123,20 +124,30 @@ CREATE INDEX IF NOT EXISTS idx_schema_snapshots_key ON schema_snapshots(table_ke
 class SQLiteDatasetRegistry:
     """Manages persistent source discovery metadata in SQLite."""
 
-    def __init__(self, db_path: Path) -> None:
+    def __init__(self, db_path: Path, *, read_only: bool = False) -> None:
         self.db_path = db_path
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._initialize_schema()
+        self.read_only = read_only
+        if not read_only:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+            self._initialize_schema()
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path)
+        if self.read_only:
+            uri = f"file:{self.db_path.resolve().as_posix()}?mode=ro"
+            conn = sqlite3.connect(uri, uri=True)
+        else:
+            conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys = ON;")
+        if not self.read_only:
+            conn.execute("PRAGMA foreign_keys = ON;")
         return conn
 
     def _initialize_schema(self) -> None:
         with self._connect() as conn:
             conn.executescript(SCHEMA_SQL)
+            cols = {r["name"] for r in conn.execute("PRAGMA table_info(source_files)").fetchall()}
+            if "is_active" not in cols:
+                conn.execute("ALTER TABLE source_files ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1")
 
     def register_discovery_results(
         self,
@@ -202,6 +213,7 @@ class SQLiteDatasetRegistry:
                         classification_status = excluded.classification_status,
                         is_duplicate_content = excluded.is_duplicate_content,
                         duplicate_group_id = excluded.duplicate_group_id,
+                        is_active = 1,
                         last_seen_at = excluded.last_seen_at
                     """,
                     (
@@ -288,9 +300,49 @@ class SQLiteDatasetRegistry:
                 grouped.setdefault(str(row["sha256"]), []).append(str(row["relative_path"]))
             return grouped
 
-    def is_file_ingested(self, source_file_id: str, file_hash: str) -> list[str]:
-        """Return existing Bronze output paths if ``(source_file_id, file_hash)`` was ingested."""
+    def mark_source_inactive(self, source_file_id: str, status: str = "inactive_missing") -> None:
+        """Mark a missing/deleted source file inactive without deleting historical provenance."""
         with self._connect() as conn:
+            conn.execute(
+                "UPDATE source_files SET is_active = 0, ingestion_status = ? WHERE source_file_id = ?",
+                (status, source_file_id),
+            )
+
+    def update_source_file_metadata(
+        self,
+        source_file_id: str,
+        *,
+        sha256: str,
+        file_size_bytes: int,
+        modified_time: str,
+        last_seen_at: str,
+    ) -> None:
+        """Update live checksum/size/mtime and reactivate a source file."""
+        with self._connect() as conn:
+            conn.execute(
+                """
+                UPDATE source_files
+                SET sha256 = ?, file_size_bytes = ?, modified_time = ?, last_seen_at = ?, is_active = 1
+                WHERE source_file_id = ?
+                """,
+                (sha256, file_size_bytes, modified_time, last_seen_at, source_file_id),
+            )
+
+    def is_file_ingested(self, source_file_id: str, file_hash: str) -> list[str]:
+        """Return active Bronze output paths only if the latest ingested generation matches ``file_hash``."""
+        with self._connect() as conn:
+            latest = conn.execute(
+                """
+                SELECT file_hash
+                FROM ingestion_records
+                WHERE source_file_id = ? AND ingestion_status = 'ingested'
+                ORDER BY ingestion_timestamp DESC, rowid DESC
+                LIMIT 1
+                """,
+                (source_file_id,),
+            ).fetchone()
+            if latest is None or str(latest["file_hash"]) != file_hash:
+                return []
             rows = conn.execute(
                 """
                 SELECT bronze_output_path
@@ -300,6 +352,26 @@ class SQLiteDatasetRegistry:
                 (source_file_id, file_hash),
             ).fetchall()
             return [str(r["bronze_output_path"]) for r in rows]
+
+    def fetch_active_output_owners(self) -> dict[str, str]:
+        """Return ``{bronze_output_path: source_file_id}`` for the latest ingested generation of each active source."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT ir.bronze_output_path, ir.source_file_id
+                FROM ingestion_records ir
+                INNER JOIN (
+                    SELECT source_file_id, MAX(rowid) AS max_rowid
+                    FROM ingestion_records
+                    WHERE ingestion_status = 'ingested'
+                    GROUP BY source_file_id
+                ) latest ON ir.source_file_id = latest.source_file_id
+                WHERE ir.ingestion_status = 'ingested'
+                  AND ir.file_hash = (SELECT file_hash FROM ingestion_records WHERE rowid = latest.max_rowid)
+                  AND ir.bronze_output_path != ''
+                """
+            ).fetchall()
+            return {str(r["bronze_output_path"]): str(r["source_file_id"]) for r in rows}
 
     def record_ingestion_run(
         self,
@@ -406,8 +478,13 @@ class SQLiteDatasetRegistry:
             row = conn.execute("SELECT COUNT(*) AS cnt FROM ingestion_records").fetchone()
             return int(row["cnt"])
 
-    def fetch_ingested_records(self, dataset_family: str | None = None) -> list[dict[str, object]]:
-        """Return all successfully ingested Bronze records joined with source metadata."""
+    def fetch_ingested_records(
+        self,
+        dataset_family: str | None = None,
+        *,
+        active_only: bool = True,
+    ) -> list[dict[str, object]]:
+        """Return successfully ingested Bronze records joined with active source metadata."""
         sql = """
             SELECT
                 ir.source_file_id,
@@ -425,7 +502,10 @@ class SQLiteDatasetRegistry:
             FROM ingestion_records ir
             JOIN source_files sf ON sf.source_file_id = ir.source_file_id
             WHERE ir.ingestion_status = 'ingested'
+              AND ir.file_hash = sf.sha256
         """
+        if active_only:
+            sql += " AND sf.is_active = 1"
         params: tuple[object, ...] = ()
         if dataset_family:
             sql += " AND sf.dataset_family = ?"

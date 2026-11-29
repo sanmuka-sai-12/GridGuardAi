@@ -12,7 +12,7 @@ from typing import Any
 import duckdb
 
 from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import record_catalog_and_quality_pg, register_pipeline_run_pg
+from data_platform.db.postgres_sync import record_catalog_and_quality_pg, register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.ingestion.base import sanitize_name
 from data_platform.logging_utils import get_logger
 from data_platform.profiling.schema_discovery import discover_table_schema
@@ -522,10 +522,10 @@ def run_milestone3(
         consolidated_report_path=config.consolidated_profile_json.relative_to(config.project_root).as_posix(),
     )
 
-    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
+    should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
     pg_run_id = None
     if should_sync:
-        record_catalog_and_quality_pg(pg_schema_entries, pg_profile_entries)
+        record_catalog_and_quality_pg(pg_schema_entries, pg_profile_entries, required=pg_required)
         pg_run_id = register_pipeline_run_pg(
             stage_name="milestone3_profiling_and_schema",
             started_at=started_at,
@@ -538,6 +538,7 @@ def run_milestone3(
                 "total_null_cells": total_nulls,
                 "schema_changes_detected": schema_changes_detected,
             },
+            required=pg_required,
         )
 
     logger.info(
