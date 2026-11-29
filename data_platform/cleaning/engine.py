@@ -18,7 +18,7 @@ from data_platform.cleaning.deduplication import apply_deduplication
 from data_platform.cleaning.missing_values import apply_missing_value_rules
 from data_platform.cleaning.structural import apply_structural_cleaning
 from data_platform.config import ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import record_quarantine_summaries_pg, register_pipeline_run_pg, resolve_pg_sync_mode
+from data_platform.db.postgres_sync import record_quarantine_summaries_pg, register_pipeline_run_pg
 from data_platform.ingestion.base import sanitize_name
 from data_platform.logging_utils import get_logger
 from data_platform.registry.sqlite_registry import SQLiteDatasetRegistry
@@ -330,10 +330,10 @@ def run_milestone5(
         )
     config.cleaning_summary_md.write_text("\n".join(md_lines), encoding="utf-8")
 
-    should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
     pg_run_id = None
     if should_sync:
-        record_quarantine_summaries_pg(pg_quarantine_entries, required=pg_required)
+        record_quarantine_summaries_pg(pg_quarantine_entries)
         pg_run_id = register_pipeline_run_pg(
             stage_name="milestone5_cleaning_engine",
             started_at=started_at,
@@ -343,7 +343,6 @@ def run_milestone5(
                 "tables_cleaned": len(table_summaries),
                 **dict(agg),
             },
-            required=pg_required,
         )
 
     logger.info(

@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-from contextlib import contextmanager
 import logging
-import os
 import time
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable, Iterator, TypeVar
+from typing import Callable, TypeVar
 
 from data_platform.config import PipelineConfig
 from data_platform.discovery.scanner import SourceFileRecord
@@ -42,36 +40,6 @@ def resolve_bronze_target_dir(config: PipelineConfig, record: SourceFileRecord) 
     if sub_parts:
         return config.bronze_dir / "india" / Path(*sub_parts)
     return config.bronze_dir / "unknown"
-
-
-def ensure_within_directory(path: Path, base_dir: Path) -> Path:
-    """Validate that ``path`` resolves inside ``base_dir`` (prevent path traversal)."""
-    resolved_base = base_dir.resolve()
-    resolved_path = path.resolve()
-    if not resolved_path.is_relative_to(resolved_base):
-        raise ValueError(f"Path {path} escapes approved directory {base_dir}")
-    return resolved_path
-
-
-@contextmanager
-def atomic_output_path(target: Path) -> Iterator[Path]:
-    """Yield a temporary sibling path and atomically replace ``target`` on success."""
-    target.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = target.with_name(f".{target.name}.{os.getpid()}.tmp")
-    try:
-        yield tmp_path
-        if not tmp_path.exists():
-            raise FileNotFoundError(f"Temporary output not created: {tmp_path}")
-        os.replace(tmp_path, target)
-    except Exception:
-        tmp_path.unlink(missing_ok=True)
-        raise
-
-
-def atomic_write_text(target: Path, content: str, encoding: str = "utf-8") -> None:
-    """Write text atomically via a temporary file and ``os.replace``."""
-    with atomic_output_path(target) as tmp_path:
-        tmp_path.write_text(content, encoding=encoding)
 
 
 def sanitize_name(value: str) -> str:

@@ -14,7 +14,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import record_gold_products_pg, register_pipeline_run_pg, resolve_pg_sync_mode
+from data_platform.db.postgres_sync import record_gold_products_pg, register_pipeline_run_pg
 from data_platform.logging_utils import get_logger
 
 
@@ -52,74 +52,25 @@ def _build_gold_demand(
 
     if dem_p.exists() and pk_p.exists():
         out_daily = out_dir / "india_demand_daily.parquet"
-        if config.dataset_version == "v1":
-            q = f"""
-                SELECT
-                    d.date,
-                    d.total AS total_energy_mu,
-                    d.total_mwh AS total_energy_mwh,
-                    p.total AS peak_demand_mw,
-                    d.telangana AS telangana_energy_mu,
-                    p.telangana AS telangana_peak_mw,
-                    CASE
-                        WHEN p.total > 0 THEN d.total_mwh / (p.total * 24.0)
-                        ELSE NULL
-                    END AS load_factor,
-                    'india_daily_energy_and_peak' AS source,
-                    d.quality_flag
-                FROM read_parquet('{_esc(dem_p)}') d
-                LEFT JOIN read_parquet('{_esc(pk_p)}') p ON d.date = p.date
-                ORDER BY d.date
-            """
-            rows = _copy_query_to_parquet(con, q, out_daily)
-        else:
-            # v2: Deduplicate exact rows and quarantine conflicting duplicate dates from BOTH sources
-            d_all = con.execute(f"SELECT date, total, total_mwh, telangana, quality_flag FROM read_parquet('{_esc(dem_p)}') WHERE date IS NOT NULL").df()
-            p_all = con.execute(f"SELECT date, total, telangana FROM read_parquet('{_esc(pk_p)}') WHERE date IS NOT NULL").df()
-            d_raw = d_all.drop_duplicates()
-            p_raw = p_all.drop_duplicates()
-            d_counts = d_raw.groupby("date").size()
-            p_counts = p_raw.groupby("date").size()
-            conflict_dates = sorted(set(d_counts[d_counts > 1].index) | set(p_counts[p_counts > 1].index))
-            conflicting_rows_quarantined = 0
-            if conflict_dates:
-                quar_p = config.quarantine_dir / "gold_demand_daily_conflicts.parquet"
-                quar_p.parent.mkdir(parents=True, exist_ok=True)
-                d_conf = d_raw[d_raw["date"].isin(conflict_dates)].copy()
-                d_conf["source_table"] = "daily_demand"
-                d_conf["quarantine_reason"] = "conflicting_duplicate_date"
-                p_conf = p_raw[p_raw["date"].isin(conflict_dates)].copy()
-                p_conf["source_table"] = "daily_peak"
-                p_conf["quarantine_reason"] = "conflicting_duplicate_date"
-                both_conf = pd.concat([d_conf, p_conf], ignore_index=True, sort=False)
-                conflicting_rows_quarantined = _write_df(both_conf, quar_p)
-            d_clean = d_raw[~d_raw["date"].isin(conflict_dates)]
-            p_clean = p_raw[~p_raw["date"].isin(conflict_dates)]
-            merged = d_clean.merge(p_clean, on="date", how="left", suffixes=("", "_peak"))
-            merged["total_energy_mu"] = merged["total"]
-            merged["total_energy_mwh"] = merged["total_mwh"]
-            merged["peak_demand_mw"] = merged["total_peak"]
-            merged["telangana_energy_mu"] = merged["telangana"]
-            merged["telangana_peak_mw"] = merged["telangana_peak"]
-            merged["load_factor"] = np.where(merged["peak_demand_mw"] > 0, merged["total_energy_mwh"] / (merged["peak_demand_mw"] * 24.0), np.nan)
-            merged["source"] = "india_daily_energy_and_peak"
-            merged["dataset_version"] = config.dataset_version
-            cols = ["date", "total_energy_mu", "total_energy_mwh", "peak_demand_mw", "telangana_energy_mu", "telangana_peak_mw", "load_factor", "source", "quality_flag", "dataset_version"]
-            merged = merged[cols].sort_values("date").reset_index(drop=True)
-            rows = _write_df(merged, out_daily)
-            res_rep = {
-                "generated_at": published_at,
-                "dataset_version": config.dataset_version,
-                "daily_demand_exact_dups_removed": int(len(d_all) - len(d_raw)),
-                "daily_peak_exact_dups_removed": int(len(p_all) - len(p_raw)),
-                "conflicting_dates_quarantined": len(conflict_dates),
-                "conflicting_rows_quarantined": conflicting_rows_quarantined,
-                "conflicting_dates_sample": [str(x) for x in conflict_dates[:20]],
-                "clean_unique_dates": rows,
-            }
-            config.quality_reports_dir.mkdir(parents=True, exist_ok=True)
-            (config.quality_reports_dir / "demand_daily_duplicate_resolution.json").write_text(json.dumps(res_rep, indent=2), encoding="utf-8")
-
+        q = f"""
+            SELECT
+                d.date,
+                d.total AS total_energy_mu,
+                d.total_mwh AS total_energy_mwh,
+                p.total AS peak_demand_mw,
+                d.telangana AS telangana_energy_mu,
+                p.telangana AS telangana_peak_mw,
+                CASE
+                    WHEN p.total > 0 THEN d.total_mwh / (p.total * 24.0)
+                    ELSE NULL
+                END AS load_factor,
+                'india_daily_energy_and_peak' AS source,
+                d.quality_flag
+            FROM read_parquet('{_esc(dem_p)}') d
+            LEFT JOIN read_parquet('{_esc(pk_p)}') p ON d.date = p.date
+            ORDER BY d.date
+        """
+        rows = _copy_query_to_parquet(con, q, out_daily)
         rel = out_daily.relative_to(config.project_root).as_posix()
         lineage.append({"domain": "demand", "gold_path": rel, "row_count": rows, "sources": ["daily_demand.parquet", "daily_peak.parquet"]})
         pg_summaries.append({"domain": "demand", "dataset_id": "gold_india_demand_daily", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
@@ -167,16 +118,6 @@ def _build_gold_weather(
             "wind_speed_10m_ms" if "wind_speed_10m_ms" in cols else "NULL::DOUBLE AS wind_speed_10m_ms",
             "'Hyderabad_Telangana_NASA' AS location",
         ]
-        if config.dataset_version != "v1":
-            for extra_c in ("ts_utc", "ts_ist", "source_tz", "interval_convention"):
-                if extra_c in cols:
-                    sel.append(extra_c)
-            sel.extend([
-                "'Hyderabad_Point_0.5x0.625deg' AS weather_spatial_scope",
-                "TRUE AS is_proxy_weather",
-                "'NASA_POWER_LST' AS weather_source",
-                f"'{config.dataset_version}' AS dataset_version",
-            ])
         out_h = out_dir / "india_weather_hourly.parquet"
         rows = _copy_query_to_parquet(con, f"SELECT {', '.join(sel)} FROM read_parquet('{_esc(nasa_p)}') ORDER BY timestamp", out_h)
         rel = out_h.relative_to(config.project_root).as_posix()
@@ -185,11 +126,6 @@ def _build_gold_weather(
 
     if tel_p.exists():
         out_d = out_dir / "india_weather_daily.parquet"
-        v2_wx_cols = (
-            f", 'Telangana_Regional_ERA5' AS weather_spatial_scope, FALSE AS is_proxy_weather, 'ERA5_Telangana' AS weather_source, '{config.dataset_version}' AS dataset_version"
-            if config.dataset_version != "v1"
-            else ""
-        )
         q = f"""
             SELECT
                 date,
@@ -200,7 +136,7 @@ def _build_gold_weather(
                 ssrd_mean_wh_m2,
                 total_cloud_cover_mean AS cloud_cover_mean,
                 'Telangana_ERA5' AS location,
-                quality_flag{v2_wx_cols}
+                quality_flag
             FROM read_parquet('{_esc(tel_p)}')
             ORDER BY date
         """
@@ -208,31 +144,6 @@ def _build_gold_weather(
         rel = out_d.relative_to(config.project_root).as_posix()
         lineage.append({"domain": "weather", "gold_path": rel, "row_count": rows, "sources": ["telangana_weather_daily.parquet"]})
         pg_summaries.append({"domain": "weather", "dataset_id": "gold_india_weather_daily", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
-
-        # v2: Scope-compatible Telangana demand + Telangana regional ERA5 weather product
-        dem_daily_p = config.gold_dir / "demand" / "india_demand_daily.parquet"
-        if config.dataset_version != "v1" and dem_daily_p.exists():
-            out_tg = config.gold_dir / "demand" / "telangana_demand_weather_daily.parquet"
-            q_tg = f"""
-                SELECT
-                    d.date,
-                    d.telangana_energy_mu,
-                    d.telangana_peak_mw,
-                    w.temp_mean_c,
-                    w.wind_speed_10m_mean_ms,
-                    w.ssrd_mean_wh_m2,
-                    w.cloud_cover_mean,
-                    'Telangana_State' AS demand_spatial_scope,
-                    'Telangana_Regional_ERA5' AS weather_spatial_scope,
-                    FALSE AS is_proxy_weather,
-                    '{config.dataset_version}' AS dataset_version
-                FROM read_parquet('{_esc(dem_daily_p)}') d
-                INNER JOIN read_parquet('{_esc(out_d)}') w ON CAST(d.date AS VARCHAR) = CAST(w.date AS VARCHAR)
-                ORDER BY d.date
-            """
-            tg_rows = _copy_query_to_parquet(con, q_tg, out_tg)
-            tg_rel = out_tg.relative_to(config.project_root).as_posix()
-            lineage.append({"domain": "demand", "gold_path": tg_rel, "row_count": tg_rows, "sources": ["india_demand_daily.parquet", "india_weather_daily.parquet"]})
 
 
 def _build_gold_renewable(
@@ -315,11 +226,6 @@ def _build_gold_battery(
         return
     out_dir = config.gold_dir / "battery"
     out_ops = out_dir / "battery_operations.parquet"
-    v2_bat_cols = (
-        f", ess_stored_energy_kwh, true_delta_ess_kwh, segment_id, gap_flag, '{config.dataset_version}' AS dataset_version"
-        if config.dataset_version != "v1"
-        else ""
-    )
     q_ops = f"""
         SELECT
             timestamp,
@@ -333,7 +239,7 @@ def _build_gold_battery(
             ess_max_kwh * (state_of_charge_pct / 100.0) AS available_discharge_kwh,
             depth_of_discharge_pct,
             quality_flag,
-            outlier_flag{v2_bat_cols}
+            outlier_flag
         FROM read_parquet('{_esc(bat_p)}')
         ORDER BY timestamp
     """
@@ -399,11 +305,6 @@ def _build_gold_diesel(
             """
             inv_cols = "inv.installed_capacity_mw, inv.emission_factor_ton_mwh"
 
-        v2_dsl = (
-            f", d.value_origin, d.data_granularity, 'annual_fiscal_year_static' AS capacity_granularity, '{config.dataset_version}' AS dataset_version"
-            if config.dataset_version != "v1"
-            else ""
-        )
         q = f"""
             SELECT
                 d.date,
@@ -418,7 +319,7 @@ def _build_gold_diesel(
                 d.outage_flag,
                 d.emissions_tonnes,
                 d.prediction_flag,
-                {inv_cols}{v2_dsl}
+                {inv_cols}
             FROM read_parquet('{_esc(d_daily)}') d
             {inv_join}
             WHERE d.is_diesel_unit = TRUE
@@ -507,18 +408,13 @@ def run_milestone9(
     project_root: Path | None = None,
     config_path: Path | None = None,
     sync_postgres: bool | None = None,
-    dataset_version: str = "v1",
-    pipeline_run_id: str | None = None,
 ) -> dict[str, object]:
     """Build all 6 Gold energy-domain products and publish summaries to PostgreSQL."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone9", log_file=config.gold_log)
 
     started_at = _utc_now()
-    if config.dataset_version != "v1" and not pipeline_run_id:
-        import uuid
-        pipeline_run_id = f"gold_{uuid.uuid4().hex[:8]}"
     con = duckdb.connect(database=":memory:")
     lineage: list[dict[str, Any]] = []
     pg_summaries: list[dict[str, Any]] = []
@@ -539,8 +435,6 @@ def run_milestone9(
     domains = sorted({str(x["domain"]) for x in lineage})
     payload = {
         "generated_at": completed_at,
-        "dataset_version": config.dataset_version,
-        "pipeline_run_id": pipeline_run_id,
         "domains_built": domains,
         "gold_outputs_count": len(lineage),
         "total_gold_rows": total_rows,
@@ -549,17 +443,16 @@ def run_milestone9(
     config.gold_lineage_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     config.gold_report_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
-    should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
     pg_run_id = None
     if should_sync:
-        record_gold_products_pg(pg_summaries, eq_refs, required=pg_required)
+        record_gold_products_pg(pg_summaries, eq_refs)
         pg_run_id = register_pipeline_run_pg(
             stage_name="milestone9_gold_products",
             started_at=started_at,
             completed_at=completed_at,
             status="success",
             summary={"domains_built": domains, "gold_outputs_count": len(lineage), "total_gold_rows": total_rows},
-            required=pg_required,
         )
 
     logger.info("milestone9_completed pg_run_id=%s outputs=%d rows=%d", pg_run_id, len(lineage), total_rows)

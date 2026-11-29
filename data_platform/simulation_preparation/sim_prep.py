@@ -14,7 +14,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import record_scenarios_pg, register_pipeline_run_pg, resolve_pg_sync_mode
+from data_platform.db.postgres_sync import record_scenarios_pg, register_pipeline_run_pg
 from data_platform.logging_utils import get_logger
 
 
@@ -412,17 +412,16 @@ def run_milestone11(
     config.simulation_report_json.parent.mkdir(parents=True, exist_ok=True)
     config.simulation_report_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    do_pg, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
+    do_pg = sync_postgres if sync_postgres is not None else (project_root is None)
     pg_run_id = None
     if do_pg:
-        record_scenarios_pg(scenarios, required=pg_required)
+        record_scenarios_pg(scenarios)
         pg_run_id = register_pipeline_run_pg(
             stage_name="milestone11_simulation_preparation",
             started_at=started_at,
             completed_at=completed_at,
             status="success",
             summary={"scenarios": len(scenarios), "optimization_files": len(opt_info["files"]), "buses": sb_info.get("bus_count", 0)},
-            required=pg_required,
         )
 
     logger.info("milestone11_completed pg_run_id=%s scenarios=%d opt_files=%d", pg_run_id, len(scenarios), len(opt_info["files"]))

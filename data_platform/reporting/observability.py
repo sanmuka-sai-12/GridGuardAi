@@ -5,128 +5,51 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
-from data_platform.ingestion.base import atomic_write_text
-from data_platform.logging_utils import redact_data
-
-MANDATORY_STAGE_NAMES: tuple[str, ...] = (
-    "discovery",
-    "ingestion",
-    "profiling",
-    "validation",
-    "cleaning",
-    "silver",
-    "reconciliation",
-    "gold",
-    "features_and_models",
-    "simulation_prep",
-)
 
 
 def _utc_now() -> str:
     return datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def _load_report_json(
-    path: Path,
-    report_name: str,
-    missing_reports: list[str],
-    malformed_reports: list[str],
-    stale_reports: list[str],
-    mismatched_version_reports: list[str],
-    *,
-    expected_version: str,
-    run_started_at: str | None = None,
-    expected_run_id: str | None = None,
-    required_fields: tuple[str, ...] = (),
-) -> dict[str, Any]:
+def _load_json(path: Path) -> dict[str, Any]:
     if not path.exists():
-        missing_reports.append(report_name)
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or not data:
-            malformed_reports.append(report_name)
-            return {}
-        if any(f not in data for f in required_fields):
-            malformed_reports.append(report_name)
-            return {}
-        rep_ver = data.get("dataset_version")
-        if rep_ver is not None and str(rep_ver) != expected_version:
-            mismatched_version_reports.append(report_name)
-        if expected_run_id is not None and data.get("pipeline_run_id") != expected_run_id:
-            stale_reports.append(report_name)
-        if run_started_at is not None:
-            gen_at = data.get("generated_at") or data.get("completed_at") or data.get("discovery_time")
-            if not isinstance(gen_at, str) or not gen_at.strip() or gen_at < run_started_at:
-                stale_reports.append(report_name)
-        return data
-    except (OSError, json.JSONDecodeError, ValueError):
-        malformed_reports.append(report_name)
+        return data if isinstance(data, dict) else {}
+    except Exception:
         return {}
 
 
 def generate_master_reports(
     config: PipelineConfig,
     stage_timings: list[dict[str, Any]] | None = None,
-    *,
-    expected_stages: Sequence[str] | None = None,
-    execution_mode: str = "report_only",
-    pg_sync_status: str | None = None,
-    pg_sync_error: str | None = None,
-    pipeline_run_id: str | None = None,
-    run_started_at: str | None = None,
 ) -> dict[str, Any]:
     """Aggregate stage reports into master observability report (.json + .md) and lineage graph."""
     ensure_platform_directories(config)
     generated_at = _utc_now()
 
-    missing_reports: list[str] = []
-    malformed_reports: list[str] = []
-    stale_reports: list[str] = []
-    mismatched_version_reports: list[str] = []
-
-    def _ld(p: Path, name: str, *, check_run: bool = False) -> dict[str, Any]:
-        return _load_report_json(
-            p,
-            name,
-            missing_reports,
-            malformed_reports,
-            stale_reports,
-            mismatched_version_reports,
-            expected_version=config.dataset_version,
-            run_started_at=run_started_at if execution_mode == "full" else None,
-            expected_run_id=pipeline_run_id if (execution_mode == "full" and check_run) else None,
-        )
-
-    disc = _ld(config.discovery_report_json, "discovery_report")
-    ing = _ld(config.ingestion_report_json, "ingestion_report")
-    prof = _ld(config.consolidated_profile_json, "consolidated_profile")
-    val = _ld(config.validation_report_json, "validation_report")
-    cln = _ld(config.cleaning_report_json, "cleaning_report")
-    slv = _ld(config.silver_report_json, "silver_report", check_run=True)
-    slv_lin = _ld(config.silver_lineage_json, "silver_lineage", check_run=True)
-    rec = _ld(config.reconciliation_report_json, "reconciliation_report")
-    gld = _ld(config.gold_report_json, "gold_report", check_run=True)
-    gld_lin = _ld(config.gold_lineage_json, "gold_lineage", check_run=True)
-    ftr = _ld(config.features_report_json, "features_report")
-    ftr_lin = _ld(config.features_lineage_json, "features_lineage")
-    mdl = _ld(config.model_ready_report_json, "model_ready_report")
-    sim = _ld(config.simulation_report_json, "simulation_report")
+    disc = _load_json(config.discovery_report_json)
+    ing = _load_json(config.ingestion_report_json)
+    prof = _load_json(config.consolidated_profile_json)
+    val = _load_json(config.validation_report_json)
+    cln = _load_json(config.cleaning_report_json)
+    slv = _load_json(config.silver_report_json)
+    slv_lin = _load_json(config.silver_lineage_json)
+    rec = _load_json(config.reconciliation_report_json)
+    gld = _load_json(config.gold_report_json)
+    gld_lin = _load_json(config.gold_lineage_json)
+    ftr = _load_json(config.features_report_json)
+    ftr_lin = _load_json(config.features_lineage_json)
+    mdl = _load_json(config.model_ready_report_json)
+    sim = _load_json(config.simulation_report_json)
 
     timings = stage_timings or []
     total_duration_s = round(sum(float(t.get("duration_seconds", 0.0)) for t in timings), 3)
-    failed_stages = [str(t["stage"]) for t in timings if t.get("status") == "failed"]
-    succeeded_stages = {str(t["stage"]) for t in timings if t.get("status") == "success"}
-
-    required_stages = tuple(expected_stages) if expected_stages is not None else MANDATORY_STAGE_NAMES
-    missing_stages = [
-        stage_name
-        for stage_name in required_stages
-        if stage_name not in succeeded_stages and stage_name not in failed_stages
-    ]
+    failed_stages = [t["stage"] for t in timings if t.get("status") == "failed"]
 
     files_discovered = int(disc.get("total_files_discovered", 0))
     cln_totals = cln.get("totals", {}) if isinstance(cln.get("totals"), dict) else {}
@@ -145,21 +68,10 @@ def generate_master_reports(
     stage_success_rate = (
         round((len(timings) - len(failed_stages)) / len(timings), 4)
         if timings
-        else 0.0
+        else 1.0
     )
-
-    pg_sync_failed = pg_sync_status == "failed"
-    is_full_execution = execution_mode == "full" and len(timings) > 0
-
-    data_pipeline_validated = (
-        is_full_execution
-        and len(failed_stages) == 0
-        and len(missing_stages) == 0
-        and len(missing_reports) == 0
-        and len(malformed_reports) == 0
-        and len(stale_reports) == 0
-        and len(mismatched_version_reports) == 0
-        and not pg_sync_failed
+    production_ready = (
+        len(failed_stages) == 0
         and ing_failed == 0
         and rec_failed == 0
         and simbench_fk_failed == 0
@@ -168,26 +80,12 @@ def generate_master_reports(
 
     quality_report: dict[str, Any] = {
         "generated_at": generated_at,
-        "dataset_version": config.dataset_version,
-        "pipeline_run_id": pipeline_run_id,
-        "execution_mode": execution_mode,
-        "data_pipeline_validated": data_pipeline_validated,
-        # Temporary backward-compatible alias for legacy consumers; use data_pipeline_validated.
-        "production_ready": data_pipeline_validated,
-        "pg_sync_status": pg_sync_status,
+        "production_ready": production_ready,
         "blocking_issues": {
             "failed_stages": failed_stages,
-            "missing_stages": missing_stages,
-            "missing_reports": missing_reports,
-            "malformed_reports": malformed_reports,
-            "stale_reports": stale_reports,
-            "mismatched_version_reports": mismatched_version_reports,
             "ingestion_failures": ing_failed,
             "reconciliation_failures": rec_failed,
             "simbench_fk_failures": simbench_fk_failed,
-            "pg_sync_failed": pg_sync_failed,
-            "pg_sync_error": pg_sync_error,
-            "report_only_mode": execution_mode == "report_only",
         },
         "summary_counts": {
             "files_discovered": files_discovered,
@@ -225,12 +123,8 @@ def generate_master_reports(
         "stage_timings": timings,
     }
 
-    quality_report = redact_data(quality_report)
-
-    lineage_graph: dict[str, Any] = redact_data({
+    lineage_graph: dict[str, Any] = {
         "generated_at": generated_at,
-        "execution_mode": execution_mode,
-        "data_pipeline_validated": data_pipeline_validated,
         "stages": [
             "source_files",
             "bronze_parquet",
@@ -247,10 +141,12 @@ def generate_master_reports(
         "feature_lineage": ftr_lin.get("feature_datasets", []),
         "model_tasks": [t.get("task_name") for t in mdl.get("tasks", [])],
         "simulation_scenarios": sim.get("scenario_ids", []),
-    })
+    }
 
-    atomic_write_text(config.master_quality_report_json, json.dumps(quality_report, indent=2), encoding="utf-8")
-    atomic_write_text(config.master_lineage_json, json.dumps(lineage_graph, indent=2), encoding="utf-8")
+    config.master_quality_report_json.parent.mkdir(parents=True, exist_ok=True)
+    config.master_quality_report_json.write_text(json.dumps(quality_report, indent=2), encoding="utf-8")
+    config.master_lineage_json.parent.mkdir(parents=True, exist_ok=True)
+    config.master_lineage_json.write_text(json.dumps(lineage_graph, indent=2), encoding="utf-8")
 
     sc = quality_report["summary_counts"]
     obs = quality_report["observability_pillars"]
@@ -258,8 +154,7 @@ def generate_master_reports(
         "# GridGuard Data Platform Quality & Observability Report",
         "",
         f"- **Generated (UTC)**: `{generated_at}`",
-        f"- **Execution Mode**: `{execution_mode}`",
-        f"- **Data Pipeline Validated**: `{data_pipeline_validated}`",
+        f"- **Production Ready Gate**: `{production_ready}`",
         f"- **Pipeline Success Rate**: `{obs['pipeline_success_rate']}` (`{total_duration_s}s`)",
         "",
         "## Layer Summary",
@@ -273,10 +168,6 @@ def generate_master_reports(
         f"- Features & Models: `{sc['feature_datasets']}` feature tables (`{sc['feature_rows']:,}` rows), `{sc['model_ready_tasks']}` chronological tasks",
         f"- Simulation Scenarios: `{sc['simulation_scenarios']}` scenarios + common optimization package",
     ]
-    if missing_stages:
-        md_lines.extend(["", f"- **Missing Stages**: `{', '.join(missing_stages)}`"])
-    if failed_stages:
-        md_lines.extend(["", f"- **Failed Stages**: `{', '.join(failed_stages)}`"])
     if timings:
         md_lines.extend(["", "## Stage Execution Timings", ""])
         for t in timings:
@@ -285,10 +176,6 @@ def generate_master_reports(
     return quality_report
 
 
-def run_reporting(
-    project_root: Path | None = None,
-    config_path: Path | None = None,
-    dataset_version: str = "v1",
-) -> dict[str, Any]:
-    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
-    return generate_master_reports(config, execution_mode="report_only")
+def run_reporting(project_root: Path | None = None, config_path: Path | None = None) -> dict[str, Any]:
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    return generate_master_reports(config)

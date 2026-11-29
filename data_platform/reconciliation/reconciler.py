@@ -10,7 +10,7 @@ from typing import Any
 import duckdb
 
 from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import record_validation_results_pg, register_pipeline_run_pg, resolve_pg_sync_mode
+from data_platform.db.postgres_sync import record_validation_results_pg, register_pipeline_run_pg
 from data_platform.logging_utils import get_logger
 
 
@@ -64,7 +64,7 @@ def _check_demand(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> lis
 
     # 2. Sum of state columns vs Total column in daily_demand
     cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(dem_p)}')").fetchall()]
-    skip = {"date", "total", "total_mwh", "missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag", "dataset_version"}
+    skip = {"date", "total", "total_mwh", "missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag"}
     state_cols = [c for c in cols if c not in skip]
     if state_cols and "total" in cols:
         sum_expr = " + ".join(f'COALESCE("{c}", 0.0)' for c in state_cols)
@@ -336,10 +336,9 @@ def run_milestone8(
     project_root: Path | None = None,
     config_path: Path | None = None,
     sync_postgres: bool | None = None,
-    dataset_version: str = "v1",
 ) -> dict[str, object]:
     """Run Milestone 8 cross-dataset and network reconciliation across Silver Parquet tables."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone8", log_file=config.reconciliation_log)
 
@@ -383,7 +382,7 @@ def run_milestone8(
         md_lines.append(f"| `{c['check_id']}` | `{c['domain']}` | **{c['status']}** | {c['explanation']} |")
     config.reconciliation_summary_md.write_text("\n".join(md_lines), encoding="utf-8")
 
-    should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
     pg_run_id = None
     if should_sync:
         record_validation_results_pg(
@@ -399,8 +398,7 @@ def run_milestone8(
                     "checked_at": completed_at,
                 }
                 for c in checks
-            ],
-            required=pg_required,
+            ]
         )
         pg_run_id = register_pipeline_run_pg(
             stage_name="milestone8_reconciliation",
@@ -408,7 +406,6 @@ def run_milestone8(
             completed_at=completed_at,
             status="failed" if failed > 0 else "success",
             summary={"total_checks": len(checks), "passed": passed, "uncertain": uncertain, "failed": failed},
-            required=pg_required,
         )
 
     logger.info("milestone8_completed pg_run_id=%s checks=%d passed=%d uncertain=%d failed=%d", pg_run_id, len(checks), passed, uncertain, failed)

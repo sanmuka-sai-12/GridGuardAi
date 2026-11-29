@@ -15,9 +15,6 @@ import pyarrow.parquet as pq
 from data_platform.discovery.scanner import SourceFileRecord
 from data_platform.ingestion.base import (
     BaseConnector,
-    atomic_output_path,
-    atomic_write_text,
-    ensure_within_directory,
     resolve_bronze_target_dir,
     run_with_retries,
     sanitize_name,
@@ -166,12 +163,12 @@ class CSVConnector(BaseConnector):
 
     def ingest(self, record: SourceFileRecord) -> list[IngestionResult]:
         t0 = time.perf_counter()
-        src_path = ensure_within_directory(self.config.project_root / record.relative_path, self.config.project_root)
-        bronze_dir = ensure_within_directory(resolve_bronze_target_dir(self.config, record), self.config.bronze_dir)
+        src_path = self.config.project_root / record.relative_path
+        bronze_dir = resolve_bronze_target_dir(self.config, record)
         bronze_dir.mkdir(parents=True, exist_ok=True)
         stem = sanitize_name(src_path.stem)
-        bronze_parquet = ensure_within_directory(bronze_dir / f"{stem}.parquet", self.config.bronze_dir)
-        metadata_json = ensure_within_directory(bronze_dir / f"{stem}.metadata.json", self.config.bronze_dir)
+        bronze_parquet = bronze_dir / f"{stem}.parquet"
+        metadata_json = bronze_dir / f"{stem}.metadata.json"
 
         def _run() -> IngestionResult:
             encoding = detect_encoding(src_path, self.config.ingestion.encoding_fallbacks)
@@ -205,36 +202,35 @@ class CSVConnector(BaseConnector):
             read_kwargs["header"] = 0
 
             row_count = 0
-            with atomic_output_path(bronze_parquet) as tmp_parquet:
-                if is_large:
-                    writer: pq.ParquetWriter | None = None
-                    try:
-                        reader = pd.read_csv(chunksize=chunk_rows, **read_kwargs)
-                        for chunk in reader:
-                            if len(chunk.columns) != col_count:
-                                raise ValueError(
-                                    f"Column count mismatch in {src_path}: expected {col_count}, got {len(chunk.columns)}"
-                                )
-                            table = pa.Table.from_pandas(chunk, preserve_index=False)
-                            if writer is None:
-                                writer = pq.ParquetWriter(tmp_parquet, table.schema, compression="snappy")
-                            writer.write_table(table)
-                            row_count += len(chunk)
-                    finally:
-                        if writer is not None:
-                            writer.close()
-                    if writer is None:
-                        empty_df = pd.DataFrame(columns=safe_columns)
-                        pa.parquet.write_table(pa.Table.from_pandas(empty_df, preserve_index=False), tmp_parquet, compression="snappy")
-                else:
-                    df = pd.read_csv(**read_kwargs)
-                    if len(df.columns) != col_count:
-                        raise ValueError(
-                            f"Column count mismatch in {src_path}: expected {col_count}, got {len(df.columns)}"
-                        )
-                    table = pa.Table.from_pandas(df, preserve_index=False)
-                    pq.write_table(table, tmp_parquet, compression="snappy")
-                    row_count = len(df)
+            if is_large:
+                writer: pq.ParquetWriter | None = None
+                try:
+                    reader = pd.read_csv(chunksize=chunk_rows, **read_kwargs)
+                    for chunk in reader:
+                        if len(chunk.columns) != col_count:
+                            raise ValueError(
+                                f"Column count mismatch in {src_path}: expected {col_count}, got {len(chunk.columns)}"
+                            )
+                        table = pa.Table.from_pandas(chunk, preserve_index=False)
+                        if writer is None:
+                            writer = pq.ParquetWriter(bronze_parquet, table.schema, compression="snappy")
+                        writer.write_table(table)
+                        row_count += len(chunk)
+                finally:
+                    if writer is not None:
+                        writer.close()
+                if writer is None:
+                    empty_df = pd.DataFrame(columns=safe_columns)
+                    pa.parquet.write_table(pa.Table.from_pandas(empty_df, preserve_index=False), bronze_parquet, compression="snappy")
+            else:
+                df = pd.read_csv(**read_kwargs)
+                if len(df.columns) != col_count:
+                    raise ValueError(
+                        f"Column count mismatch in {src_path}: expected {col_count}, got {len(df.columns)}"
+                    )
+                table = pa.Table.from_pandas(df, preserve_index=False)
+                pq.write_table(table, bronze_parquet, compression="snappy")
+                row_count = len(df)
 
             meta_payload = {
                 "source_file_id": record.source_file_id,
@@ -252,7 +248,7 @@ class CSVConnector(BaseConnector):
                 "sam_keys_row": info["sam_keys_row"],
                 "chunked": is_large,
             }
-            atomic_write_text(metadata_json, json.dumps(meta_payload, indent=2), encoding="utf-8")
+            metadata_json.write_text(json.dumps(meta_payload, indent=2), encoding="utf-8")
 
             return IngestionResult(
                 dataset_id=record.dataset_id,
