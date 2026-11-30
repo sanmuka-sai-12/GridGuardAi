@@ -1,0 +1,110 @@
+================================================================================
+GRIDGUARDAI — UPDATED v3 DATA PIPELINE VERIFICATION & QUALITY REPORTS
+================================================================================
+Branch             : fix_data_pipeline
+Pipeline Run ID    : run_20261130T045722Z_d8ffbf7c
+Generated (UTC)    : 2026-11-30T05:01:19Z
+Dataset Version    : v3 (Execution Mode: partial)
+Postgres Sync      : synced by orchestrator (pg_run_id=66..71; internal report pre-sync snapshot='pending') | Alembic: passed (rev=['0e299d0294a7'])
+Manifest v1        : passed (66/66)
+Manifest v3        : passed (68/68)
+Test Suite (pytest): 85 passed, 1 skipped (34.80s)
+
+--------------------------------------------------------------------------------
+1. INTEGRITY & LEAKAGE AUDIT (integrity_audit.json)
+--------------------------------------------------------------------------------
+Audit ID           : int_audit_20261130T050119Z_79cdaec4
+Overall Status     : passed (0.487s)
+Pending Migrations : []
+Battery Gap Check  : total_rows=367,200, gap_transitions=30, leaked_cross_gap_lags=0 (clean)
+Gold Tables Validated (12/12):
+  - data/versions/v3/gold/demand/india_demand_daily.parquet | status=passed | rows=3,888 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/demand/india_demand_hourly.parquet | status=passed | rows=33,432 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/demand/telangana_demand_weather_daily.parquet | status=passed | rows=3,887 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/weather/india_weather_hourly.parquet | status=passed | rows=51,696 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/weather/india_weather_daily.parquet | status=passed | rows=16,554 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/renewable/india_renewable_observations_hourly.parquet | status=passed | rows=33,432 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/renewable/india_renewable_modeled_hourly.parquet | status=passed | rows=51,696 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/battery/battery_operations.parquet | status=passed | rows=367,200 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/battery/battery_daily_summary.parquet | status=passed | rows=255 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/diesel/diesel_fleet_daily.parquet | status=passed | rows=24,729 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/diesel/diesel_generator_parameters.parquet | status=passed | rows=4 | dup_pk=0 | null_pk=0
+  - data/versions/v3/gold/grid/simbench_network_summary.parquet | status=passed | rows=1,159 | dup_pk=0 | null_pk=0
+Model-Ready Leakage Checks:
+  - demand_forecasting (1h_ahead): train=23,401, val=5,015, test=5,015, chrono=True, strict_no_tie=True, status=causal
+  - solar_forecasting (1h_ahead): train=23,401, val=5,015, test=5,015, chrono=True, strict_no_tie=True, status=causal
+  - wind_forecasting (1h_ahead): train=23,401, val=5,015, test=5,015, chrono=True, strict_no_tie=True, status=causal
+  - renewable_forecasting (1h_ahead): train=23,401, val=5,015, test=5,015, chrono=True, strict_no_tie=True, status=causal
+  - anomaly_detection (current_step): train=257,039, val=55,081, test=55,080, chrono=True, strict_no_tie=True, status=causal
+
+--------------------------------------------------------------------------------
+2. CROSS-DATASET RECONCILIATION REPORT (reconciliation_report.json)
+--------------------------------------------------------------------------------
+Generated At       : 2026-11-30T04:58:45Z
+Summary            : total=12, passed=12, uncertain=0, failed=0
+  - [PASSED] demand_energy_vs_peak_load_factor (demand): Checks that daily all-India energy met (MU * 1000 MWh) does not exceed 24h * peak MW.
+  - [PASSED] demand_state_sum_vs_total (demand): Reconciled 3900 distinct comparable days (3912 rows, 12 Silver duplicate rows prior to Gold dedup) across 38 state/utility columns (mean coverage 93.46%, 9724 unreported cells left un-imputed for accounting tracking). Mean relative diff=0.1879%, 3896/3912 rows within 2%.
+  - [PASSED] nldc_solar_vs_all_ind_solar (generation): After zero-clipping negative nighttime/auxiliary SCADA offsets (305929 negative ALL_IND_SOLAR|P rows, 499 negative Solar rows), positive solar generation agrees with clipped MAE=0.0000 MW and 0 diffs >50 MW.
+  - [PASSED] diesel_daily_vs_inventory_annual (diesel): Reconciles daily aggregated diesel generation (GWh) against annual CHETNA inventory net_generation_mu (1 MU = 1 GWh).
+  - [PASSED] weather_telangana_vs_nasa_hourly (weather): Cross-checks state-level ERA5 Telangana temperature/wind against Hyderabad NASA/POWER hourly observations.
+  - [PASSED] diesel_fuel_curve_monotonicity (equipment): Ensures fuel consumption (L/hr) increases smoothly with generator loading (%).
+  - [PASSED] battery_soc_capacity_and_power_balance (battery): Verifies physical SOC [0,100]% and positive ESS capacity across consolidated battery observations.
+  - [PASSED] simbench_load_profile_mapping (simbench): Confirms every referenced profile in Load exists as a column in LoadProfile.
+  - [PASSED] simbench_res_profile_mapping (simbench): Confirms every referenced profile in RES exists as a column in RESProfile.
+  - [PASSED] simbench_powerplant_profile_mapping (simbench): Confirms every referenced profile in PowerPlant exists as a column in PowerPlantProfile.
+  - [PASSED] simbench_storage_profile_mapping (simbench): Confirms every referenced profile in Storage exists as a column in StorageProfile.
+  - [PASSED] simbench_profile_time_alignment (simbench): Verifies all SimBench time-series profile tables cover the exact same timestamps and interval count.
+
+--------------------------------------------------------------------------------
+3. SEMANTIC & SCIENTIFIC CORRECTNESS AUDIT (semantic_audit.json)
+--------------------------------------------------------------------------------
+Audit ID           : sem_audit_20261130T050117Z_7a5ec2a3
+Overall Status     : passed_with_warnings (0.864s)
+  - [PASSED] BAT-01 | battery_observations | severity=info | PV - P_GRID - P_BAT - LOAD = 0 (algebraic consistency; independent measurement and site identity unverified)
+  - [PASSED] BAT-02 | battery_observations | severity=low | 0 <= SOC <= 100; P_BAT_kWh = P_BAT/60; DELTA_ESS = (SOC/100)*ESS_MAX
+  - [PASSED] BAT-03 | battery_observations | severity=info | Uniform 60s sampling within files, 0 duplicate timestamps
+  - [PASSED] DEM-01 | india_demand_hourly | severity=info | Continuous 1-hour series with documented source-transition boundary; cause of shift requires source-definition verification
+  - [WARNING] WX-01 | india_weather_hourly | severity=medium | Explicit timezone metadata (NASA LST = UTC+05:00; if demand is IST UTC+05:30, expected offset is 30 min)
+  - [WARNING] WX-02 | telangana_weather_daily | severity=low | Physically valid ranges; scalar vs vector-mean wind speed documented
+  - [WARNING] GEO-01 | demand_hourly_features | severity=high | Geographic scope mismatch explicitly flagged in feature metadata/provenance
+  - [PASSED] GEO-02 | simbench_network_summary | severity=info | benchmark_origin == ['SimBench_German_Benchmark']
+  - [WARNING] DSL-01 | diesel_fleet_daily | severity=medium | Distinguish unflagged records from flagged records (S/PS/P, exact vendor definitions unverified) and static annual inventory
+
+--------------------------------------------------------------------------------
+4. GOLD, FEATURES & MODEL-READY LAYER SUMMARY
+--------------------------------------------------------------------------------
+Gold Products      : 12 tables (587,932 total rows)
+  - data/versions/v3/gold/demand/india_demand_daily.parquet (3,888 rows)
+  - data/versions/v3/gold/demand/india_demand_hourly.parquet (33,432 rows)
+  - data/versions/v3/gold/weather/india_weather_hourly.parquet (51,696 rows)
+  - data/versions/v3/gold/weather/india_weather_daily.parquet (16,554 rows)
+  - data/versions/v3/gold/demand/telangana_demand_weather_daily.parquet (3,887 rows)
+  - data/versions/v3/gold/renewable/india_renewable_observations_hourly.parquet (33,432 rows)
+  - data/versions/v3/gold/renewable/india_renewable_modeled_hourly.parquet (51,696 rows)
+  - data/versions/v3/gold/battery/battery_operations.parquet (367,200 rows)
+  - data/versions/v3/gold/battery/battery_daily_summary.parquet (255 rows)
+  - data/versions/v3/gold/diesel/diesel_fleet_daily.parquet (24,729 rows)
+  - data/versions/v3/gold/diesel/diesel_generator_parameters.parquet (4 rows)
+  - data/versions/v3/gold/grid/simbench_network_summary.parquet (1,159 rows)
+Feature Tables     : 6 tables (472,543 total rows)
+  - data/versions/v3/features/demand_daily_features.parquet (3,888 rows x 26 cols)
+  - data/versions/v3/features/demand_hourly_features.parquet (33,432 rows x 40 cols)
+  - data/versions/v3/features/solar_features.parquet (33,432 rows x 39 cols)
+  - data/versions/v3/features/wind_features.parquet (33,432 rows x 36 cols)
+  - data/versions/v3/features/battery_features.parquet (367,200 rows x 39 cols)
+  - data/versions/v3/features/simbench_grid_features.parquet (1,159 rows x 19 cols)
+Model-Ready Tasks  : 5 chronological tasks
+  - demand_forecasting (1h_ahead, target=demand_mw): total=33,431 [train=23,401, val=5,015, test=5,015] | baselines=['persistence_test', 'seasonal_naive_test', 'ridge_linear_test']
+  - solar_forecasting (1h_ahead, target=solar_mw): total=33,431 [train=23,401, val=5,015, test=5,015] | baselines=['persistence_test', 'seasonal_naive_test', 'ridge_linear_test']
+  - wind_forecasting (1h_ahead, target=wind_mw): total=33,431 [train=23,401, val=5,015, test=5,015] | baselines=['persistence_test', 'seasonal_naive_test', 'ridge_linear_test']
+  - renewable_forecasting (1h_ahead, target=renewable_total_mw): total=33,431 [train=23,401, val=5,015, test=5,015] | baselines=['persistence_test', 'seasonal_naive_test', 'ridge_linear_test']
+  - anomaly_detection (current_step, target=is_anomalous): total=367,200 [train=257,039, val=55,081, test=55,080] | baselines=['majority_test', 'linear_threshold_test']
+
+--------------------------------------------------------------------------------
+5. EXECUTION STAGE TIMINGS (pipeline_quality_report.json)
+--------------------------------------------------------------------------------
+  - silver              : success (80.416s)
+  - reconciliation      : success (1.803s)
+  - gold                : success (2.301s)
+  - features_and_models : success (8.312s)
+  - simulation_prep     : success (0.74s)

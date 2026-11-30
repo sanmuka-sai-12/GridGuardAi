@@ -126,12 +126,24 @@ def _build_gold_demand(
 
     if nldc_p.exists():
         out_hourly = out_dir / "india_demand_hourly.parquet"
+        nldc_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(nldc_p)}')").fetchall()}
+        raw_solar_col = "COALESCE(solar_nldc_mw, solar_mw)" if "solar_nldc_mw" in nldc_cols else "solar_mw"
+        pref_solar_col = "COALESCE(solar_mw, solar_nldc_mw)" if "solar_nldc_mw" in nldc_cols else "solar_mw"
+        if config.dataset_version == "v1":
+            solar_select = f"AVG({pref_solar_col}) AS solar_mw,"
+        else:
+            solar_select = (
+                f"AVG({raw_solar_col}) AS solar_raw_mw,\n"
+                f"                AVG(GREATEST({pref_solar_col}, 0.0)) AS solar_clean_mw,\n"
+                f"                AVG(GREATEST({pref_solar_col}, 0.0)) AS solar_mw,\n"
+                f"                CASE WHEN MIN({raw_solar_col}) < 0 THEN 'scada_negative_clipped' ELSE 'valid' END AS solar_quality_flag,"
+            )
         q = f"""
             SELECT
                 DATE_TRUNC('hour', timestamp) AS timestamp_hour,
                 AVG(demand_mw) AS demand_mw,
                 AVG(wind_mw) AS wind_mw,
-                AVG(COALESCE(solar_mw, solar_nldc_mw)) AS solar_mw,
+                {solar_select}
                 AVG(total_generation_mw) AS total_generation_mw,
                 COUNT(*) AS interval_samples,
                 'nldc_scada_hourly_agg' AS source
@@ -247,11 +259,15 @@ def _build_gold_renewable(
     dem_h = out_dir.parent / "demand" / "india_demand_hourly.parquet"
     if dem_h.exists():
         out_obs = out_dir / "india_renewable_observations_hourly.parquet"
+        dem_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(dem_h)}')").fetchall()}
+        extra_solar = ""
+        if config.dataset_version != "v1" and {"solar_raw_mw", "solar_clean_mw", "solar_quality_flag"}.issubset(dem_cols):
+            extra_solar = "\n                solar_raw_mw,\n                solar_clean_mw,\n                solar_quality_flag,"
         q = f"""
             SELECT
                 timestamp_hour,
                 wind_mw,
-                solar_mw,
+                solar_mw,{extra_solar}
                 COALESCE(wind_mw, 0.0) + COALESCE(solar_mw, 0.0) AS renewable_total_mw,
                 CASE
                     WHEN total_generation_mw > 0
@@ -399,11 +415,24 @@ def _build_gold_diesel(
             """
             inv_cols = "inv.installed_capacity_mw, inv.emission_factor_ton_mwh"
 
-        v2_dsl = (
-            f", d.value_origin, d.data_granularity, 'annual_fiscal_year_static' AS capacity_granularity, '{config.dataset_version}' AS dataset_version"
-            if config.dataset_version != "v1"
-            else ""
-        )
+        d_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(d_daily)}')").fetchall()}
+        if config.dataset_version != "v1":
+            flag_cols = (
+                "d.vendor_flag_raw, d.is_vendor_flagged, d.diesel_quality_status"
+                if {"vendor_flag_raw", "is_vendor_flagged", "diesel_quality_status"}.issubset(d_cols)
+                else (
+                    "COALESCE(TRIM(CAST(d.prediction_flag AS VARCHAR)), '') AS vendor_flag_raw, "
+                    "(COALESCE(TRIM(CAST(d.prediction_flag AS VARCHAR)), '') != '') AS is_vendor_flagged, "
+                    "CASE WHEN COALESCE(TRIM(CAST(d.prediction_flag AS VARCHAR)), '') = '' THEN 'unflagged' "
+                    "ELSE 'vendor_flagged_' || UPPER(TRIM(CAST(d.prediction_flag AS VARCHAR))) END AS diesel_quality_status"
+                )
+            )
+            v2_dsl = (
+                f", d.value_origin, {flag_cols}, "
+                f"d.data_granularity, 'annual_fiscal_year_static' AS capacity_granularity, '{config.dataset_version}' AS dataset_version"
+            )
+        else:
+            v2_dsl = ""
         q = f"""
             SELECT
                 d.date,

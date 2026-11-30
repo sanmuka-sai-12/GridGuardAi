@@ -87,6 +87,17 @@ def test_ing002_deleted_reappearing_and_unavailable_source_root(tmp_path: Path) 
     assert len(reg.fetch_all_source_files()) == 1
     assert len(reg.fetch_ingested_records(active_only=True)) == 0
 
+    # Simulate legacy read-only DB missing is_active column -> read_only fetch must still succeed
+    legacy_db = tmp_path / "metadata" / "legacy_registry.db"
+    import sqlite3
+    with sqlite3.connect(legacy_db) as lc:
+        lc.execute("CREATE TABLE source_files (source_file_id INTEGER PRIMARY KEY, dataset_id TEXT, relative_path TEXT, file_name TEXT, sha256 TEXT, dataset_family TEXT)")
+        lc.execute("CREATE TABLE ingestion_records (id INTEGER PRIMARY KEY, source_file_id INTEGER, dataset_id TEXT, file_hash TEXT, sheet_name TEXT, source_format TEXT, row_count INTEGER, column_count INTEGER, bronze_output_path TEXT, metadata_output_path TEXT, ingestion_status TEXT)")
+        lc.execute("INSERT INTO source_files VALUES (1, 'd', 'r.csv', 'r.csv', 'abc', 'demand')")
+        lc.execute("INSERT INTO ingestion_records VALUES (1, 1, 'd', 'abc', NULL, 'csv', 1, 1, 'b.parquet', 'm.json', 'ingested')")
+    ro_reg = SQLiteDatasetRegistry(legacy_db, read_only=True)
+    assert len(ro_reg.fetch_ingested_records(active_only=True)) == 1
+
     # Reappearing file -> reactivated and included again
     f1.write_text("Date,Val\n2024-01-01,10\n", encoding="utf-8")
     r_re = run_milestone2(project_root=tmp_path, sync_postgres=False)
@@ -194,3 +205,48 @@ def test_integrity_audit_runs_on_empty_temp_root(tmp_path: Path) -> None:
     assert (tmp_path / "data" / "quality_reports" / "integrity_audit.json").exists()
     assert (tmp_path / "data" / "quality_reports" / "integrity_audit.md").exists()
     assert "code_fixes_implemented" in rep
+    assert rep["overall_status"] == "failed"  # missing Gold tables in empty workspace
+    assert rep["pending_downstream_migrations"] == []
+    assert len(rep["gold_key_validation"]) == 11
+
+
+def test_integrity_audit_v2_validates_12_gold_tables_and_detects_leaked_lags(tmp_path: Path) -> None:
+    from data_platform.model_preparation.model_prep import TASK_SPECS
+    from data_platform.reporting.integrity_audit import GOLD_KEY_SPECS
+
+    _setup_workspace(tmp_path)
+    rep_v2 = run_integrity_audit(project_root=tmp_path, dataset_version="v2")
+    assert len(rep_v2["gold_key_validation"]) == 12
+    assert any(g["path"].endswith("demand/telangana_demand_weather_daily.parquet") for g in rep_v2["gold_key_validation"])
+
+    # Populate valid minimal Gold tables & causal Model-Ready splits for v3 -> should produce overall_status == "passed"
+    cfg = load_pipeline_config(project_root=tmp_path, dataset_version="v3")
+    for spec in GOLD_KEY_SPECS:
+        p = cfg.gold_dir / spec["rel_to_gold"]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        cols = {c: [1] for c in set(spec["pk"]) | set(spec["required"])}
+        pd.DataFrame(cols).to_parquet(p, index=False)
+
+    for task in TASK_SPECS:
+        tdir = cfg.model_ready_dir / task.task_name
+        tdir.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame({task.timestamp_col: pd.to_datetime(["2024-01-01 00:00:00"]), "x": [1.0]}).to_parquet(tdir / "train.parquet", index=False)
+        pd.DataFrame({task.timestamp_col: pd.to_datetime(["2024-01-02 00:00:00"]), "x": [2.0]}).to_parquet(tdir / "val.parquet", index=False)
+        pd.DataFrame({task.timestamp_col: pd.to_datetime(["2024-01-03 00:00:00"]), "x": [3.0]}).to_parquet(tdir / "test.parquet", index=False)
+
+    rep_clean = run_integrity_audit(project_root=tmp_path, dataset_version="v3")
+    assert rep_clean["overall_status"] == "passed"
+    assert rep_clean["pending_downstream_migrations"] == []
+
+    # Simulate a leaked cross-gap lag in battery_features.parquet -> must report pending migration and fail
+    cfg.features_dir.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({
+        "timestamp": pd.to_datetime(["2024-01-01 00:00:00", "2024-01-01 00:05:00"]),
+        "soc_lag_1": [None, 50.0],
+    }).to_parquet(cfg.features_dir / "battery_features.parquet", index=False)
+
+    rep_leak = run_integrity_audit(project_root=tmp_path, dataset_version="v3")
+    assert rep_leak["battery_published_gap_check"]["published_leaked_lags_across_gaps"] == 1
+    assert rep_leak["overall_status"] == "failed"
+    assert rep_leak["pending_downstream_migrations"]
+

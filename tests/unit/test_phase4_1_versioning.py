@@ -83,7 +83,7 @@ def _seed_v1_v2_pilot_workspace(tmp_path: Path) -> list[Path]:
     df_nldc = pd.DataFrame({
         "Time": hrs.strftime("%Y-%m-%d %H:%M:%S"),
         "NLDC_DEMAND|P": np.linspace(170000.0, 190000.0, 48),
-        "ALL_IND_SOLAR|P": [20000.0 if 6 <= h.hour <= 17 else 0.0 for h in hrs],
+        "ALL_IND_SOLAR|P": [-25.0 if h.hour == 0 else (20000.0 if 6 <= h.hour <= 17 else 0.0) for h in hrs],
         "Solar": [20000.0 if 6 <= h.hour <= 17 else 0.0 for h in hrs],
         "ALL_INDIA_WIND|P": [5000.0] * 48,
         "Total": np.linspace(175000.0, 195000.0, 48),
@@ -172,6 +172,13 @@ def test_v1_v2_config_isolation_and_manifest_verification(tmp_path: Path) -> Non
 
     dsl_v2 = pq.read_table(cfg_v2.silver_dir / "india" / "diesel" / "diesel_daily_generation.parquet").to_pandas()
     assert set(dsl_v2["value_origin"].unique()) == {"unknown", "flagged_source_indicator"}
+    assert {"vendor_flag_raw", "is_vendor_flagged", "diesel_quality_status"}.issubset(dsl_v2.columns)
+    assert set(dsl_v2["diesel_quality_status"].unique()) == {"unflagged", "vendor_flagged_S"}
+    assert dsl_v2["is_vendor_flagged"].sum() == 1
+
+    dsl_gold_v2 = pq.read_table(cfg_v2.gold_dir / "diesel" / "diesel_fleet_daily.parquet").to_pandas()
+    assert {"vendor_flag_raw", "is_vendor_flagged", "diesel_quality_status"}.issubset(dsl_gold_v2.columns)
+    assert set(dsl_gold_v2["diesel_quality_status"].unique()) == {"unflagged", "vendor_flagged_S"}
 
     # Verify v2 Gold corrections: zero duplicate dates in india_demand_daily, conflict quarantined, Telangana scope product
     dem_v2 = pq.read_table(cfg_v2.gold_dir / "demand" / "india_demand_daily.parquet").to_pandas()
@@ -179,6 +186,11 @@ def test_v1_v2_config_isolation_and_manifest_verification(tmp_path: Path) -> Non
     assert (cfg_v2.quarantine_dir / "gold_demand_daily_conflicts.parquet").exists()
     assert (cfg_v2.quality_reports_dir / "demand_daily_duplicate_resolution.json").exists()
     assert (cfg_v2.gold_dir / "demand" / "telangana_demand_weather_daily.parquet").exists()
+    ren_v2 = pq.read_table(cfg_v2.gold_dir / "renewable" / "india_renewable_observations_hourly.parquet").to_pandas()
+    assert {"solar_raw_mw", "solar_clean_mw", "solar_quality_flag"}.issubset(ren_v2.columns)
+    assert (ren_v2["solar_raw_mw"] < 0).any()
+    assert (ren_v2["solar_clean_mw"] >= 0).all()
+    assert "scada_negative_clipped" in set(ren_v2["solar_quality_flag"].unique())
 
     # Verify v2 Feature & Model-Ready corrections: lagged weather present, same-ts weather & metadata excluded from 1h_ahead splits
     dem_feat_v2 = pq.read_table(cfg_v2.features_dir / "demand_hourly_features.parquet").to_pandas()
@@ -197,3 +209,40 @@ def test_v2_pipeline_runner_disables_postgres_by_default(tmp_path: Path) -> None
     overrides = {s: (lambda **_kw: {"ok": True}) for s in MANDATORY_STAGE_NAMES}
     res = run_full_pipeline(project_root=tmp_path, dataset_version="v2", stage_overrides=overrides)
     assert res["pg_sync_status"] == "skipped"
+
+
+def test_manifest_content_sha256_tolerates_runtime_run_id_only_and_rejects_data_tamper(tmp_path: Path) -> None:
+    from data_platform.versioning import generate_version_manifest, verify_version_manifest
+
+    _seed_v1_v2_pilot_workspace(tmp_path)
+    cfg = load_pipeline_config(project_root=tmp_path, dataset_version="v3")
+    cfg.features_dir.mkdir(parents=True, exist_ok=True)
+    feat_path = cfg.features_dir / "demand_hourly_features.parquet"
+
+    df_a = pd.DataFrame({
+        "timestamp_hour": pd.to_datetime(["2024-01-01 00:00:00", "2024-01-01 01:00:00"]),
+        "demand_mw": [1000.0, 1100.0],
+        "pipeline_run_id": ["run_001", "run_001"],
+    })
+    df_a.to_parquet(feat_path, index=False)
+
+    m = generate_version_manifest(dataset_version="v3", project_root=tmp_path, overwrite=True)
+    assert m["artifacts"][0]["content_sha256"]
+
+    # Rewrite with identical data values and a new pipeline_run_id -> must pass via content_sha256
+    df_b = df_a.copy()
+    df_b["pipeline_run_id"] = "run_002_different"
+    df_b.to_parquet(feat_path, index=False)
+    v_same = verify_version_manifest(dataset_version="v3", project_root=tmp_path)
+    assert v_same["status"] == "passed"
+    assert v_same["content_equivalent_count"] == 1
+    assert len(v_same["runtime_metadata_only_diffs"]) == 1
+
+    # Tamper with an actual data column -> must fail strictly
+    df_tamper = df_b.copy()
+    df_tamper.loc[0, "demand_mw"] = 9999.0
+    df_tamper.to_parquet(feat_path, index=False)
+    v_bad = verify_version_manifest(dataset_version="v3", project_root=tmp_path)
+    assert v_bad["status"] == "failed"
+    assert len(v_bad["mismatches"]) == 1
+    assert v_bad["mismatches"][0]["relative_path"].endswith("demand_hourly_features.parquet")

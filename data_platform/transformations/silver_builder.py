@@ -373,7 +373,15 @@ def _build_diesel_and_generation_silver(
                         df_std["dataset_version"] = config.dataset_version
                         df_std["data_granularity"] = "daily_generation"
                         pflag = df_std["prediction_flag"].fillna("").astype(str).str.strip() if "prediction_flag" in df_std.columns else pd.Series("", index=df_std.index)
+                        pflag_upper = pflag.str.upper()
                         df_std["value_origin"] = np.where(pflag == "", "unknown", "flagged_source_indicator")
+                        df_std["vendor_flag_raw"] = pflag
+                        df_std["is_vendor_flagged"] = (pflag != "").astype(bool)
+                        df_std["diesel_quality_status"] = np.where(
+                            pflag_upper == "",
+                            "unflagged",
+                            "vendor_flagged_" + pflag_upper,
+                        )
                     for c in ("state_name", "date", "plant_name", "unit", "plant_type", "fiscal_year", "outage_flag", "prediction_flag", "quality_flag", "outlier_flag"):
                         if c in df_std.columns:
                             df_std[c] = df_std[c].where(df_std[c].notna(), "").astype(str)

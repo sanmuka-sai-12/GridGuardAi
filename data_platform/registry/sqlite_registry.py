@@ -504,14 +504,15 @@ class SQLiteDatasetRegistry:
             WHERE ir.ingestion_status = 'ingested'
               AND ir.file_hash = sf.sha256
         """
-        if active_only:
-            sql += " AND sf.is_active = 1"
-        params: tuple[object, ...] = ()
-        if dataset_family:
-            sql += " AND sf.dataset_family = ?"
-            params = (dataset_family,)
-        sql += " ORDER BY sf.relative_path, ir.sheet_name"
         with self._connect() as conn:
+            sf_cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(source_files)").fetchall()}
+            if active_only and "is_active" in sf_cols:
+                sql += " AND sf.is_active = 1"
+            params: tuple[object, ...] = ()
+            if dataset_family:
+                sql += " AND sf.dataset_family = ?"
+                params = (dataset_family,)
+            sql += " ORDER BY sf.relative_path, ir.sheet_name"
             return [dict(r) for r in conn.execute(sql, params).fetchall()]
 
     def record_schema_snapshot(

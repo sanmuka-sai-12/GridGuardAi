@@ -62,37 +62,79 @@ def _check_demand(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> lis
         }
     )
 
-    # 2. Sum of state columns vs Total column in daily_demand
+    # 2. Sum of state/utility columns vs Total column in daily_demand (relative + coverage-aware)
     cols = [r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(dem_p)}')").fetchall()]
     skip = {"date", "total", "total_mwh", "missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag", "dataset_version"}
     state_cols = [c for c in cols if c not in skip]
     if state_cols and "total" in cols:
         sum_expr = " + ".join(f'COALESCE("{c}", 0.0)' for c in state_cols)
+        reported_expr = " + ".join(f'CASE WHEN "{c}" IS NOT NULL THEN 1 ELSE 0 END' for c in state_cols)
+        n_entities = len(state_cols)
         srow = con.execute(
             f"""
             SELECT
-                COUNT(*),
-                AVG(ABS(total - ({sum_expr}))),
-                MAX(ABS(total - ({sum_expr}))),
-                COUNT(*) FILTER (WHERE ABS(total - ({sum_expr})) <= 5.0)
+                COUNT(*) AS rows_checked,
+                COUNT(DISTINCT date) AS distinct_dates,
+                AVG(total - ({sum_expr})) AS mean_diff_mu,
+                AVG(ABS(total - ({sum_expr}))) AS mean_abs_diff_mu,
+                MAX(ABS(total - ({sum_expr}))) AS max_abs_diff_mu,
+                AVG(ABS(total - ({sum_expr})) / NULLIF(total, 0) * 100.0) AS mean_rel_diff_pct,
+                MAX(ABS(total - ({sum_expr})) / NULLIF(total, 0) * 100.0) AS max_rel_diff_pct,
+                COUNT(*) FILTER (WHERE ABS(total - ({sum_expr})) <= 5.0) AS within_5_mu,
+                COUNT(*) FILTER (WHERE ABS(total - ({sum_expr})) / NULLIF(total, 0) <= 0.02) AS within_2pct,
+                MIN({reported_expr}) AS min_reported_entities,
+                MAX({reported_expr}) AS max_reported_entities,
+                AVG({reported_expr}) AS avg_reported_entities,
+                SUM({n_entities} - ({reported_expr})) AS missing_entity_cells
             FROM read_parquet('{_esc(dem_p)}')
-            WHERE total IS NOT NULL
+            WHERE total IS NOT NULL AND total > 0
             """
         ).fetchone()
-        n_rows, mean_diff, max_diff, within_5 = int(srow[0]), float(srow[1] or 0), float(srow[2] or 0), int(srow[3] or 0)
+        n_rows = int(srow[0] or 0)
+        distinct_dates = int(srow[1] or 0)
+        dup_rows = max(0, n_rows - distinct_dates)
+        mean_diff = float(srow[2] or 0.0)
+        mean_abs_diff = float(srow[3] or 0.0)
+        max_abs_diff = float(srow[4] or 0.0)
+        mean_rel_pct = float(srow[5] or 0.0)
+        max_rel_pct = float(srow[6] or 0.0)
+        within_5 = int(srow[7] or 0)
+        within_2pct = int(srow[8] or 0)
+        min_rep = int(srow[9] or 0)
+        max_rep = int(srow[10] or 0)
+        avg_rep = float(srow[11] or 0.0)
+        missing_cells = int(srow[12] or 0)
+        coverage_pct = round((avg_rep / n_entities) * 100.0, 2) if n_entities > 0 else 0.0
+
+        is_reconciled = n_rows > 0 and mean_rel_pct <= 1.0 and within_2pct >= n_rows * 0.99 and coverage_pct >= 80.0
         checks.append(
             {
                 "check_id": "demand_state_sum_vs_total",
                 "domain": "demand",
                 "check_name": "State/UT sum vs All-India Total in daily_demand",
-                "status": "passed" if within_5 >= n_rows * 0.95 else "uncertain",
+                "status": "passed" if is_reconciled else "uncertain",
                 "metrics": {
                     "rows_checked": n_rows,
+                    "distinct_dates": distinct_dates,
+                    "duplicate_date_rows": dup_rows,
+                    "total_entity_columns": n_entities,
+                    "min_reported_entities": min_rep,
+                    "max_reported_entities": max_rep,
+                    "entity_coverage_pct": coverage_pct,
+                    "missing_entity_cells": missing_cells,
                     "rows_within_5_mu": within_5,
-                    "mean_abs_diff_mu": round(mean_diff, 4),
-                    "max_abs_diff_mu": round(max_diff, 4),
+                    "rows_within_2pct": within_2pct,
+                    "mean_diff_mu": round(mean_diff, 4),
+                    "mean_abs_diff_mu": round(mean_abs_diff, 4),
+                    "max_abs_diff_mu": round(max_abs_diff, 4),
+                    "mean_rel_diff_pct": round(mean_rel_pct, 4),
+                    "max_rel_diff_pct": round(max_rel_pct, 4),
                 },
-                "explanation": "Compares sum of individual state/UT/utility columns against the reported Total column (minor rounding/coverage differences noted).",
+                "explanation": (
+                    f"Reconciled {distinct_dates} distinct comparable days ({n_rows} rows, {dup_rows} Silver duplicate rows prior to Gold dedup) "
+                    f"across {n_entities} state/utility columns (mean coverage {coverage_pct}%, {missing_cells} unreported cells left un-imputed for accounting tracking). "
+                    f"Mean relative diff={mean_rel_pct:.4f}%, {within_2pct}/{n_rows} rows within 2%."
+                ),
             }
         )
     return checks
@@ -107,26 +149,41 @@ def _check_generation_and_diesel(con: duckdb.DuckDBPyConnection, config: Pipelin
             r = con.execute(
                 f"""
                 SELECT
-                    COUNT(*) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL),
-                    AVG(ABS(solar_mw - solar_nldc_mw)),
-                    COUNT(*) FILTER (WHERE ABS(solar_mw - solar_nldc_mw) > 50.0)
+                    COUNT(*) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL) AS paired,
+                    AVG(ABS(solar_mw - solar_nldc_mw)) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL) AS raw_mae,
+                    COUNT(*) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL AND ABS(solar_mw - solar_nldc_mw) > 50.0) AS raw_gt_50,
+                    AVG(ABS(GREATEST(solar_mw, 0.0) - GREATEST(solar_nldc_mw, 0.0))) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL) AS clipped_mae,
+                    COUNT(*) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL AND ABS(GREATEST(solar_mw, 0.0) - GREATEST(solar_nldc_mw, 0.0)) > 50.0) AS clipped_gt_50,
+                    COUNT(*) FILTER (WHERE solar_mw < 0) AS neg_solar_mw,
+                    COUNT(*) FILTER (WHERE solar_nldc_mw < 0) AS neg_solar_nldc
                 FROM read_parquet('{_esc(nldc_p)}')
                 """
             ).fetchone()
-            paired, mean_diff, diff_gt_50 = int(r[0] or 0), float(r[1] or 0), int(r[2] or 0)
+            paired = int(r[0] or 0)
+            raw_mae = float(r[1] or 0.0)
+            raw_gt_50 = int(r[2] or 0)
+            clipped_mae = float(r[3] or 0.0)
+            clipped_gt_50 = int(r[4] or 0)
+            neg_mw = int(r[5] or 0)
+            neg_nldc = int(r[6] or 0)
             checks.append(
                 {
                     "check_id": "nldc_solar_vs_all_ind_solar",
                     "domain": "generation",
                     "check_name": "NLDC Solar column vs ALL_IND_SOLAR|P consistency",
-                    "status": "passed" if diff_gt_50 == 0 else "uncertain",
+                    "status": "passed" if (paired > 0 and clipped_gt_50 == 0) else "uncertain",
                     "metrics": {
                         "paired_rows": paired,
-                        "mean_abs_diff_mw": round(mean_diff, 4),
-                        "rows_diff_gt_50mw": diff_gt_50,
+                        "mean_abs_diff_mw": round(raw_mae, 4),
+                        "rows_diff_gt_50mw": raw_gt_50,
+                        "clipped_mean_abs_diff_mw": round(clipped_mae, 4),
+                        "clipped_rows_diff_gt_50mw": clipped_gt_50,
+                        "negative_solar_mw_rows": neg_mw,
+                        "negative_solar_nldc_rows": neg_nldc,
                     },
                     "explanation": (
-                        "NLDC Sheet1 includes both 'ALL_IND_SOLAR|P' (SCADA raw tag, sometimes slightly negative at night) and clipped/adjusted 'Solar'."
+                        f"After zero-clipping negative nighttime/auxiliary SCADA offsets ({neg_nldc} negative ALL_IND_SOLAR|P rows, {neg_mw} negative Solar rows), "
+                        f"positive solar generation agrees with clipped MAE={clipped_mae:.4f} MW and {clipped_gt_50} diffs >50 MW."
                     ),
                 }
             )

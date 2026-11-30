@@ -10,12 +10,63 @@ from pathlib import Path
 import subprocess
 from typing import Any
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 from data_platform.config import load_pipeline_config
 from data_platform.discovery.scanner import compute_sha256_streaming
 
 V1_LABEL = "v1 — uncorrected baseline with known semantic and temporal limitations."
+VOLATILE_METADATA_COLS: frozenset[str] = frozenset({"pipeline_run_id"})
+
+
+class _Sha256StreamSink:
+    """Minimal writable binary sink feeding Arrow IPC bytes directly into SHA-256."""
+
+    def __init__(self) -> None:
+        self._h = hashlib.sha256()
+        self._pos = 0
+        self.closed = False
+
+    def write(self, data: Any) -> int:
+        mv = memoryview(data)
+        self._h.update(mv)
+        n = len(mv)
+        self._pos += n
+        return n
+
+    def tell(self) -> int:
+        return self._pos
+
+    def flush(self) -> None:
+        return None
+
+    def close(self) -> None:
+        self.closed = True
+
+    def hexdigest(self) -> str:
+        return self._h.hexdigest()
+
+
+def _compute_parquet_content_sha256(fp: Path, exclude_cols: frozenset[str] = VOLATILE_METADATA_COLS) -> str:
+    """Hash canonical Arrow schema and batch payload, excluding volatile runtime metadata columns."""
+    pf = pq.ParquetFile(fp)
+    schema = pf.schema_arrow
+    for idx in reversed(range(len(schema))):
+        if schema.field(idx).name in exclude_cols:
+            schema = schema.remove(idx)
+    schema = schema.remove_metadata()
+    keep_cols = [f.name for f in schema]
+
+    sink = _Sha256StreamSink()
+    with pa.ipc.new_stream(pa.PythonFile(sink, mode="w"), schema) as writer:
+        if keep_cols and pf.metadata.num_rows > 0:
+            for batch in pf.iter_batches(columns=keep_cols, batch_size=65536):
+                writer.write_batch(pa.RecordBatch.from_arrays(batch.columns, schema=schema))
+        else:
+            # Preserve schema + exact row count even if no non-volatile columns exist
+            sink.write(f"__rows__:{pf.metadata.num_rows}".encode("utf-8"))
+    return sink.hexdigest()
 
 
 def _utc_now() -> str:
@@ -82,6 +133,7 @@ def generate_version_manifest(
                 "relative_path": rel,
                 "layer": layer_name,
                 "sha256": compute_sha256_streaming(fp, chunk_size=cfg.checksum_chunk_size_bytes),
+                "content_sha256": _compute_parquet_content_sha256(fp),
                 "file_size_bytes": int(fp.stat().st_size),
                 "row_count": int(pf.metadata.num_rows),
                 "column_count": int(pf.metadata.num_columns),
@@ -188,7 +240,10 @@ def verify_version_manifest(
 
     missing: list[str] = []
     mismatches: list[dict[str, Any]] = []
+    runtime_metadata_only_diffs: list[dict[str, Any]] = []
     verified = 0
+    exact_matches = 0
+    content_equivalent = 0
 
     for item in artifacts:
         if not isinstance(item, dict) or not {"relative_path", "sha256", "file_size_bytes"}.issubset(item.keys()):
@@ -201,13 +256,34 @@ def verify_version_manifest(
         actual_sha = compute_sha256_streaming(fp, chunk_size=cfg.checksum_chunk_size_bytes)
         actual_size = int(fp.stat().st_size)
         if actual_sha != item["sha256"] or actual_size != int(item["file_size_bytes"]):
-            mismatches.append({
-                "relative_path": rel,
-                "expected_sha256": item["sha256"],
-                "actual_sha256": actual_sha,
-            })
+            expected_content_sha = item.get("content_sha256")
+            if expected_content_sha:
+                actual_content_sha = _compute_parquet_content_sha256(fp)
+                if actual_content_sha == expected_content_sha:
+                    verified += 1
+                    content_equivalent += 1
+                    runtime_metadata_only_diffs.append({
+                        "relative_path": rel,
+                        "reason": "volatile_runtime_metadata_only",
+                        "content_sha256": actual_content_sha,
+                    })
+                    continue
+                mismatches.append({
+                    "relative_path": rel,
+                    "expected_sha256": item["sha256"],
+                    "actual_sha256": actual_sha,
+                    "expected_content_sha256": expected_content_sha,
+                    "actual_content_sha256": actual_content_sha,
+                })
+            else:
+                mismatches.append({
+                    "relative_path": rel,
+                    "expected_sha256": item["sha256"],
+                    "actual_sha256": actual_sha,
+                })
         else:
             verified += 1
+            exact_matches += 1
 
     status = "passed" if (not missing and not mismatches) else "failed"
     return {
@@ -215,9 +291,12 @@ def verify_version_manifest(
         "dataset_version": dataset_version,
         "manifest_path": str(src),
         "verified_count": verified,
+        "exact_match_count": exact_matches,
+        "content_equivalent_count": content_equivalent,
         "total_expected": len(artifacts),
         "missing": missing,
         "mismatches": mismatches,
+        "runtime_metadata_only_diffs": runtime_metadata_only_diffs,
     }
 
 
@@ -233,6 +312,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Freeze or verify immutable dataset manifests.")
     parser.add_argument("--freeze-v1", action="store_true", help="Generate metadata/versions/v1_manifest.json.")
     parser.add_argument("--freeze-v2", action="store_true", help="Generate metadata/versions/v2_manifest.json.")
+    parser.add_argument("--freeze", type=str, default=None, help="Generate manifest for a dataset version (e.g., v2, v3).")
     parser.add_argument("--verify-v1", action="store_true", help="Verify all v1 artifact SHA-256 hashes.")
     parser.add_argument("--verify", type=str, default=None, help="Verify all artifact SHA-256 hashes for a dataset version (e.g., v1, v2, v3).")
     parser.add_argument("--overwrite", action="store_true", help="Allow overwriting an existing manifest.")
@@ -246,6 +326,10 @@ def main() -> int:
     if args.freeze_v2:
         m = generate_version_manifest(dataset_version="v2", project_root=args.project_root, overwrite=args.overwrite)
         print(f"Froze v2 manifest: artifacts={m['artifact_count']}, path=metadata/versions/v2_manifest.json")
+        return 0
+    if args.freeze:
+        m = generate_version_manifest(dataset_version=args.freeze, project_root=args.project_root, overwrite=args.overwrite)
+        print(f"Froze {args.freeze} manifest: artifacts={m['artifact_count']}, path=metadata/versions/{args.freeze}_manifest.json")
         return 0
     if args.verify_v1:
         res = verify_v1_manifest(project_root=args.project_root)

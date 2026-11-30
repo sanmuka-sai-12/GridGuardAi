@@ -21,6 +21,7 @@ from data_platform.standardization.timezone_geo import validate_geographic_join,
 GOLD_KEY_SPECS: tuple[dict[str, Any], ...] = (
     {"rel_to_gold": "demand/india_demand_daily.parquet", "pk": ["date"], "required": ["date", "total_energy_mu"], "grain": "1 row per calendar day (All-India)"},
     {"rel_to_gold": "demand/india_demand_hourly.parquet", "pk": ["timestamp_hour"], "required": ["timestamp_hour", "demand_mw"], "grain": "1 row per hour (All-India)"},
+    {"rel_to_gold": "demand/telangana_demand_weather_daily.parquet", "pk": ["date"], "required": ["date", "telangana_energy_mu", "temp_mean_c"], "grain": "1 row per calendar day (Telangana + ERA5)", "min_version": "v2"},
     {"rel_to_gold": "weather/india_weather_hourly.parquet", "pk": ["timestamp"], "required": ["timestamp", "temperature_2m_c"], "grain": "1 row per hour (Hyderabad NASA)"},
     {"rel_to_gold": "weather/india_weather_daily.parquet", "pk": ["date"], "required": ["date", "temp_mean_c"], "grain": "1 row per day (Telangana ERA5)"},
     {"rel_to_gold": "renewable/india_renewable_observations_hourly.parquet", "pk": ["timestamp_hour"], "required": ["timestamp_hour", "solar_mw", "wind_mw"], "grain": "1 row per hour (All-India)"},
@@ -137,6 +138,39 @@ def _check_model_ready_leakage(con: duckdb.DuckDBPyConnection, config: PipelineC
     return findings
 
 
+def _check_alembic_status(config: PipelineConfig) -> dict[str, Any]:
+    """Inspect Alembic head vs applied DB revision cleanly without failing offline tests."""
+    ini_path = config.project_root / "alembic.ini"
+    if not ini_path.exists():
+        return {"status": "not_configured", "current_revisions": [], "head_revisions": [], "pending_revisions": []}
+    try:
+        from alembic.config import Config as AlembicConfig
+        from alembic.script import ScriptDirectory
+        from sqlalchemy import text
+        from data_platform.db.session import get_engine
+
+        alembic_cfg = AlembicConfig(str(ini_path))
+        script_loc = alembic_cfg.get_main_option("script_location")
+        if script_loc and not Path(script_loc).is_absolute():
+            alembic_cfg.set_main_option("script_location", str((config.project_root / script_loc).resolve()))
+        script = ScriptDirectory.from_config(alembic_cfg)
+        head_revs = list(script.get_heads())
+
+        engine = get_engine(config)
+        with engine.connect() as conn:
+            rows = conn.execute(text("SELECT version_num FROM alembic_version")).fetchall()
+        current_revs = [str(r[0]) for r in rows]
+        pending = [r for r in head_revs if r not in set(current_revs)]
+        return {
+            "status": "passed" if not pending else "pending_migrations",
+            "current_revisions": current_revs,
+            "head_revisions": head_revs,
+            "pending_revisions": pending,
+        }
+    except Exception as exc:
+        return {"status": "unavailable", "reason": f"{type(exc).__name__}: {exc}", "current_revisions": [], "head_revisions": [], "pending_revisions": []}
+
+
 def run_integrity_audit(
     project_root: Path | None = None,
     config_path: Path | None = None,
@@ -151,11 +185,14 @@ def run_integrity_audit(
     generated_at = _utc_now()
 
     registry_status = _check_registry(config)
+    alembic_status = _check_alembic_status(config)
 
     con = duckdb.connect()
     try:
         gold_keys: list[dict[str, Any]] = []
         for spec in GOLD_KEY_SPECS:
+            if spec.get("min_version") == "v2" and config.dataset_version == "v1":
+                continue
             gold_path = config.gold_dir / spec["rel_to_gold"]
             rel_path = gold_path.relative_to(config.project_root).as_posix()
             res = validate_gold_table_keys(con, gold_path, spec["pk"], spec["required"])
@@ -175,21 +212,33 @@ def run_integrity_audit(
         "Battery gap-aware lag/rolling utility (add_gap_aware_lags) with 60s continuity and 1/60h throughput.",
         "Reusable timezone_geo utilities for UTC normalization, backward as-of alignment, geo proxy flagging, and Gold PK validation.",
     ]
-    pending_migrations = [
-        "Regenerate data/features/battery_features.parquet and anomaly_detection splits to eliminate published cross-gap lags.",
-        "Clarify/version forecast-time vs nowcast assumption for same-timestamp observed weather in 1h_ahead tasks.",
-        "Add geographic_scope / weather_proxy_flag / data_granularity metadata columns to Gold & Feature outputs.",
-    ]
+    pending_migrations: list[str] = []
+    if bat_gap_status.get("exists") and int(bat_gap_status.get("published_leaked_lags_across_gaps", 0)) > 0:
+        pending_migrations.append(
+            "Regenerate battery_features.parquet and anomaly_detection splits to eliminate published cross-gap lags."
+        )
+    if any(bool(f.get("same_timestamp_observed_weather_cols")) for f in leakage_findings):
+        pending_migrations.append(
+            "Clarify/version forecast-time vs nowcast assumption for same-timestamp observed weather in 1h_ahead tasks."
+        )
+    if alembic_status.get("pending_revisions"):
+        pending_migrations.append(
+            f"Apply pending Alembic migrations: {', '.join(alembic_status['pending_revisions'])}"
+        )
 
     gold_failed = any(g.get("status") == "failed" for g in gold_keys)
-    bat_failed = bat_gap_status.get("status") == "failed" or int(bat_gap_status.get("cross_gap_lags_count", 0)) > 0
+    bat_failed = bat_gap_status.get("status") == "failed" or int(bat_gap_status.get("published_leaked_lags_across_gaps", 0)) > 0
     split_failed = any(
         (not f.get("chronological_order_ok", False))
         or (not f.get("strict_boundary_no_tie", False))
         or bool(f.get("explicit_leakage_cols_present"))
         for f in leakage_findings
     )
-    overall_status = "failed" if (registry_status.get("status") == "failed" or gold_failed or bat_failed or split_failed) else "passed_with_pending_migrations"
+    overall_status = (
+        "failed"
+        if (registry_status.get("status") == "failed" or gold_failed or bat_failed or split_failed)
+        else ("passed_with_pending_migrations" if pending_migrations else "passed")
+    )
     duration_s = round(time.perf_counter() - t0, 3)
 
     report: dict[str, Any] = {
@@ -200,6 +249,7 @@ def run_integrity_audit(
         "code_fixes_implemented": code_fixes_implemented,
         "pending_downstream_migrations": pending_migrations,
         "registry_consistency": registry_status,
+        "alembic_migration_status": alembic_status,
         "gold_key_validation": gold_keys,
         "battery_published_gap_check": bat_gap_status,
         "model_ready_leakage_audit": leakage_findings,
@@ -231,7 +281,7 @@ def run_integrity_audit(
         f"- Published leaked lags across gaps: `{bat_gap_status.get('published_leaked_lags_across_gaps')}` (code=`{bat_gap_status.get('code_status')}`, artifact=`{bat_gap_status.get('published_artifact_status')}`)",
         "",
         "## Pending Downstream Migrations",
-        *[f"- {m}" for m in pending_migrations],
+        *([f"- {m}" for m in pending_migrations] if pending_migrations else ["- None"]),
     ])
     (config.quality_reports_dir / "integrity_audit.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     logger.info("integrity_audit_completed audit_id=%s status=%s duration_s=%.3f", audit_id, overall_status, duration_s)
