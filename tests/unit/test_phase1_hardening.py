@@ -109,6 +109,8 @@ def test_database_connection_timeout_config(monkeypatch: pytest.MonkeyPatch) -> 
 def test_engine_cache_respects_env_changes(monkeypatch: pytest.MonkeyPatch) -> None:
     clear_engine_cache()
     _clear_pg_env(monkeypatch)
+    # Prevent load_dotenv(override=False) from restoring local .env DATABASE_URL
+    monkeypatch.setenv("DATABASE_URL", "")
     monkeypatch.setenv("POSTGRES_PASSWORD", "synthetic-pw-1")
     monkeypatch.setenv("POSTGRES_HOST", "127.0.0.1")
 
