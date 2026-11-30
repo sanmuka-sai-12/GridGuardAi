@@ -13,6 +13,9 @@ import pymupdf
 from data_platform.discovery.scanner import SourceFileRecord
 from data_platform.ingestion.base import (
     BaseConnector,
+    atomic_output_path,
+    atomic_write_text,
+    ensure_within_directory,
     resolve_bronze_target_dir,
     run_with_retries,
     sanitize_name,
@@ -48,7 +51,10 @@ class PDFConnector(BaseConnector):
                     )
 
             df = pd.DataFrame(pages, columns=["page_number", "char_count", "text"], dtype=str)
-            pq.write_table(pa.Table.from_pandas(df, preserve_index=False), bronze_parquet, compression="snappy")
+            ensure_within_directory(bronze_parquet, self.config.bronze_dir)
+            ensure_within_directory(metadata_json, self.config.bronze_dir)
+            with atomic_output_path(bronze_parquet) as tmp_pq:
+                pq.write_table(pa.Table.from_pandas(df, preserve_index=False), tmp_pq, compression="snappy")
 
             meta_payload = {
                 "source_file_id": record.source_file_id,
@@ -58,7 +64,7 @@ class PDFConnector(BaseConnector):
                 "page_count": len(pages),
                 "pdf_metadata": pdf_meta,
             }
-            metadata_json.write_text(json.dumps(meta_payload, indent=2), encoding="utf-8")
+            atomic_write_text(metadata_json, json.dumps(meta_payload, indent=2), encoding="utf-8")
 
             return IngestionResult(
                 dataset_id=record.dataset_id,

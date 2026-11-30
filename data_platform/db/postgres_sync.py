@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import logging
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from data_platform.db.models import (
     ColumnDictionary,
@@ -25,20 +28,64 @@ from data_platform.db.models import (
     TaskRun,
     ValidationResult,
 )
-from data_platform.db.session import get_engine, get_session_factory, is_postgres_available
+from data_platform.db.session import get_session_factory, is_postgres_available
+from data_platform.logging_utils import format_sanitized_exception, get_logger
+
+_logger = get_logger("gridguard.db.postgres_sync")
+
+
+class PostgresSyncError(RuntimeError):
+    """Raised when a PostgreSQL synchronization operation fails."""
+
+
+def resolve_pg_sync_mode(sync_postgres: bool | None, project_root: Path | None) -> tuple[bool, bool]:
+    """Return ``(should_sync, required)`` from ``sync_postgres`` and ``project_root``."""
+    should_sync = (project_root is None) if sync_postgres is None else sync_postgres
+    required = sync_postgres is True
+    return should_sync, required
+
+
+@contextmanager
+def _pg_transaction(
+    database_url: str | None,
+    *,
+    required: bool = False,
+    logger: logging.Logger | None = None,
+    operation: str = "postgres_sync",
+) -> Iterator[Session | None]:
+    """Open a managed PostgreSQL transaction with rollback and sanitized error handling."""
+    if not is_postgres_available(database_url):
+        if required:
+            raise PostgresSyncError(
+                f"PostgreSQL synchronization was explicitly requested for '{operation}', but PostgreSQL is unavailable."
+            )
+        (logger or _logger).warning("postgres_sync_unavailable operation=%s", operation)
+        yield None
+        return
+
+    SessionFactory = get_session_factory(database_url)
+    session = SessionFactory()
+    try:
+        yield session
+        session.commit()
+    except SQLAlchemyError as exc:
+        session.rollback()
+        sanitized = format_sanitized_exception(exc)
+        (logger or _logger).error("postgres_sync_failed operation=%s error=%s", operation, sanitized)
+        raise PostgresSyncError(f"PostgreSQL synchronization failed during '{operation}': {sanitized}") from None
+    finally:
+        session.close()
 
 
 def sync_sqlite_registry_to_postgres(
     sqlite_db_path: Path,
     database_url: str | None = None,
     logger: logging.Logger | None = None,
+    required: bool = False,
 ) -> dict[str, int] | None:
     """Sync logical_datasets, source_files, runs, and duplicates from SQLite to PostgreSQL."""
-    if not sqlite_db_path.exists() or not is_postgres_available(database_url):
+    if not sqlite_db_path.exists():
         return None
-
-    engine = get_engine(database_url)
-    Session = get_session_factory(database_url)
 
     with sqlite3.connect(sqlite_db_path) as sq:
         sq.row_factory = sqlite3.Row
@@ -48,7 +95,10 @@ def sync_sqlite_registry_to_postgres(
         ing_runs = [dict(r) for r in sq.execute("SELECT * FROM ingestion_runs").fetchall()]
         ing_records = [dict(r) for r in sq.execute("SELECT * FROM ingestion_records").fetchall()]
 
-    with Session() as session:
+    dup_map: dict[str, tuple[str, list[str]]] = {}
+    with _pg_transaction(database_url, required=required, logger=logger, operation="sync_sqlite_registry") as session:
+        if session is None:
+            return None
         # 1. Upsert logical_datasets
         for ds in datasets:
             stmt = pg_insert(LogicalDataset).values(
@@ -103,7 +153,6 @@ def sync_sqlite_registry_to_postgres(
             session.execute(stmt)
 
         # 3. Record duplicate groups if any
-        dup_map: dict[str, tuple[str, list[str]]] = {}
         for sf in files:
             if sf["is_duplicate_content"] and sf["duplicate_group_id"]:
                 gid = str(sf["duplicate_group_id"])
@@ -125,8 +174,6 @@ def sync_sqlite_registry_to_postgres(
                 },
             )
             session.execute(stmt)
-
-        session.commit()
 
     if logger:
         logger.info(
@@ -152,12 +199,12 @@ def register_pipeline_run_pg(
     summary: dict[str, Any],
     tasks: list[dict[str, Any]] | None = None,
     database_url: str | None = None,
+    required: bool = False,
 ) -> int | None:
     """Register a pipeline run and its task runs in ``pipeline.pipeline_runs`` / ``task_runs``."""
-    if not is_postgres_available(database_url):
-        return None
-    Session = get_session_factory(database_url)
-    with Session() as session:
+    with _pg_transaction(database_url, required=required, operation=f"register_pipeline_run:{stage_name}") as session:
+        if session is None:
+            return None
         run = PipelineRun(
             stage_name=stage_name,
             started_at=started_at,
@@ -179,20 +226,20 @@ def register_pipeline_run_pg(
                     details_json=dict(t.get("details", {})),
                 )
             )
-        session.commit()
-        return int(run.run_id)
+        run_id = int(run.run_id)
+    return run_id
 
 
 def record_catalog_and_quality_pg(
     schema_entries: list[dict[str, Any]],
     profile_entries: list[dict[str, Any]],
     database_url: str | None = None,
+    required: bool = False,
 ) -> None:
     """Persist discovered schemas, column dictionaries, and profiling summaries into PostgreSQL."""
-    if not is_postgres_available(database_url):
-        return
-    Session = get_session_factory(database_url)
-    with Session() as session:
+    with _pg_transaction(database_url, required=required, operation="record_catalog_and_quality") as session:
+        if session is None:
+            return
         for se in schema_entries:
             stmt = pg_insert(DatasetSchema).values(
                 dataset_id=se["dataset_id"],
@@ -262,18 +309,16 @@ def record_catalog_and_quality_pg(
             )
             session.execute(p_stmt)
 
-        session.commit()
-
 
 def record_validation_results_pg(
     validation_entries: list[dict[str, Any]],
     database_url: str | None = None,
+    required: bool = False,
 ) -> None:
     """Persist Pandera & integrity validation results into ``quality.validation_results``."""
-    if not is_postgres_available(database_url):
-        return
-    Session = get_session_factory(database_url)
-    with Session() as session:
+    with _pg_transaction(database_url, required=required, operation="record_validation_results") as session:
+        if session is None:
+            return
         for ve in validation_entries:
             session.add(
                 ValidationResult(
@@ -287,18 +332,19 @@ def record_validation_results_pg(
                     checked_at=str(ve["checked_at"]),
                 )
             )
-        session.commit()
 
 
 def record_quarantine_summaries_pg(
     quarantine_entries: list[dict[str, Any]],
     database_url: str | None = None,
+    required: bool = False,
 ) -> None:
     """Persist quarantine summaries into ``quality.quarantine_summaries``."""
-    if not is_postgres_available(database_url) or not quarantine_entries:
+    if not quarantine_entries:
         return
-    Session = get_session_factory(database_url)
-    with Session() as session:
+    with _pg_transaction(database_url, required=required, operation="record_quarantine_summaries") as session:
+        if session is None:
+            return
         for qe in quarantine_entries:
             session.add(
                 QuarantineSummary(
@@ -310,19 +356,18 @@ def record_quarantine_summaries_pg(
                     recorded_at=str(qe["recorded_at"]),
                 )
             )
-        session.commit()
 
 
 def record_gold_products_pg(
     summaries: list[dict[str, Any]],
     equipment_refs: list[dict[str, Any]],
     database_url: str | None = None,
+    required: bool = False,
 ) -> None:
     """Publish Gold operational summaries and equipment references into ``energy`` schema."""
-    if not is_postgres_available(database_url):
-        return
-    Session = get_session_factory(database_url)
-    with Session() as session:
+    with _pg_transaction(database_url, required=required, operation="record_gold_products") as session:
+        if session is None:
+            return
         for s in summaries:
             session.add(
                 PublishedOperationalSummary(
@@ -350,18 +395,19 @@ def record_gold_products_pg(
                 },
             )
             session.execute(stmt)
-        session.commit()
 
 
 def record_scenarios_pg(
     scenarios: list[dict[str, Any]],
     database_url: str | None = None,
+    required: bool = False,
 ) -> None:
     """Upsert reusable resilience scenarios into ``gridguard.scenarios``."""
-    if not is_postgres_available(database_url) or not scenarios:
+    if not scenarios:
         return
-    Session = get_session_factory(database_url)
-    with Session() as session:
+    with _pg_transaction(database_url, required=required, operation="record_scenarios") as session:
+        if session is None:
+            return
         for sc in scenarios:
             stmt = pg_insert(ScenarioRecord).values(
                 scenario_id=str(sc["scenario_id"]),
@@ -379,4 +425,3 @@ def record_scenarios_pg(
                 },
             )
             session.execute(stmt)
-        session.commit()

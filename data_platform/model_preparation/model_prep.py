@@ -14,7 +14,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
-from data_platform.db.postgres_sync import register_pipeline_run_pg
+from data_platform.db.postgres_sync import register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.feature_engineering.feature_builder import build_all_features
 from data_platform.logging_utils import get_logger
 
@@ -125,7 +125,57 @@ def _classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str,
     return {"accuracy": round(acc, 4), "precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4)}
 
 
-def _prepare_single_task(spec: ModelTaskSpec, config: PipelineConfig, generated_at: str) -> dict[str, Any] | None:
+_METADATA_EXCLUDE_COLS: frozenset[str] = frozenset({
+    "dataset_version", "pipeline_run_id", "source_tz", "interval_convention",
+    "value_origin", "data_granularity", "capacity_granularity",
+    "weather_spatial_scope", "is_proxy_weather", "segment_id", "gap_flag",
+})
+_COMMON_CALENDAR_FEATURES: frozenset[str] = frozenset({
+    "day_of_week", "is_weekend", "month", "quarter", "sin_doy", "cos_doy",
+    "hour", "sin_hour", "cos_hour", "is_monsoon_season", "is_summer_season",
+    "is_evening_peak_hour", "is_morning_peak_hour", "is_daylight",
+})
+APPROVED_FORECAST_FEATURES_BY_TASK: dict[str, frozenset[str]] = {
+    "demand_forecasting": _COMMON_CALENDAR_FEATURES | frozenset({
+        "lag_1h", "lag_24h", "lag_168h",
+        "rolling_24h_mean_24", "rolling_24h_std_24",
+        "rolling_168h_mean_168", "rolling_168h_std_168",
+        "temperature_2m_lag_1h", "solar_irradiance_lag_1h", "wind_speed_10m_lag_1h",
+    }),
+    "solar_forecasting": _COMMON_CALENDAR_FEATURES | frozenset({
+        "solar_lag_1h", "solar_lag_24h",
+        "solar_rolling_24h_mean_24", "solar_rolling_24h_std_24",
+        "irradiance_lag_1h", "irradiance_rolling_3h", "temperature_2m_lag_1h",
+    }),
+    "wind_forecasting": _COMMON_CALENDAR_FEATURES | frozenset({
+        "wind_lag_1h", "wind_lag_24h",
+        "wind_rolling_24h_mean_24", "wind_rolling_24h_std_24",
+        "wind_speed_lag_1h", "wind_speed_rolling_6h",
+    }),
+    "renewable_forecasting": _COMMON_CALENDAR_FEATURES | frozenset({
+        "solar_lag_1h", "solar_lag_24h",
+        "solar_rolling_24h_mean_24", "solar_rolling_24h_std_24",
+        "irradiance_lag_1h", "irradiance_rolling_3h", "temperature_2m_lag_1h",
+        "wind_speed_lag_1h", "wind_speed_rolling_6h",
+        "ren_lag_1h", "ren_lag_24h", "ren_rolling_24h_mean",
+    }),
+}
+_ALL_APPROVED_FORECAST_FEATURES: frozenset[str] = frozenset().union(*APPROVED_FORECAST_FEATURES_BY_TASK.values())
+
+
+def _is_forecast_issue_time_safe_col(col: str, task_name: str | None = None) -> bool:
+    """Explicit task-specific feature-availability allowlist for v2 1h_ahead forecasting tasks."""
+    if task_name is not None and task_name in APPROVED_FORECAST_FEATURES_BY_TASK:
+        return col in APPROVED_FORECAST_FEATURES_BY_TASK[task_name]
+    return col in _ALL_APPROVED_FORECAST_FEATURES
+
+
+def _prepare_single_task(
+    spec: ModelTaskSpec,
+    config: PipelineConfig,
+    generated_at: str,
+    pipeline_run_id: str | None = None,
+) -> dict[str, Any] | None:
     feat_path = config.features_dir / spec.feature_file
     if not feat_path.exists():
         return None
@@ -180,6 +230,13 @@ def _prepare_single_task(spec: ModelTaskSpec, config: PipelineConfig, generated_
     numeric_cols = [
         c for c in df.columns
         if c not in (spec.timestamp_col, spec.target_col)
+        and c not in _METADATA_EXCLUDE_COLS
+        and c not in {"quality_flag", "outlier_flag", "is_business_key_duplicate", "missing_fields_count"}
+        and (
+            config.dataset_version == "v1"
+            or spec.prediction_horizon == "current_step"
+            or _is_forecast_issue_time_safe_col(c, spec.task_name)
+        )
         and pd.api.types.is_numeric_dtype(df[c])
     ]
     keep_cols = [spec.timestamp_col, *numeric_cols, spec.target_col]
@@ -189,9 +246,26 @@ def _prepare_single_task(spec: ModelTaskSpec, config: PipelineConfig, generated_
     val_df = df.iloc[train_end:val_end].copy()
     test_df = df.iloc[val_end:].copy()
 
-    # Verify strict chronological ordering
-    assert train_df[spec.timestamp_col].max() <= val_df[spec.timestamp_col].min()
-    assert val_df[spec.timestamp_col].max() <= test_df[spec.timestamp_col].min()
+    # Verify strict chronological ordering & non-overlapping split boundaries
+    if config.dataset_version != "v1":
+        if train_df[spec.timestamp_col].max() >= val_df[spec.timestamp_col].min():
+            raise ValueError(
+                f"Chronological split boundary violation in {spec.task_name}: "
+                f"train_max={train_df[spec.timestamp_col].max()} >= val_min={val_df[spec.timestamp_col].min()}"
+            )
+        if val_df[spec.timestamp_col].max() >= test_df[spec.timestamp_col].min():
+            raise ValueError(
+                f"Chronological split boundary violation in {spec.task_name}: "
+                f"val_max={val_df[spec.timestamp_col].max()} >= test_min={test_df[spec.timestamp_col].min()}"
+            )
+        if spec.prediction_horizon == "1h_ahead":
+            if (val_df[spec.timestamp_col].min() - train_df[spec.timestamp_col].max()) < pd.Timedelta(hours=1):
+                raise ValueError(f"1h_ahead horizon overlap between train and val in {spec.task_name}")
+            if (test_df[spec.timestamp_col].min() - val_df[spec.timestamp_col].max()) < pd.Timedelta(hours=1):
+                raise ValueError(f"1h_ahead horizon overlap between val and test in {spec.task_name}")
+    else:
+        assert train_df[spec.timestamp_col].max() <= val_df[spec.timestamp_col].min()
+        assert val_df[spec.timestamp_col].max() <= test_df[spec.timestamp_col].min()
 
     # Fit imputer (median) and scaler (mean/std) on TRAINING DATA ONLY
     train_medians: dict[str, float] = {}
@@ -252,11 +326,15 @@ def _prepare_single_task(spec: ModelTaskSpec, config: PipelineConfig, generated_
         "task_name": spec.task_name,
         "task_type": spec.task_type,
         "prediction_horizon": spec.prediction_horizon,
+        "prediction_issue_time": "T_minus_1h (observation interval end <= T)" if spec.prediction_horizon == "1h_ahead" else "T (current_step)",
+        "target_time": "T",
+        "readiness_status": "provisional" if spec.prediction_horizon == "1h_ahead" else "validated_candidate",
         "source_feature_file": spec.feature_file,
         "train_file": "train.parquet",
         "validation_file": "val.parquet",
         "test_file": "test.parquet",
-        "dataset_version": "v1.0.0",
+        "dataset_version": config.dataset_version if config.dataset_version != "v1" else "v1.0.0",
+        "pipeline_run_id": pipeline_run_id,
         "preprocessing_version": "v1.0.0",
         "timestamp_column": spec.timestamp_col,
         "target_column": spec.target_col,
@@ -267,7 +345,8 @@ def _prepare_single_task(spec: ModelTaskSpec, config: PipelineConfig, generated_
     (task_dir / "feature_definitions.json").write_text(json.dumps(feature_defs, indent=2), encoding="utf-8")
 
     version_meta = {
-        "dataset_version": "v1.0.0",
+        "dataset_version": config.dataset_version if config.dataset_version != "v1" else "v1.0.0",
+        "pipeline_run_id": pipeline_run_id,
         "generated_at": generated_at,
         "row_counts": {"total": n, "train": len(train_df), "val": len(val_df), "test": len(test_df)},
         "time_ranges": {
@@ -285,21 +364,28 @@ def run_milestone10(
     project_root: Path | None = None,
     config_path: Path | None = None,
     sync_postgres: bool | None = None,
+    dataset_version: str = "v1",
+    pipeline_run_id: str | None = None,
 ) -> dict[str, object]:
     """Run Stages 14 & 15: feature engineering + chronological model-ready prep."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone10", log_file=config.model_ready_log)
 
     started_at = _utc_now()
-    feature_lineage = build_all_features(config)
+    if config.dataset_version != "v1" and not pipeline_run_id:
+        import uuid
+        pipeline_run_id = f"m10_{uuid.uuid4().hex[:8]}"
+    feature_lineage = build_all_features(config, pipeline_run_id=pipeline_run_id)
     config.features_lineage_json.write_text(
-        json.dumps({"generated_at": started_at, "feature_datasets": feature_lineage}, indent=2),
+        json.dumps({"generated_at": started_at, "dataset_version": config.dataset_version, "pipeline_run_id": pipeline_run_id, "feature_datasets": feature_lineage}, indent=2),
         encoding="utf-8",
     )
     config.features_report_json.write_text(
         json.dumps({
             "generated_at": started_at,
+            "dataset_version": config.dataset_version,
+            "pipeline_run_id": pipeline_run_id,
             "feature_datasets_count": len(feature_lineage),
             "total_feature_rows": sum(item["row_count"] for item in feature_lineage),
             "feature_datasets": feature_lineage,
@@ -309,20 +395,22 @@ def run_milestone10(
 
     tasks_summary: list[dict[str, Any]] = []
     for spec in TASK_SPECS:
-        res = _prepare_single_task(spec, config, started_at)
+        res = _prepare_single_task(spec, config, started_at, pipeline_run_id=pipeline_run_id)
         if res is not None:
             tasks_summary.append(res)
 
     completed_at = _utc_now()
     report = {
         "generated_at": completed_at,
+        "dataset_version": config.dataset_version,
+        "pipeline_run_id": pipeline_run_id,
         "feature_datasets_count": len(feature_lineage),
         "model_ready_tasks_count": len(tasks_summary),
         "tasks": tasks_summary,
     }
     config.model_ready_report_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    do_pg = sync_postgres if sync_postgres is not None else (project_root is None)
+    do_pg, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
     pg_run_id = None
     if do_pg:
         pg_run_id = register_pipeline_run_pg(
@@ -331,10 +419,13 @@ def run_milestone10(
             completed_at=completed_at,
             status="success",
             summary={"feature_datasets": len(feature_lineage), "model_ready_tasks": len(tasks_summary)},
+            required=pg_required,
         )
 
     logger.info("milestone10_completed pg_run_id=%s features=%d model_tasks=%d", pg_run_id, len(feature_lineage), len(tasks_summary))
     return {
+        "dataset_version": config.dataset_version,
+        "pipeline_run_id": pipeline_run_id,
         "feature_datasets": len(feature_lineage),
         "model_ready_tasks": len(tasks_summary),
         "task_names": [t["task_name"] for t in tasks_summary],
