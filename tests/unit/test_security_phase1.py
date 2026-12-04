@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import shutil
 import sqlite3
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -13,6 +17,12 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ProgrammingError
 
 from data_platform.config import load_pipeline_config
+from data_platform.db.backup_manager import (
+    _openssl_decrypt_bytes,
+    _openssl_encrypt_bytes,
+    _prune_expired_backups,
+    verify_backup_integrity,
+)
 from data_platform.db.session import (
     clear_engine_cache,
     get_database_url,
@@ -248,3 +258,85 @@ def test_check73_live_postgres_least_privilege_boundaries() -> None:
             conn.rollback()
     finally:
         mig_engine.dispose()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows ACL verification test")
+def test_b02_windows_acls_hardened_and_write_blocked() -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    protected = [
+        repo_root / "data" / "raw",
+        repo_root / "data" / "reference",
+        repo_root / "metadata" / "versions" / "v4" / "dataset_registry.db",
+        repo_root / "metadata" / "versions" / "v4_manifest.json",
+        repo_root / "security" / "backups",
+    ]
+    for p in protected:
+        out = subprocess.check_output(["icacls", str(p)], text=True)
+        assert "Authenticated Users" not in out, f"Authenticated Users ACL still present on {p}"
+        if p.name == "backups":
+            assert "BUILTIN\\Users" not in out, f"Users ACL still present on {p}"
+
+    # Verify read succeeds while write to protected paths is blocked under owner UAC token
+    manifest_path = repo_root / "metadata" / "versions" / "v4_manifest.json"
+    assert json.loads(manifest_path.read_text(encoding="utf-8"))["dataset_version"] == "v4"
+    with pytest.raises(PermissionError):
+        manifest_path.open("a", encoding="utf-8")
+
+    raw_probe = repo_root / "data" / "raw" / "_acl_test_blocked.tmp"
+    with pytest.raises(PermissionError):
+        raw_probe.write_text("x", encoding="utf-8")
+
+
+def test_b03_verify_backup_integrity_rejects_tampering(tmp_path: Path) -> None:
+    bdir = tmp_path / "backup_20261204T000000Z_abc123"
+    bdir.mkdir()
+    pg_file = bdir / "gridguard_pg17.dump.enc"
+    sq_file = bdir / "v4_dataset_registry.db.enc"
+    pg_file.write_bytes(b"Salted__pg_payload")
+    sq_file.write_bytes(b"Salted__sq_payload")
+    manifest = {
+        "backup_id": bdir.name,
+        "artifacts": {
+            "postgres_dump": {"file": pg_file.name, "sha256": hashlib.sha256(pg_file.read_bytes()).hexdigest()},
+            "sqlite_registry": {"file": sq_file.name, "sha256": hashlib.sha256(sq_file.read_bytes()).hexdigest()},
+        },
+    }
+    (bdir / "backup_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    verified = verify_backup_integrity(bdir)
+    assert verified["status"] == "passed"
+
+    pg_file.write_bytes(b"Salted__TAMPERED")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        verify_backup_integrity(bdir)
+
+
+def test_b03_retention_pruning_preserves_pre_hardening(tmp_path: Path) -> None:
+    pre = tmp_path / "pre_hardening_backup_20261204"
+    pre.mkdir()
+    for tag in ("20261201T000000Z_01", "20261202T000000Z_02", "20261203T000000Z_03", "20261204T000000Z_04"):
+        (tmp_path / f"backup_{tag}").mkdir()
+
+    pruned = _prune_expired_backups(tmp_path, retention_count=2, retention_days=30)
+    assert sorted(pruned) == ["backup_20261201T000000Z_01", "backup_20261202T000000Z_02"]
+    assert (tmp_path / "backup_20261203T000000Z_03").exists()
+    assert (tmp_path / "backup_20261204T000000Z_04").exists()
+    assert pre.exists()
+
+
+def test_b03_wrong_backup_key_rejected() -> None:
+    ps = subprocess.run(
+        ["docker", "inspect", "-f", "{{.State.Running}}", "gridguard-postgres"],
+        capture_output=True,
+        text=True,
+    )
+    if ps.returncode != 0 or ps.stdout.strip().lower() != "true":
+        pytest.skip("gridguard-postgres container not running")
+
+    payload = b"gridguard-secret-backup-payload"
+    enc = _openssl_encrypt_bytes(payload, "correct-key-123456")
+    assert payload not in enc
+    assert _openssl_decrypt_bytes(enc, "correct-key-123456") == payload
+    with pytest.raises(RuntimeError, match="decryption failed"):
+        _openssl_decrypt_bytes(enc, "wrong-key-999999")
+

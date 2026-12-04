@@ -21,7 +21,9 @@ from data_platform.orchestration.pipeline_runner import run_full_pipeline
 from data_platform.reconciliation.reconciler import run_milestone8
 from data_platform.simulation_preparation.sim_prep import run_milestone11
 from data_platform.transformations.gold_builder import run_milestone9
+from data_platform.standardization.normalizer import load_standardization_context
 from data_platform.transformations.silver_builder import (
+    _build_diesel_and_generation_silver,
     _parse_cea_hierarchy,
     run_milestone6_7,
 )
@@ -242,3 +244,66 @@ def test_v4_end_to_end_fixes_battery_diesel_weather_simbench_and_reports(tmp_pat
 
     # Check simulation report landed cleanly inside versions/v4/quality_reports
     assert (tmp_path / "data" / "versions" / "v4" / "quality_reports" / "simulation_prep_report.json").exists()
+
+
+def test_b05_cea_hierarchy_subtotals_tracked_in_silver_lineage(tmp_path: Path) -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    shutil.copytree(repo_root / "config", tmp_path / "config")
+    shutil.copytree(repo_root / "catalog" / "dictionaries", tmp_path / "catalog" / "dictionaries")
+    cfg = load_pipeline_config(project_root=tmp_path, dataset_version="v4")
+    ctx = load_standardization_context(cfg.unit_mappings_yaml, cfg.geography_dict_yaml)
+
+    cols = [
+        "power_station", "col_2", "col_3", "col_4", "col_5", "col_6", "col_7",
+        "monitored_cap_mw", "today_prog_mu", "today_actual_mu", "fy_prog_mu", "fy_actual_mu",
+        "coal_stock_days", "cap_under_outage_mw", "outage_date", "col_16", "expected_sync_date", "remarks",
+    ]
+    rows = [
+        {c: None for c in cols} | {"power_station": "NORTHERN"},
+        {c: None for c in cols} | {"power_station": "REGION TOTAL", "monitored_cap_mw": 81743.72, "today_actual_mu": 917.4},
+        {c: None for c in cols} | {"power_station": "HARYANA"},
+        {c: None for c in cols} | {"power_station": "PANIPAT TPS", "monitored_cap_mw": 710.0, "today_actual_mu": 0.11},
+    ]
+    cleaned_gen = cfg.cleaned_dir / "india" / "generation" / "cea_gen.parquet"
+    cleaned_gen.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.Table.from_pandas(pd.DataFrame(rows)), cleaned_gen)
+
+    bronze_path = cfg.bronze_dir / "india" / "generation" / "cea_gen.parquet"
+    rec = {
+        "relative_path": "data/raw/india/generation/cea_gen.pdf",
+        "bronze_output_path": bronze_path.relative_to(cfg.project_root).as_posix(),
+    }
+    lineage: list[dict[str, object]] = []
+    _build_diesel_and_generation_silver(cfg, ctx, [], [rec], lineage)
+
+    paths = {item["silver_path"]: item for item in lineage}
+    assert "data/versions/v4/silver/india/generation/regional_generation_reference.parquet" in paths
+    assert "data/versions/v4/silver/india/generation/regional_generation_subtotals.parquet" in paths
+    assert paths["data/versions/v4/silver/india/generation/regional_generation_reference.parquet"]["row_count"] == 1
+    assert paths["data/versions/v4/silver/india/generation/regional_generation_subtotals.parquet"]["row_count"] == 1
+    assert len(list(cfg.silver_dir.rglob("*.parquet"))) == len(lineage)
+
+
+def test_b05_requirements_lock_matches_active_environment() -> None:
+    import importlib.metadata as importlib_md
+
+    repo_root = Path(__file__).resolve().parents[2]
+    lock_lines = (repo_root / "requirements-lock.txt").read_text(encoding="utf-8").splitlines()
+    pinned: dict[str, str] = {}
+    for line in lock_lines:
+        s = line.strip()
+        if not s or s.startswith("#") or s.startswith("--"):
+            continue
+        assert "==" in s, f"Unpinned line in requirements-lock.txt: {s}"
+        pkg, ver = s.split("==", 1)
+        pinned[pkg] = ver
+
+    drifted: list[str] = []
+    for pkg, expected_ver in pinned.items():
+        actual_ver = importlib_md.version(pkg)
+        if actual_ver != expected_ver:
+            drifted.append(f"{pkg}: lock={expected_ver}, env={actual_ver}")
+    assert not drifted, f"Environment drift detected: {drifted}"
+    assert "torch" in pinned and "+cu" in pinned["torch"]
+    assert "scikit-learn" in pinned and "xgboost" in pinned and "lightgbm" in pinned
+

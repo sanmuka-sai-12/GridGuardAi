@@ -707,6 +707,15 @@ def _build_diesel_and_generation_silver(
                     "subtotal_silver_path": sub_target.relative_to(config.project_root).as_posix(),
                 }
             )
+            lineage.append(
+                {
+                    "silver_path": sub_target.relative_to(config.project_root).as_posix(),
+                    "source_files": [str(rec["relative_path"])],
+                    "row_count": sub_rows,
+                    "column_count": len(subtotal_df.columns),
+                    "derived_from": "cea_hierarchy_subtotals",
+                }
+            )
             continue
         target = config.silver_dir / "india" / "generation" / "regional_generation_reference.parquet"
         rows = _write_silver_parquet(df, target)

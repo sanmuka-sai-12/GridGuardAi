@@ -11,7 +11,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from data_platform.config import PipelineConfig
+from data_platform.config import PipelineConfig, dataset_version_major
 from data_platform.standardization.timezone_geo import align_intervals_backward_asof
 
 
@@ -238,15 +238,26 @@ def build_demand_features(
         if not df_h.empty:
             df_h = df_h.sort_values("timestamp_hour").reset_index(drop=True)
             df_h = _add_calendar_columns(df_h, "timestamp_hour", hourly=True)
+            is_v4 = dataset_version_major(config.dataset_version) >= 4
             if config.dataset_version != "v1":
+                lag_col = "demand_mw"
+                if is_v4:
+                    bad_dem = pd.Series(False, index=df_h.index)
+                    for fc in ("demand_scada_outage_flag", "demand_freeze_flag"):
+                        if fc in df_h.columns:
+                            bad_dem = bad_dem | df_h[fc].fillna(False).astype(bool)
+                    df_h["_demand_lag_src"] = pd.to_numeric(df_h["demand_mw"], errors="coerce").where(~bad_dem)
+                    lag_col = "_demand_lag_src"
                 df_h = add_gap_aware_lags(
                     df_h,
                     timestamp_col="timestamp_hour",
                     expected_freq_seconds=3600,
-                    lags=(("lag_1h", "demand_mw", 1), ("lag_24h", "demand_mw", 24), ("lag_168h", "demand_mw", 168)),
-                    rolling_means=(("rolling_24h_mean_24", "demand_mw", 24), ("rolling_168h_mean_168", "demand_mw", 168)),
+                    lags=(("lag_1h", lag_col, 1), ("lag_24h", lag_col, 24), ("lag_168h", lag_col, 168)),
+                    rolling_means=(("rolling_24h_mean_24", lag_col, 24), ("rolling_168h_mean_168", lag_col, 168)),
                     complete_windows=True,
                 )
+                if "_demand_lag_src" in df_h.columns:
+                    df_h = df_h.drop(columns=["_demand_lag_src"])
             else:
                 df_h = _add_causal_lags(
                     df_h,
@@ -311,13 +322,29 @@ def build_solar_and_wind_features(
     m_cols = "m.wind_3400kw_modeled_kw, m.wind_85kw_modeled_kw, m.pv_capacity_factor_modeled, m.pv_100kw_modeled_kw," if ren_mod_p.exists() else ""
     r_schema_names = set(pq.read_schema(ren_obs_p).names)
     r_ts_ist_col = "r.ts_ist," if (config.dataset_version != "v1" and "ts_ist" in r_schema_names) else ""
+    is_v4 = dataset_version_major(config.dataset_version) >= 4
+    r_flag_candidates = (
+        "nighttime_solar_flag",
+        "nighttime_solar_anomaly_flag",
+        "solar_quality_flag",
+        "generation_freeze_flag",
+        "demand_freeze_flag",
+        "solar_freeze_flag",
+        "wind_freeze_flag",
+        "demand_scada_outage_flag",
+        "astronomic_night_flag",
+        "solar_night_corrupt_flag",
+    )
+    r_flag_cols = "".join(
+        f"\n            r.{fc}," for fc in r_flag_candidates if (is_v4 and fc in r_schema_names)
+    )
 
     df = con.execute(f"""
         SELECT
             r.timestamp_hour,
             {r_ts_ist_col}
             r.wind_mw,
-            r.solar_mw,
+            r.solar_mw,{r_flag_cols}
             r.renewable_total_mw,
             r.renewable_share_pct,
             {w_cols}
@@ -359,14 +386,31 @@ def build_solar_and_wind_features(
     solar_df["pv_clearness_proxy"] = np.clip(irr / 1000.0, 0.0, 1.2)
     solar_df["is_daylight"] = ((solar_df["hour"] >= 6) & (solar_df["hour"] <= 18)).astype("int8")
     if config.dataset_version != "v1":
+        sol_lag_col = "solar_mw"
+        if is_v4:
+            astro_night = (
+                solar_df["astronomic_night_flag"].fillna(False).astype(bool)
+                if "astronomic_night_flag" in solar_df.columns
+                else solar_df["hour"].isin([20, 21, 22, 23, 0, 1, 2, 3, 4])
+            )
+            bad_sol = pd.Series(False, index=solar_df.index)
+            for fc in ("solar_night_corrupt_flag", "solar_freeze_flag", "demand_scada_outage_flag"):
+                if fc in solar_df.columns:
+                    bad_sol = bad_sol | solar_df[fc].fillna(False).astype(bool)
+            sol_clean_lags = pd.to_numeric(solar_df["solar_mw"], errors="coerce").copy()
+            sol_clean_lags = sol_clean_lags.where(~astro_night, 0.0).where(~bad_sol)
+            solar_df["_solar_lag_src"] = sol_clean_lags
+            sol_lag_col = "_solar_lag_src"
         solar_df = add_gap_aware_lags(
             solar_df,
             timestamp_col="timestamp_hour",
             expected_freq_seconds=3600,
-            lags=(("solar_lag_1h", "solar_mw", 1), ("solar_lag_24h", "solar_mw", 24)),
-            rolling_means=(("solar_rolling_24h_mean_24", "solar_mw", 24),),
+            lags=(("solar_lag_1h", sol_lag_col, 1), ("solar_lag_24h", sol_lag_col, 24)),
+            rolling_means=(("solar_rolling_24h_mean_24", sol_lag_col, 24),),
             complete_windows=True,
         )
+        if "_solar_lag_src" in solar_df.columns:
+            solar_df = solar_df.drop(columns=["_solar_lag_src"])
         if "temperature_2m_c" in solar_df.columns:
             solar_df = add_gap_aware_lags(
                 solar_df,
@@ -411,14 +455,24 @@ def build_solar_and_wind_features(
         default="cut_out",
     )
     if config.dataset_version != "v1":
+        wind_lag_col = "wind_mw"
+        if is_v4:
+            bad_wind = pd.Series(False, index=wind_df.index)
+            for fc in ("wind_freeze_flag", "demand_scada_outage_flag"):
+                if fc in wind_df.columns:
+                    bad_wind = bad_wind | wind_df[fc].fillna(False).astype(bool)
+            wind_df["_wind_lag_src"] = pd.to_numeric(wind_df["wind_mw"], errors="coerce").where(~bad_wind)
+            wind_lag_col = "_wind_lag_src"
         wind_df = add_gap_aware_lags(
             wind_df,
             timestamp_col="timestamp_hour",
             expected_freq_seconds=3600,
-            lags=(("wind_lag_1h", "wind_mw", 1), ("wind_lag_24h", "wind_mw", 24)),
-            rolling_means=(("wind_rolling_24h_mean_24", "wind_mw", 24),),
+            lags=(("wind_lag_1h", wind_lag_col, 1), ("wind_lag_24h", wind_lag_col, 24)),
+            rolling_means=(("wind_rolling_24h_mean_24", wind_lag_col, 24),),
             complete_windows=True,
         )
+        if "_wind_lag_src" in wind_df.columns:
+            wind_df = wind_df.drop(columns=["_wind_lag_src"])
         wind_df["weather_spatial_scope"] = "Hyderabad_Point_0.5x0.625deg"
         wind_df["is_proxy_weather"] = True
         wind_df["dataset_version"] = config.dataset_version

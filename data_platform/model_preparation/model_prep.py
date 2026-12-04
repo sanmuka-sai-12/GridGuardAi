@@ -15,7 +15,7 @@ import pyarrow.parquet as pq
 
 from data_platform.config import PipelineConfig, dataset_version_major, ensure_platform_directories, load_pipeline_config
 from data_platform.db.postgres_sync import register_pipeline_run_pg, resolve_pg_sync_mode
-from data_platform.feature_engineering.feature_builder import build_all_features
+from data_platform.feature_engineering.feature_builder import add_gap_aware_lags, build_all_features
 from data_platform.logging_utils import get_logger
 
 
@@ -158,7 +158,9 @@ _METADATA_EXCLUDE_COLS: frozenset[str] = frozenset({
     "dataset_version", "pipeline_run_id", "source_tz", "interval_convention",
     "value_origin", "data_granularity", "capacity_granularity",
     "weather_spatial_scope", "is_proxy_weather", "segment_id", "gap_flag",
-    "nighttime_solar_flag", "nighttime_solar_anomaly_flag",
+    "nighttime_solar_flag", "nighttime_solar_anomaly_flag", "solar_quality_flag",
+    "astronomic_night_flag", "solar_night_corrupt_flag", "demand_scada_outage_flag",
+    "generation_freeze_flag", "demand_freeze_flag", "solar_freeze_flag", "wind_freeze_flag",
     "is_statistical_anomaly", "is_confirmed_fault", "anomaly_label_source",
 })
 _COMMON_CALENDAR_FEATURES: frozenset[str] = frozenset({
@@ -201,6 +203,88 @@ def _is_forecast_issue_time_safe_col(col: str, task_name: str | None = None) -> 
     return col in _ALL_APPROVED_FORECAST_FEATURES
 
 
+def _bool_flag(df: pd.DataFrame, col: str) -> pd.Series:
+    if col not in df.columns:
+        return pd.Series(False, index=df.index, dtype=bool)
+    return df[col].fillna(False).astype(bool)
+
+
+def _apply_v4_target_quality_policy(
+    spec: ModelTaskSpec, df: pd.DataFrame
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Enforce B-04 physical/telemetry target quality policies on v4 model-ready splits."""
+    policy: dict[str, Any] = {
+        "policy_version": "v4_b04_target_hygiene",
+        "rows_before": int(len(df)),
+        "rows_after": int(len(df)),
+        "dropped_counts": {},
+        "masked_counts": {},
+    }
+    if df.empty or spec.task_name == "anomaly_detection":
+        return df, policy
+
+    out = df.copy()
+    hr = pd.to_datetime(out[spec.timestamp_col], errors="coerce").dt.hour
+    astro_night = _bool_flag(out, "astronomic_night_flag") | hr.isin([20, 21, 22, 23, 0, 1, 2, 3, 4])
+    outage = _bool_flag(out, "demand_scada_outage_flag")
+    if "demand_mw" in out.columns:
+        outage = outage | (pd.to_numeric(out["demand_mw"], errors="coerce") <= 0.0)
+
+    drop_mask = pd.Series(False, index=out.index, dtype=bool)
+    if spec.task_name == "demand_forecasting":
+        dem_freeze = _bool_flag(out, "demand_freeze_flag")
+        drop_mask = outage | dem_freeze
+        policy["dropped_counts"] = {
+            "scada_outage_or_zero_demand": int(outage.sum()),
+            "demand_freeze": int(dem_freeze.sum()),
+            "total_dropped": int(drop_mask.sum()),
+        }
+    elif spec.task_name == "solar_forecasting":
+        sol_val = pd.to_numeric(out["solar_mw"], errors="coerce")
+        sol_corrupt = _bool_flag(out, "solar_night_corrupt_flag") | (astro_night & (sol_val > 500.0))
+        sol_freeze = _bool_flag(out, "solar_freeze_flag")
+        drop_mask = outage | sol_corrupt | sol_freeze
+        mask_zero = astro_night & (~drop_mask) & (sol_val > 0.0)
+        if mask_zero.any():
+            out.loc[mask_zero, "solar_mw"] = 0.0
+        policy["dropped_counts"] = {
+            "scada_outage": int(outage.sum()),
+            "solar_night_corrupt_gt500mw": int(sol_corrupt.sum()),
+            "solar_freeze": int(sol_freeze.sum()),
+            "total_dropped": int(drop_mask.sum()),
+        }
+        policy["masked_counts"] = {"astronomic_night_zero_masked": int(mask_zero.sum())}
+    elif spec.task_name == "wind_forecasting":
+        wind_freeze = _bool_flag(out, "wind_freeze_flag")
+        drop_mask = outage | wind_freeze
+        policy["dropped_counts"] = {
+            "scada_outage": int(outage.sum()),
+            "wind_freeze": int(wind_freeze.sum()),
+            "total_dropped": int(drop_mask.sum()),
+        }
+    elif spec.task_name == "renewable_forecasting":
+        sol_val = pd.to_numeric(out["solar_mw"], errors="coerce") if "solar_mw" in out.columns else pd.Series(0.0, index=out.index)
+        sol_corrupt = _bool_flag(out, "solar_night_corrupt_flag") | (astro_night & (sol_val > 500.0))
+        sol_freeze = _bool_flag(out, "solar_freeze_flag")
+        wind_freeze = _bool_flag(out, "wind_freeze_flag")
+        drop_mask = outage | sol_corrupt | sol_freeze | wind_freeze
+        mask_zero = astro_night & (~drop_mask) & (sol_val > 0.0)
+        if mask_zero.any() and "wind_mw" in out.columns:
+            out.loc[mask_zero, "solar_mw"] = 0.0
+            out.loc[mask_zero, "renewable_total_mw"] = pd.to_numeric(out.loc[mask_zero, "wind_mw"], errors="coerce")
+        policy["dropped_counts"] = {
+            "scada_outage": int(outage.sum()),
+            "solar_night_corrupt_gt500mw": int(sol_corrupt.sum()),
+            "solar_freeze": int(sol_freeze.sum()),
+            "wind_freeze": int(wind_freeze.sum()),
+            "total_dropped": int(drop_mask.sum()),
+        }
+        policy["masked_counts"] = {"astronomic_night_zero_masked": int(mask_zero.sum())}
+
+    out["_b04_drop_row"] = drop_mask
+    return out, policy
+
+
 def _prepare_single_task(
     spec: ModelTaskSpec,
     config: PipelineConfig,
@@ -218,17 +302,43 @@ def _prepare_single_task(
     df[spec.timestamp_col] = pd.to_datetime(df[spec.timestamp_col], errors="coerce")
     df = df.dropna(subset=[spec.timestamp_col, spec.target_col]).sort_values(spec.timestamp_col).reset_index(drop=True)
 
+    is_v4 = dataset_version_major(config.dataset_version) >= 4
+    quality_policy: dict[str, Any] | None = None
+    if is_v4:
+        df, quality_policy = _apply_v4_target_quality_policy(spec, df)
+
     # For renewable_forecasting, enrich safely with wind + causal renewable total lags without leaking components
     if spec.task_name == "renewable_forecasting":
-        ren_s = pd.to_numeric(df[spec.target_col], errors="coerce")
-        df["ren_lag_1h"] = ren_s.shift(1)
-        df["ren_lag_24h"] = ren_s.shift(24)
-        df["ren_rolling_24h_mean"] = ren_s.shift(1).rolling(24, min_periods=1).mean()
+        if is_v4 and "_b04_drop_row" in df.columns:
+            df["_ren_lag_src"] = pd.to_numeric(df[spec.target_col], errors="coerce").where(~df["_b04_drop_row"])
+            df = add_gap_aware_lags(
+                df,
+                timestamp_col=spec.timestamp_col,
+                expected_freq_seconds=3600,
+                lags=(("ren_lag_1h", "_ren_lag_src", 1), ("ren_lag_24h", "_ren_lag_src", 24)),
+                rolling_means=(("ren_rolling_24h_mean", "_ren_lag_src", 24),),
+                complete_windows=True,
+            )
+            df = df.drop(columns=["_ren_lag_src"])
+        else:
+            ren_s = pd.to_numeric(df[spec.target_col], errors="coerce")
+            df["ren_lag_1h"] = ren_s.shift(1)
+            df["ren_lag_24h"] = ren_s.shift(24)
+            df["ren_rolling_24h_mean"] = ren_s.shift(1).rolling(24, min_periods=1).mean()
         wind_p = config.features_dir / "wind_features.parquet"
         if wind_p.exists():
             wdf = pq.read_table(wind_p, columns=["timestamp_hour", "wind_speed_sq", "wind_speed_cube", "wind_speed_lag_1h", "wind_speed_rolling_6h"]).to_pandas()
             wdf["timestamp_hour"] = pd.to_datetime(wdf["timestamp_hour"], errors="coerce")
             df = df.merge(wdf.drop_duplicates(subset=["timestamp_hour"]), on="timestamp_hour", how="left")
+
+    if is_v4 and "_b04_drop_row" in df.columns:
+        keep_mask = ~df["_b04_drop_row"].astype(bool)
+        if int(keep_mask.sum()) >= 6:
+            df = df.loc[keep_mask].drop(columns=["_b04_drop_row"]).reset_index(drop=True)
+        else:
+            df = df.drop(columns=["_b04_drop_row"]).reset_index(drop=True)
+        if quality_policy is not None:
+            quality_policy["rows_after"] = int(len(df))
 
     # Remove explicit leakage and non-numeric string helper columns (e.g. season kept only as one-hot or dropped)
     removed_leakage: list[str] = []
@@ -414,7 +524,11 @@ def _prepare_single_task(
         "prediction_horizon": spec.prediction_horizon,
         "prediction_issue_time": "T_minus_1h (observation interval end <= T)" if spec.prediction_horizon == "1h_ahead" else "T (current_step)",
         "target_time": "T",
-        "readiness_status": "provisional" if spec.prediction_horizon == "1h_ahead" else "validated_candidate",
+        "readiness_status": (
+            "validated_with_documented_proxy"
+            if (is_v4 and spec.prediction_horizon == "1h_ahead")
+            else ("provisional" if spec.prediction_horizon == "1h_ahead" else "validated_candidate")
+        ),
         "source_feature_file": spec.feature_file,
         "train_file": "train.parquet",
         "validation_file": "val.parquet",
@@ -430,6 +544,15 @@ def _prepare_single_task(
         "removed_leakage_columns": removed_leakage,
         "train_only_fit": True,
     }
+    if is_v4 and quality_policy is not None:
+        feature_defs["data_quality_policy"] = quality_policy
+    if is_v4 and spec.prediction_horizon == "1h_ahead":
+        feature_defs["weather_proxy_metadata"] = {
+            "weather_spatial_scope": "Hyderabad_Point_0.5x0.625deg",
+            "is_proxy_weather": True,
+            "coordinates": {"latitude": 17.3617, "longitude": 78.4752, "elevation_m": 494.59},
+            "limitation_note": "MERRA-2 weather inputs represent a single Hyderabad/Telangana grid cell proxy for All-India targets.",
+        }
     if spec.task_name == "anomaly_detection":
         feature_defs.update({
             "statistical_anomaly_column": "is_statistical_anomaly",

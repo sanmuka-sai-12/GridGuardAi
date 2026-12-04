@@ -22,6 +22,44 @@ def _utc_now() -> str:
     return datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+def _consecutive_freeze_mask(
+    series: pd.Series, min_run: int = 3, *, min_positive: float | None = None
+) -> pd.Series:
+    """Flag consecutive runs of >= min_run identical finite hourly values."""
+    vals = pd.to_numeric(series, errors="coerce").round(6)
+    run_ids = vals.ne(vals.shift()).cumsum()
+    run_lens = vals.groupby(run_ids, sort=False).transform("size")
+    mask = vals.notna() & (run_lens >= min_run)
+    if min_positive is not None:
+        mask = mask & (vals > min_positive)
+    return mask.astype(bool)
+
+
+def _add_v4_hourly_quality_flags(out_hourly: Path) -> int:
+    """Attach non-destructive per-target freeze, outage, and night corruption flags on v4 Gold hourly."""
+    df = pq.read_table(out_hourly).to_pandas()
+    if df.empty:
+        return 0
+    df = df.sort_values("timestamp_hour").reset_index(drop=True)
+    dem = pd.to_numeric(df["demand_mw"], errors="coerce")
+    pos_dem = dem[dem > 0.0]
+    med_dem = float(pos_dem.median()) if not pos_dem.empty else 0.0
+    outage_cutoff = 0.50 * med_dem if med_dem >= 10000.0 else 0.0
+
+    hr = pd.to_datetime(df["timestamp_hour"], errors="coerce").dt.hour
+    astronomic_night = hr.isin([20, 21, 22, 23, 0, 1, 2, 3, 4])
+    sol = pd.to_numeric(df["solar_mw"], errors="coerce")
+
+    df["demand_freeze_flag"] = _consecutive_freeze_mask(dem, min_run=3)
+    df["solar_freeze_flag"] = _consecutive_freeze_mask(sol, min_run=3, min_positive=50.0)
+    df["wind_freeze_flag"] = _consecutive_freeze_mask(df["wind_mw"], min_run=3, min_positive=0.0)
+    df["demand_scada_outage_flag"] = ((dem <= 0.0) | ((outage_cutoff > 0.0) & (dem < outage_cutoff))).astype(bool)
+    df["astronomic_night_flag"] = astronomic_night.astype(bool)
+    df["solar_night_corrupt_flag"] = (astronomic_night & (sol > 500.0)).astype(bool)
+    pq.write_table(pa.Table.from_pandas(df, preserve_index=False), out_hourly, compression="snappy")
+    return len(df)
+
+
 def _esc(p: Path) -> str:
     return p.as_posix().replace("'", "''")
 
@@ -183,6 +221,8 @@ def _build_gold_demand(
             ORDER BY timestamp_hour
         """
         rows = _copy_query_to_parquet(con, q, out_hourly)
+        if is_v4:
+            rows = _add_v4_hourly_quality_flags(out_hourly)
         rel = out_hourly.relative_to(config.project_root).as_posix()
         lineage.append({"domain": "demand", "gold_path": rel, "row_count": rows, "sources": ["nldc_generation_hourly.parquet"]})
         pg_summaries.append({"domain": "demand", "dataset_id": "gold_india_demand_hourly", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
@@ -303,6 +343,16 @@ def _build_gold_renewable(
                 extra_solar += "\n                nighttime_solar_flag,\n                nighttime_solar_anomaly_flag,"
             if is_v4 and "generation_freeze_flag" in dem_cols:
                 extra_solar += "\n                generation_freeze_flag,"
+            for v4_flag in (
+                "demand_freeze_flag",
+                "solar_freeze_flag",
+                "wind_freeze_flag",
+                "demand_scada_outage_flag",
+                "astronomic_night_flag",
+                "solar_night_corrupt_flag",
+            ):
+                if is_v4 and v4_flag in dem_cols:
+                    extra_solar += f"\n                {v4_flag},"
             if is_v4 and "source" in dem_cols:
                 extra_solar += "\n                source,"
         q = f"""

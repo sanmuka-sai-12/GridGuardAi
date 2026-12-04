@@ -574,6 +574,8 @@ def run_pipeline_audit(
         "battery_operations.parquet": "Consolidated across 255 daily BESS CSV logs",
         "diesel_daily_generation.parquet": "Consolidated diesel daily generation CSV",
         "diesel_plant_inventory.parquet": "Consolidated diesel plant inventory",
+        "regional_generation_reference.parquet": "CEA thermal/hydro/nuclear station-level generation reference rows",
+        "regional_generation_subtotals.parquet": "CEA region/sector subtotal rows separated from station detail",
     }
     gold_notes = {
         "india_demand_daily.parquet": "Join of daily_demand + daily_peak on date/region",
