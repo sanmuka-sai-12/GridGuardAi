@@ -84,7 +84,7 @@ TASK_SPECS: tuple[ModelTaskSpec, ...] = (
         target_col="is_anomalous",
         task_type="classification",
         prediction_horizon="current_step",
-        leakage_cols=("quality_flag", "outlier_flag", "season"),
+        leakage_cols=("quality_flag", "outlier_flag", "season", "is_statistical_anomaly", "is_confirmed_fault", "anomaly_label_source"),
     ),
 )
 
@@ -114,21 +114,52 @@ def _fit_ridge_regression(X_train: np.ndarray, y_train: np.ndarray, alpha: float
     return weights, y_mean
 
 
-def _classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
+def _classification_metrics(y_true: np.ndarray, y_pred: np.ndarray, y_score: np.ndarray | None = None) -> dict[str, Any]:
     acc = float(np.mean(y_true == y_pred))
     tp = int(np.sum((y_true == 1) & (y_pred == 1)))
     fp = int(np.sum((y_true == 0) & (y_pred == 1)))
+    tn = int(np.sum((y_true == 0) & (y_pred == 0)))
     fn = int(np.sum((y_true == 1) & (y_pred == 0)))
     prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
     rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
     f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
-    return {"accuracy": round(acc, 4), "precision": round(prec, 4), "recall": round(rec, 4), "f1": round(f1, 4)}
+    far = fp / (fp + tn) if (fp + tn) > 0 else 0.0
+    out: dict[str, Any] = {
+        "accuracy": round(acc, 4),
+        "precision": round(prec, 4),
+        "recall": round(rec, 4),
+        "f1": round(f1, 4),
+        "false_alarm_rate": round(far, 4),
+        "confusion_matrix": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
+    }
+    if y_score is not None and len(np.unique(y_true)) >= 2:
+        from sklearn.metrics import average_precision_score, roc_auc_score
+        out["roc_auc"] = round(float(roc_auc_score(y_true, y_score)), 4)
+        out["pr_auc"] = round(float(average_precision_score(y_true, y_score)), 4)
+    return out
+
+
+def _select_val_threshold(y_val: np.ndarray, y_score_val: np.ndarray) -> float:
+    """Select decision threshold maximizing validation F1 (never inspects test data)."""
+    if len(y_val) == 0 or len(np.unique(y_val)) < 2:
+        return 0.5
+    best_th = 0.5
+    best_f1 = -1.0
+    for th in np.linspace(0.10, 0.90, 17):
+        yp = (y_score_val >= th).astype(int)
+        f1 = _classification_metrics(y_val, yp)["f1"]
+        if f1 > best_f1:
+            best_f1 = f1
+            best_th = float(round(th, 2))
+    return best_th
 
 
 _METADATA_EXCLUDE_COLS: frozenset[str] = frozenset({
     "dataset_version", "pipeline_run_id", "source_tz", "interval_convention",
     "value_origin", "data_granularity", "capacity_granularity",
     "weather_spatial_scope", "is_proxy_weather", "segment_id", "gap_flag",
+    "nighttime_solar_flag", "nighttime_solar_anomaly_flag",
+    "is_statistical_anomaly", "is_confirmed_fault", "anomaly_label_source",
 })
 _COMMON_CALENDAR_FEATURES: frozenset[str] = frozenset({
     "day_of_week", "is_weekend", "month", "quarter", "sin_doy", "cos_doy",
@@ -318,11 +349,50 @@ def _prepare_single_task(
         baselines["majority_test"] = _classification_metrics(y_te, np.full_like(y_te, majority_class))
         w, intercept = _fit_ridge_regression(X_tr, y_tr, alpha=5.0)
         y_score = (X_te @ w) + intercept
-        baselines["linear_threshold_test"] = _classification_metrics(y_te, (y_score >= 0.5).astype(int))
+        baselines["linear_threshold_test"] = _classification_metrics(y_te, (y_score >= 0.5).astype(int), y_score)
+
+        # Binary classification comparison (thresholds tuned strictly on val_df, evaluated once on test_df)
+        if config.dataset_version != "v1" and len(np.unique(y_tr)) >= 2 and usable_features and len(val_df) > 0:
+            X_va = np.column_stack([
+                (val_df[c].to_numpy(dtype=float) - scaler_stats[c]["mean"]) / scaler_stats[c]["std"]
+                for c in usable_features
+            ])
+            y_va = val_df[spec.target_col].to_numpy(dtype=int)
+            y_tr_i = y_tr.astype(int)
+            y_te_i = y_te.astype(int)
+
+            from sklearn.ensemble import RandomForestClassifier
+            from sklearn.linear_model import LogisticRegression
+
+            candidates: list[tuple[str, Any]] = [
+                ("logistic_regression_test", LogisticRegression(class_weight="balanced", max_iter=200, random_state=42)),
+                ("random_forest_test", RandomForestClassifier(n_estimators=40, max_depth=8, class_weight="balanced_subsample", n_jobs=-1, random_state=42)),
+            ]
+            try:
+                from xgboost import XGBClassifier
+                pos_w = float((y_tr_i == 0).sum()) / max(float((y_tr_i == 1).sum()), 1.0)
+                candidates.append(("xgboost_test", XGBClassifier(n_estimators=50, max_depth=6, learning_rate=0.1, scale_pos_weight=pos_w, n_jobs=-1, eval_metric="logloss", random_state=42)))
+            except ImportError:
+                pass
+            try:
+                from lightgbm import LGBMClassifier
+                candidates.append(("lightgbm_test", LGBMClassifier(n_estimators=50, max_depth=6, learning_rate=0.1, class_weight="balanced", n_jobs=-1, verbosity=-1, random_state=42)))
+            except ImportError:
+                pass
+
+            for m_name, clf in candidates:
+                clf.fit(X_tr, y_tr_i)
+                p_va = clf.predict_proba(X_va)[:, 1]
+                th = _select_val_threshold(y_va, p_va)
+                p_te = clf.predict_proba(X_te)[:, 1]
+                metrics = _classification_metrics(y_te_i, (p_te >= th).astype(int), p_te)
+                metrics["selected_val_threshold"] = th
+                baselines[m_name] = metrics
 
     # Save scaler params & feature/version metadata
     (task_dir / "scaler_params.json").write_text(json.dumps(scaler_stats, indent=2), encoding="utf-8")
-    feature_defs = {
+    zero_var_cols = [c for c in usable_features if train_df[c].nunique(dropna=True) <= 1]
+    feature_defs: dict[str, Any] = {
         "task_name": spec.task_name,
         "task_type": spec.task_type,
         "prediction_horizon": spec.prediction_horizon,
@@ -339,9 +409,17 @@ def _prepare_single_task(
         "timestamp_column": spec.timestamp_col,
         "target_column": spec.target_col,
         "feature_columns": usable_features,
+        "zero_variance_features_in_train": zero_var_cols,
         "removed_leakage_columns": removed_leakage,
         "train_only_fit": True,
     }
+    if spec.task_name == "anomaly_detection":
+        feature_defs.update({
+            "statistical_anomaly_column": "is_statistical_anomaly",
+            "confirmed_fault_column": "is_confirmed_fault",
+            "has_confirmed_fault_labels": False,
+            "target_semantics": "statistical_outlier_only_no_verified_fault_labels",
+        })
     (task_dir / "feature_definitions.json").write_text(json.dumps(feature_defs, indent=2), encoding="utf-8")
 
     version_meta = {

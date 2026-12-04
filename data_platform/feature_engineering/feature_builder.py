@@ -470,12 +470,16 @@ def build_battery_features(
     throughput_kwh = df["battery_power_kw"].abs().shift(1).fillna(0.0) * dt_hours
     denom = np.maximum(2.0 * df["ess_max_kwh"].replace(0, np.nan).fillna(30.72), 1.0)
     df["degradation_cycle_equiv"] = (throughput_kwh / denom).cumsum()
-    # Anomaly detection label uses genuine outliers / physical violations (ignoring benign has_optional_nulls)
+    # Anomaly detection separates statistical outlier flagging from unverified equipment fault ground truth
     q_flag = df["quality_flag"].fillna("clean").astype(str)
     o_flag = df["outlier_flag"].fillna("").astype(str)
     has_critical_flag = q_flag.isin(["quarantined", "physical_violation", "structural_error"])
-    df["is_anomalous"] = (has_critical_flag | (o_flag != "")).astype("int8")
+    is_stat_anom = (has_critical_flag | (o_flag != "")).astype("int8")
+    df["is_statistical_anomaly"] = is_stat_anom
+    df["is_confirmed_fault"] = np.int8(0)
+    df["is_anomalous"] = is_stat_anom
     if config.dataset_version != "v1":
+        df["anomaly_label_source"] = "cleaning_outlier_flag_only"
         df["dataset_version"] = config.dataset_version
     _save_features(df, config.features_dir / "battery_features.parquet", ["battery_operations.parquet"], "battery", config, lineage, pipeline_run_id=pipeline_run_id)
 

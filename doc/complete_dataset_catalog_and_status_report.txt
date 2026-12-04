@@ -1,0 +1,334 @@
+==========================================================================================
+GRIDGUARDAI — COMPLETE DATASET INVENTORY, COLUMN HEADINGS & VERIFICATION STATUS REPORT
+==========================================================================================
+Generated At : 2026-11-30 (Branch: fix_data_pipeline | Active Clean Baseline: v3.1)
+Total Sources: 320 files (317 data/raw + 3 data/reference = 1.157 GB) across 9 domain families
+Pipeline Note: SimBench (German network benchmark) and India grid/weather/BESS/diesel stay isolated.
+
+==========================================================================================
+PART 1 — ALL RAW & REFERENCE DATASETS (17 LOGICAL GROUPS / 320 FILES) + MAIN HEADINGS
+==========================================================================================
+
+[1] BATTERY | india_battery_reference (CSV, 255 file(s), 45.85 MB)
+    Sample File    : data/raw/india/battery_reference/02.February/20190213.csv
+    Raw Headings   : ﻿TIME, P_PV, LOAD, P_BAT, P_GRID, P_BAT_kWh, DELTA_ESS, SOC_REAL, ESS_MAX, ESS_INI, Unnamed: 10, BDR (Kwh), BDR_Min, BDR_Max, DOD(%)
+    Alternate File : data/raw/india/battery_reference/12.December/20191222.csv
+    Alt Headings   : ﻿TIME, P_PV, LOAD, P_BAT, P_GRID, P_BAT_kWh, DELTA_ESS, SOC_REAL, ESS_MAX, ESS_INI, Unnamed: 10, BDR (Kwh), BDR_Min, BDR_Max, DOD(%)
+
+[2] DEMAND | india_demand_daily_energy_mu (CSV, 1 file(s), 0.77 MB)
+    Sample File    : data/raw/demand/corrected_daily_energy_met_MU.csv
+    Raw Headings   : Date, Andaman and Nicobar Islands, Andhra Pradesh, Arunachal Pradesh, Assam, Bihar, Chandigarh, Chhattisgarh, Dadra and Nagar Haveli, Daman and Diu, Delhi, Goa, Gujarat, Haryana, Himachal Pradesh, Jammu and Kashmir, Jharkhand, Karnataka, Kerala, Lakshadweep, Madhya Pradesh, Maharashtra, Manipur, Meghalaya, Mizoram, Nagaland, Odisha, Puducherry, Punjab, Rajasthan, Sikkim, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand, West Bengal, AMNSIL, Damodar Valley Corporation, Total
+
+[3] DEMAND | india_demand_daily_peak_mw (CSV, 1 file(s), 0.991 MB)
+    Sample File    : data/raw/demand/corrected_peak_met_MW.csv
+    Raw Headings   : Date, Andaman and Nicobar Islands, Andhra Pradesh, Arunachal Pradesh, Assam, Bihar, Chandigarh, Chhattisgarh, Dadra and Nagar Haveli, Daman and Diu, Delhi, Goa, Gujarat, Haryana, Himachal Pradesh, Jammu and Kashmir, Jharkhand, Karnataka, Kerala, Lakshadweep, Madhya Pradesh, Maharashtra, Manipur, Meghalaya, Mizoram, Nagaland, Odisha, Puducherry, Punjab, Rajasthan, Sikkim, Tamil Nadu, Telangana, Tripura, Uttar Pradesh, Uttarakhand, West Bengal, AMNSIL, Damodar Valley Corporation, Total
+
+[4] DEMAND | india_nldc_demand_solar_wind (Excel, 29 file(s), 713.072 MB)
+    Sample File    : data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/April 2022.xlsx
+    Raw Headings   : [_osi_config]: 3 | [Sheet1]: Time (NaT), SCADA/ANALOG/044MQ068/0 (TOTAL_THM_ONLY|P), SCADA/ANALOG/044MQ062/0 (TOTAL_NLDC_HYD|P), SCADA/ANALOG/044MQ063/0 (TOTAL_NLDC_GAS|P), SCADA/ANALOG/044MQ064/0 (TOTAL_NLDC_NPC|P), SCADA/ANALOG/044MQ070/0 (ALL_INDIA_WIND|P), SCADA/ANALOG/044MQ206/0 (ALL_IND_SOLAR|P), Unnamed: 7 (Solar), Unnamed: 8 (Solar+Wind), Unnamed: 9 (Total), SCADA/ANALOG/044MQ067/0 (NLDC_DEMAND|P), SCADA/ANALOG/030K90IF/0 (INTRA_SYSTEM_INTERTIA|P), SCADA/ANALOG/031E3193/0 (ER_Total_Inertia|P), SCADA/ANALOG/034MT227/0 (SYS_IN|P), SCADA/ANALOG/044MW005/0 (SPARE 05) | [Sheet2]: Time, Unnamed: 1, Unnamed: 2
+    Alternate File : data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2023.xlsx
+    Alt Headings   : [_osi_config]: 3 | [Sheet1]: Time (NaT), SCADA/ANALOG/044MQ068/0 (TOTAL_THM_ONLY|P), SCADA/ANALOG/044MQ062/0 (TOTAL_NLDC_HYD|P), SCADA/ANALOG/044MQ063/0 (TOTAL_NLDC_GAS|P), SCADA/ANALOG/044MQ064/0 (TOTAL_NLDC_NPC|P), SCADA/ANALOG/044MQ070/0 (ALL_INDIA_WIND|P), SCADA/ANALOG/044MQ206/0 (ALL_IND_SOLAR|P), Unnamed: 7 (Solar), Unnamed: 8 (Solar+Wind), Unnamed: 9 (Total), SCADA/ANALOG/044MQ067/0 (NLDC_DEMAND|P), SCADA/ANALOG/030K90IF/0 (INTRA_SYSTEM_INTERTIA|P), SCADA/ANALOG/031E3193/0 (ER_Total_Inertia|P), SCADA/ANALOG/034MT227/0 (SYS_IN|P), SCADA/ANALOG/044MW005/0 (SPARE 05) | [Sheet2]: Time, Unnamed: 1, Unnamed: 2
+
+[5] DIESEL | india_chetna_power_plants_daily (CSV, 1 file(s), 277.679 MB)
+    Sample File    : data/raw/india/diesel_reference/CHETNA_Power_Plants_daily.csv
+    Raw Headings   : state, date, plant_name, unit, type, fiscal_year, actual_GWh, net_generation, outage_flag, emissions_tons, prediction_flag, emissions_tons_lower_95, emissions_tons_upper_95, emissions_tons_knn_q05, emissions_tons_knn_q95
+
+[6] DIESEL | india_chetna_power_plants_inventory (CSV, 1 file(s), 2.948 MB)
+    Sample File    : data/raw/india/diesel_reference/CHETNA_Power_Plants_inventory.csv
+    Raw Headings   : zone_name, type, state_id, fiscal_year, plant_name, unit, possible_names, latitude, longitude, unit_status, start_year, retired_year, fuel_gem, technology, fuel1, fuel2, installed_capacity_mw, monitored_capacity_mw, net_generation_mu, fuel_1_consumption_if_coal_only_national_coal, fuel_1_consumption_only_for_imported_coal, fuel_2_consumption, gcvkcal_kg_fuel_1_if_coal_only_national_coal, gcvkcal_kg_fuel_1_only_for_imported_coal, gcvkcal_kg_fuel_2, co2ton_fuel_1, co2ton_fuel_2, co2_fuel2_pct, total_co2ton, emission_factor_ton_mwh, auxilary_cons_pct_cal, is_emission_factor_predicted, daily_agg_gross_GWh, lower_95_prediction_emission_factor_ton_mwh, upper_95_prediction_emission_factor_ton_mwh, emission_factor_ton_mwh_knn_q05, emission_factor_ton_mwh_knn_q25, emission_factor_ton_mwh_knn_q75, emission_factor_ton_mwh_knn_q95, emission_factor_ton_mwh_knn_mean
+
+[7] DIESEL_EQUIPMENT | equipment_diesel_cat_specs (CSV, 1 file(s), 0.0 MB)
+    Sample File    : data/reference/equipment_specs/diesel/CAT_C7.1_fuel_curve.csv
+    Raw Headings   : generator_model, rated_power_kW, load_percent, fuel_L_per_hour
+
+[8] DIESEL_EQUIPMENT | equipment_diesel_cat_specs (PDF, 2 file(s), 1.849 MB)
+    Sample File    : data/reference/equipment_specs/diesel/LEHE1245-05.pdf
+    Raw Headings   : <PDF datasheet — page_number, char_count, text>
+
+[9] GENERATION | india_cea_regional_generation (Excel, 1 file(s), 0.366 MB)
+    Sample File    : data/raw/india/generation/regional-generation.xls
+    Raw Headings   : [OPM1_2]: Unnamed: 0, Unnamed: 1, Unnamed: 2, Unnamed: 3, Unnamed: 4, Unnamed: 5,       CENTRAL ELECTRICITY AUTHORITY 
+           G O & D WING 
+           OPERATION PERFORMANCE MONITORING DIVISION, Unnamed: 7, Unnamed: 8, Unnamed: 9, Unnamed: 10, Unnamed: 11, Unnamed: 12, Unnamed: 13, Unnamed: 14, Unnamed: 15, Unnamed: 16, Unnamed: 17
+
+[10] SIMBENCH | simbench_grid_and_profiles (CSV, 20 file(s), 127.487 MB)
+    Sample File    : data/raw/grid_network/simbench/Coordinates.csv
+    Raw Headings   : id, x, y, subnet, voltLvl
+
+[11] SOLAR_EQUIPMENT | equipment_solar_pv_cec (CSV, 2 file(s), 6.355 MB)
+    Sample File    : data/raw/india/weather/solar/pv_specs/CEC Inverters.csv
+    Raw Headings   : Name, Vac, Pso, Paco, Pdco, Vdco, C0, C1, C2, C3, Pnt, Vdcmax, Idcmax, Mppt_low, Mppt_high, CEC_Date, CEC_hybrid
+    Alternate File : data/raw/india/weather/solar/pv_specs/CEC Modules.csv
+    Alt Headings   : Name, Manufacturer, Technology, Bifacial, STC, PTC, A_c, Length, Width, N_s, I_sc_ref, V_oc_ref, I_mp_ref, V_mp_ref, alpha_sc, beta_oc, T_NOCT, a_ref, I_L_ref, I_o_ref, R_s, R_sh_ref, Adjust, gamma_pmp, BIPV, Version, Date, Unnamed: 27, Unnamed: 28, Unnamed: 29
+
+[12] WEATHER | india_weather_nasa_humidity (CSV, 1 file(s), 0.897 MB)
+    Sample File    : data/raw/india/weather/humidity/Humidity.csv
+    Raw Headings   : YEAR, MO, DY, HR, QV2M
+
+[13] WEATHER | india_weather_nasa_solar (CSV, 1 file(s), 0.883 MB)
+    Sample File    : data/raw/india/weather/solar/Solar_radiation.csv
+    Raw Headings   : YEAR, MO, DY, HR, ALLSKY_SFC_SW_DWN
+
+[14] WEATHER | india_weather_nasa_temperature (CSV, 1 file(s), 0.909 MB)
+    Sample File    : data/raw/india/weather/temperature/Temperature.csv
+    Raw Headings   : YEAR, MO, DY, HR, T2M
+
+[15] WEATHER | india_weather_nasa_wind (CSV, 1 file(s), 0.86 MB)
+    Sample File    : data/raw/india/weather/wind/wind.csv
+    Raw Headings   : YEAR, MO, DY, HR, WS10M
+
+[16] WEATHER | india_weather_telangana_daily (CSV, 1 file(s), 3.556 MB)
+    Sample File    : data/raw/india/weather/telangana.csv
+    Raw Headings   : date, 10m_u_component_of_wind_min, 10m_u_component_of_wind_mean, 10m_u_component_of_wind_max, 10m_v_component_of_wind_min, 10m_v_component_of_wind_mean, 10m_v_component_of_wind_max, 2m_temperature_min, 2m_temperature_mean, 2m_temperature_max, 2m_dewpoint_temperature_min, 2m_dewpoint_temperature_mean, 2m_dewpoint_temperature_max, surface_solar_radiation_downwards_min, surface_solar_radiation_downwards_mean, surface_solar_radiation_downwards_max, total_cloud_cover_min, total_cloud_cover_mean, total_cloud_cover_max, utci_min, utci_mean, utci_max
+
+[17] WIND_EQUIPMENT | equipment_wind_iea_curve (CSV, 1 file(s), 0.002 MB)
+    Sample File    : data/raw/india/weather/wind/turbine_specs/IEA_Reference_3.4MW_130.csv
+    Raw Headings   : Wind Speed [m/s], Power [kW], Cp [-], Thrust [kN], Ct [-]
+
+[SIMBENCH DETAIL — ALL 20 SOURCE TABLES IN data/raw/grid_network/simbench/]
+  - Coordinates.csv          : id, x, y, subnet, voltLvl
+  - DCLineType.csv           : id, pDCLine, relPLosses, fixPLosses, pMax, qMinA, qMinB, qMaxA, qMaxB
+  - ExternalNet.csv          : id, node, calc_type, dspf, pExtNet, qExtNet, pWardShunt, qWardShunt, rXWard, xXWard, vmXWard, subnet, voltLvl
+  - Line.csv                 : id, nodeA, nodeB, type, length, loadingMax, subnet, voltLvl
+  - LineType.csv             : id, r, x, b, iMax, type
+  - Load.csv                 : id, node, profile, pLoad, qLoad, sR, subnet, voltLvl
+  - LoadProfile.csv          : time, BL-H_qload, BL-H_pload, G0-A_qload, G0-A_pload, G0-M_qload, G0-M_pload, G1-A_qload, G1-A_pload, G1-B_qload, G1-B_pload, G1-C_qload, G1-C_pload, G2-A_qload, G2-A_pload, G3-A_qload, G3-A_pload, G3-H_qload, G3-H_pload, G3-M_qload, G3-M_pload, G4-A_qload, G4-A_pload, G4-B_qload, G4-B_pload, G4-M_qload, G4-M_pload, G5-A_qload, G5-A_pload, G6-A_qload, G6-A_pload, H0-A_qload, H0-A_pload, H0-B_qload, H0-B_pload, H0-C_qload, H0-C_pload, H0-G_qload, H0-G_pload, H0-L_qload, H0-L_pload, L0-A_qload, L0-A_pload, L1-A_qload, L1-A_pload, L2-A_qload, L2-A_pload, L2-M_qload, L2-M_pload, WB-H_qload, WB-H_pload, lv_rural1_pload, lv_rural1_qload, lv_rural2_pload, lv_rural2_qload, lv_rural3_pload, lv_rural3_qload, lv_semiurb4_pload, lv_semiurb4_qload, lv_semiurb5_pload, lv_semiurb5_qload, lv_urban6_pload, lv_urban6_qload, mv_comm_qload, mv_comm_pload, mv_rural_qload, mv_rural_pload, mv_semiurb_qload, mv_semiurb_pload, mv_urban_pload, mv_urban_qload, mv_add1_qload, mv_add1_pload, mv_add2_qload, mv_add2_pload, hv_mixed1_pload, hv_mixed2_pload, hv_mixed3_pload, hv_mixed1_qload, hv_mixed2_qload, hv_mixed3_qload, hv_urban_qload, hv_urban_pload, HLS_A_3.7_pload, HLS_A_3.7_qload, HLS_B_3.7_pload, HLS_B_3.7_qload, HLS_C_3.7_pload, HLS_C_3.7_qload, HLS_A_11.0_pload, HLS_A_11.0_qload, HLS_B_11.0_pload, HLS_B_11.0_qload, HLS_A_22.0_pload, HLS_A_22.0_qload, APLS_A_3.7_pload, APLS_A_3.7_qload, APLS_B_3.7_pload, APLS_B_3.7_qload, APLS_A_11.0_pload, APLS_A_11.0_qload, APLS_B_11.0_pload, APLS_B_11.0_qload, APLS_A_22.0_pload, APLS_A_22.0_qload, APLS_A_50.0_pload, APLS_A_50.0_qload, APLS_0.033_pload, APLS_0.033_qload, APLS_0.1014_pload, APLS_0.1014_qload, APLS_0.5202_pload, APLS_0.5202_qload, Air_Alternative_1_pload, Air_Parallel_1_pload, Air_Semi-Parallel_1_pload, Soil_Alternative_1_pload, Air_Alternative_2_pload, Air_Parallel_2_pload, Air_Semi-Parallel_2_pload, Soil_Alternative_2_pload, Air_Alternative_1_qload, Air_Parallel_1_qload, Air_Semi-Parallel_1_qload, Soil_Alternative_1_qload, Air_Alternative_2_qload, Air_Parallel_2_qload, Air_Semi-Parallel_2_qload, Soil_Alternative_2_qload, HS0_pload, HS0_qload, HS1_pload, HS1_qload, HS2_pload, HS2_qload, HS3_pload, HS3_qload, HS4_pload, HS4_qload, HS5_pload, HS5_qload, HS6_pload, HS6_qload, HS7_pload, HS7_qload, HS8_pload, HS8_qload, HS9_pload, HS9_qload, HS10_pload, HS10_qload, HS11_pload, HS11_qload, HS12_pload, HS12_qload, HS13_pload, HS13_qload, HS14_pload, HS14_qload, HS15_pload, HS15_qload, HS16_pload, HS16_qload, HS17_pload, HS17_qload, HS18_pload, HS18_qload, HS19_pload, HS19_qload, HS20_pload, HS20_qload, HS21_pload, HS21_qload, HS22_pload, HS22_qload, HS23_pload, HS23_qload, HS24_pload, HS24_qload, HS25_pload, HS25_qload, HS26_pload, HS26_qload, HS27_pload, HS27_qload, HSexp0_pload, HSexp0_qload, HSexp1_pload, HSexp1_qload
+  - Measurement.csv          : id, element1, element2, variable, subnet, voltLvl
+  - Node.csv                 : id, type, vmSetp, vaSetp, vmR, vmMin, vmMax, substation, coordID, subnet, voltLvl
+  - PowerPlant.csv           : id, node, type, profile, calc_type, dspf, pPP, qPP, sR, pMin, pMax, qMin, qMax, subnet, voltLvl
+  - PowerPlantProfile.csv    : time, imp0, imp1, pp_1, pp_10, pp_100, pp_101, pp_102, pp_103, pp_104, pp_105, pp_106, pp_107, pp_108, pp_109, pp_11, pp_110, pp_111, pp_112, pp_113, pp_114, pp_115, pp_116, pp_117, pp_118, pp_119, pp_12, pp_120, pp_121, pp_122, pp_123, pp_124, pp_125, pp_126, pp_127, pp_128, pp_129, pp_13, pp_130, pp_131, pp_132, pp_133, pp_134, pp_135, pp_136, pp_137, pp_138, pp_139, pp_14, pp_140, pp_141, pp_142, pp_143, pp_144, pp_145, pp_146, pp_147, pp_148, pp_149, pp_15, pp_150, pp_151, pp_152, pp_153, pp_154, pp_155, pp_156, pp_157, pp_158, pp_159, pp_16, pp_160, pp_161, pp_162, pp_163, pp_164, pp_165, pp_166, pp_167, pp_168, pp_169, pp_17, pp_170, pp_171, pp_172, pp_173, pp_174, pp_175, pp_176, pp_177, pp_178, pp_179, pp_18, pp_180, pp_181, pp_182, pp_183, pp_184, pp_185, pp_186, pp_187, pp_188, pp_189, pp_19, pp_190, pp_191, pp_192, pp_193, pp_194, pp_195, pp_196, pp_197, pp_198, pp_199, pp_2, pp_20, pp_200, pp_201, pp_202, pp_203, pp_204, pp_205, pp_206, pp_207, pp_208, pp_209, pp_21, pp_210, pp_211, pp_212, pp_213, pp_214, pp_215, pp_216, pp_217, pp_218, pp_219, pp_22, pp_220, pp_221, pp_222, pp_223, pp_224, pp_225, pp_226, pp_227, pp_228, pp_229, pp_23, pp_230, pp_231, pp_232, pp_233, pp_234, pp_235, pp_236, pp_237, pp_238, pp_239, pp_24, pp_240, pp_241, pp_242, pp_243, pp_244, pp_245, pp_246, pp_247, pp_248, pp_249, pp_25, pp_250, pp_251, pp_252, pp_253, pp_254, pp_255, pp_256, pp_257, pp_258, pp_259, pp_26, pp_260, pp_261, pp_262, pp_263, pp_264, pp_265, pp_266, pp_267, pp_268, pp_269, pp_27, pp_270, pp_271, pp_272, pp_273, pp_274, pp_275, pp_276, pp_277, pp_278, pp_279, pp_28, pp_280, pp_281, pp_282, pp_283, pp_284, pp_285, pp_286, pp_287, pp_288, pp_289, pp_29, pp_290, pp_291, pp_292, pp_293, pp_294, pp_295, pp_296, pp_297, pp_298, pp_299, pp_3, pp_30, pp_300, pp_301, pp_302, pp_303, pp_304, pp_305, pp_306, pp_307, pp_308, pp_309, pp_31, pp_310, pp_311, pp_312, pp_313, pp_314, pp_315, pp_316, pp_317, pp_318, pp_32, pp_33, pp_34, pp_35, pp_36, pp_37, pp_38, pp_39, pp_4, pp_40, pp_41, pp_42, pp_43, pp_44, pp_45, pp_46, pp_47, pp_48, pp_49, pp_5, pp_50, pp_51, pp_52, pp_53, pp_54, pp_55, pp_56, pp_57, pp_58, pp_59, pp_6, pp_60, pp_61, pp_62, pp_63, pp_64, pp_65, pp_66, pp_67, pp_68, pp_69, pp_7, pp_70, pp_71, pp_72, pp_73, pp_74, pp_75, pp_76, pp_77, pp_78, pp_79, pp_8, pp_80, pp_81, pp_82, pp_83, pp_84, pp_85, pp_86, pp_87, pp_88, pp_89, pp_9, pp_90, pp_91, pp_92, pp_93, pp_94, pp_95, pp_96, pp_97, pp_98, pp_99
+  - RES.csv                  : id, node, type, profile, calc_type, pRES, qRES, sR, subnet, voltLvl
+  - RESProfile.csv           : time, PV1, PV2, PV3, PV4, PV5, PV6, PV7, PV8, WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8, WP9, WP10, WP11, BM1, BM2, BM3, BM4, BM5, Hydro1, Hydro2, Hydro3, lv_rural1, lv_rural2, lv_rural3, lv_semiurb4, lv_semiurb5, lv_urban6, mv_comm, mv_rural, mv_semiurb, mv_urban, mv_add1, mv_add2, hv_mixed, hv_urban
+  - Storage.csv              : id, node, type, profile, pStor, qStor, chargeLevel, sR, eStore, etaStore, sdStore, pMin, pMax, qMin, qMax, subnet, voltLvl
+  - StorageProfile.csv       : time, Storage_PV8_L1-A, Storage_PV5_L2-A, Storage_PV5_L1-A, Storage_PV8_L2-A, Storage_PV3_H0-A, Storage_PV7_H0-G, Storage_PV4_H0-A, Storage_PV3_G1-B, Storage_PV7_H0-C, Storage_PV1_H0-B, Storage_PV3_G6-A, Storage_PV3_H0-G, Storage_PV4_H0-G, Storage_PV3_H0-B, Storage_PV4_H0-L, Storage_PV1_H0-C, Storage_PV7_H0-B, Storage_PV7_H0-L, Storage_PV4_H0-C, Storage_PV5_H0-A, Storage_PV5_G2-A, Storage_PV5_H0-G, Storage_PV5_G4-A, Storage_PV6_H0-C, Storage_PV5_H0-L, Storage_PV5_G4-B, Storage_PV8_H0-B, Storage_PV2_H0-G, Storage_PV2_H0-B, Storage_PV5_H0-B, Storage_PV8_G5-A, Storage_PV5_G1-C, Storage_PV2_H0-A, Storage_PV2_G3-A, Storage_PV8_H0-L, Storage_PV6_H0-B, Storage_PV8_H0-C, Storage_PV4_G4-M, Storage_PV1_G3-M, Storage_PV4_G2-A, Storage_PV4_3%_e_MWh, Storage_PV6_3%_e_MWh, Storage_WP10_3%_e_MWh, Storage_WP4_3%_e_MWh, Storage_WP7_3%_e_MWh, Storage_WP11_3%_e_MWh, Storage_WP5_3%_e_MWh, Storage_WP2_3%_e_MWh, lv_rural1, lv_rural2, lv_rural3, lv_semiurb4, lv_semiurb5, lv_urban6, mv_comm, mv_rural, mv_semiurb, mv_urban, hv_mixed, hv_urban
+  - StudyCases.csv           : Study Case, pload, qload, Wind_p, PV_p, RES_p, Slack_vm
+  - Substation.csv           : id, subnet, voltLvl
+  - Switch.csv               : id, nodeA, nodeB, type, cond, substation, subnet, voltLvl
+  - Transformer.csv          : id, nodeHV, nodeLV, type, tappos, autoTap, autoTapSide, loadingMax, substation, subnet, voltLvl
+  - TransformerType.csv      : id, sR, vmHV, vmLV, va0, vmImp, pCu, pFe, iNoLoad, tapable, tapside, dVm, dVa, tapNeutr, tapMin, tapMax
+
+==========================================================================================
+PART 2 — v3.1 LAKEHOUSE DATASETS (SILVER 34 | GOLD 12 | FEATURES 6 | MODEL-READY 15)
+==========================================================================================
+
+--- SILVER LAYER (34 tables, 8,279,242 total rows) ---
+  * equipment/diesel_datasheet_pages.parquet | rows=12 | cols=8
+    Columns: page_number, char_count, text, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, source_file
+  * equipment/diesel_fuel_curves.parquet | rows=4 | cols=8
+    Columns: generator_model, rated_power_kw, load_percent, fuel_l_per_hour, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * equipment/pv_inverters.parquet | rows=2,343 | cols=21
+    Columns: name, vac, pso, paco, pdco, vdco, c0, c1, c2, c3, pnt, vdcmax, idcmax, mppt_low, mppt_high, cec_date, cec_hybrid, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * equipment/pv_modules.parquet | rows=21,677 | cols=31
+    Columns: name, manufacturer, technology, bifacial, stc, ptc, a_c, length, width, n_s, i_sc_ref, v_oc_ref, i_mp_ref, v_mp_ref, alpha_sc, beta_oc, t_noct, a_ref, i_l_ref, i_o_ref, r_s, r_sh_ref, adjust, gamma_pmp, bipv, version, date, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * equipment/wind_turbine_power_curves.parquet | rows=50 | cols=9
+    Columns: wind_speed_m_s, power_kw, cp, thrust_kn, ct, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * india/battery/battery_observations.parquet | rows=367,200 | cols=26
+    Columns: timestamp, pv_power_kw, load_power_kw, battery_power_kw, grid_power_kw, battery_energy_kwh, delta_ess_kwh, state_of_charge_pct, ess_max_kwh, ess_initial_kwh, bdr_kwh, bdr_min_kwh, bdr_max_kwh, depth_of_discharge_pct, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, source_file, dataset_version, source_tz, interval_convention, ess_stored_energy_kwh, segment_id, gap_flag, true_delta_ess_kwh
+  * india/demand/daily_demand.parquet | rows=3,912 | cols=46
+    Columns: date, andaman_and_nicobar_islands, andhra_pradesh, arunachal_pradesh, assam, bihar, chandigarh, chhattisgarh, dadra_and_nagar_haveli, daman_and_diu, delhi, goa, gujarat, haryana, himachal_pradesh, jammu_and_kashmir, jharkhand, karnataka, kerala, lakshadweep, madhya_pradesh, maharashtra, manipur, meghalaya, mizoram, nagaland, odisha, puducherry, punjab, rajasthan, sikkim, tamil_nadu, telangana, tripura, uttar_pradesh, uttarakhand, west_bengal, amnsil, damodar_valley_corporation, total, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, total_mwh, dataset_version
+  * india/demand/daily_peak.parquet | rows=3,912 | cols=45
+    Columns: date, andaman_and_nicobar_islands, andhra_pradesh, arunachal_pradesh, assam, bihar, chandigarh, chhattisgarh, dadra_and_nagar_haveli, daman_and_diu, delhi, goa, gujarat, haryana, himachal_pradesh, jammu_and_kashmir, jharkhand, karnataka, kerala, lakshadweep, madhya_pradesh, maharashtra, manipur, meghalaya, mizoram, nagaland, odisha, puducherry, punjab, rajasthan, sikkim, tamil_nadu, telangana, tripura, uttar_pradesh, uttarakhand, west_bengal, amnsil, damodar_valley_corporation, total, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, dataset_version
+  * india/diesel/diesel_daily_generation.parquet | rows=3,256,434 | cols=27
+    Columns: state_name, date, plant_name, unit, plant_type, fiscal_year, actual_gwh, net_generation_gwh, outage_flag, emissions_tonnes, prediction_flag, emissions_tonnes_lower_95, emissions_tonnes_upper_95, emissions_tonnes_knn_q05, emissions_tonnes_knn_q95, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, actual_mwh, is_diesel_unit, dataset_version, data_granularity, value_origin, vendor_flag_raw, is_vendor_flagged, diesel_quality_status
+  * india/diesel/diesel_plant_inventory.parquet | rows=10,704 | cols=46
+    Columns: zone_name, type, state_id, fiscal_year, plant_name, unit, possible_names, latitude, longitude, unit_status, start_year, retired_year, fuel_gem, technology, fuel1, fuel2, installed_capacity_mw, monitored_capacity_mw, net_generation_mu, fuel_1_consumption_if_coal_only_national_coal, fuel_1_consumption_only_for_imported_coal, fuel_2_consumption, gcvkcal_kg_fuel_1_if_coal_only_national_coal, gcvkcal_kg_fuel_1_only_for_imported_coal, gcvkcal_kg_fuel_2, co2ton_fuel_1, co2ton_fuel_2, co2_fuel2_pct, total_co2ton, emission_factor_ton_mwh, auxilary_cons_pct_cal, is_emission_factor_predicted, daily_agg_gross_gwh, lower_95_prediction_emission_factor_ton_mwh, upper_95_prediction_emission_factor_ton_mwh, emission_factor_ton_mwh_knn_q05, emission_factor_ton_mwh_knn_q25, emission_factor_ton_mwh_knn_q75, emission_factor_ton_mwh_knn_q95, emission_factor_ton_mwh_knn_mean, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, is_diesel_unit, dataset_version
+  * india/generation/nldc_generation_hourly.parquet | rows=4,075,224 | cols=24
+    Columns: timestamp, thermal_mw, hydro_mw, gas_mw, nuclear_mw, wind_mw, solar_nldc_mw, solar_mw, solar_wind_mw, total_generation_mw, demand_mw, intra_system_inertia, er_total_inertia, sys_in, spare_05, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, source_file, source_sheet, nighttime_solar_flag, nighttime_solar_anomaly_gt50mw, dataset_version
+  * india/generation/regional_generation_reference.parquet | rows=1,481 | cols=15
+    Columns: power_station, monitored_cap_mw, today_prog_mu, today_actual_mu, fy_prog_mu, fy_actual_mu, coal_stock_days, cap_under_outage_mw, outage_date, expected_sync_date, remarks, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * india/weather/nasa_weather_hourly.parquet | rows=51,696 | cols=10
+    Columns: timestamp, specific_humidity_g_kg, solar_irradiance_wh_m2, temperature_2m_c, wind_speed_10m_ms, dataset_version, source_tz, interval_convention, ts_utc, ts_ist
+  * india/weather/telangana_weather_daily.parquet | rows=16,554 | cols=41
+    Columns: date, 10m_u_component_of_wind_min, 10m_u_component_of_wind_mean, 10m_u_component_of_wind_max, 10m_v_component_of_wind_min, 10m_v_component_of_wind_mean, 10m_v_component_of_wind_max, 2m_temperature_min, 2m_temperature_mean, 2m_temperature_max, 2m_dewpoint_temperature_min, 2m_dewpoint_temperature_mean, 2m_dewpoint_temperature_max, surface_solar_radiation_downwards_min, surface_solar_radiation_downwards_mean, surface_solar_radiation_downwards_max, total_cloud_cover_min, total_cloud_cover_mean, total_cloud_cover_max, utci_min, utci_mean, utci_max, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, 2m_temperature_min_c, 2m_temperature_mean_c, 2m_temperature_max_c, 2m_dewpoint_temperature_min_c, 2m_dewpoint_temperature_mean_c, 2m_dewpoint_temperature_max_c, utci_min_c, utci_mean_c, utci_max_c, wind_speed_10m_mean_ms, ssrd_mean_wh_m2, dataset_version, source_tz, interval_convention, wind_speed_method
+  * simbench/Coordinates.parquet | rows=37,800 | cols=9
+    Columns: id, x, y, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/DCLineType.parquet | rows=2 | cols=13
+    Columns: id, pDCLine, relPLosses, fixPLosses, pMax, qMinA, qMinB, qMaxA, qMaxB, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/ExternalNet.parquet | rows=444 | cols=17
+    Columns: id, node, calc_type, dspf, pExtNet, qExtNet, pWardShunt, qWardShunt, rXWard, xXWard, vmXWard, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Line.parquet | rows=34,772 | cols=12
+    Columns: id, nodeA, nodeB, type, length, loadingMax, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/LineType.parquet | rows=33 | cols=10
+    Columns: id, r, x, b, iMax, type, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Load.parquet | rows=45,041 | cols=12
+    Columns: id, node, profile, pLoad, qLoad, sR, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Measurement.parquet | rows=13,878 | cols=10
+    Columns: id, element1, element2, variable, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Node.parquet | rows=105,814 | cols=15
+    Columns: id, type, vmSetp, vaSetp, vmR, vmMin, vmMax, substation, coordID, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/PowerPlant.parquet | rows=345 | cols=19
+    Columns: id, node, type, profile, calc_type, dspf, pPP, qPP, sR, pMin, pMax, qMin, qMax, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/profiles/LoadProfile.parquet | rows=35,136 | cols=194
+    Columns: time, BL-H_qload, BL-H_pload, G0-A_qload, G0-A_pload, G0-M_qload, G0-M_pload, G1-A_qload, G1-A_pload, G1-B_qload, G1-B_pload, G1-C_qload, G1-C_pload, G2-A_qload, G2-A_pload, G3-A_qload, G3-A_pload, G3-H_qload, G3-H_pload, G3-M_qload, G3-M_pload, G4-A_qload, G4-A_pload, G4-B_qload, G4-B_pload, G4-M_qload, G4-M_pload, G5-A_qload, G5-A_pload, G6-A_qload, G6-A_pload, H0-A_qload, H0-A_pload, H0-B_qload, H0-B_pload, H0-C_qload, H0-C_pload, H0-G_qload, H0-G_pload, H0-L_qload, H0-L_pload, L0-A_qload, L0-A_pload, L1-A_qload, L1-A_pload, L2-A_qload, L2-A_pload, L2-M_qload, L2-M_pload, WB-H_qload, WB-H_pload, lv_rural1_pload, lv_rural1_qload, lv_rural2_pload, lv_rural2_qload, lv_rural3_pload, lv_rural3_qload, lv_semiurb4_pload, lv_semiurb4_qload, lv_semiurb5_pload, lv_semiurb5_qload, lv_urban6_pload, lv_urban6_qload, mv_comm_qload, mv_comm_pload, mv_rural_qload, mv_rural_pload, mv_semiurb_qload, mv_semiurb_pload, mv_urban_pload, mv_urban_qload, mv_add1_qload, mv_add1_pload, mv_add2_qload, mv_add2_pload, hv_mixed1_pload, hv_mixed2_pload, hv_mixed3_pload, hv_mixed1_qload, hv_mixed2_qload, hv_mixed3_qload, hv_urban_qload, hv_urban_pload, HLS_A_3.7_pload, HLS_A_3.7_qload, HLS_B_3.7_pload, HLS_B_3.7_qload, HLS_C_3.7_pload, HLS_C_3.7_qload, HLS_A_11.0_pload, HLS_A_11.0_qload, HLS_B_11.0_pload, HLS_B_11.0_qload, HLS_A_22.0_pload, HLS_A_22.0_qload, APLS_A_3.7_pload, APLS_A_3.7_qload, APLS_B_3.7_pload, APLS_B_3.7_qload, APLS_A_11.0_pload, APLS_A_11.0_qload, APLS_B_11.0_pload, APLS_B_11.0_qload, APLS_A_22.0_pload, APLS_A_22.0_qload, APLS_A_50.0_pload, APLS_A_50.0_qload, APLS_0.033_pload, APLS_0.033_qload, APLS_0.1014_pload, APLS_0.1014_qload, APLS_0.5202_pload, APLS_0.5202_qload, Air_Alternative_1_pload, Air_Parallel_1_pload, Air_Semi-Parallel_1_pload, Soil_Alternative_1_pload, Air_Alternative_2_pload, Air_Parallel_2_pload, Air_Semi-Parallel_2_pload, Soil_Alternative_2_pload, Air_Alternative_1_qload, Air_Parallel_1_qload, Air_Semi-Parallel_1_qload, Soil_Alternative_1_qload, Air_Alternative_2_qload, Air_Parallel_2_qload, Air_Semi-Parallel_2_qload, Soil_Alternative_2_qload, HS0_pload, HS0_qload, HS1_pload, HS1_qload, HS2_pload, HS2_qload, HS3_pload, HS3_qload, HS4_pload, HS4_qload, HS5_pload, HS5_qload, HS6_pload, HS6_qload, HS7_pload, HS7_qload, HS8_pload, HS8_qload, HS9_pload, HS9_qload, HS10_pload, HS10_qload, HS11_pload, HS11_qload, HS12_pload, HS12_qload, HS13_pload, HS13_qload, HS14_pload, HS14_qload, HS15_pload, HS15_qload, HS16_pload, HS16_qload, HS17_pload, HS17_qload, HS18_pload, HS18_qload, HS19_pload, HS19_qload, HS20_pload, HS20_qload, HS21_pload, HS21_qload, HS22_pload, HS22_qload, HS23_pload, HS23_qload, HS24_pload, HS24_qload, HS25_pload, HS25_qload, HS26_pload, HS26_qload, HS27_pload, HS27_qload, HSexp0_pload, HSexp0_qload, HSexp1_pload, HSexp1_qload, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, timestamp
+  * simbench/profiles/PowerPlantProfile.parquet | rows=35,136 | cols=326
+    Columns: time, imp0, imp1, pp_1, pp_10, pp_100, pp_101, pp_102, pp_103, pp_104, pp_105, pp_106, pp_107, pp_108, pp_109, pp_11, pp_110, pp_111, pp_112, pp_113, pp_114, pp_115, pp_116, pp_117, pp_118, pp_119, pp_12, pp_120, pp_121, pp_122, pp_123, pp_124, pp_125, pp_126, pp_127, pp_128, pp_129, pp_13, pp_130, pp_131, pp_132, pp_133, pp_134, pp_135, pp_136, pp_137, pp_138, pp_139, pp_14, pp_140, pp_141, pp_142, pp_143, pp_144, pp_145, pp_146, pp_147, pp_148, pp_149, pp_15, pp_150, pp_151, pp_152, pp_153, pp_154, pp_155, pp_156, pp_157, pp_158, pp_159, pp_16, pp_160, pp_161, pp_162, pp_163, pp_164, pp_165, pp_166, pp_167, pp_168, pp_169, pp_17, pp_170, pp_171, pp_172, pp_173, pp_174, pp_175, pp_176, pp_177, pp_178, pp_179, pp_18, pp_180, pp_181, pp_182, pp_183, pp_184, pp_185, pp_186, pp_187, pp_188, pp_189, pp_19, pp_190, pp_191, pp_192, pp_193, pp_194, pp_195, pp_196, pp_197, pp_198, pp_199, pp_2, pp_20, pp_200, pp_201, pp_202, pp_203, pp_204, pp_205, pp_206, pp_207, pp_208, pp_209, pp_21, pp_210, pp_211, pp_212, pp_213, pp_214, pp_215, pp_216, pp_217, pp_218, pp_219, pp_22, pp_220, pp_221, pp_222, pp_223, pp_224, pp_225, pp_226, pp_227, pp_228, pp_229, pp_23, pp_230, pp_231, pp_232, pp_233, pp_234, pp_235, pp_236, pp_237, pp_238, pp_239, pp_24, pp_240, pp_241, pp_242, pp_243, pp_244, pp_245, pp_246, pp_247, pp_248, pp_249, pp_25, pp_250, pp_251, pp_252, pp_253, pp_254, pp_255, pp_256, pp_257, pp_258, pp_259, pp_26, pp_260, pp_261, pp_262, pp_263, pp_264, pp_265, pp_266, pp_267, pp_268, pp_269, pp_27, pp_270, pp_271, pp_272, pp_273, pp_274, pp_275, pp_276, pp_277, pp_278, pp_279, pp_28, pp_280, pp_281, pp_282, pp_283, pp_284, pp_285, pp_286, pp_287, pp_288, pp_289, pp_29, pp_290, pp_291, pp_292, pp_293, pp_294, pp_295, pp_296, pp_297, pp_298, pp_299, pp_3, pp_30, pp_300, pp_301, pp_302, pp_303, pp_304, pp_305, pp_306, pp_307, pp_308, pp_309, pp_31, pp_310, pp_311, pp_312, pp_313, pp_314, pp_315, pp_316, pp_317, pp_318, pp_32, pp_33, pp_34, pp_35, pp_36, pp_37, pp_38, pp_39, pp_4, pp_40, pp_41, pp_42, pp_43, pp_44, pp_45, pp_46, pp_47, pp_48, pp_49, pp_5, pp_50, pp_51, pp_52, pp_53, pp_54, pp_55, pp_56, pp_57, pp_58, pp_59, pp_6, pp_60, pp_61, pp_62, pp_63, pp_64, pp_65, pp_66, pp_67, pp_68, pp_69, pp_7, pp_70, pp_71, pp_72, pp_73, pp_74, pp_75, pp_76, pp_77, pp_78, pp_79, pp_8, pp_80, pp_81, pp_82, pp_83, pp_84, pp_85, pp_86, pp_87, pp_88, pp_89, pp_9, pp_90, pp_91, pp_92, pp_93, pp_94, pp_95, pp_96, pp_97, pp_98, pp_99, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, timestamp
+  * simbench/profiles/RESProfile.parquet | rows=35,136 | cols=47
+    Columns: time, PV1, PV2, PV3, PV4, PV5, PV6, PV7, PV8, WP1, WP2, WP3, WP4, WP5, WP6, WP7, WP8, WP9, WP10, WP11, BM1, BM2, BM3, BM4, BM5, Hydro1, Hydro2, Hydro3, lv_rural1, lv_rural2, lv_rural3, lv_semiurb4, lv_semiurb5, lv_urban6, mv_comm, mv_rural, mv_semiurb, mv_urban, mv_add1, mv_add2, hv_mixed, hv_urban, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, timestamp
+  * simbench/profiles/StorageProfile.parquet | rows=35,136 | cols=66
+    Columns: time, Storage_PV8_L1-A, Storage_PV5_L2-A, Storage_PV5_L1-A, Storage_PV8_L2-A, Storage_PV3_H0-A, Storage_PV7_H0-G, Storage_PV4_H0-A, Storage_PV3_G1-B, Storage_PV7_H0-C, Storage_PV1_H0-B, Storage_PV3_G6-A, Storage_PV3_H0-G, Storage_PV4_H0-G, Storage_PV3_H0-B, Storage_PV4_H0-L, Storage_PV1_H0-C, Storage_PV7_H0-B, Storage_PV7_H0-L, Storage_PV4_H0-C, Storage_PV5_H0-A, Storage_PV5_G2-A, Storage_PV5_H0-G, Storage_PV5_G4-A, Storage_PV6_H0-C, Storage_PV5_H0-L, Storage_PV5_G4-B, Storage_PV8_H0-B, Storage_PV2_H0-G, Storage_PV2_H0-B, Storage_PV5_H0-B, Storage_PV8_G5-A, Storage_PV5_G1-C, Storage_PV2_H0-A, Storage_PV2_G3-A, Storage_PV8_H0-L, Storage_PV6_H0-B, Storage_PV8_H0-C, Storage_PV4_G4-M, Storage_PV1_G3-M, Storage_PV4_G2-A, Storage_PV4_3%_e_MWh, Storage_PV6_3%_e_MWh, Storage_WP10_3%_e_MWh, Storage_WP4_3%_e_MWh, Storage_WP7_3%_e_MWh, Storage_WP11_3%_e_MWh, Storage_WP5_3%_e_MWh, Storage_WP2_3%_e_MWh, lv_rural1, lv_rural2, lv_rural3, lv_semiurb4, lv_semiurb5, lv_urban6, mv_comm, mv_rural, mv_semiurb, mv_urban, hv_mixed, hv_urban, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag, timestamp
+  * simbench/RES.parquet | rows=8,497 | cols=14
+    Columns: id, node, type, profile, calc_type, pRES, qRES, sR, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Storage.parquet | rows=6,533 | cols=21
+    Columns: id, node, type, profile, pStor, qStor, chargeLevel, sR, eStore, etaStore, sdStore, pMin, pMax, qMin, qMax, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/StudyCases.parquet | rows=6 | cols=11
+    Columns: Study Case, pload, qload, Wind_p, PV_p, RES_p, Slack_vm, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Substation.parquet | rows=41 | cols=7
+    Columns: id, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Switch.parquet | rows=73,589 | cols=12
+    Columns: id, nodeA, nodeB, type, cond, substation, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/Transformer.parquet | rows=686 | cols=15
+    Columns: id, nodeHV, nodeLV, type, tappos, autoTap, autoTapSide, loadingMax, substation, subnet, voltLvl, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * simbench/TransformerType.parquet | rows=14 | cols=20
+    Columns: id, sR, vmHV, vmLV, va0, vmImp, pCu, pFe, iNoLoad, tapable, tapside, dVm, dVa, tapNeutr, tapMin, tapMax, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+
+--- GOLD LAYER (12 business products, 587,932 total rows) ---
+  * battery/battery_daily_summary.parquet | rows=255 | cols=8
+    Columns: date, observations, min_soc_pct, max_soc_pct, mean_soc_pct, min_battery_power_kw, max_battery_power_kw, ess_max_kwh
+  * battery/battery_operations.parquet | rows=367,200 | cols=17
+    Columns: timestamp, pv_power_kw, load_power_kw, battery_power_kw, grid_power_kw, state_of_charge_pct, ess_max_kwh, available_charge_kwh, available_discharge_kwh, depth_of_discharge_pct, quality_flag, outlier_flag, ess_stored_energy_kwh, true_delta_ess_kwh, segment_id, gap_flag, dataset_version
+  * demand/india_demand_daily.parquet | rows=3,888 | cols=10
+    Columns: date, total_energy_mu, total_energy_mwh, peak_demand_mw, telangana_energy_mu, telangana_peak_mw, load_factor, source, quality_flag, dataset_version
+  * demand/india_demand_hourly.parquet | rows=33,432 | cols=12
+    Columns: timestamp_hour, demand_mw, wind_mw, solar_raw_mw, solar_clean_mw, solar_mw, nighttime_solar_flag, nighttime_solar_anomaly_flag, solar_quality_flag, total_generation_mw, interval_samples, source
+  * demand/telangana_demand_weather_daily.parquet | rows=3,887 | cols=11
+    Columns: date, telangana_energy_mu, telangana_peak_mw, temp_mean_c, wind_speed_10m_mean_ms, ssrd_mean_wh_m2, cloud_cover_mean, demand_spatial_scope, weather_spatial_scope, is_proxy_weather, dataset_version
+  * diesel/diesel_fleet_daily.parquet | rows=24,729 | cols=21
+    Columns: date, state_name, plant_name, unit, plant_type, fiscal_year, actual_gwh, actual_mwh, net_generation_gwh, outage_flag, emissions_tonnes, prediction_flag, installed_capacity_mw, emission_factor_ton_mwh, value_origin, vendor_flag_raw, is_vendor_flagged, diesel_quality_status, data_granularity, capacity_granularity, dataset_version
+  * diesel/diesel_generator_parameters.parquet | rows=4 | cols=8
+    Columns: generator_model, rated_power_kw, load_percent, fuel_l_per_hour, missing_fields_count, quality_flag, is_business_key_duplicate, outlier_flag
+  * grid/simbench_network_summary.parquet | rows=1,159 | cols=10
+    Columns: subnet, voltage_level, bus_count, load_count, total_load_mw, res_count, total_res_mw, storage_count, total_storage_mwh, benchmark_origin
+  * renewable/india_renewable_modeled_hourly.parquet | rows=51,696 | cols=19
+    Columns: timestamp, temperature_2m_c, specific_humidity_g_kg, solar_irradiance_wh_m2, wind_speed_10m_ms, location, ts_utc, ts_ist, source_tz, interval_convention, weather_spatial_scope, is_proxy_weather, weather_source, dataset_version, wind_3400kw_modeled_kw, wind_85kw_modeled_kw, pv_capacity_factor_modeled, pv_100kw_modeled_kw, data_origin
+  * renewable/india_renewable_observations_hourly.parquet | rows=33,432 | cols=11
+    Columns: timestamp_hour, wind_mw, solar_mw, solar_raw_mw, solar_clean_mw, solar_quality_flag, nighttime_solar_flag, nighttime_solar_anomaly_flag, renewable_total_mw, renewable_share_pct, data_origin
+  * weather/india_weather_daily.parquet | rows=16,554 | cols=13
+    Columns: date, temp_mean_c, wind_u_mean_ms, wind_v_mean_ms, wind_speed_10m_mean_ms, ssrd_mean_wh_m2, cloud_cover_mean, location, quality_flag, weather_spatial_scope, is_proxy_weather, weather_source, dataset_version
+  * weather/india_weather_hourly.parquet | rows=51,696 | cols=14
+    Columns: timestamp, temperature_2m_c, specific_humidity_g_kg, solar_irradiance_wh_m2, wind_speed_10m_ms, location, ts_utc, ts_ist, source_tz, interval_convention, weather_spatial_scope, is_proxy_weather, weather_source, dataset_version
+
+--- FEATURE STORE LAYER (6 feature tables, 472,543 total rows) ---
+  * battery_features.parquet | rows=367,200 | cols=42
+    Columns: timestamp, pv_power_kw, load_power_kw, battery_power_kw, grid_power_kw, state_of_charge_pct, ess_max_kwh, available_charge_kwh, available_discharge_kwh, depth_of_discharge_pct, quality_flag, outlier_flag, ess_stored_energy_kwh, true_delta_ess_kwh, segment_id, gap_flag, dataset_version, day_of_week, is_weekend, month, quarter, season, sin_doy, cos_doy, hour, sin_hour, cos_hour, remaining_energy_kwh, charge_efficiency, discharge_efficiency, roundtrip_efficiency, net_microgrid_kw, soc_lag_1, load_lag_1, pv_lag_1, net_load_rolling_12, degradation_cycle_equiv, is_statistical_anomaly, is_confirmed_fault, is_anomalous, anomaly_label_source, pipeline_run_id
+  * demand_daily_features.parquet | rows=3,888 | cols=26
+    Columns: date, total_energy_mu, total_energy_mwh, peak_demand_mw, telangana_energy_mu, telangana_peak_mw, load_factor, source, quality_flag, dataset_version, day_of_week, is_weekend, month, quarter, season, sin_doy, cos_doy, lag_1d, lag_7d, lag_14d, rolling_7d_mean_7, rolling_7d_std_7, rolling_30d_mean_30, rolling_30d_std_30, is_peak_demand_day, pipeline_run_id
+  * demand_hourly_features.parquet | rows=33,432 | cols=42
+    Columns: timestamp_hour, demand_mw, wind_mw, solar_raw_mw, solar_clean_mw, solar_mw, nighttime_solar_flag, nighttime_solar_anomaly_flag, solar_quality_flag, total_generation_mw, interval_samples, source, temperature_2m_c, specific_humidity_g_kg, solar_irradiance_wh_m2, wind_speed_10m_ms, day_of_week, is_weekend, month, quarter, season, sin_doy, cos_doy, hour, sin_hour, cos_hour, lag_1h, lag_24h, lag_168h, rolling_24h_mean_24, rolling_168h_mean_168, is_evening_peak_hour, is_morning_peak_hour, cooling_degree_c, heating_degree_c, temperature_2m_lag_1h, solar_irradiance_lag_1h, wind_speed_10m_lag_1h, weather_spatial_scope, is_proxy_weather, dataset_version, pipeline_run_id
+  * simbench_grid_features.parquet | rows=1,159 | cols=19
+    Columns: subnet, voltage_level, bus_count, load_count, total_load_mw, res_count, total_res_mw, storage_count, total_storage_mwh, line_count, avg_line_length_km, avg_loading_max_pct, avg_resistance_ohm_km, renewable_penetration_ratio, power_deficit_mw, network_connectivity_ratio, benchmark_origin, dataset_version, pipeline_run_id
+  * solar_features.parquet | rows=33,432 | cols=39
+    Columns: timestamp_hour, wind_mw, solar_mw, renewable_total_mw, renewable_share_pct, wind_3400kw_modeled_kw, wind_85kw_modeled_kw, pv_capacity_factor_modeled, pv_100kw_modeled_kw, data_origin, temperature_2m_c, specific_humidity_g_kg, solar_irradiance_wh_m2, wind_speed_10m_ms, day_of_week, is_weekend, month, quarter, season, sin_doy, cos_doy, hour, sin_hour, cos_hour, irradiance_lag_1h, irradiance_rolling_3h, pv_cell_temp_c, pv_temp_derate_factor, inverter_efficiency, pv_clearness_proxy, is_daylight, solar_lag_1h, solar_lag_24h, solar_rolling_24h_mean_24, temperature_2m_lag_1h, weather_spatial_scope, is_proxy_weather, dataset_version, pipeline_run_id
+  * wind_features.parquet | rows=33,432 | cols=36
+    Columns: timestamp_hour, wind_mw, solar_mw, renewable_total_mw, renewable_share_pct, wind_3400kw_modeled_kw, wind_85kw_modeled_kw, pv_capacity_factor_modeled, pv_100kw_modeled_kw, data_origin, temperature_2m_c, specific_humidity_g_kg, solar_irradiance_wh_m2, wind_speed_10m_ms, day_of_week, is_weekend, month, quarter, season, sin_doy, cos_doy, hour, sin_hour, cos_hour, wind_speed_sq, wind_speed_cube, wind_speed_lag_1h, wind_speed_rolling_6h, wind_operating_region, wind_lag_1h, wind_lag_24h, wind_rolling_24h_mean_24, weather_spatial_scope, is_proxy_weather, dataset_version, pipeline_run_id
+
+--- MODEL-READY SPLITS (5 tasks / 15 splits, 500,924 rows) ---
+  * anomaly_detection/test.parquet | rows=55,080 | cols=32
+    Columns: timestamp, pv_power_kw, load_power_kw, battery_power_kw, grid_power_kw, state_of_charge_pct, ess_max_kwh, available_charge_kwh, available_discharge_kwh, depth_of_discharge_pct, ess_stored_energy_kwh, true_delta_ess_kwh, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, remaining_energy_kwh, charge_efficiency, discharge_efficiency, roundtrip_efficiency, net_microgrid_kw, soc_lag_1, load_lag_1, pv_lag_1, net_load_rolling_12, degradation_cycle_equiv, is_anomalous
+  * anomaly_detection/train.parquet | rows=257,039 | cols=32
+    Columns: timestamp, pv_power_kw, load_power_kw, battery_power_kw, grid_power_kw, state_of_charge_pct, ess_max_kwh, available_charge_kwh, available_discharge_kwh, depth_of_discharge_pct, ess_stored_energy_kwh, true_delta_ess_kwh, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, remaining_energy_kwh, charge_efficiency, discharge_efficiency, roundtrip_efficiency, net_microgrid_kw, soc_lag_1, load_lag_1, pv_lag_1, net_load_rolling_12, degradation_cycle_equiv, is_anomalous
+  * anomaly_detection/val.parquet | rows=55,081 | cols=32
+    Columns: timestamp, pv_power_kw, load_power_kw, battery_power_kw, grid_power_kw, state_of_charge_pct, ess_max_kwh, available_charge_kwh, available_discharge_kwh, depth_of_discharge_pct, ess_stored_energy_kwh, true_delta_ess_kwh, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, remaining_energy_kwh, charge_efficiency, discharge_efficiency, roundtrip_efficiency, net_microgrid_kw, soc_lag_1, load_lag_1, pv_lag_1, net_load_rolling_12, degradation_cycle_equiv, is_anomalous
+  * demand_forecasting/test.parquet | rows=5,015 | cols=23
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, lag_1h, lag_24h, lag_168h, rolling_24h_mean_24, rolling_168h_mean_168, is_evening_peak_hour, is_morning_peak_hour, temperature_2m_lag_1h, solar_irradiance_lag_1h, wind_speed_10m_lag_1h, is_monsoon_season, is_summer_season, demand_mw
+  * demand_forecasting/train.parquet | rows=23,401 | cols=23
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, lag_1h, lag_24h, lag_168h, rolling_24h_mean_24, rolling_168h_mean_168, is_evening_peak_hour, is_morning_peak_hour, temperature_2m_lag_1h, solar_irradiance_lag_1h, wind_speed_10m_lag_1h, is_monsoon_season, is_summer_season, demand_mw
+  * demand_forecasting/val.parquet | rows=5,015 | cols=23
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, lag_1h, lag_24h, lag_168h, rolling_24h_mean_24, rolling_168h_mean_168, is_evening_peak_hour, is_morning_peak_hour, temperature_2m_lag_1h, solar_irradiance_lag_1h, wind_speed_10m_lag_1h, is_monsoon_season, is_summer_season, demand_mw
+  * renewable_forecasting/test.parquet | rows=5,015 | cols=22
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, irradiance_lag_1h, irradiance_rolling_3h, is_daylight, temperature_2m_lag_1h, ren_lag_1h, ren_lag_24h, ren_rolling_24h_mean, wind_speed_lag_1h, wind_speed_rolling_6h, is_monsoon_season, is_summer_season, renewable_total_mw
+  * renewable_forecasting/train.parquet | rows=23,401 | cols=22
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, irradiance_lag_1h, irradiance_rolling_3h, is_daylight, temperature_2m_lag_1h, ren_lag_1h, ren_lag_24h, ren_rolling_24h_mean, wind_speed_lag_1h, wind_speed_rolling_6h, is_monsoon_season, is_summer_season, renewable_total_mw
+  * renewable_forecasting/val.parquet | rows=5,015 | cols=22
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, irradiance_lag_1h, irradiance_rolling_3h, is_daylight, temperature_2m_lag_1h, ren_lag_1h, ren_lag_24h, ren_rolling_24h_mean, wind_speed_lag_1h, wind_speed_rolling_6h, is_monsoon_season, is_summer_season, renewable_total_mw
+  * solar_forecasting/test.parquet | rows=5,015 | cols=20
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, irradiance_lag_1h, irradiance_rolling_3h, is_daylight, solar_lag_1h, solar_lag_24h, solar_rolling_24h_mean_24, temperature_2m_lag_1h, is_monsoon_season, is_summer_season, solar_mw
+  * solar_forecasting/train.parquet | rows=23,401 | cols=20
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, irradiance_lag_1h, irradiance_rolling_3h, is_daylight, solar_lag_1h, solar_lag_24h, solar_rolling_24h_mean_24, temperature_2m_lag_1h, is_monsoon_season, is_summer_season, solar_mw
+  * solar_forecasting/val.parquet | rows=5,015 | cols=20
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, irradiance_lag_1h, irradiance_rolling_3h, is_daylight, solar_lag_1h, solar_lag_24h, solar_rolling_24h_mean_24, temperature_2m_lag_1h, is_monsoon_season, is_summer_season, solar_mw
+  * wind_forecasting/test.parquet | rows=5,015 | cols=18
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, wind_speed_lag_1h, wind_speed_rolling_6h, wind_lag_1h, wind_lag_24h, wind_rolling_24h_mean_24, is_monsoon_season, is_summer_season, wind_mw
+  * wind_forecasting/train.parquet | rows=23,401 | cols=18
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, wind_speed_lag_1h, wind_speed_rolling_6h, wind_lag_1h, wind_lag_24h, wind_rolling_24h_mean_24, is_monsoon_season, is_summer_season, wind_mw
+  * wind_forecasting/val.parquet | rows=5,015 | cols=18
+    Columns: timestamp_hour, day_of_week, is_weekend, month, quarter, sin_doy, cos_doy, hour, sin_hour, cos_hour, wind_speed_lag_1h, wind_speed_rolling_6h, wind_lag_1h, wind_lag_24h, wind_rolling_24h_mean_24, is_monsoon_season, is_summer_season, wind_mw
+
+==========================================================================================
+PART 3 — WHAT HAS BEEN CHECKED & UPDATED SO FAR (v1 -> v3 -> v3.1)
+==========================================================================================
+
+[DONE & VERIFIED]
+1. Version Isolation & Manifest Integrity:
+   - v1 baseline preserved & verified (66/66 exact SHA-256).
+   - v3 preserved & verified (68/68 exact + Arrow-IPC content_sha256).
+   - v3.1 created cleanly & verified (68/68) with full isolation under data/versions/v3.1/.
+2. Battery Reference Dataset (255 CSVs, 367,200 rows) [FIXED IN v3.1]:
+   - Confirmed ESS_MAX=30.72 kWh present only on row 0 of each CSV; missing from rows 1..1439.
+   - Applied within-file forward-fill only (zero cross-file leaks) -> 367,200/367,200 ess_max_kwh,
+     ess_stored_energy_kwh, available_charge_kwh, available_discharge_kwh, remaining_energy_kwh;
+     367,169/367,200 non-null true_delta_ess_kwh (NaN preserved on all 30 calendar gaps + row 0).
+   - Gap-aware lags verified: 0 leaked cross-gap lags across 30 gap transitions.
+   - Algebraic power balance PV - P_GRID - P_BAT - LOAD = 0 verified (MAE = 1.30e-15 kW).
+3. Solar Nighttime SCADA & Positive Anomaly Handling [FIXED IN v3.1]:
+   - Separated solar_raw_mw (unclipped) from solar_clean_mw/solar_mw (gross >= 0).
+   - Audited raw Excel sheets (June 2023 02:30 = 15,809 MW; Jan 2024-Jun 2025 07-03-2025 = stuck 64,300.61 MW)
+     proving positive spikes originate in raw vendor Excel sheets, not parsing/aggregation.
+   - Preserved raw values and added nighttime_solar_flag, nighttime_solar_anomaly_flag, and
+     solar_quality_flag (3,075 hours flagged nighttime >50 MW, 4,015 negative-clipped, 1,823 low offset).
+   - nldc_solar_vs_all_ind_solar reconciliation passed (0.0000 MW clipped MAE; 0 diffs >50 MW).
+   - Renewable target reconciliation passed: renewable_total_mw == solar_mw + wind_mw exact (0.0 diff).
+4. State/UT vs National Demand Reconciliation & Dedup [FIXED]:
+   - Daily demand duplicates quarantined & resolved cleanly in Gold (3,912 Silver -> 3,888 unique Gold dates).
+   - State sum vs Total reconciled across 38 state/utility cols: mean rel diff = 0.1879% (3,896/3,912 within 2%),
+     93.46% mean entity coverage, 9,724 unreported cells retained non-imputed.
+   - Created dedicated Telangana + ERA5 Gold table (telangana_demand_weather_daily, 3,887 rows, is_proxy_weather=False).
+5. Weather Alignment & Units [CHECKED]:
+   - NASA POWER LST (UTC+05:00 at 78.4752E) converted cleanly to ts_utc/ts_ist (+30 min) and backward-asof joined.
+   - ERA5 Telangana daily temperature (K->C) and vector-mean wind speed (sqrt(u^2+v^2)) cross-checked against NASA (corr=0.9545).
+6. Diesel Vendor Flags [FIXED]:
+   - Standardized vendor_flag_raw, is_vendor_flagged, diesel_quality_status (18,504 unflagged, 5,633 S, 579 PS, 13 P)
+     while preserving value_origin and annual static capacity scope metadata.
+7. Anomaly Labels & Binary Baselines [FIXED IN v3.1]:
+   - Separated is_statistical_anomaly (85,521) from is_confirmed_fault (0; no verified fault labels exist).
+   - Added validation-tuned thresholds + Logistic Regression (Rec=67.9%, F1=0.596), Random Forest (Rec=81.4%, F1=0.681,
+     PR-AUC=0.6571, ROC-AUC=0.9011), XGBoost (Rec=84.4%, F1=0.668), and LightGBM (Rec=85.0%, F1=0.678).
+8. Database, Audits & Automated Tests [CHECKED]:
+   - Legacy read-only SQLite registry guarded for pre-is_active DBs.
+   - Integrity audit v3.1: PASSED (12/12 Gold tables, 0 pending migrations, Alembic 0e299d0294a7 at head).
+   - PostgreSQL 17 synced (pg_run_id=76..81); reconciliation 12/12 passed; pytest 86 passed, 1 skipped.
+
+==========================================================================================
+PART 4 — WHAT STILL NEEDS TO BE CHECKED BEFORE FULL SCIENTIFIC / PRODUCTION SIGN-OFF
+==========================================================================================
+
+[PENDING / REQUIRES FURTHER CHECK OR USER DECISION]
+1. Solar & Renewable Forecasting Nighttime Spike Policy (3,075 hours / 351,847 5-min rows):
+   - Decide & verify whether hours flagged nighttime_solar_anomaly_flag=True (e.g., June 2023 02:30 = 15,809 MW;
+     March 7-8 2025 = frozen 64,300.61 MW) should be masked/interpolated or excluded during ML training/test evaluation.
+2. WX-01 Double-Shifted Weather Lag Review (feature_builder.py):
+   - Currently _align_weather_v2 shifts NASA availability +1h and add_gap_aware_lags(lag=1) shifts another +1h
+     (so irradiance_lag_1h is ~1.5-2.5h old at target T). Verify if fresher causal weather ([T-1.5h, T-0.5h) LST)
+     or NWP forecasts should be added for solar ramp accuracy.
+3. DEM-01 Post-Jan-2024 Demand Shift & Transition Boundary:
+   - Confirm from NLDC/POSOCO documentation why All-India demand mean rises from 172,257 MW (2021-2023) to
+     194,010 MW (2024-2025) around the Sheet1 (5-min/10-sec) -> Report (1-hour) workbook transition, and check
+     regional-generation.xls / telangana peak coverage gaps (412 NULL telangana dates in india_demand_daily).
+4. GEO-01 Proxy Weather Limitation for National Forecasts:
+   - Validate whether single-point Hyderabad NASA weather (is_proxy_weather=True) adequately explains national
+     All-India solar/wind variance or whether multi-region solar/wind weather stations (Rajasthan/Gujarat/Tamil Nadu)
+     should be added before finalizing ML forecasting models.
+5. BAT-01 Independent Battery Ground-Truth & Site Identity:
+   - Confirm physical site metadata & sensor independence (PV - P_GRID - P_BAT - LOAD = 0 exact algebraic identity)
+     and acquire genuine fault logs if physical fault diagnosis (is_confirmed_fault) is required beyond statistical outliers.
+6. DSL-01 Official CHETNA Flag Definitions:
+   - Obtain vendor definitions for CHETNA prediction_flag codes 'S', 'PS', 'P' (6,225 / 24,729 diesel rows) and
+     confirm emission_factor_ton_mwh zero/outlier bounds [0.0, 6.26] before using diesel fleet metrics operationally.
+7. WX-02 Wind Speed Height & Scalar Speed:
+   - Document that ERA5 telangana.csv gives 10m vector-mean speed only (0.018-6.98 m/s) and NASA gives 10m wind,
+     whereas wind turbines operate at hub height (~80-100m, IEA 3.4MW curve) — hub-height wind shear scaling not applied.
+8. Operational, Database & Live API Hardening (Not Yet Verified / Implemented):
+   - Populate/utilize empty PostgreSQL tables where needed (catalog.units, pipeline.execution_logs, gridguard.simulation_records,
+     gridguard.optimization_results, quality.duplicate_groups) & add least-privilege DB role separation.
+   - Test concurrency locking, backup/restore drill, PostgreSQL mid-run failover retries, and disk-full recovery.
+   - Implement authentication, rate limiting, schema validation, and staleness fallbacks on backend/main.py before connecting live APIs.
+

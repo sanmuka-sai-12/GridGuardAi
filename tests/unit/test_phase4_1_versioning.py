@@ -246,3 +246,71 @@ def test_manifest_content_sha256_tolerates_runtime_run_id_only_and_rejects_data_
     assert v_bad["status"] == "failed"
     assert len(v_bad["mismatches"]) == 1
     assert v_bad["mismatches"][0]["relative_path"].endswith("demand_hourly_features.parquet")
+
+
+def test_v3_1_ess_max_ffill_per_file_night_solar_and_anomaly_label_separation(tmp_path: Path) -> None:
+    import pytest
+
+    _seed_v1_v2_pilot_workspace(tmp_path)
+    cfg_v31 = load_pipeline_config(project_root=tmp_path, dataset_version="v3.1")
+    assert "versions/v3.1/silver" in cfg_v31.silver_dir.as_posix()
+    with pytest.raises(ValueError, match="Invalid dataset_version"):
+        load_pipeline_config(project_root=tmp_path, dataset_version="v3..1")
+
+    # Seed realistic Battery CSVs: row 0 has ESS_MAX=30.72, remaining rows are NaN, PLUS a file with ALL NaN ESS_MAX
+    bat_dir = tmp_path / "data" / "raw" / "india" / "battery_reference" / "sub"
+    for f in bat_dir.glob("*.csv"):
+        f.unlink()
+    ts_d1 = pd.date_range("2019-02-13 00:00:00", periods=5, freq="1min")
+    pd.DataFrame({
+        "TIME": ts_d1.strftime("%Y-%m-%d %H:%M:%S"),
+        "P_PV": [2.0] * 5, "LOAD": [1.5] * 5, "P_BAT": [0.5] * 5, "P_GRID": [0.0] * 5,
+        "SOC_REAL": [50.0, 50.1, 50.2, 50.3, 50.4],
+        "ESS_MAX": [30.72, np.nan, np.nan, np.nan, np.nan],
+        "DOD(%)": [50.0, 49.9, 49.8, 49.7, 49.6],
+    }).to_csv(bat_dir / "20190213.csv", index=False)
+    ts_d2 = pd.date_range("2019-02-15 00:00:00", periods=5, freq="1min")
+    pd.DataFrame({
+        "TIME": ts_d2.strftime("%Y-%m-%d %H:%M:%S"),
+        "P_PV": [2.0] * 5, "LOAD": [1.5] * 5, "P_BAT": [0.5] * 5, "P_GRID": [0.0] * 5,
+        "SOC_REAL": [60.0, 60.1, 60.2, 60.3, 60.4],
+        "ESS_MAX": [np.nan] * 5,  # missing entire file -> must NOT fill from 20190213.csv
+        "DOD(%)": [40.0, 39.9, 39.8, 39.7, 39.6],
+    }).to_csv(bat_dir / "20190215.csv", index=False)
+
+    # Inject a nighttime >50 MW solar reading at 02:00 alongside negative midnight SCADA reading
+    xlsx_path = tmp_path / "data" / "raw" / "demand" / "Electricity Demand, Solar and Wind Generation Data" / "nldc_2024.xlsx"
+    df_nldc = pd.read_excel(xlsx_path, sheet_name="Sheet1")
+    hrs = pd.to_datetime(df_nldc["Time"])
+    df_nldc.loc[hrs.dt.hour == 2, ["Solar", "ALL_IND_SOLAR|P"]] = 1500.0
+    df_nldc.to_excel(xlsx_path, sheet_name="Sheet1", index=False)
+
+    run_milestone1(project_root=tmp_path, sync_postgres=False)
+    run_milestone2(project_root=tmp_path, sync_postgres=False)
+    run_milestone5(project_root=tmp_path, sync_postgres=False)
+    run_milestone6_7(project_root=tmp_path, sync_postgres=False, dataset_version="v3.1")
+    run_milestone9(project_root=tmp_path, sync_postgres=False, dataset_version="v3.1")
+    run_milestone10(project_root=tmp_path, sync_postgres=False, dataset_version="v3.1")
+
+    bat_v31 = pq.read_table(cfg_v31.silver_dir / "india" / "battery" / "battery_observations.parquet").to_pandas()
+    # First file (5 rows) forward-filled -> 5 non-null ess_stored_energy_kwh and 4 non-null true_delta_ess_kwh; second file stays NaN
+    assert bat_v31.loc[:4, "ess_max_kwh"].notna().all()
+    assert bat_v31.loc[1:4, "true_delta_ess_kwh"].notna().all()
+    assert bat_v31.loc[5:, "ess_max_kwh"].isna().all()
+    assert bat_v31.loc[5:, "ess_stored_energy_kwh"].isna().all()
+
+    # Solar raw value 1500.0 at 02:00 preserved (not zeroed) AND flagged
+    ren_v31 = pq.read_table(cfg_v31.gold_dir / "renewable" / "india_renewable_observations_hourly.parquet").to_pandas()
+    assert {"nighttime_solar_flag", "nighttime_solar_anomaly_flag", "solar_quality_flag"}.issubset(ren_v31.columns)
+    assert bool(ren_v31["nighttime_solar_anomaly_flag"].any()) is True
+    assert "nighttime_positive_anomaly_gt50mw" in set(ren_v31["solar_quality_flag"].unique())
+    assert (ren_v31.loc[ren_v31["nighttime_solar_anomaly_flag"], "solar_mw"] >= 1500.0).all()
+
+    # Anomaly features have separated targets and exclude them from predictors
+    bat_f31 = pq.read_table(cfg_v31.features_dir / "battery_features.parquet").to_pandas()
+    assert {"is_statistical_anomaly", "is_confirmed_fault", "is_anomalous"}.issubset(bat_f31.columns)
+    assert (bat_f31["is_confirmed_fault"] == 0).all()
+    fdef = json.loads((cfg_v31.model_ready_dir / "anomaly_detection" / "feature_definitions.json").read_text(encoding="utf-8"))
+    assert "is_statistical_anomaly" not in fdef["feature_columns"]
+    assert "is_confirmed_fault" not in fdef["feature_columns"]
+    assert fdef["has_confirmed_fault_labels"] is False

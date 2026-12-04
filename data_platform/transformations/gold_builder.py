@@ -136,7 +136,14 @@ def _build_gold_demand(
                 f"AVG({raw_solar_col}) AS solar_raw_mw,\n"
                 f"                AVG(GREATEST({pref_solar_col}, 0.0)) AS solar_clean_mw,\n"
                 f"                AVG(GREATEST({pref_solar_col}, 0.0)) AS solar_mw,\n"
-                f"                CASE WHEN MIN({raw_solar_col}) < 0 THEN 'scada_negative_clipped' ELSE 'valid' END AS solar_quality_flag,"
+                f"                (EXTRACT(HOUR FROM DATE_TRUNC('hour', timestamp)) BETWEEN 0 AND 4 AND AVG(GREATEST({pref_solar_col}, 0.0)) > 0.0) AS nighttime_solar_flag,\n"
+                f"                (EXTRACT(HOUR FROM DATE_TRUNC('hour', timestamp)) BETWEEN 0 AND 4 AND AVG(GREATEST({pref_solar_col}, 0.0)) > 50.0) AS nighttime_solar_anomaly_flag,\n"
+                f"                CASE\n"
+                f"                    WHEN EXTRACT(HOUR FROM DATE_TRUNC('hour', timestamp)) BETWEEN 0 AND 4 AND AVG(GREATEST({pref_solar_col}, 0.0)) > 50.0 THEN 'nighttime_positive_anomaly_gt50mw'\n"
+                f"                    WHEN MIN({raw_solar_col}) < 0 THEN 'scada_negative_clipped'\n"
+                f"                    WHEN EXTRACT(HOUR FROM DATE_TRUNC('hour', timestamp)) BETWEEN 0 AND 4 AND AVG(GREATEST({pref_solar_col}, 0.0)) > 0.0 THEN 'nighttime_low_positive_offset'\n"
+                f"                    ELSE 'valid'\n"
+                f"                END AS solar_quality_flag,"
             )
         q = f"""
             SELECT
@@ -263,6 +270,8 @@ def _build_gold_renewable(
         extra_solar = ""
         if config.dataset_version != "v1" and {"solar_raw_mw", "solar_clean_mw", "solar_quality_flag"}.issubset(dem_cols):
             extra_solar = "\n                solar_raw_mw,\n                solar_clean_mw,\n                solar_quality_flag,"
+            if {"nighttime_solar_flag", "nighttime_solar_anomaly_flag"}.issubset(dem_cols):
+                extra_solar += "\n                nighttime_solar_flag,\n                nighttime_solar_anomaly_flag,"
         q = f"""
             SELECT
                 timestamp_hour,

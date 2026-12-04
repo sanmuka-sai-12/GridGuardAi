@@ -122,6 +122,17 @@ def _build_demand_silver(
         combined = pd.concat(nldc_frames, ignore_index=True, sort=False)
         if "timestamp" in combined.columns:
             combined = combined.sort_values("timestamp").reset_index(drop=True)
+        if config.dataset_version != "v1" and "timestamp" in combined.columns:
+            ts_hr = pd.to_datetime(combined["timestamp"], errors="coerce").dt.hour
+            s_pref = (
+                combined["solar_mw"].where(combined["solar_mw"].notna(), combined["solar_nldc_mw"])
+                if "solar_nldc_mw" in combined.columns
+                else combined.get("solar_mw", pd.Series(np.nan, index=combined.index))
+            )
+            s_num = pd.to_numeric(s_pref, errors="coerce")
+            combined["nighttime_solar_flag"] = ((ts_hr >= 0) & (ts_hr < 5) & (s_num > 0.0)).astype(bool)
+            combined["nighttime_solar_anomaly_gt50mw"] = ((ts_hr >= 0) & (ts_hr < 5) & (s_num > 50.0)).astype(bool)
+            combined["dataset_version"] = config.dataset_version
         target = gen_dir / "nldc_generation_hourly.parquet"
         rows = _write_silver_parquet(combined, target)
         lineage.append(
@@ -256,6 +267,14 @@ def _build_battery_silver(
         prev_last_ts: pd.Timestamp | None = None
         prev_last_stored_energy_kwh: float | None = None
         running_seg_id = 0
+        cap_files_checked = 0
+        cap_files_ffilled = 0
+        cap_files_missing_all: list[str] = []
+        cap_files_missing_row0: list[str] = []
+        cap_files_multi_values: list[str] = []
+        total_non_null_ess_max = 0
+        total_non_null_stored = 0
+        total_non_null_true_delta = 0
         for rec in records:
             p = _cleaned_path_for(config, rec)
             if not p.exists():
@@ -277,8 +296,28 @@ def _build_battery_silver(
                 df_std["dataset_version"] = config.dataset_version
                 df_std["source_tz"] = "unidentified_local"
                 df_std["interval_convention"] = "instantaneous_1min"
+                if "ess_max_kwh" in df_std.columns:
+                    cap_files_checked += 1
+                    raw_cap = df_std["ess_max_kwh"]
+                    non_null_cap = raw_cap.dropna()
+                    if non_null_cap.empty:
+                        cap_files_missing_all.append(str(rec["file_name"]))
+                    else:
+                        if pd.isna(raw_cap.iloc[0]):
+                            cap_files_missing_row0.append(str(rec["file_name"]))
+                        if non_null_cap.nunique() > 1:
+                            cap_files_multi_values.append(str(rec["file_name"]))
+                        # Forward-fill strictly within this daily file (and site group if present); never fill across files
+                        site_col = next((c for c in ("site_id", "site") if c in df_std.columns), None)
+                        if site_col:
+                            df_std["ess_max_kwh"] = df_std.groupby(site_col, sort=False)["ess_max_kwh"].ffill()
+                        else:
+                            df_std["ess_max_kwh"] = df_std["ess_max_kwh"].ffill()
+                        cap_files_ffilled += 1
+                    total_non_null_ess_max += int(df_std["ess_max_kwh"].notna().sum())
                 if {"state_of_charge_pct", "ess_max_kwh"}.issubset(df_std.columns):
                     df_std["ess_stored_energy_kwh"] = (df_std["state_of_charge_pct"] / 100.0) * df_std["ess_max_kwh"]
+                    total_non_null_stored += int(df_std["ess_stored_energy_kwh"].notna().sum())
                 ts_bat = pd.to_datetime(df_std["timestamp"], errors="coerce")
                 dt_bat = ts_bat.diff().dt.total_seconds()
                 if len(ts_bat) > 0 and prev_last_ts is not None and pd.notna(ts_bat.iloc[0]):
@@ -302,6 +341,7 @@ def _build_battery_silver(
                     df_std["true_delta_ess_kwh"] = (
                         df_std["ess_stored_energy_kwh"] - prev_energy
                     ).where((dt_bat == 60.0) & (~is_dup))
+                    total_non_null_true_delta += int(df_std["true_delta_ess_kwh"].notna().sum())
                     if len(df_std) > 0 and pd.notna(df_std["ess_stored_energy_kwh"].iloc[-1]):
                         prev_last_stored_energy_kwh = float(df_std["ess_stored_energy_kwh"].iloc[-1])
                     else:
@@ -329,6 +369,16 @@ def _build_battery_silver(
                 "row_count": total_rows,
                 "column_count": len(col_map_sample) + 1,
                 "column_lineage": col_map_sample,
+                "capacity_propagation_audit": {
+                    "files_checked": cap_files_checked,
+                    "files_forward_filled": cap_files_ffilled,
+                    "files_missing_capacity": cap_files_missing_all[:20],
+                    "files_missing_row0_capacity": cap_files_missing_row0[:20],
+                    "files_multiple_capacity_values": cap_files_multi_values[:20],
+                    "non_null_ess_max_rows": total_non_null_ess_max,
+                    "non_null_stored_energy_rows": total_non_null_stored,
+                    "non_null_true_delta_rows": total_non_null_true_delta,
+                },
             }
         )
 

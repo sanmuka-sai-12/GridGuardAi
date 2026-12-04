@@ -155,7 +155,8 @@ def _check_generation_and_diesel(con: duckdb.DuckDBPyConnection, config: Pipelin
                     AVG(ABS(GREATEST(solar_mw, 0.0) - GREATEST(solar_nldc_mw, 0.0))) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL) AS clipped_mae,
                     COUNT(*) FILTER (WHERE solar_mw IS NOT NULL AND solar_nldc_mw IS NOT NULL AND ABS(GREATEST(solar_mw, 0.0) - GREATEST(solar_nldc_mw, 0.0)) > 50.0) AS clipped_gt_50,
                     COUNT(*) FILTER (WHERE solar_mw < 0) AS neg_solar_mw,
-                    COUNT(*) FILTER (WHERE solar_nldc_mw < 0) AS neg_solar_nldc
+                    COUNT(*) FILTER (WHERE solar_nldc_mw < 0) AS neg_solar_nldc,
+                    COUNT(*) FILTER (WHERE EXTRACT(HOUR FROM CAST(timestamp AS TIMESTAMP)) BETWEEN 0 AND 4 AND COALESCE(solar_mw, solar_nldc_mw) > 50.0) AS night_pos_gt50
                 FROM read_parquet('{_esc(nldc_p)}')
                 """
             ).fetchone()
@@ -166,6 +167,7 @@ def _check_generation_and_diesel(con: duckdb.DuckDBPyConnection, config: Pipelin
             clipped_gt_50 = int(r[4] or 0)
             neg_mw = int(r[5] or 0)
             neg_nldc = int(r[6] or 0)
+            night_pos_gt50 = int(r[7] or 0)
             checks.append(
                 {
                     "check_id": "nldc_solar_vs_all_ind_solar",
@@ -180,10 +182,12 @@ def _check_generation_and_diesel(con: duckdb.DuckDBPyConnection, config: Pipelin
                         "clipped_rows_diff_gt_50mw": clipped_gt_50,
                         "negative_solar_mw_rows": neg_mw,
                         "negative_solar_nldc_rows": neg_nldc,
+                        "nighttime_positive_gt50mw_rows": night_pos_gt50,
                     },
                     "explanation": (
                         f"After zero-clipping negative nighttime/auxiliary SCADA offsets ({neg_nldc} negative ALL_IND_SOLAR|P rows, {neg_mw} negative Solar rows), "
-                        f"positive solar generation agrees with clipped MAE={clipped_mae:.4f} MW and {clipped_gt_50} diffs >50 MW."
+                        f"positive solar generation agrees with clipped MAE={clipped_mae:.4f} MW and {clipped_gt_50} diffs >50 MW "
+                        f"(raw workbook retains {night_pos_gt50} flagged nighttime >50 MW telemetry rows)."
                     ),
                 }
             )

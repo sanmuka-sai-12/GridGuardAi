@@ -1,0 +1,40 @@
+================================================================================
+GRIDGUARDAI v3.1 — SCIENTIFICALLY VERIFIED DATA PLATFORM REPORT
+================================================================================
+Branch             : fix_data_pipeline
+Run ID (v3.1)      : run_20261130T052824Z_7387ad9c (58.29s)
+PostgreSQL Sync    : synced (pg_run_id=76..81, Alembic rev=0e299d0294a7 at head)
+Manifests          : v1=66/66 PASSED | v3=68/68 PASSED (untouched) | v3.1=68/68 PASSED
+Integrity Audit    : int_audit_20261130T052934Z_11dbc9e0 -> passed (12/12 Gold, 0 gap leaks)
+Semantic Audit     : sem_audit_20261130T052932Z_cf3d046b -> passed_with_warnings
+Reconciliation     : 12/12 passed, 0 uncertain, 0 failed
+Pytest Suite       : 86 passed, 1 skipped in 28.76s
+
+1. BATTERY ESS_MAX PER-FILE FORWARD-FILL (Priority 1)
+   - Verified all 255 raw CSVs carry ESS_MAX=30.72 kWh on row 0 only.
+   - Applied within-file forward-fill in Silver (zero cross-file fill).
+   - ess_max_kwh non-null         : 255 -> 367,200 / 367,200 (100%)
+   - ess_stored_energy_kwh        : 255 -> 367,200 / 367,200 (100%)
+   - remaining_energy_kwh         : 255 -> 367,200 / 367,200 (stddev=9.1724 kWh)
+   - true_delta_ess_kwh           : 0   -> 367,169 / 367,200 (97,999 distinct in train, stddev=0.0599)
+
+2. SOLAR NIGHTTIME POSITIVE SCREENING & SOURCE VERIFICATION (Priority 2)
+   - Raw Excel audit proved spikes exist verbatim in raw sheets (June 2023 02:30 = 15,809 MW;
+     Jan 2024-Jun 2025 07-03-2025..08-03-2025 = stuck 64,300.61 MW). Raw values preserved.
+   - Gold distribution across 33,432 hours:
+     * valid                              : 24,519 hours
+     * scada_negative_clipped             :  4,015 hours
+     * nighttime_positive_anomaly_gt50mw  :  3,075 hours (flagged)
+     * nighttime_low_positive_offset      :  1,823 hours
+   - NLDC Solar reconciliation: PASSED (0.0000 MW clipped MAE, 0 diffs >50 MW)
+   - Renewable reconciliation: max |renewable_total_mw - (solar_mw + wind_mw)| = 0.0
+
+3. ANOMALY TARGET SEPARATION & VALIDATION-TUNED BASELINES (Priority 3)
+   - Separated targets: is_statistical_anomaly (85,521) vs is_confirmed_fault (0; unverified).
+   - Untouched test evaluation (threshold tuned on validation split only):
+     * linear_threshold_test (0.50)   : Acc=0.7690, Prec=0.7235, Rec=0.0438, F1=0.0826, PR-AUC=0.5418
+     * logistic_regression   (th=0.30): Acc=0.7813, Prec=0.5308, Rec=0.6792, F1=0.5959, PR-AUC=0.5502
+     * random_forest         (th=0.45): Acc=0.8192, Prec=0.5859, Rec=0.8143, F1=0.6814, PR-AUC=0.6571, ROC-AUC=0.9011
+     * xgboost               (th=0.35): Acc=0.8007, Prec=0.5525, Rec=0.8435, F1=0.6677, PR-AUC=0.6106
+     * lightgbm              (th=0.30): Acc=0.8079, Prec=0.5631, Rec=0.8504, F1=0.6776, PR-AUC=0.6167
+================================================================================

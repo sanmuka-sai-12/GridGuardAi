@@ -12,7 +12,7 @@ from typing import Any
 
 import yaml
 
-_VERSION_RE = re.compile(r"^v[1-9][0-9]*$")
+_VERSION_RE = re.compile(r"^v[1-9][0-9]*(?:\.[0-9]+)?$")
 
 
 @dataclass(frozen=True)
