@@ -323,9 +323,10 @@ def run_milestone3(
     config_path: Path | None = None,
     dataset_family: str | None = None,
     sync_postgres: bool | None = None,
+    dataset_version: str = "v1",
 ) -> dict[str, object]:
     """Execute Milestone 3 schema discovery & DuckDB profiling across Bronze Parquet tables."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone3", log_file=config.profiling_log)
     registry = SQLiteDatasetRegistry(config.registry_db)
@@ -485,6 +486,7 @@ def run_milestone3(
     total_nulls = sum(int(t["null_cells_total"]) for t in table_profiles)
 
     consolidated = {
+        "dataset_version": config.dataset_version,
         "generated_at": completed_at,
         "tables_profiled": len(table_profiles),
         "total_rows_profiled": total_rows,

@@ -95,6 +95,25 @@ def get_database_url(project_root: Path | None = None) -> str:
     return url_obj.render_as_string(hide_password=False)
 
 
+def get_migration_database_url(project_root: Path | None = None) -> str:
+    """Resolve dedicated migration URL (``ALEMBIC_DATABASE_URL`` / ``MIGRATION_DATABASE_URL``) with safe fallback."""
+    root = project_root or Path(__file__).resolve().parents[2]
+    env_file = root / ".env"
+    if env_file.exists():
+        load_dotenv(env_file, override=False)
+
+    for env_key in ("ALEMBIC_DATABASE_URL", "MIGRATION_DATABASE_URL"):
+        raw_url = os.getenv(env_key)
+        if raw_url is not None and raw_url.strip():
+            try:
+                parsed = make_url(raw_url.strip())
+            except ArgumentError as exc:
+                raise ValueError(f"Invalid {env_key}: {redact_secrets(str(exc))}") from None
+            return parsed.render_as_string(hide_password=False)
+
+    return get_database_url(project_root=project_root)
+
+
 @lru_cache(maxsize=4)
 def _get_cached_engine(resolved_url: str, connect_timeout: int) -> Engine:
     url_obj = make_url(resolved_url)

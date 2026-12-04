@@ -1,6 +1,6 @@
 {
   "dataset_family": "simbench",
-  "generated_at": "2026-11-27T11:13:51Z",
+  "generated_at": "2026-12-04T10:33:35Z",
   "tables_count": 20,
   "unique_schema_fingerprints": [
     "0e273ea9f58c052f068ac1584e2347ad18ab2451018d5934af7f12534385c418",
@@ -28,7 +28,7 @@
     "data/raw/grid_network/simbench/Coordinates.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "f13e321afb779dc30d874412771cf5a29f9e9720e5920a32fd9486f66df2fa59",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 37800,
       "column_count": 5,
       "columns": [
@@ -92,7 +92,7 @@
     "data/raw/grid_network/simbench/DCLineType.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "11019d63510d4156f6e76a245a739ce265e9e63b1f7a0727871648a8bd1d34d4",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 2,
       "column_count": 9,
       "columns": [
@@ -200,7 +200,7 @@
     "data/raw/grid_network/simbench/ExternalNet.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "0e273ea9f58c052f068ac1584e2347ad18ab2451018d5934af7f12534385c418",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 444,
       "column_count": 13,
       "columns": [
@@ -352,7 +352,7 @@
     "data/raw/grid_network/simbench/Line.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "ff118f1080c4f813684d8d1121ea0e36df2dfac5dd24b6b9f71df5b0ad0ed289",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 34772,
       "column_count": 8,
       "columns": [
@@ -449,7 +449,7 @@
     "data/raw/grid_network/simbench/LineType.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "a55d55389c36b48e5211c9d145dbdc33ce6d6fbd528b5ccd11b6a7293db80d67",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 33,
       "column_count": 6,
       "columns": [
@@ -524,7 +524,7 @@
     "data/raw/grid_network/simbench/Load.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "c0ed99170eefff87fa8ae2caabdab203b5f78d29dea8bd713cf6908cdcd7b0da",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 45041,
       "column_count": 8,
       "columns": [
@@ -621,7 +621,7 @@
     "data/raw/grid_network/simbench/LoadProfile.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "10ffe172cc4df7f285cacb411333a12f2f845d1946d3412140a292ebc1e14f70",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 35136,
       "column_count": 189,
       "columns": [
@@ -2709,7 +2709,7 @@
     "data/raw/grid_network/simbench/Measurement.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "c21dbe9aa2e56907516b29f2c725d0ea82b4a0b545f07419a02d742bd8e5b6f8",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 13878,
       "column_count": 6,
       "columns": [
@@ -2784,7 +2784,7 @@
     "data/raw/grid_network/simbench/Node.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "80929a54795e158d9def6dd7ccb8f24227ea20f544944df3968de55bfc9bd7ee",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 105814,
       "column_count": 11,
       "columns": [
@@ -2914,7 +2914,7 @@
     "data/raw/grid_network/simbench/PowerPlant.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "eae3070b26f43a400e387deb81c91f6ac29af18d8a762925f3df20786ab27c6d",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 345,
       "column_count": 15,
       "columns": [
@@ -3088,7 +3088,7 @@
     "data/raw/grid_network/simbench/PowerPlantProfile.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "cccd4077eaa242e11e10612c8e00edb2fac2b4ceb88128a945daac843ec8d040",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 35136,
       "column_count": 321,
       "columns": [
@@ -6628,7 +6628,7 @@
     "data/raw/grid_network/simbench/RES.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "932f7659714c9aa2b26bec54d4531bef28197ee906dc40d80696b294558cc29f",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 8497,
       "column_count": 10,
       "columns": [
@@ -6747,7 +6747,7 @@
     "data/raw/grid_network/simbench/RESProfile.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "3adc245218f20ed72ac3efe211fa311d518125f9941638a4b977b69005e131ba",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 35136,
       "column_count": 42,
       "columns": [
@@ -7218,7 +7218,7 @@
     "data/raw/grid_network/simbench/Storage.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "2903f0baae14193fea29948d294139396cf3b4dacbd8fa4e125ca20010a5efc9",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 6533,
       "column_count": 17,
       "columns": [
@@ -7414,7 +7414,7 @@
     "data/raw/grid_network/simbench/StorageProfile.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "ae481e671ec05fc2a7d0401f13a85b945a566fd3e0488db2146b6f720f996ad9",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 35136,
       "column_count": 61,
       "columns": [
@@ -8094,7 +8094,7 @@
     "data/raw/grid_network/simbench/StudyCases.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "c035ce604ba8e673bb654fda4307e7551e8f733792b8a1e4e43dbddf467d8c85",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 6,
       "column_count": 7,
       "columns": [
@@ -8180,7 +8180,7 @@
     "data/raw/grid_network/simbench/Substation.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "2b50246f74008fd22681a9a26a056e765d35bef727f1937b5b00ce5edac856de",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 41,
       "column_count": 3,
       "columns": [
@@ -8222,7 +8222,7 @@
     "data/raw/grid_network/simbench/Switch.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "5c4775142a621dcc3026f68b7f6cb15a2484c2e7a27620ad4253f83928f30e0c",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 73589,
       "column_count": 8,
       "columns": [
@@ -8319,7 +8319,7 @@
     "data/raw/grid_network/simbench/Transformer.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "631f96aaaa5a4852868b3b19aa726e94f72e33c31cf3e4a77d4547fa57fcf7d8",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 686,
       "column_count": 11,
       "columns": [
@@ -8449,7 +8449,7 @@
     "data/raw/grid_network/simbench/TransformerType.csv": {
       "dataset_id": "simbench_grid_and_profiles",
       "schema_fingerprint": "6b9e82f3b5d1f294fa39a288897d32826b06cc053a79632e3158989d085f8dc0",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 14,
       "column_count": 16,
       "columns": [

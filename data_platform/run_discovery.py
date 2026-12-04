@@ -17,9 +17,10 @@ def run_milestone1(
     project_root: Path | None = None,
     config_path: Path | None = None,
     sync_postgres: bool | None = None,
+    dataset_version: str = "v1",
 ) -> dict[str, object]:
     """Execute Milestone 1 directory setup, source discovery, manifest generation, and registration."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
     created_dirs = ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone1", log_file=config.discovery_log)
 
@@ -27,6 +28,7 @@ def run_milestone1(
     logger.info("milestone1_started project_root=%s created_dirs=%d", config.project_root, len(created_dirs))
 
     records, report = discover_sources(config, logger=logger)
+    report["dataset_version"] = config.dataset_version
     write_discovery_outputs(config, records, report)
 
     completed_at = datetime.now(tz=timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")

@@ -1,0 +1,232 @@
+# GridGuardAI Data Source Provenance, Suitability, and Governance Registry
+# External URLs and redistributable license texts not verifiable on disk are marked UNVERIFIED.
+
+sources:
+  - dataset_id: india_demand_daily_energy_mu
+    dataset_family: demand
+    provider: Grid-India / POSOCO Daily State Energy Met CSV
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: daily
+    spatial_scope: India states and UTs (national sub-state panel)
+    expected_timezone: IST (date-level)
+    known_limitations:
+      - Covers 2021-10 to 2023-07; contains unmapped legacy state spelling variants normalized in Silver.
+    suitability:
+      forecasting_ml: suitable_secondary_benchmark
+      dispatch_simulation: unsuitable_daily_granularity
+
+  - dataset_id: india_demand_daily_peak_mw
+    dataset_family: demand
+    provider: Grid-India / POSOCO Daily State Peak Demand Met CSV
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: daily
+    spatial_scope: India states and UTs
+    expected_timezone: IST (date-level)
+    known_limitations:
+      - Shares date coverage with daily energy met CSV; state peak coincides across states differently than national demand.
+    suitability:
+      forecasting_ml: suitable_secondary_benchmark
+      dispatch_simulation: unsuitable_daily_granularity
+
+  - dataset_id: india_nldc_demand_solar_wind
+    dataset_family: demand
+    provider: NLDC / Grid-India National SCADA & Daily Operational Workbooks
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: mixed (10-second / 2.5-minute SCADA in 2021-2023; hourly report in Jan 2024-Jun 2025)
+    spatial_scope: All-India national aggregate
+    expected_timezone: IST (UTC+05:30)
+    known_limitations:
+      - January 2024-June 2025 workbook uses lower-resolution Report sheets with intermittent frozen Wind and Total Generation blocks.
+      - SCADA workbooks contain anomalous nighttime positive solar readings and occasional negative solar values handled via Silver flags.
+    suitability:
+      forecasting_ml: primary_national_demand_solar_wind_series (filter generation_freeze_flag and solar night anomaly flags)
+      dispatch_simulation: suitable_after_hourly_qc
+
+  - dataset_id: simbench_grid_and_profiles
+    dataset_family: simbench
+    provider: SimBench Reference Distribution Grid (1-LV-rural1--0-no_sw)
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: 15-minute (35,136 steps covering leap year 2016)
+    spatial_scope: Synthetic European 0.4 kV rural low-voltage feeder (Germany)
+    expected_timezone: Europe/Berlin (local wall time including DST transition on 2016-10-30 02:00-02:45)
+    known_limitations:
+      - Geographic proxy only (European 50 Hz LV topology paired with Indian demand/weather context in hybrid digital twin).
+      - Autumn DST fallback repeats 4 local wall-clock timestamps on 2016-10-30; disambiguated to UTC in Silver.
+    suitability:
+      forecasting_ml: grid_profile_simulation_proxy
+      dispatch_simulation: primary_distribution_grid_twin
+
+  - dataset_id: india_battery_reference
+    dataset_family: battery
+    provider: Microgrid Battery/PV/Load Telemetry Archive (Site/ESS Daily CSV Logs)
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: 1-minute to 5-minute irregular telemetry across 255 daily files (2019)
+    spatial_scope: Single instrumented PV + BESS microgrid asset (ESS_MAX = 30.72 kWh)
+    expected_timezone: Local wall time (year 2019 daily files)
+    known_limitations:
+      - ESS_MAX and BDR (Kwh) and DOD(%) are reported in Row 0 of each daily file as daily summary metadata; DOD(%) is not a 1-minute time series.
+      - Source contains calendar gaps requiring gap-aware lag features rather than continuous differencing across missing days.
+    suitability:
+      forecasting_ml: suitable_short_horizon_with_gap_aware_lags (exclude >50%-missing / constant anomaly features)
+      dispatch_simulation: primary_bess_operating_envelope_reference
+
+  - dataset_id: india_chetna_power_plants_daily
+    dataset_family: diesel
+    provider: CHETNA Daily Plant-Unit Generation & Outage CSV
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: daily (plant x unit)
+    spatial_scope: India thermal/nuclear/hydro/diesel plants (only 9 DG plants, 2019-2023)
+    expected_timezone: IST (date-level)
+    known_limitations:
+      - Raw CSV mislabels all plants across India as MAHARASHTRA on 2019-10-29..31; corrected in Silver against plant inventory.
+      - Includes trailing whitespace on "THERMAL " plant_type and sparse DG coverage (only 9 DG plants nationwide).
+    suitability:
+      forecasting_ml: unsuitable_as_standalone_microgrid_diesel_dispatch_model (sparse 9 DG utility units)
+      dispatch_simulation: national_fleet_context_only
+
+  - dataset_id: india_chetna_power_plants_inventory
+    dataset_family: diesel
+    provider: CHETNA Annual Plant Unit Asset & Emission Inventory CSV
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: fiscal_year
+    spatial_scope: India power plant fleet
+    expected_timezone: FY-level
+    known_limitations:
+      - Legacy integer unit IDs formatted with ".0" suffix; canonicalized to match daily table unit strings.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: reference_metadata
+
+  - dataset_id: india_cea_regional_generation
+    dataset_family: generation
+    provider: Central Electricity Authority (CEA) Regional Generation Excel Report
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: snapshot/daily report workbook
+    spatial_scope: India regions, states, sectors, and utility stations
+    expected_timezone: IST (report date)
+    known_limitations:
+      - Multi-level merged/indented Excel hierarchy mixing region, state, sector, fuel subtotals, and stations/units.
+    suitability:
+      forecasting_ml: reference_generation_mix_only
+      dispatch_simulation: benchmark_capacity_reference
+
+  - dataset_id: india_weather_telangana_daily
+    dataset_family: weather
+    provider: ERA5 Reanalysis Daily Telangana Weather CSV
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: daily
+    spatial_scope: Telangana, India
+    expected_timezone: UTC daily aggregation
+    known_limitations:
+      - Wind speed is ERA5 vector-mean magnitude from 10m wind components rather than scalar anemometer mean (semantic code WX-02).
+    suitability:
+      forecasting_ml: suitable_regional_daily_context
+      dispatch_simulation: coarse_daily_only
+
+  - dataset_id: india_weather_nasa_humidity
+    dataset_family: weather
+    provider: NASA POWER Hourly Specific Humidity at 2m
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header
+    expected_timezone: LST (UTC+05:00 in NASA header; +30 min offset to IST handled in alignment)
+    known_limitations:
+      - Approximately 30-minute LST vs IST solar-noon phase offset relative to NLDC demand/solar series (WX-01).
+      - Sparse sentinel gaps (-999) mapped to NULL rather than fabricated values.
+    suitability:
+      forecasting_ml: suitable_hourly_feature_with_ist_alignment
+      dispatch_simulation: suitable_after_gap_awareness
+
+  - dataset_id: india_weather_nasa_solar
+    dataset_family: weather
+    provider: NASA POWER Hourly All-Sky Surface Shortwave Irradiance
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header
+    expected_timezone: LST (UTC+05:00)
+    known_limitations:
+      - Same LST UTC+05:00 solar noon phase (~11:00 LST peak vs ~12:00 IST NLDC solar peak).
+    suitability:
+      forecasting_ml: primary_solar_irradiance_input
+      dispatch_simulation: primary_pv_yield_input (null inputs yield null modeled output)
+
+  - dataset_id: india_weather_nasa_temperature
+    dataset_family: weather
+    provider: NASA POWER Hourly 2m Air Temperature
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header
+    expected_timezone: LST (UTC+05:00)
+    known_limitations:
+      - Representative single-location weather paired with national NLDC demand (GEO-01 scope limitation).
+    suitability:
+      forecasting_ml: primary_temperature_input
+      dispatch_simulation: primary_temperature_input
+
+  - dataset_id: india_weather_nasa_wind
+    dataset_family: weather
+    provider: NASA POWER Hourly 10m Wind Speed
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header
+    expected_timezone: LST (UTC+05:00)
+    known_limitations:
+      - Representative point wind series compared against all-India aggregated wind generation.
+    suitability:
+      forecasting_ml: primary_wind_speed_input
+      dispatch_simulation: primary_wind_yield_input (null inputs yield null modeled output)
+
+  - dataset_id: equipment_solar_pv_cec
+    dataset_family: solar_equipment
+    provider: CEC SAM Solar PV Module and Inverter Library CSVs
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: static_catalog
+    spatial_scope: Equipment specification library
+    expected_timezone: N/A
+    known_limitations:
+      - Static technical parameters; paired dynamically with hourly weather.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: primary_pv_inverter_parameters
+
+  - dataset_id: equipment_wind_iea_curve
+    dataset_family: wind_equipment
+    provider: IEA 3.4 MW Reference Wind Turbine Curve CSV
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: static_curve
+    spatial_scope: Equipment power & thrust curve
+    expected_timezone: N/A
+    known_limitations:
+      - Single reference wind turbine curve scaled in modeled RE proxy.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: primary_wind_turbine_curve
+
+  - dataset_id: equipment_diesel_cat_specs
+    dataset_family: diesel_equipment
+    provider: Caterpillar C7.1 Fuel Curve CSV & Caterpillar 3512B/C15/3516 Datasheets (PDF)
+    official_url: UNVERIFIED
+    license_status: UNVERIFIED
+    temporal_resolution: static_equipment_spec
+    spatial_scope: Diesel generator specifications (50 Hz & 60 Hz ratings explicitly tagged)
+    expected_timezone: N/A
+    known_limitations:
+      - CAT_C7.1_fuel_curve.csv reflects 60 Hz continuous/standby operation; LEHE1245-05.pdf covers 50 Hz Cat 3512B 1500 rpm specs.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: primary_diesel_genset_fuel_curves

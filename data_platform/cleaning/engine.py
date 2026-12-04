@@ -17,7 +17,7 @@ from data_platform.cleaning.anomalies import apply_anomaly_and_outlier_rules
 from data_platform.cleaning.deduplication import apply_deduplication
 from data_platform.cleaning.missing_values import apply_missing_value_rules
 from data_platform.cleaning.structural import apply_structural_cleaning
-from data_platform.config import ensure_platform_directories, load_pipeline_config
+from data_platform.config import bronze_relative_subpath, ensure_platform_directories, load_pipeline_config
 from data_platform.db.postgres_sync import record_quarantine_summaries_pg, register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.ingestion.base import sanitize_name
 from data_platform.logging_utils import get_logger
@@ -218,9 +218,10 @@ def run_milestone5(
     config_path: Path | None = None,
     dataset_family: str | None = None,
     sync_postgres: bool | None = None,
+    dataset_version: str = "v1",
 ) -> dict[str, object]:
     """Execute Milestone 5 cleaning engine (Stages 6-9) across Bronze Parquet tables."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone5", log_file=config.cleaning_log)
     registry = SQLiteDatasetRegistry(config.registry_db)
@@ -243,9 +244,8 @@ def run_milestone5(
 
         bronze_rel = str(rec["bronze_output_path"])
         bronze_abs = config.project_root / bronze_rel
-        # Mirror Bronze relative subpath under data/cleaned/
-        bronze_sub = Path(bronze_rel)
-        sub_parts = bronze_sub.parts[2:] if len(bronze_sub.parts) >= 2 and bronze_sub.parts[:2] == ("data", "bronze") else bronze_sub.parts
+        # Mirror Bronze relative subpath under cleaned_dir
+        sub_parts = bronze_relative_subpath(config, bronze_rel)
         cleaned_abs = config.cleaned_dir.joinpath(*sub_parts)
         quarantine_name = sanitize_name(f"{Path(bronze_rel).stem}_{str(rec['source_file_id'])[-6:]}") + ".parquet"
         quarantine_abs = config.quarantine_dir / family / quarantine_name
@@ -298,6 +298,7 @@ def run_milestone5(
 
     completed_at = _utc_now()
     report_payload = {
+        "dataset_version": config.dataset_version,
         "generated_at": completed_at,
         "tables_cleaned": len(table_summaries),
         "totals": dict(agg),

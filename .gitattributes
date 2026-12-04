@@ -1,2 +1,12 @@
+# Freeze exact raw/reference byte streams so Windows checkout/commit never mutates SHA-256 checksums
+data/raw/**/*.csv -text
+data/reference/**/*.csv -text
+*.xlsx binary
+*.xls binary
+*.pdf binary
+*.parquet binary
+*.db binary
+
+# Preserve exact LFS-tracked large files
 data/raw/india/diesel_reference/CHETNA_Power_Plants_daily.csv filter=lfs diff=lfs merge=lfs -text
 data/silver/india/generation/nldc_generation_hourly.parquet filter=lfs diff=lfs merge=lfs -text

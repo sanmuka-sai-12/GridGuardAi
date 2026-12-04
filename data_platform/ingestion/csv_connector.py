@@ -38,6 +38,51 @@ def make_arrow_safe_columns(raw_columns: list[str]) -> list[str]:
     return safe
 
 
+_BINARY_SIGNATURES: tuple[tuple[bytes, str], ...] = (
+    (b"%PDF-", "PDF document"),
+    (b"PK\x03\x04", "ZIP/OOXML archive"),
+    (b"PK\x05\x06", "ZIP/OOXML archive"),
+    (b"PK\x07\x08", "ZIP/OOXML archive"),
+    (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1", "OLE2 legacy binary workbook"),
+    (b"\x89PNG\r\n\x1a\n", "PNG image"),
+    (b"\xff\xd8\xff", "JPEG image"),
+    (b"GIF87a", "GIF image"),
+    (b"GIF89a", "GIF image"),
+    (b"\x7fELF", "ELF binary"),
+    (b"\x1f\x8b\x08", "GZIP archive"),
+    (b"PAR1", "Parquet binary"),
+)
+
+
+def validate_text_csv_content(file_path: Path, sample_bytes: int = 262_144) -> None:
+    """Reject binary signatures, NUL bytes, and unexpected control bytes before CSV decoding."""
+    with file_path.open("rb") as fh:
+        head = fh.read(sample_bytes)
+        if not head:
+            raise ValueError(f"Empty CSV file rejected before ingestion: {file_path.name}")
+
+        for sig, label in _BINARY_SIGNATURES:
+            if head.startswith(sig):
+                raise ValueError(f"Binary {label} signature detected in CSV input: {file_path.name}")
+
+        if head.startswith(b"MZ") and len(head) > 64 and (b"PE\x00\x00" in head[:4096] or b"\x00" in head[:512]):
+            raise ValueError(f"Binary Windows PE/MZ signature detected in CSV input: {file_path.name}")
+
+        if b"\x89PNG" in head[:4096]:
+            raise ValueError(f"Embedded PNG signature detected in CSV input: {file_path.name}")
+
+        ctrl_count = sum(1 for byte in head[:8192] if byte < 32 and byte not in (9, 10, 13))
+        if ctrl_count > 0:
+            raise ValueError(f"Binary control byte(s) detected in CSV input: {file_path.name}")
+
+        if b"\x00" in head:
+            raise ValueError(f"NUL byte detected in CSV input: {file_path.name}")
+
+        while chunk := fh.read(1_048_576):
+            if b"\x00" in chunk:
+                raise ValueError(f"NUL byte detected in CSV input: {file_path.name}")
+
+
 def detect_encoding(file_path: Path, fallbacks: tuple[str, ...]) -> str:
     """Detect file encoding from the leading byte sample using configured fallbacks."""
     with file_path.open("rb") as fh:
@@ -174,6 +219,7 @@ class CSVConnector(BaseConnector):
         metadata_json = ensure_within_directory(bronze_dir / f"{stem}.metadata.json", self.config.bronze_dir)
 
         def _run() -> IngestionResult:
+            validate_text_csv_content(src_path)
             encoding = detect_encoding(src_path, self.config.ingestion.encoding_fallbacks)
             info = _inspect_csv_structure(
                 file_path=src_path,

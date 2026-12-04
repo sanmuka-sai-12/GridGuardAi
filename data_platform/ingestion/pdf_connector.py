@@ -24,6 +24,10 @@ from data_platform.ingestion.base import (
 from data_platform.ingestion.models import IngestionResult
 
 
+MAX_PDF_SIZE_BYTES = 50 * 1024 * 1024
+MAX_PDF_PAGES = 200
+
+
 class PDFConnector(BaseConnector):
     """Ingests PDF equipment manuals into Bronze page-level Parquet + metadata JSON."""
 
@@ -37,8 +41,17 @@ class PDFConnector(BaseConnector):
         metadata_json = bronze_dir / f"{stem}.metadata.json"
 
         def _run() -> IngestionResult:
+            size_bytes = src_path.stat().st_size
+            if size_bytes > MAX_PDF_SIZE_BYTES:
+                raise ValueError(
+                    f"PDF file exceeds maximum allowed size ({size_bytes} > {MAX_PDF_SIZE_BYTES} bytes)"
+                )
             pages: list[dict[str, object]] = []
             with pymupdf.open(src_path) as doc:
+                if doc.page_count > MAX_PDF_PAGES:
+                    raise ValueError(
+                        f"PDF page count exceeds maximum allowed limit ({doc.page_count} > {MAX_PDF_PAGES})"
+                    )
                 pdf_meta = dict(doc.metadata or {})
                 for idx, page in enumerate(doc, start=1):
                     text = page.get_text("text")

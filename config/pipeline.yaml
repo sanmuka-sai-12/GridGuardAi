@@ -54,7 +54,6 @@ paths:
   ingestion_report_json: metadata/ingestion_report.json
   ingestion_log: logs/ingestion.log
   catalog_schemas_dir: catalog/schemas
-  quality_reports_dir: data/quality_reports
   profiles_dir: data/quality_reports/profiles
   consolidated_profile_json: data/quality_reports/consolidated_profiling_report.json
   consolidated_profile_md: data/quality_reports/consolidated_profiling_summary.md
@@ -97,15 +96,11 @@ platform_directories:
   - data_platform/validation
   - data_platform/cleaning
   - data_platform/standardization
-  - data_platform/deduplication
   - data_platform/reconciliation
   - data_platform/transformations
-  - data_platform/integration
   - data_platform/feature_engineering
   - data_platform/model_preparation
   - data_platform/simulation_preparation
-  - data_platform/quality
-  - data_platform/lineage
   - data_platform/registry
   - data_platform/orchestration
   - data_platform/reporting

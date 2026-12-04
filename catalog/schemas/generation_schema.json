@@ -1,6 +1,6 @@
 {
   "dataset_family": "generation",
-  "generated_at": "2026-11-27T11:13:51Z",
+  "generated_at": "2026-12-04T10:33:35Z",
   "tables_count": 1,
   "unique_schema_fingerprints": [
     "f6744aea7bd81af0505919454e7760bff3a665b61d6bdac32b4bdb05dcd443ff"
@@ -9,7 +9,7 @@
     "data/raw/india/generation/regional-generation.xls::OPM1_2": {
       "dataset_id": "india_cea_regional_generation",
       "schema_fingerprint": "f6744aea7bd81af0505919454e7760bff3a665b61d6bdac32b4bdb05dcd443ff",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1500,
       "column_count": 18,
       "columns": [

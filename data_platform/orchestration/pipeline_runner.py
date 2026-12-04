@@ -11,7 +11,7 @@ from typing import Any, Callable
 import uuid
 
 from data_platform.cleaning.engine import run_milestone5
-from data_platform.config import ensure_platform_directories, load_pipeline_config
+from data_platform.config import dataset_version_major, ensure_platform_directories, load_pipeline_config
 from data_platform.db.postgres_sync import PostgresSyncError, register_pipeline_run_pg
 from data_platform.feature_engineering import __name__ as _fe_pkg  # noqa: F401
 from data_platform.ingestion.base import atomic_write_text
@@ -100,14 +100,16 @@ def run_full_pipeline(
 
     execution_mode = "full" if set(MANDATORY_STAGE_NAMES).issubset(selected) else "partial"
     overrides = stage_overrides or {}
-    if dataset_version != "v1" and not overrides:
+    if dataset_version != "v1" and dataset_version_major(dataset_version) < 4 and not overrides:
         unsupported = sorted(s for s in selected if s not in V2_SUPPORTED_STAGES)
         if unsupported:
             raise ValueError(
                 f"Stages {unsupported} are read-only upstream inputs in {dataset_version}; "
                 f"supported stages: {sorted(V2_SUPPORTED_STAGES)}"
             )
-    do_pg = sync_postgres if sync_postgres is not None else (project_root is None and dataset_version == "v1")
+    do_pg = sync_postgres if sync_postgres is not None else (
+        project_root is None and (dataset_version == "v1" or dataset_version_major(dataset_version) >= 4)
+    )
     effective_stage_sync: bool | None = True if sync_postgres is True else (False if not do_pg else None)
     pg_required = sync_postgres is True
     pipeline_run_id = f"run_{datetime.now(tz=timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:8]}"

@@ -13,7 +13,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.config import PipelineConfig, dataset_version_major, ensure_platform_directories, load_pipeline_config
 from data_platform.db.postgres_sync import record_gold_products_pg, register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.logging_utils import get_logger
 
@@ -126,15 +126,17 @@ def _build_gold_demand(
 
     if nldc_p.exists():
         out_hourly = out_dir / "india_demand_hourly.parquet"
+        is_v4 = dataset_version_major(config.dataset_version) >= 4
         nldc_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(nldc_p)}')").fetchall()}
         raw_solar_col = "COALESCE(solar_nldc_mw, solar_mw)" if "solar_nldc_mw" in nldc_cols else "solar_mw"
         pref_solar_col = "COALESCE(solar_mw, solar_nldc_mw)" if "solar_nldc_mw" in nldc_cols else "solar_mw"
         if config.dataset_version == "v1":
             solar_select = f"AVG({pref_solar_col}) AS solar_mw,"
         else:
+            clean_alias = "" if is_v4 else f"                AVG(GREATEST({pref_solar_col}, 0.0)) AS solar_clean_mw,\n"
             solar_select = (
                 f"AVG({raw_solar_col}) AS solar_raw_mw,\n"
-                f"                AVG(GREATEST({pref_solar_col}, 0.0)) AS solar_clean_mw,\n"
+                f"{clean_alias}"
                 f"                AVG(GREATEST({pref_solar_col}, 0.0)) AS solar_mw,\n"
                 f"                (EXTRACT(HOUR FROM DATE_TRUNC('hour', timestamp)) BETWEEN 0 AND 4 AND AVG(GREATEST({pref_solar_col}, 0.0)) > 0.0) AS nighttime_solar_flag,\n"
                 f"                (EXTRACT(HOUR FROM DATE_TRUNC('hour', timestamp)) BETWEEN 0 AND 4 AND AVG(GREATEST({pref_solar_col}, 0.0)) > 50.0) AS nighttime_solar_anomaly_flag,\n"
@@ -145,6 +147,27 @@ def _build_gold_demand(
                 f"                    ELSE 'valid'\n"
                 f"                END AS solar_quality_flag,"
             )
+        if is_v4 and "source_dataset" in nldc_cols:
+            source_expr = (
+                "CASE "
+                "WHEN COUNT(*) FILTER (WHERE source_dataset = 'nldc_report_hourly') > 0 "
+                "AND COUNT(*) FILTER (WHERE source_dataset = 'nldc_scada_10s') = 0 "
+                "THEN 'nldc_report_hourly' "
+                "WHEN COUNT(*) FILTER (WHERE source_dataset = 'nldc_report_hourly') > 0 "
+                "AND COUNT(*) FILTER (WHERE source_dataset = 'nldc_scada_10s') > 0 "
+                "THEN 'mixed_nldc_sources' "
+                "ELSE 'nldc_scada_hourly_agg' END AS source"
+            )
+        else:
+            source_expr = "'nldc_scada_hourly_agg' AS source"
+        extra_v4 = ""
+        if is_v4:
+            freeze_expr = (
+                "BOOL_OR(COALESCE(generation_freeze_flag, FALSE)) AS generation_freeze_flag"
+                if "generation_freeze_flag" in nldc_cols
+                else "FALSE AS generation_freeze_flag"
+            )
+            extra_v4 = f",\n                {freeze_expr},\n                'IST_UTC+05:30' AS source_tz"
         q = f"""
             SELECT
                 DATE_TRUNC('hour', timestamp) AS timestamp_hour,
@@ -153,7 +176,7 @@ def _build_gold_demand(
                 {solar_select}
                 AVG(total_generation_mw) AS total_generation_mw,
                 COUNT(*) AS interval_samples,
-                'nldc_scada_hourly_agg' AS source
+                {source_expr}{extra_v4}
             FROM read_parquet('{_esc(nldc_p)}')
             WHERE timestamp IS NOT NULL
             GROUP BY DATE_TRUNC('hour', timestamp)
@@ -204,8 +227,10 @@ def _build_gold_weather(
 
     if tel_p.exists():
         out_d = out_dir / "india_weather_daily.parquet"
+        tel_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(tel_p)}')").fetchall()}
+        ws_method_col = ", wind_speed_method" if (dataset_version_major(config.dataset_version) >= 4 and "wind_speed_method" in tel_cols) else ""
         v2_wx_cols = (
-            f", 'Telangana_Regional_ERA5' AS weather_spatial_scope, FALSE AS is_proxy_weather, 'ERA5_Telangana' AS weather_source, '{config.dataset_version}' AS dataset_version"
+            f"{ws_method_col}, 'Telangana_Regional_ERA5' AS weather_spatial_scope, FALSE AS is_proxy_weather, 'ERA5_Telangana' AS weather_source, '{config.dataset_version}' AS dataset_version"
             if config.dataset_version != "v1"
             else ""
         )
@@ -264,14 +289,22 @@ def _build_gold_renewable(
 ) -> None:
     out_dir = config.gold_dir / "renewable"
     dem_h = out_dir.parent / "demand" / "india_demand_hourly.parquet"
+    is_v4 = dataset_version_major(config.dataset_version) >= 4
     if dem_h.exists():
         out_obs = out_dir / "india_renewable_observations_hourly.parquet"
         dem_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(dem_h)}')").fetchall()}
         extra_solar = ""
-        if config.dataset_version != "v1" and {"solar_raw_mw", "solar_clean_mw", "solar_quality_flag"}.issubset(dem_cols):
-            extra_solar = "\n                solar_raw_mw,\n                solar_clean_mw,\n                solar_quality_flag,"
+        if config.dataset_version != "v1" and {"solar_raw_mw", "solar_quality_flag"}.issubset(dem_cols):
+            extra_solar = "\n                solar_raw_mw,"
+            if "solar_clean_mw" in dem_cols and not is_v4:
+                extra_solar += "\n                solar_clean_mw,"
+            extra_solar += "\n                solar_quality_flag,"
             if {"nighttime_solar_flag", "nighttime_solar_anomaly_flag"}.issubset(dem_cols):
                 extra_solar += "\n                nighttime_solar_flag,\n                nighttime_solar_anomaly_flag,"
+            if is_v4 and "generation_freeze_flag" in dem_cols:
+                extra_solar += "\n                generation_freeze_flag,"
+            if is_v4 and "source" in dem_cols:
+                extra_solar += "\n                source,"
         q = f"""
             SELECT
                 timestamp_hour,
@@ -298,11 +331,17 @@ def _build_gold_renewable(
         wx_df = pq.read_table(wx_h).to_pandas()
         if wt_p.exists():
             wt_df = pq.read_table(wt_p).to_pandas().sort_values("wind_speed_m_s")
-            ws = wx_df["wind_speed_10m_ms"].fillna(0.0).to_numpy(dtype=float)
+            ws_raw = pd.to_numeric(wx_df["wind_speed_10m_ms"], errors="coerce").to_numpy(dtype=float)
             ws_curve = wt_df["wind_speed_m_s"].to_numpy(dtype=float)
             pw_curve = wt_df["power_kw"].to_numpy(dtype=float)
-            # Zero output below cut-in or above cut-out
-            wind_3400_kw = np.where((ws < ws_curve.min()) | (ws > ws_curve.max()), 0.0, np.interp(ws, ws_curve, pw_curve))
+            if is_v4:
+                ws_valid = np.isfinite(ws_raw)
+                ws_safe = np.where(ws_valid, ws_raw, 0.0)
+                wind_raw = np.where((ws_safe < ws_curve.min()) | (ws_safe > ws_curve.max()), 0.0, np.interp(ws_safe, ws_curve, pw_curve))
+                wind_3400_kw = np.where(ws_valid, wind_raw, np.nan)
+            else:
+                ws = np.nan_to_num(ws_raw, nan=0.0)
+                wind_3400_kw = np.where((ws < ws_curve.min()) | (ws > ws_curve.max()), 0.0, np.interp(ws, ws_curve, pw_curve))
             wx_df["wind_3400kw_modeled_kw"] = wind_3400_kw
             wx_df["wind_85kw_modeled_kw"] = wind_3400_kw * (85.0 / 3400.0)
             eq_refs.append({
@@ -313,9 +352,19 @@ def _build_gold_renewable(
                 "specs": {"cut_in_ms": float(ws_curve.min()), "cut_out_ms": float(ws_curve.max()), "points": len(wt_df)},
             })
 
-        irr = wx_df["solar_irradiance_wh_m2"].fillna(0.0).clip(lower=0.0)
-        temp = wx_df["temperature_2m_c"].fillna(25.0)
-        pv_cf = ((irr / 1000.0) * (1.0 - 0.004 * np.maximum(0.0, temp - 25.0))).clip(0.0, 1.0)
+        if is_v4:
+            irr_raw = pd.to_numeric(wx_df["solar_irradiance_wh_m2"], errors="coerce")
+            temp_raw = pd.to_numeric(wx_df["temperature_2m_c"], errors="coerce")
+            pv_valid = irr_raw.notna() & temp_raw.notna()
+            pv_cf_calc = ((irr_raw.clip(lower=0.0) / 1000.0) * (1.0 - 0.004 * np.maximum(0.0, temp_raw - 25.0))).clip(0.0, 1.0)
+            pv_cf = pv_cf_calc.where(pv_valid, np.nan)
+            wx_df["weather_input_complete"] = (
+                pd.to_numeric(wx_df["wind_speed_10m_ms"], errors="coerce").notna() & irr_raw.notna() & temp_raw.notna()
+            ).astype(bool)
+        else:
+            irr = wx_df["solar_irradiance_wh_m2"].fillna(0.0).clip(lower=0.0)
+            temp = wx_df["temperature_2m_c"].fillna(25.0)
+            pv_cf = ((irr / 1000.0) * (1.0 - 0.004 * np.maximum(0.0, temp - 25.0))).clip(0.0, 1.0)
         wx_df["pv_capacity_factor_modeled"] = pv_cf
         wx_df["pv_100kw_modeled_kw"] = pv_cf * 100.0
         wx_df["data_origin"] = "modelled_estimate"
@@ -340,8 +389,12 @@ def _build_gold_battery(
         return
     out_dir = config.gold_dir / "battery"
     out_ops = out_dir / "battery_operations.parquet"
+    is_v4 = dataset_version_major(config.dataset_version) >= 4
+    bat_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(bat_p)}')").fetchall()}
     v2_bat_cols = (
-        f", ess_stored_energy_kwh, true_delta_ess_kwh, segment_id, gap_flag, '{config.dataset_version}' AS dataset_version"
+        f", ess_stored_energy_kwh, true_delta_ess_kwh, segment_id, gap_flag"
+        + (", instantaneous_dod_pct" if (is_v4 and "instantaneous_dod_pct" in bat_cols) else "")
+        + f", '{config.dataset_version}' AS dataset_version"
         if config.dataset_version != "v1"
         else ""
     )
@@ -368,6 +421,7 @@ def _build_gold_battery(
     pg_summaries.append({"domain": "battery", "dataset_id": "gold_battery_operations", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
 
     out_daily = out_dir / "battery_daily_summary.parquet"
+    dod_daily_col = ",\n            MAX(depth_of_discharge_pct) AS daily_dod_pct" if is_v4 else ""
     q_daily = f"""
         SELECT
             CAST(timestamp AS DATE) AS date,
@@ -377,7 +431,7 @@ def _build_gold_battery(
             AVG(state_of_charge_pct) AS mean_soc_pct,
             MIN(battery_power_kw) AS min_battery_power_kw,
             MAX(battery_power_kw) AS max_battery_power_kw,
-            MAX(ess_max_kwh) AS ess_max_kwh
+            MAX(ess_max_kwh) AS ess_max_kwh{dod_daily_col}
         FROM read_parquet('{_esc(out_ops)}')
         GROUP BY CAST(timestamp AS DATE)
         ORDER BY date
@@ -406,22 +460,35 @@ def _build_gold_diesel(
     d_daily = config.silver_dir / "india" / "diesel" / "diesel_daily_generation.parquet"
     d_inv = config.silver_dir / "india" / "diesel" / "diesel_plant_inventory.parquet"
     fuel_p = config.silver_dir / "equipment" / "diesel_fuel_curves.parquet"
+    fuel_50_p = config.silver_dir / "equipment" / "diesel_50hz_fuel_curves.parquet"
     out_dir = config.gold_dir / "diesel"
+    is_v4 = dataset_version_major(config.dataset_version) >= 4
 
     if d_daily.exists():
         out_fleet = out_dir / "diesel_fleet_daily.parquet"
         inv_join = ""
         inv_cols = "NULL::DOUBLE AS installed_capacity_mw, NULL::DOUBLE AS emission_factor_ton_mwh"
         if d_inv.exists():
-            inv_join = f"""
-                LEFT JOIN (
-                    SELECT plant_name, fiscal_year,
-                           MAX(installed_capacity_mw) AS installed_capacity_mw,
-                           MAX(emission_factor_ton_mwh) AS emission_factor_ton_mwh
-                    FROM read_parquet('{_esc(d_inv)}')
-                    GROUP BY plant_name, fiscal_year
-                ) inv ON d.plant_name = inv.plant_name AND d.fiscal_year = inv.fiscal_year
-            """
+            if is_v4:
+                inv_join = f"""
+                    LEFT JOIN (
+                        SELECT plant_name, fiscal_year, unit,
+                               MAX(installed_capacity_mw) AS installed_capacity_mw,
+                               MAX(emission_factor_ton_mwh) AS emission_factor_ton_mwh
+                        FROM read_parquet('{_esc(d_inv)}')
+                        GROUP BY plant_name, fiscal_year, unit
+                    ) inv ON d.plant_name = inv.plant_name AND d.fiscal_year = inv.fiscal_year AND d.unit = inv.unit
+                """
+            else:
+                inv_join = f"""
+                    LEFT JOIN (
+                        SELECT plant_name, fiscal_year,
+                               MAX(installed_capacity_mw) AS installed_capacity_mw,
+                               MAX(emission_factor_ton_mwh) AS emission_factor_ton_mwh
+                        FROM read_parquet('{_esc(d_inv)}')
+                        GROUP BY plant_name, fiscal_year
+                    ) inv ON d.plant_name = inv.plant_name AND d.fiscal_year = inv.fiscal_year
+                """
             inv_cols = "inv.installed_capacity_mw, inv.emission_factor_ton_mwh"
 
         d_cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(d_daily)}')").fetchall()}
@@ -436,9 +503,19 @@ def _build_gold_diesel(
                     "ELSE 'vendor_flagged_' || UPPER(TRIM(CAST(d.prediction_flag AS VARCHAR))) END AS diesel_quality_status"
                 )
             )
+            extra_v4_dsl = ""
+            if is_v4:
+                if "state_corrected_flag" in d_cols:
+                    extra_v4_dsl += ", d.raw_state_name, d.state_corrected_flag"
+                extra_v4_dsl += (
+                    ", CASE "
+                    "WHEN d.emissions_tonnes IS NOT NULL THEN 'observed_emissions' "
+                    "WHEN COALESCE(d.actual_gwh, 0.0) <= 0.0 THEN 'zero_generation_no_emissions' "
+                    "ELSE 'missing_emission_factor_or_unreported' END AS emission_status"
+                )
             v2_dsl = (
                 f", d.value_origin, {flag_cols}, "
-                f"d.data_granularity, 'annual_fiscal_year_static' AS capacity_granularity, '{config.dataset_version}' AS dataset_version"
+                f"d.data_granularity, 'annual_fiscal_year_static' AS capacity_granularity, '{config.dataset_version}' AS dataset_version{extra_v4_dsl}"
             )
         else:
             v2_dsl = ""
@@ -475,17 +552,24 @@ def _build_gold_diesel(
         eq_refs.append({
             "reference_id": "cat_c7_1_200kw",
             "equipment_type": "diesel_generator",
-            "model_name": "Caterpillar C7.1 (Standby 200 ekW)",
+            "model_name": "Caterpillar C7.1 (Standby 200 ekW, 60 Hz)",
             "rated_capacity_kw": 200.0,
-            "specs": {"fuel_curve_points": rows, "source_datasheet": "LEHE1585-03.pdf"},
+            "specs": {"fuel_curve_points": rows, "frequency_hz": 60, "source_datasheet": "LEHE1585-03.pdf"},
         })
         eq_refs.append({
             "reference_id": "cat_3512b_1400kw",
             "equipment_type": "diesel_generator",
-            "model_name": "Caterpillar 3512B (Standby 1400 ekW / Prime 1280 ekW)",
+            "model_name": "Caterpillar 3512B (Standby 1400 ekW / Prime 1280 ekW, 50 Hz)",
             "rated_capacity_kw": 1400.0,
-            "specs": {"source_datasheet": "LEHE1245-05.pdf"},
+            "specs": {"frequency_hz": 50, "source_datasheet": "LEHE1245-05.pdf"},
         })
+    if is_v4 and fuel_50_p.exists():
+        out_50 = out_dir / "diesel_generator_50hz_parameters.parquet"
+        r50 = _copy_query_to_parquet(
+            con, f"SELECT * FROM read_parquet('{_esc(fuel_50_p)}') ORDER BY duty_rating, load_percent", out_50
+        )
+        rel50 = out_50.relative_to(config.project_root).as_posix()
+        lineage.append({"domain": "diesel", "gold_path": rel50, "row_count": r50, "sources": ["diesel_50hz_fuel_curves.parquet"]})
 
 
 def _build_gold_grid(

@@ -9,7 +9,7 @@ from typing import Any
 
 import duckdb
 
-from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.config import PipelineConfig, dataset_version_major, ensure_platform_directories, load_pipeline_config
 from data_platform.db.postgres_sync import record_validation_results_pg, register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.logging_utils import get_logger
 
@@ -304,24 +304,26 @@ def _check_battery(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> li
             COUNT(*),
             COUNT(*) FILTER (WHERE state_of_charge_pct < 0 OR state_of_charge_pct > 100),
             COUNT(*) FILTER (WHERE ess_max_kwh <= 0),
-            AVG(ABS((pv_power_kw + grid_power_kw) - (load_power_kw - battery_power_kw)))
+            AVG(ABS(pv_power_kw - grid_power_kw - battery_power_kw - load_power_kw))
         FROM read_parquet('{_esc(bat_p)}')
         """
     ).fetchone()
     total, bad_soc, bad_cap, mean_bal = int(r[0]), int(r[1] or 0), int(r[2] or 0), r[3]
+    is_v4 = dataset_version_major(config.dataset_version) >= 4
+    bal_ok = (mean_bal is None) or (float(mean_bal) < 1e-3) if is_v4 else True
     checks.append(
         {
             "check_id": "battery_soc_capacity_and_power_balance",
             "domain": "battery",
             "check_name": "Battery SOC bounds, positive capacity, and PV/Load/Grid/Bat power balance",
-            "status": "passed" if (bad_soc == 0 and bad_cap == 0) else "failed",
+            "status": "passed" if (bad_soc == 0 and bad_cap == 0 and bal_ok) else "failed",
             "metrics": {
                 "rows_checked": total,
                 "invalid_soc_rows": bad_soc,
                 "invalid_capacity_rows": bad_cap,
-                "mean_power_balance_residual_kw": round(float(mean_bal), 4) if mean_bal is not None else None,
+                "mean_power_balance_residual_kw": round(float(mean_bal), 6) if mean_bal is not None else None,
             },
-            "explanation": "Verifies physical SOC [0,100]% and positive ESS capacity across consolidated battery observations.",
+            "explanation": "Verifies physical SOC [0,100]% and positive ESS capacity plus PV - P_GRID - P_BAT - LOAD = 0 balance across consolidated battery observations.",
         }
     )
     return checks

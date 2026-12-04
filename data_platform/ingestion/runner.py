@@ -126,9 +126,10 @@ def run_milestone2(
     limit: int | None = None,
     dataset_family: str | None = None,
     sync_postgres: bool | None = None,
+    dataset_version: str = "v1",
 ) -> dict[str, object]:
     """Run Bronze ingestion across discovered files with live-hash incremental checking."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone2", log_file=config.ingestion_log)
     registry = SQLiteDatasetRegistry(config.registry_db)
@@ -311,7 +312,9 @@ def run_milestone2(
         logger=logger,
     )
 
+    cumulative_records = registry.fetch_ingested_records(active_only=True)
     report_payload = {
+        "dataset_version": config.dataset_version,
         "run_id": run_id,
         "started_at": started_at,
         "completed_at": completed_at,
@@ -324,11 +327,16 @@ def run_milestone2(
         "stale_derived_outputs": sorted(set(stale_derived_outputs)),
         "total_bronze_artifacts": len(all_results),
         "total_rows_ingested": sum(r.row_count for r in all_results if r.ingestion_status == "ingested"),
+        "cumulative_active_bronze_artifacts": len(cumulative_records),
+        "cumulative_active_rows_ingested": sum(int(r.get("row_count") or 0) for r in cumulative_records),
         "failed_files": [r.to_dict() for r in all_results if r.ingestion_status == "failed"],
         "results": [r.to_dict() for r in all_results],
     }
     config.ingestion_report_json.parent.mkdir(parents=True, exist_ok=True)
-    config.ingestion_report_json.write_text(json.dumps(report_payload, indent=2), encoding="utf-8")
+    payload_text = json.dumps(report_payload, indent=2)
+    config.ingestion_report_json.write_text(payload_text, encoding="utf-8")
+    run_archive_path = config.ingestion_report_json.parent / f"ingestion_report_run_{run_id}.json"
+    run_archive_path.write_text(payload_text, encoding="utf-8")
 
     should_sync, pg_required = resolve_pg_sync_mode(sync_postgres, project_root)
     pg_run_id = None

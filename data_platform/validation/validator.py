@@ -131,9 +131,10 @@ def run_milestone4(
     config_path: Path | None = None,
     dataset_family: str | None = None,
     sync_postgres: bool | None = None,
+    dataset_version: str = "v1",
 ) -> dict[str, object]:
     """Run Pandera data contracts and referential-integrity validation on Bronze tables."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone4", log_file=config.validation_log)
     registry = SQLiteDatasetRegistry(config.registry_db)
@@ -201,6 +202,7 @@ def run_milestone4(
 
     completed_at = _utc_now()
     report_payload = {
+        "dataset_version": config.dataset_version,
         "generated_at": completed_at,
         "exported_contracts": exported_contracts,
         "tables_validated": len(table_results),

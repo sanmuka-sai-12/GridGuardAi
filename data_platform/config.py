@@ -15,6 +15,28 @@ import yaml
 _VERSION_RE = re.compile(r"^v[1-9][0-9]*(?:\.[0-9]+)?$")
 
 
+def dataset_version_major(dataset_version: str) -> int:
+    """Return integer major version from a version string such as 'v1', 'v3.1', or 'v4'."""
+    if not _VERSION_RE.match(dataset_version):
+        raise ValueError(f"Invalid dataset_version {dataset_version!r}")
+    return int(dataset_version.lstrip("v").split(".", 1)[0])
+
+
+def bronze_relative_subpath(config: "PipelineConfig", bronze_output_path: str | Path) -> tuple[str, ...]:
+    """Return the subpath inside ``bronze_dir`` for any dataset version (v1..v4+)."""
+    bronze_rel = Path(str(bronze_output_path))
+    bronze_abs = bronze_rel if bronze_rel.is_absolute() else (config.project_root / bronze_rel)
+    try:
+        return bronze_abs.resolve().relative_to(config.bronze_dir.resolve()).parts
+    except ValueError:
+        parts = bronze_rel.parts
+        if len(parts) >= 4 and parts[0] == "data" and parts[1] == "versions" and parts[3] == "bronze":
+            return parts[4:]
+        if len(parts) >= 2 and parts[:2] == ("data", "bronze"):
+            return parts[2:]
+        return parts
+
+
 @dataclass(frozen=True)
 class ClassificationRule:
     """Rule mapping a relative source path pattern to a logical dataset."""
@@ -250,12 +272,14 @@ def load_pipeline_config(
             frozen_dirs=frozen_protected_dirs,
         )
 
+    is_v4_plus = dataset_version_major(dataset_version) >= 4
+
     return PipelineConfig(
         project_root=root,
         dataset_version=dataset_version,
         source_roots=tuple(_resolve(root, p) for p in paths.get("source_roots", ["data/raw"])),
-        bronze_dir=_resolve(root, paths.get("bronze_dir", "data/bronze")),
-        cleaned_dir=_resolve(root, paths.get("cleaned_dir", "data/cleaned")),
+        bronze_dir=_vpath("bronze_dir", "data/bronze") if is_v4_plus else _resolve(root, paths.get("bronze_dir", "data/bronze")),
+        cleaned_dir=_vpath("cleaned_dir", "data/cleaned") if is_v4_plus else _resolve(root, paths.get("cleaned_dir", "data/cleaned")),
         silver_dir=_vpath("silver_dir", "data/silver"),
         gold_dir=_vpath("gold_dir", "data/gold"),
         features_dir=_vpath("features_dir", "data/features"),

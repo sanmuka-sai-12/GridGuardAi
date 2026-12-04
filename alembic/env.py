@@ -8,7 +8,7 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool, text
 
 from data_platform.db.models import Base
-from data_platform.db.session import SCHEMAS, get_database_url
+from data_platform.db.session import SCHEMAS, get_migration_database_url
 
 config = context.config
 
@@ -25,7 +25,7 @@ def _include_name(name, type_, parent_names):
 
 
 def run_migrations_offline() -> None:
-    url = get_database_url()
+    url = get_migration_database_url()
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -42,7 +42,7 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     cfg_section = config.get_section(config.config_ini_section, {})
-    cfg_section["sqlalchemy.url"] = get_database_url()
+    cfg_section["sqlalchemy.url"] = get_migration_database_url()
     connectable = engine_from_config(
         cfg_section,
         prefix="sqlalchemy.",
@@ -50,8 +50,15 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
+        existing_schemas = {
+            r[0]
+            for r in connection.execute(
+                text("SELECT schema_name FROM information_schema.schemata")
+            ).fetchall()
+        }
         for schema in SCHEMAS:
-            connection.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{schema}"'))
+            if schema not in existing_schemas:
+                connection.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{schema}"'))
         connection.commit()
 
         context.configure(

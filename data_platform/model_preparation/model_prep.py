@@ -13,7 +13,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.config import PipelineConfig, dataset_version_major, ensure_platform_directories, load_pipeline_config
 from data_platform.db.postgres_sync import register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.feature_engineering.feature_builder import build_all_features
 from data_platform.logging_utils import get_logger
@@ -302,16 +302,32 @@ def _prepare_single_task(
     train_medians: dict[str, float] = {}
     scaler_stats: dict[str, dict[str, float]] = {}
     usable_features: list[str] = []
+    dropped_low_utility: list[dict[str, str]] = []
+    is_v4 = dataset_version_major(config.dataset_version) >= 4
     for col in numeric_cols:
+        if is_v4:
+            missing_frac = float(train_df[col].isna().mean())
+            if missing_frac > 0.50:
+                dropped_low_utility.append({"column": col, "reason": f"missing_pct_gt_50 ({missing_frac:.3f})"})
+                continue
         med = float(train_df[col].median()) if not train_df[col].dropna().empty else 0.0
-        train_medians[col] = med
         tr_vals = train_df[col].fillna(med).astype(float)
         mean_v = float(tr_vals.mean())
         std_v = float(tr_vals.std(ddof=0))
+        if is_v4 and (std_v < 1e-12 or train_df[col].nunique(dropna=True) <= 1):
+            dropped_low_utility.append({"column": col, "reason": "zero_variance_in_train"})
+            continue
+        train_medians[col] = med
         if std_v < 1e-12:
             std_v = 1.0
         scaler_stats[col] = {"median": round(med, 6), "mean": round(mean_v, 6), "std": round(std_v, 6)}
         usable_features.append(col)
+
+    drop_names = [d["column"] for d in dropped_low_utility]
+    if drop_names:
+        train_df = train_df.drop(columns=[c for c in drop_names if c in train_df.columns])
+        val_df = val_df.drop(columns=[c for c in drop_names if c in val_df.columns])
+        test_df = test_df.drop(columns=[c for c in drop_names if c in test_df.columns])
 
     for split_df in (train_df, val_df, test_df):
         for col in usable_features:
@@ -410,6 +426,7 @@ def _prepare_single_task(
         "target_column": spec.target_col,
         "feature_columns": usable_features,
         "zero_variance_features_in_train": zero_var_cols,
+        "dropped_low_utility_features": dropped_low_utility,
         "removed_leakage_columns": removed_leakage,
         "train_only_fit": True,
     }

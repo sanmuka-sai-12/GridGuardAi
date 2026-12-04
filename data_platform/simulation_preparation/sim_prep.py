@@ -372,9 +372,10 @@ def run_milestone11(
     project_root: Path | None = None,
     config_path: Path | None = None,
     sync_postgres: bool | None = None,
+    dataset_version: str = "v1",
 ) -> dict[str, object]:
     """Run Stages 16-18: prepare SimBench, India scenarios, and common optimization inputs."""
-    config = load_pipeline_config(project_root=project_root, config_path=config_path)
+    config = load_pipeline_config(project_root=project_root, config_path=config_path, dataset_version=dataset_version)
     ensure_platform_directories(config)
     logger = get_logger("gridguard.milestone11", log_file=config.simulation_log)
 
@@ -393,6 +394,7 @@ def run_milestone11(
 
     completed_at = _utc_now()
     report = {
+        "dataset_version": config.dataset_version,
         "generated_at": completed_at,
         "simbench_package": {
             "bus_count": sb_info.get("bus_count", 0),

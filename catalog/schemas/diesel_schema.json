@@ -1,6 +1,6 @@
 {
   "dataset_family": "diesel",
-  "generated_at": "2026-11-27T11:13:51Z",
+  "generated_at": "2026-12-04T10:33:35Z",
   "tables_count": 2,
   "unique_schema_fingerprints": [
     "14af5ec57e5900faf69de074287d4bab545d1de98b7323a56b15ce68f5ce6c0d",
@@ -10,7 +10,7 @@
     "data/raw/india/diesel_reference/CHETNA_Power_Plants_daily.csv": {
       "dataset_id": "india_chetna_power_plants_daily",
       "schema_fingerprint": "3893b4a788d8a9a2c99a422b1952aa8e298ab99e4ea1f881aea47d4a59be7d60",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 3256455,
       "column_count": 15,
       "columns": [
@@ -184,7 +184,7 @@
     "data/raw/india/diesel_reference/CHETNA_Power_Plants_inventory.csv": {
       "dataset_id": "india_chetna_power_plants_inventory",
       "schema_fingerprint": "14af5ec57e5900faf69de074287d4bab545d1de98b7323a56b15ce68f5ce6c0d",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 10704,
       "column_count": 40,
       "columns": [
