@@ -269,7 +269,12 @@ def _reconcile_bronze_to_cleaned(
 
     observed_bronze = int(layer_summaries["bronze"]["total_rows"])
     observed_cleaned = int(layer_summaries["cleaned"]["total_rows"])
-    observed_quarantine = int(layer_summaries["quarantine"]["total_rows"])
+    gold_quarantine_rows = sum(
+        int(item["num_rows"] or 0)
+        for item in inventory_by_path.values()
+        if item.get("layer") == "quarantine" and Path(item["relative_path"]).name.startswith("gold_")
+    )
+    observed_quarantine = int(layer_summaries["quarantine"]["total_rows"]) - gold_quarantine_rows
 
     expected_from_observed = observed_cleaned + observed_quarantine + dup_removed + headers_removed + blank_removed
     observed_discrepancy = observed_bronze - expected_from_observed
@@ -331,6 +336,7 @@ def _reconcile_bronze_to_cleaned(
             "bronze_rows": observed_bronze,
             "cleaned_rows": observed_cleaned,
             "quarantined_rows": observed_quarantine,
+            "gold_conflict_quarantine_rows": gold_quarantine_rows,
             "expected_bronze_rows": expected_from_observed,
             "discrepancy_rows": observed_discrepancy,
         },

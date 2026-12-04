@@ -269,11 +269,14 @@ def test_b02_windows_acls_hardened_and_write_blocked() -> None:
         repo_root / "metadata" / "versions" / "v4" / "dataset_registry.db",
         repo_root / "metadata" / "versions" / "v4_manifest.json",
         repo_root / "security" / "backups",
+        repo_root / ".env",
+        repo_root / "config",
+        repo_root / "config" / "pipeline.yaml",
     ]
     for p in protected:
         out = subprocess.check_output(["icacls", str(p)], text=True)
         assert "Authenticated Users" not in out, f"Authenticated Users ACL still present on {p}"
-        if p.name == "backups":
+        if p.name in {"backups", ".env"}:
             assert "BUILTIN\\Users" not in out, f"Users ACL still present on {p}"
 
     # Verify read succeeds while write to protected paths is blocked under owner UAC token
@@ -281,6 +284,11 @@ def test_b02_windows_acls_hardened_and_write_blocked() -> None:
     assert json.loads(manifest_path.read_text(encoding="utf-8"))["dataset_version"] == "v4"
     with pytest.raises(PermissionError):
         manifest_path.open("a", encoding="utf-8")
+
+    for ro_file in (repo_root / ".env", repo_root / "config" / "pipeline.yaml"):
+        assert len(ro_file.read_text(encoding="utf-8")) > 0
+        with pytest.raises(PermissionError):
+            ro_file.open("a", encoding="utf-8")
 
     raw_probe = repo_root / "data" / "raw" / "_acl_test_blocked.tmp"
     with pytest.raises(PermissionError):

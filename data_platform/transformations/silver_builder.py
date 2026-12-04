@@ -35,7 +35,7 @@ from data_platform.standardization.normalizer import (
 )
 from data_platform.standardization.timezone_geo import normalize_timestamp_to_utc
 
-META_FLAGS = {"missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag"}
+META_FLAGS = ("missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag")
 
 SIMBENCH_NUMERIC_COLS = {
     "x", "y", "pDCLine", "relPLosses", "fixPLosses", "pMax", "qMinA", "qMinB", "qMaxA", "qMaxB",

@@ -283,6 +283,16 @@ def test_b05_cea_hierarchy_subtotals_tracked_in_silver_lineage(tmp_path: Path) -
     assert paths["data/versions/v4/silver/india/generation/regional_generation_subtotals.parquet"]["row_count"] == 1
     assert len(list(cfg.silver_dir.rglob("*.parquet"))) == len(lineage)
 
+    # Verify deterministic META_FLAGS column order (unaffected by PYTHONHASHSEED)
+    d_chk, _ = _parse_cea_hierarchy(
+        pd.DataFrame([{
+            "power_station": "PANIPAT TPS", "monitored_cap_mw": 710.0,
+            "missing_fields_count": 0, "quality_flag": "ok",
+            "is_business_key_duplicate": False, "outlier_flag": "",
+        }])
+    )
+    assert list(d_chk.columns[-4:]) == ["missing_fields_count", "quality_flag", "is_business_key_duplicate", "outlier_flag"]
+
 
 def test_b05_requirements_lock_matches_active_environment() -> None:
     import importlib.metadata as importlib_md
@@ -306,4 +316,96 @@ def test_b05_requirements_lock_matches_active_environment() -> None:
     assert not drifted, f"Environment drift detected: {drifted}"
     assert "torch" in pinned and "+cu" in pinned["torch"]
     assert "scikit-learn" in pinned and "xgboost" in pinned and "lightgbm" in pinned
+
+
+def test_b04_target_quality_policies_mask_night_drop_outages_and_freeze(tmp_path: Path) -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    shutil.copytree(repo_root / "config", tmp_path / "config")
+    shutil.copytree(repo_root / "catalog" / "dictionaries", tmp_path / "catalog" / "dictionaries")
+    cfg = load_pipeline_config(project_root=tmp_path, dataset_version="v4")
+
+    # Build synthetic silver nldc_generation_hourly + weather covering 60 hours with:
+    # - 1 zero-demand SCADA outage (row 10)
+    # - 3-hour solar freeze (rows 15..17)
+    # - mild night solar offset <= 500 MW at 22:00 & 01:00 (should be 0-masked in model_ready, intact in Gold)
+    # - severe night solar corruption > 500 MW at 02:00 & 23:00 (should be dropped in model_ready, intact in Gold)
+    ts = pd.date_range("2025-03-01 00:00:00", periods=60, freq="h")
+    hrs = ts.hour
+    demand = np.full(60, 175000.0) + np.arange(60) * 150.0
+    demand[10] = 0.0  # SCADA dropout
+    wind = np.full(60, 4200.0) + (np.arange(60) % 7) * 80.0
+    solar = np.where((hrs >= 6) & (hrs <= 18), 35000.0 + (np.arange(60) % 12) * 120.0, 120.0)
+    solar[15:18] = 64300.61  # 3-hour stuck solar value (spans day/night or any hrs)
+    solar[2] = 28000.0  # 02:00 IST severe night spike > 500 MW
+    solar[23] = 32000.0  # 23:00 IST severe night spike > 500 MW
+
+    silver_gen = cfg.silver_dir / "india" / "generation" / "nldc_generation_hourly.parquet"
+    silver_gen.parent.mkdir(parents=True, exist_ok=True)
+    nldc_df = pd.DataFrame({
+        "timestamp": ts,
+        "demand_mw": demand,
+        "wind_mw": wind,
+        "solar_mw": solar,
+        "total_generation_mw": demand + 2000.0,
+        "source_dataset": "nldc_report_hourly",
+        "generation_freeze_flag": False,
+    })
+    pq.write_table(pa.Table.from_pandas(nldc_df, preserve_index=False), silver_gen)
+
+    silver_wx = cfg.silver_dir / "india" / "weather" / "nasa_weather_hourly.parquet"
+    silver_wx.parent.mkdir(parents=True, exist_ok=True)
+    wx_df = pd.DataFrame({
+        "timestamp": ts,
+        "temperature_2m_c": 24.0 + np.sin(np.arange(60) / 4.0) * 5.0,
+        "specific_humidity_g_kg": 11.0,
+        "solar_irradiance_wh_m2": np.where((hrs >= 6) & (hrs <= 18), 650.0, 0.0),
+        "wind_speed_10m_ms": 4.5,
+    })
+    pq.write_table(pa.Table.from_pandas(wx_df, preserve_index=False), silver_wx)
+
+    wt_p = cfg.silver_dir / "equipment" / "wind_turbine_power_curves.parquet"
+    wt_p.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(
+        pa.Table.from_pandas(
+            pd.DataFrame({
+                "wind_speed_m_s": [0.0, 3.0, 12.0, 25.0],
+                "power_kw": [0.0, 50.0, 3400.0, 0.0],
+                "turbine_model": ["IEA_Reference_3.4MW_130"] * 4,
+            }),
+            preserve_index=False,
+        ),
+        wt_p,
+    )
+
+    run_milestone9(project_root=tmp_path, sync_postgres=False, dataset_version="v4")
+    dem_h = pq.read_table(cfg.gold_dir / "demand" / "india_demand_hourly.parquet").to_pandas()
+    # Gold preserves original standardized values while attaching diagnostic flags
+    assert float(dem_h.loc[10, "demand_mw"]) == 0.0
+    assert bool(dem_h.loc[10, "demand_scada_outage_flag"]) is True
+    assert dem_h["solar_freeze_flag"].iloc[15:18].all()
+    assert bool(dem_h.loc[2, "solar_night_corrupt_flag"]) is True
+    assert bool(dem_h.loc[23, "solar_night_corrupt_flag"]) is True
+    assert float(dem_h.loc[0, "solar_mw"]) == 120.0
+
+    run_milestone10(project_root=tmp_path, sync_postgres=False, dataset_version="v4")
+    dem_all = pd.concat([
+        pq.read_table(cfg.model_ready_dir / "demand_forecasting" / f"{sp}.parquet").to_pandas()
+        for sp in ("train", "val", "test")
+    ], ignore_index=True)
+    assert (dem_all["demand_mw"] > 0.0).all()
+
+    sol_all = pd.concat([
+        pq.read_table(cfg.model_ready_dir / "solar_forecasting" / f"{sp}.parquet").to_pandas()
+        for sp in ("train", "val", "test")
+    ], ignore_index=True)
+    sol_hrs = pd.to_datetime(sol_all["timestamp_hour"]).dt.hour
+    assert (sol_all.loc[sol_hrs.isin([20, 21, 22, 23, 0, 1, 2, 3, 4]), "solar_mw"] == 0.0).all()
+    assert not (sol_all["solar_mw"] > 64000.0).any()
+
+    sol_defs = json.loads((cfg.model_ready_dir / "solar_forecasting" / "feature_definitions.json").read_text(encoding="utf-8"))
+    assert sol_defs["readiness_status"] == "validated_with_documented_proxy"
+    assert sol_defs["weather_proxy_metadata"]["weather_spatial_scope"] == "Hyderabad_Point_0.5x0.625deg"
+    assert sol_defs["data_quality_policy"]["dropped_counts"]["solar_night_corrupt_gt500mw"] >= 2
+    assert sol_defs["data_quality_policy"]["masked_counts"]["astronomic_night_zero_masked"] >= 1
+
 

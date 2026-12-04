@@ -1,6 +1,6 @@
 {
   "dataset_family": "demand",
-  "generated_at": "2026-12-04T10:33:35Z",
+  "generated_at": "2026-12-04T17:43:14Z",
   "tables_count": 59,
   "unique_schema_fingerprints": [
     "2bf5ce6a0d9039051a6a41ac01e17c872af4e7dfd2a2b6d8c4cec295e7cc6d3c",
@@ -15,7 +15,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/April 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 15,
       "columns": [
@@ -189,7 +189,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/April 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 3,
       "columns": [
@@ -231,7 +231,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/April 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 15,
       "columns": [
@@ -405,7 +405,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/April 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 3,
       "columns": [
@@ -447,7 +447,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/August 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 15,
       "columns": [
@@ -621,7 +621,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/August 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 3,
       "columns": [
@@ -663,7 +663,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/August 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -837,7 +837,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/August 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -879,7 +879,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2021.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 15,
       "columns": [
@@ -1053,7 +1053,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2021.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 3,
       "columns": [
@@ -1095,7 +1095,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -1269,7 +1269,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -1311,7 +1311,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -1485,7 +1485,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -1527,7 +1527,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/February 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8064,
       "column_count": 15,
       "columns": [
@@ -1701,7 +1701,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/February 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8064,
       "column_count": 3,
       "columns": [
@@ -1743,7 +1743,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/February 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "c8d69dc6eb5f7ab8d83168d39d8b49b85a8ff3be07f47c4110eff436ddb32b93",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 241920,
       "column_count": 15,
       "columns": [
@@ -1917,7 +1917,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/February 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "2bf5ce6a0d9039051a6a41ac01e17c872af4e7dfd2a2b6d8c4cec295e7cc6d3c",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 241920,
       "column_count": 3,
       "columns": [
@@ -1959,7 +1959,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 15,
       "columns": [
@@ -2133,7 +2133,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 3,
       "columns": [
@@ -2175,7 +2175,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -2349,7 +2349,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -2391,7 +2391,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2024- June 2025.xlsx::Report": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "4cab4755710e4dc557d5ccd540aaf1812c9a1fe2fcc51cde5ecc6004c54803b2",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 12990,
       "column_count": 5,
       "columns": [
@@ -2455,7 +2455,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/July 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 15,
       "columns": [
@@ -2629,7 +2629,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/July 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 3,
       "columns": [
@@ -2671,7 +2671,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/July 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -2845,7 +2845,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/July 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -2887,7 +2887,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/June 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 15,
       "columns": [
@@ -3061,7 +3061,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/June 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 3,
       "columns": [
@@ -3103,7 +3103,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/June 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 15,
       "columns": [
@@ -3277,7 +3277,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/June 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 3,
       "columns": [
@@ -3319,7 +3319,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/March 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 15,
       "columns": [
@@ -3493,7 +3493,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/March 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 3,
       "columns": [
@@ -3535,7 +3535,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/March 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -3709,7 +3709,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/March 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -3751,7 +3751,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/May 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 15,
       "columns": [
@@ -3925,7 +3925,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/May 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 3,
       "columns": [
@@ -3967,7 +3967,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/May 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "c8d69dc6eb5f7ab8d83168d39d8b49b85a8ff3be07f47c4110eff436ddb32b93",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -4141,7 +4141,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/May 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "2bf5ce6a0d9039051a6a41ac01e17c872af4e7dfd2a2b6d8c4cec295e7cc6d3c",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -4183,7 +4183,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/November 2021.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 15,
       "columns": [
@@ -4357,7 +4357,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/November 2021.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 3,
       "columns": [
@@ -4399,7 +4399,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/November 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 15,
       "columns": [
@@ -4573,7 +4573,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/November 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 3,
       "columns": [
@@ -4615,7 +4615,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/Novemeber 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 15,
       "columns": [
@@ -4789,7 +4789,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/Novemeber 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 3,
       "columns": [
@@ -4831,7 +4831,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2021.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 15,
       "columns": [
@@ -5005,7 +5005,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2021.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8928,
       "column_count": 3,
       "columns": [
@@ -5047,7 +5047,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -5221,7 +5221,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -5263,7 +5263,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 15,
       "columns": [
@@ -5437,7 +5437,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 267840,
       "column_count": 3,
       "columns": [
@@ -5479,7 +5479,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2021.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 15,
       "columns": [
@@ -5653,7 +5653,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2021.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "4125ae8228dbec887461280e2339a903447063d08f8cb41e04b5ac3cf7e0511c",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 3,
       "columns": [
@@ -5695,7 +5695,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2022.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 15,
       "columns": [
@@ -5869,7 +5869,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2022.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 8640,
       "column_count": 3,
       "columns": [
@@ -5911,7 +5911,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2023.xlsx::Sheet1": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "bbd99a6ccc1d511976f679e85f9df0043d6cc68887924b8ff5df857c87b06658",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 15,
       "columns": [
@@ -6085,7 +6085,7 @@
     "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2023.xlsx::Sheet2": {
       "dataset_id": "india_nldc_demand_solar_wind",
       "schema_fingerprint": "7ef9d7d7c889e4eed365b4ea4c69c4d858368f3fe8e87840b69a09eda2682510",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 259200,
       "column_count": 3,
       "columns": [
@@ -6127,7 +6127,7 @@
     "data/raw/demand/corrected_daily_energy_met_MU.csv": {
       "dataset_id": "india_demand_daily_energy_mu",
       "schema_fingerprint": "848db9599de7e14388264eeaee7ea00f45d860b9e7e3fa99bb4f088b54dbc9cc",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 3955,
       "column_count": 40,
       "columns": [
@@ -6576,7 +6576,7 @@
     "data/raw/demand/corrected_peak_met_MW.csv": {
       "dataset_id": "india_demand_daily_peak_mw",
       "schema_fingerprint": "848db9599de7e14388264eeaee7ea00f45d860b9e7e3fa99bb4f088b54dbc9cc",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 3955,
       "column_count": 40,
       "columns": [

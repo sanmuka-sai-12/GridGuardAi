@@ -1,6 +1,6 @@
 {
   "dataset_family": "weather",
-  "generated_at": "2026-12-04T10:33:35Z",
+  "generated_at": "2026-12-04T17:43:14Z",
   "tables_count": 5,
   "unique_schema_fingerprints": [
     "0991b442b5d27885e91ec57e86cfa97cf2a71ef79f5e18dbe7750f48bb761099",
@@ -13,7 +13,7 @@
     "data/raw/india/weather/humidity/Humidity.csv": {
       "dataset_id": "india_weather_nasa_humidity",
       "schema_fingerprint": "fda5349efaa57e2fa8c5528cfbf34ac2eeacc82c8e132bcaa86b2ebd26876048",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 51696,
       "column_count": 5,
       "columns": [
@@ -77,7 +77,7 @@
     "data/raw/india/weather/solar/Solar_radiation.csv": {
       "dataset_id": "india_weather_nasa_solar",
       "schema_fingerprint": "0f227a6a2e606a30013e2b9898ee25aae25ab08f762c97e347d5157bbc173d17",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 51696,
       "column_count": 5,
       "columns": [
@@ -141,7 +141,7 @@
     "data/raw/india/weather/telangana.csv": {
       "dataset_id": "india_weather_telangana_daily",
       "schema_fingerprint": "0991b442b5d27885e91ec57e86cfa97cf2a71ef79f5e18dbe7750f48bb761099",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 16554,
       "column_count": 22,
       "columns": [
@@ -392,7 +392,7 @@
     "data/raw/india/weather/temperature/Temperature.csv": {
       "dataset_id": "india_weather_nasa_temperature",
       "schema_fingerprint": "b33ac0a77f41d57c6784961616be63017e3b0c822e5f6414d573caeca67f6c88",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 51696,
       "column_count": 5,
       "columns": [
@@ -456,7 +456,7 @@
     "data/raw/india/weather/wind/wind.csv": {
       "dataset_id": "india_weather_nasa_wind",
       "schema_fingerprint": "410e77166f25ba98117a2ade00c6048f036d0a4c2146b07c07028f3156ecb67c",
-      "evolution_status": "initial",
+      "evolution_status": "unchanged",
       "row_count": 51696,
       "column_count": 5,
       "columns": [

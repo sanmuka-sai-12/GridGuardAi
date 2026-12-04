@@ -21,3 +21,21 @@ logs/versions/
 metadata/versions/v*/
 metadata/*.db
 metadata/*.db-*
+
+# Backups, machine ACL snapshots & host-specific logs
+security/backups/
+logs/
+*.log
+*.tmp
+*.bak
+
+# Local release-gate evidence & large generated audit dumps
+artifacts/
+
+# Future ML training checkpoints & experiment runs
+models/
+checkpoints/
+mlruns/
+*.pt
+*.pth
+*.joblib

@@ -1,11 +1,11 @@
 {
   "dataset_version": "v4",
   "label": "v4 \u2014 corrected dataset version (provisional where source tz/definitions unverified).",
-  "generated_at": "2026-12-04T10:40:41Z",
+  "generated_at": "2026-12-04T17:51:17Z",
   "git": {
-    "commit_sha": "1ea0d65375df439ab95b192a136249c8fef8f94c",
+    "commit_sha": "c4dddba544dcf8f1b5f1acf95686baec30163250",
     "dirty_working_tree": true,
-    "working_tree_diff_hash": "f47ced579dc7938104e3f07bea4bc216db4dbd57cf2fbdd92979de7b2cc1b159"
+    "working_tree_diff_hash": "c2181611bc65025276926bce5de82922bc41f4e2efe478f9c32b3cd4fc9a9c22"
   },
   "upstream_provenance": {
     "source_registry_db": "metadata/versions/v4/dataset_registry.db",
@@ -138,22 +138,22 @@
     {
       "relative_path": "data/versions/v4/silver/india/generation/regional_generation_reference.parquet",
       "layer": "silver",
-      "sha256": "8540c4780ade7a2f32ceca1e45786f16891ef7f643776102c3c133000227a0f3",
-      "content_sha256": "5f294d3c7b70c069d6bb1df0aed4577505ac4f02b21615e73100ccb89c0f0308",
+      "sha256": "79f1c08faa9ca679abe1cd8e677847926ab2f65b1313038777cd1d5535e5bdde",
+      "content_sha256": "f17cdea648fedb537ee23aaf662807cd875799ad1c9be8d7641d43ee1837b589",
       "file_size_bytes": 68924,
       "row_count": 1199,
       "column_count": 24,
-      "schema_fingerprint": "6c39961483e22937"
+      "schema_fingerprint": "dccc9b8941538b7e"
     },
     {
       "relative_path": "data/versions/v4/silver/india/generation/regional_generation_subtotals.parquet",
       "layer": "silver",
-      "sha256": "77301fa522002a63acb24404c7de8246e98381f7ccd2d5768b34a4151029c347",
-      "content_sha256": "30ee0df279e534d8c2d20e99bfd9ec26c4289da1ab423ddc5dbb289a1d3862ae",
+      "sha256": "27f6ed2b641e2372545c08fa2332bd9761c6aa1553b00ddd2b6b74fbe82f6415",
+      "content_sha256": "4cd92616915c180a27522c954b74a0f463a1f82e272552b7b9940b71bfddf14b",
       "file_size_bytes": 23803,
       "row_count": 238,
       "column_count": 24,
-      "schema_fingerprint": "6c39961483e22937"
+      "schema_fingerprint": "dccc9b8941538b7e"
     },
     {
       "relative_path": "data/versions/v4/silver/india/weather/nasa_weather_hourly.parquet",
@@ -408,12 +408,12 @@
     {
       "relative_path": "data/versions/v4/gold/demand/india_demand_hourly.parquet",
       "layer": "gold",
-      "sha256": "afc5421e6d3cb3229fcdbb3ff424bfb124b1d10e0313d42332a95d52443e1d46",
-      "content_sha256": "537192b17875bd7a8dd291b5fc530412f869cf621ad3fc325ae6fadf0e033d3b",
-      "file_size_bytes": 1267041,
+      "sha256": "03e98d079fc38e104f049950ac48edf7b123ff0e67399dda88ffe4d31abc8179",
+      "content_sha256": "5cc994f0340af9b52f184ca58b851ef7afbc68b7fe1f3b04b76f1c4fca706852",
+      "file_size_bytes": 1661620,
       "row_count": 33432,
-      "column_count": 13,
-      "schema_fingerprint": "38c85825a9748c4e"
+      "column_count": 19,
+      "schema_fingerprint": "26fc678b9a51f879"
     },
     {
       "relative_path": "data/versions/v4/gold/demand/telangana_demand_weather_daily.parquet",
@@ -478,12 +478,12 @@
     {
       "relative_path": "data/versions/v4/gold/renewable/india_renewable_observations_hourly.parquet",
       "layer": "gold",
-      "sha256": "a02f2ec04612f30b94e72fca65ccee68e7d39d9703156acfb72d7fe8c91919e2",
-      "content_sha256": "2d5b7e24f0cbbfa3aee71e4433a5c8e178d02861d7cde101d6530851d7466f4a",
-      "file_size_bytes": 1352542,
+      "sha256": "0e100e40ae41ba36c4a83df4b7a15c912154240d207f5837ef18ef8628f2cfb1",
+      "content_sha256": "736261530fb0acd18e8932f731816c46d541e28af75d5b286fc5f6fa05993cef",
+      "file_size_bytes": 1354911,
       "row_count": 33432,
-      "column_count": 12,
-      "schema_fingerprint": "15b2073d09cb332f"
+      "column_count": 18,
+      "schema_fingerprint": "dccb3e14851a4186"
     },
     {
       "relative_path": "data/versions/v4/gold/weather/india_weather_daily.parquet",
@@ -508,7 +508,7 @@
     {
       "relative_path": "data/versions/v4/features/battery_features.parquet",
       "layer": "features",
-      "sha256": "a507a4b6a7b007e7c8ced6229c4857d8db953bb94ba2311a307b9404ba86e3f1",
+      "sha256": "d0ab972c243eee6e19e1c4d708f9faa8ea6d5dcc91f62ee0d204361271d61a9a",
       "content_sha256": "319a2cea5c39bafebcfc1f1705ea41edb7890a8078f14249765b22e9457d896a",
       "file_size_bytes": 36057660,
       "row_count": 367200,
@@ -518,7 +518,7 @@
     {
       "relative_path": "data/versions/v4/features/demand_daily_features.parquet",
       "layer": "features",
-      "sha256": "6e3a77d5e14ab25ba7e5b34efdb03935ec1e220053503145e19d6831afd17dab",
+      "sha256": "1b673748212fbffb4e67baaa796412cf06a66936f362cd0c02a3994bdb578f8b",
       "content_sha256": "c1c82142ff0692dff997bd39fb7224784265db71e78dda96bca24478e1d78124",
       "file_size_bytes": 374791,
       "row_count": 3888,
@@ -528,17 +528,17 @@
     {
       "relative_path": "data/versions/v4/features/demand_hourly_features.parquet",
       "layer": "features",
-      "sha256": "c70204437a6582e0f08740fe5418ef275b87f3c95c4dd5d559ae987879f675d3",
-      "content_sha256": "4c064f689a4820813dc40547a28cd2db934b3b52c661820cc3ba74dd6522dc6d",
-      "file_size_bytes": 3610696,
+      "sha256": "50d8c9bc843895f33a5788561500630e8a48e3ed5663a974e6f9e5eb72d2714d",
+      "content_sha256": "cce4b603a3a68e194e4a00ad14a902fe0e400bb45a79d79b1a9c8d47a087e5d3",
+      "file_size_bytes": 3593536,
       "row_count": 33432,
-      "column_count": 43,
-      "schema_fingerprint": "24b815bb88791ad8"
+      "column_count": 49,
+      "schema_fingerprint": "dd66375961be69d1"
     },
     {
       "relative_path": "data/versions/v4/features/simbench_grid_features.parquet",
       "layer": "features",
-      "sha256": "dda71d9bdd5abb5e74c2a9034392d6f3c45700342bf2a26da9dc493fc69a665c",
+      "sha256": "469ef4b774eabdfc074418229d32e33a3e0e86e1f0c1c3a2c94dc5213182062e",
       "content_sha256": "626edeeb28b91e2ff32c83b6c8099f5040d45aa20008c79c6073a9d9a2fea005",
       "file_size_bytes": 23019,
       "row_count": 1159,
@@ -548,22 +548,22 @@
     {
       "relative_path": "data/versions/v4/features/solar_features.parquet",
       "layer": "features",
-      "sha256": "98d25e80e02acf48406d8dba9ff96e52c4f2a521d6659e63a3a5d56471f5b9b6",
-      "content_sha256": "616d9d537c2ea83c1c401c4f983529a586440bcb98fa66e746e90bbd2d1b4af6",
-      "file_size_bytes": 3778744,
+      "sha256": "e8eb720dcb01b8e3b93e50ac7244a88985195d28ec116d18dbf71ed0cb47441b",
+      "content_sha256": "cfc7512d775f0b78b27814bb0bf759402ed8da7baaf336c8f47bb0c85643a1d9",
+      "file_size_bytes": 3528626,
       "row_count": 33432,
-      "column_count": 39,
-      "schema_fingerprint": "98db522a05a5fb4c"
+      "column_count": 49,
+      "schema_fingerprint": "1af8596df685772c"
     },
     {
       "relative_path": "data/versions/v4/features/wind_features.parquet",
       "layer": "features",
-      "sha256": "2d21e1534f28757d9271463b1a27a672bcda290ca77a2c6d89ab8bb1449d92c5",
-      "content_sha256": "c297507c3acba72a3b8af483a6ed9838bbaeb33babdac5385762a11762888374",
-      "file_size_bytes": 3243945,
+      "sha256": "36e01b43fbdfe5b8a573b17f9698e69bc58e9b9cbc8695e441c9ee755ad1a672",
+      "content_sha256": "7803a9734470a577d53937e4d4dc533abff19bc50ec36a50382b98fef845b892",
+      "file_size_bytes": 3257920,
       "row_count": 33432,
-      "column_count": 36,
-      "schema_fingerprint": "1479ebc90a58d066"
+      "column_count": 46,
+      "schema_fingerprint": "350d3bdd2565abf3"
     },
     {
       "relative_path": "data/versions/v4/model_ready/anomaly_detection/test.parquet",
@@ -598,120 +598,120 @@
     {
       "relative_path": "data/versions/v4/model_ready/demand_forecasting/test.parquet",
       "layer": "model_ready",
-      "sha256": "166063e5608de683915adbd63f1671781470bb9593f8763f4486d9e6f91c8d5c",
-      "content_sha256": "bc23c97e5a2b0bc89c6bfc82471cffbfb70c2a5f0f4e74271bf769672d7d0f90",
-      "file_size_bytes": 333483,
-      "row_count": 5015,
+      "sha256": "5335a726d0ab6baa72c913c4f95454d9f1135076e43aee732429eaaff80d45ed",
+      "content_sha256": "709f3593b639e5b8dea7df69a6bd19549140df47169a74f3ea644d4f591c6066",
+      "file_size_bytes": 326830,
+      "row_count": 5005,
       "column_count": 23,
       "schema_fingerprint": "f8b4fb80b02f6a66"
     },
     {
       "relative_path": "data/versions/v4/model_ready/demand_forecasting/train.parquet",
       "layer": "model_ready",
-      "sha256": "cc0b8d38ae45f8cdfbd911d5bfb0bf9f40010b8ff8ca780acec19b1beb4fd7d2",
-      "content_sha256": "de7c2dcd06af8d2f5d4509ce0b6292e3f080655459f012414ee9d648c187e4bd",
-      "file_size_bytes": 1559121,
-      "row_count": 23401,
+      "sha256": "79f486e09895af5233184f82b5931ad7943df253f001923412dc507efb14480c",
+      "content_sha256": "0e973687a65abb4763b1866e2c78f3e05a0b70a9cb6bcd9e9f18021bd13c5868",
+      "file_size_bytes": 1541470,
+      "row_count": 23354,
       "column_count": 23,
       "schema_fingerprint": "f8b4fb80b02f6a66"
     },
     {
       "relative_path": "data/versions/v4/model_ready/demand_forecasting/val.parquet",
       "layer": "model_ready",
-      "sha256": "53879da84bc4b59306949ce6abf8c46c602731b2395e4ff7d0c8e13f872e0bcf",
-      "content_sha256": "4ced575fb357d14639550f4e715fca3619106191ff5942aed1905fd2a6d301e6",
-      "file_size_bytes": 328489,
-      "row_count": 5015,
+      "sha256": "fd56e62f7c8058769021d354e8645001f01a4dc0757788d9ce05eb35632171de",
+      "content_sha256": "e00c21194053aa69493562d5669b891990528aa08e8d85eafc37fab9d418aa87",
+      "file_size_bytes": 328120,
+      "row_count": 5004,
       "column_count": 23,
       "schema_fingerprint": "f8b4fb80b02f6a66"
     },
     {
       "relative_path": "data/versions/v4/model_ready/renewable_forecasting/test.parquet",
       "layer": "model_ready",
-      "sha256": "2353031cbf109d2a790dda4b22ceb083c30265eb743bd1072fe5b1116f703cc4",
-      "content_sha256": "8a02a9236dcf4b486c5750094e2eb7c44475368a6b4be35acbd7cacfdec9015c",
-      "file_size_bytes": 300273,
-      "row_count": 5015,
+      "sha256": "a5a2cf8ecbeb85796afd4bdf82fc774511f53a4b985a062c6adba7728b6b2ae9",
+      "content_sha256": "ba9be6d09e831c6bc94632711f04c206d4f5765e1a370eed6d35b04f03ac5a93",
+      "file_size_bytes": 288725,
+      "row_count": 4871,
       "column_count": 22,
       "schema_fingerprint": "39c774440c50ecd1"
     },
     {
       "relative_path": "data/versions/v4/model_ready/renewable_forecasting/train.parquet",
       "layer": "model_ready",
-      "sha256": "02e307fd7ab8909260c2a381e523f4e371ce0edbbeab7bfb339a470231fe20e2",
-      "content_sha256": "08e3597b73f92a714f8b61506ae1cd8bd0a967c2e174cb05bcb676b5143dcfff",
-      "file_size_bytes": 1443883,
-      "row_count": 23401,
+      "sha256": "e014d417250b6d6006c3e5daa3b51ecbdbb8370911bd6e6242d5d4227b15ab48",
+      "content_sha256": "95b92fd81512e99b5995ff51cc623ba06811079c464d5e3c0f5efe0b6bb1521b",
+      "file_size_bytes": 1375062,
+      "row_count": 22726,
       "column_count": 22,
       "schema_fingerprint": "39c774440c50ecd1"
     },
     {
       "relative_path": "data/versions/v4/model_ready/renewable_forecasting/val.parquet",
       "layer": "model_ready",
-      "sha256": "3b2e2e67831d4dfa7769dd3742cf3926253908f68cf4a19c241b98cc483ab8a4",
-      "content_sha256": "1009963c9d2e78702148f7309eeaf8eb051d39b3d1f3e363911acf515feced86",
-      "file_size_bytes": 302040,
-      "row_count": 5015,
+      "sha256": "5b59e899ff4b8ec8c218964abbac69365b46d59ddcfc139e93ecc0ff28ef3ec9",
+      "content_sha256": "01ae408c58c0e1c7343a5bd6ce5516e8ff90d329c1d3f06eb458d16110ef7c32",
+      "file_size_bytes": 291707,
+      "row_count": 4870,
       "column_count": 22,
       "schema_fingerprint": "39c774440c50ecd1"
     },
     {
       "relative_path": "data/versions/v4/model_ready/solar_forecasting/test.parquet",
       "layer": "model_ready",
-      "sha256": "8f981236b635a88e503223225f1ba58195a2b81d5dc63c9c4bb54c145e2e416e",
-      "content_sha256": "d3a769c57af636d5a32a233353be5f82c240a9349574a926cd49d437bffb848f",
-      "file_size_bytes": 253950,
-      "row_count": 5015,
+      "sha256": "d0e5947556b478c60e53cf2ba6c65c71bbf4a426110e5a4c10eace2960f5eac8",
+      "content_sha256": "1aa19a34489b43912939ff930e0a29b5d50cb0e185aba3e197b6864c255b70eb",
+      "file_size_bytes": 212224,
+      "row_count": 4908,
       "column_count": 20,
       "schema_fingerprint": "de01b95a002ae463"
     },
     {
       "relative_path": "data/versions/v4/model_ready/solar_forecasting/train.parquet",
       "layer": "model_ready",
-      "sha256": "f584585d6e0c3ccd14fe11e589707a90721989e8aff4dc9bc5dcd2d2886d8a49",
-      "content_sha256": "f0e60e999abd724005be2532bae483b1b47409b3dcad85d8555d18494f3670ec",
-      "file_size_bytes": 1238361,
-      "row_count": 23401,
+      "sha256": "b45192d570c621d5efeb92d235cc4d4fa449fb6dcc18f6cd15608d2f27719755",
+      "content_sha256": "cc665727b424739952cd08a9ade1eaecef9d97499aa595d5bf32235687831b70",
+      "file_size_bytes": 964300,
+      "row_count": 22901,
       "column_count": 20,
       "schema_fingerprint": "de01b95a002ae463"
     },
     {
       "relative_path": "data/versions/v4/model_ready/solar_forecasting/val.parquet",
       "layer": "model_ready",
-      "sha256": "ed4a1be5ee4f3caeff6541a89c56608392bd159f6ab9ab9ebf3b4a63e2b5d4e8",
-      "content_sha256": "a77431a289ddd5c412ed7fae1d1a995fa93769aa4e7e43e9b955c3e087ccc72b",
-      "file_size_bytes": 254804,
-      "row_count": 5015,
+      "sha256": "ee6b522746e1f2de3e26dbe7d9b8ef138649eebae093dc7cd429f0aac58879da",
+      "content_sha256": "4e1116bd6f17aa1ad5a1819702dfb17727fb0518f765d78431c49ccdbb439ce3",
+      "file_size_bytes": 208434,
+      "row_count": 4908,
       "column_count": 20,
       "schema_fingerprint": "de01b95a002ae463"
     },
     {
       "relative_path": "data/versions/v4/model_ready/wind_forecasting/test.parquet",
       "layer": "model_ready",
-      "sha256": "4b89e350476c71241bcf9ed6886c4c1006528dc52114130b58f9bbc8d85d5033",
-      "content_sha256": "27a6634852b6fda6fe6a87b3cfac186e7d25083e125815b86a749c1fe02cbeac",
-      "file_size_bytes": 236812,
-      "row_count": 5015,
+      "sha256": "c4ae186c01efe0f938d6662f273c8c3e428cbfbb5f461540f5856291177f1b80",
+      "content_sha256": "f375f54d4b8f29b5e3dfd3e3353153d3c31fe2619234e08ef702ab88791521d6",
+      "file_size_bytes": 234727,
+      "row_count": 4966,
       "column_count": 18,
       "schema_fingerprint": "5e0033beb4ec6516"
     },
     {
       "relative_path": "data/versions/v4/model_ready/wind_forecasting/train.parquet",
       "layer": "model_ready",
-      "sha256": "2d68b3b23ac075374ece4ba71e3c7101d63691858c6e443537d184cbcfaac520",
-      "content_sha256": "30a32d24deb746fccc17f5b64ae3b32b90bb248d83a3af3207c2b34f4287c8a6",
-      "file_size_bytes": 1144851,
-      "row_count": 23401,
+      "sha256": "7f8d22fafea40776ee58f351481b6010f81124e655ea039890b29b7443cd1cea",
+      "content_sha256": "189d1b107d8639bfe3bee4e44fe1094b3e4189f501826f5c4f1a6b1da2c32668",
+      "file_size_bytes": 1133333,
+      "row_count": 23170,
       "column_count": 18,
       "schema_fingerprint": "5e0033beb4ec6516"
     },
     {
       "relative_path": "data/versions/v4/model_ready/wind_forecasting/val.parquet",
       "layer": "model_ready",
-      "sha256": "f590afc0293284c06fe8d0c2f0a92dd2c53527fa16ebbafcc9b249d801318b70",
-      "content_sha256": "12f54268206d5c40ae0d7a4dc53e428028faeb35e8ff9ae10337c0500d7b23e7",
-      "file_size_bytes": 234729,
-      "row_count": 5015,
+      "sha256": "806a27907c2e264f65065a931fc1448843d72a7e5dc9b28121af6a360524b5e1",
+      "content_sha256": "9ac2388e6e3458c35d1ab1ae9b677f494db938dc3341a8cf653981d239578dbd",
+      "file_size_bytes": 235642,
+      "row_count": 4965,
       "column_count": 18,
       "schema_fingerprint": "5e0033beb4ec6516"
     },
@@ -756,69 +756,69 @@
     },
     "demand_forecasting": {
       "train": {
-        "rows": 23401,
+        "rows": 23354,
         "min_timestamp": "2021-09-01 01:00:00",
-        "max_timestamp": "2024-05-03 01:00:00"
+        "max_timestamp": "2024-05-02 12:00:00"
       },
       "val": {
-        "rows": 5015,
-        "min_timestamp": "2024-05-03 02:00:00",
-        "max_timestamp": "2024-11-28 00:00:00"
+        "rows": 5004,
+        "min_timestamp": "2024-05-02 13:00:00",
+        "max_timestamp": "2024-11-27 04:00:00"
       },
       "test": {
-        "rows": 5015,
-        "min_timestamp": "2024-11-28 01:00:00",
+        "rows": 5005,
+        "min_timestamp": "2024-11-27 05:00:00",
         "max_timestamp": "2025-06-24 23:00:00"
       }
     },
     "renewable_forecasting": {
       "train": {
-        "rows": 23401,
+        "rows": 22726,
         "min_timestamp": "2021-09-01 01:00:00",
-        "max_timestamp": "2024-05-03 01:00:00"
+        "max_timestamp": "2024-04-22 23:00:00"
       },
       "val": {
-        "rows": 5015,
-        "min_timestamp": "2024-05-03 02:00:00",
-        "max_timestamp": "2024-11-28 00:00:00"
+        "rows": 4870,
+        "min_timestamp": "2024-04-23 00:00:00",
+        "max_timestamp": "2024-11-23 17:00:00"
       },
       "test": {
-        "rows": 5015,
-        "min_timestamp": "2024-11-28 01:00:00",
+        "rows": 4871,
+        "min_timestamp": "2024-11-23 18:00:00",
         "max_timestamp": "2025-06-24 23:00:00"
       }
     },
     "solar_forecasting": {
       "train": {
-        "rows": 23401,
+        "rows": 22901,
         "min_timestamp": "2021-09-01 01:00:00",
-        "max_timestamp": "2024-05-03 01:00:00"
+        "max_timestamp": "2024-04-29 03:00:00"
       },
       "val": {
-        "rows": 5015,
-        "min_timestamp": "2024-05-03 02:00:00",
-        "max_timestamp": "2024-11-28 00:00:00"
+        "rows": 4908,
+        "min_timestamp": "2024-04-29 04:00:00",
+        "max_timestamp": "2024-11-22 08:00:00"
       },
       "test": {
-        "rows": 5015,
-        "min_timestamp": "2024-11-28 01:00:00",
+        "rows": 4908,
+        "min_timestamp": "2024-11-22 09:00:00",
         "max_timestamp": "2025-06-24 23:00:00"
       }
     },
     "wind_forecasting": {
       "train": {
-        "rows": 23401,
+        "rows": 23170,
         "min_timestamp": "2021-09-01 01:00:00",
-        "max_timestamp": "2024-05-03 01:00:00"
+        "max_timestamp": "2024-04-27 04:00:00"
       },
       "val": {
-        "rows": 5015,
-        "min_timestamp": "2024-05-03 02:00:00",
-        "max_timestamp": "2024-11-28 00:00:00"
+        "rows": 4965,
+        "min_timestamp": "2024-04-27 05:00:00",
+        "max_timestamp": "2024-11-28 19:00:00"
       },
       "test": {
-        "rows": 5015,
-        "min_timestamp": "2024-11-28 01:00:00",
+        "rows": 4966,
+        "min_timestamp": "2024-11-28 20:00:00",
         "max_timestamp": "2025-06-24 23:00:00"
       }
     }
@@ -826,70 +826,70 @@
   "baseline_metrics": {
     "demand_forecasting": {
       "persistence_test": {
-        "rmse": 6740.9017,
-        "mae": 4886.0781,
-        "r2": 0.9073
+        "rmse": 6706.3895,
+        "mae": 4901.4958,
+        "r2": 0.908
       },
       "seasonal_naive_test": {
-        "rmse": 8596.8479,
-        "mae": 5642.8866,
-        "r2": 0.8491
+        "rmse": 7875.0679,
+        "mae": 5409.6868,
+        "r2": 0.8731
       },
       "ridge_linear_test": {
-        "rmse": 4602.2694,
-        "mae": 3253.1105,
-        "r2": 0.9568
+        "rmse": 4343.2854,
+        "mae": 3111.5603,
+        "r2": 0.9614
       }
     },
     "solar_forecasting": {
       "persistence_test": {
-        "rmse": 7599.7905,
-        "mae": 4670.3576,
-        "r2": 0.8887
+        "rmse": 7736.549,
+        "mae": 4867.5504,
+        "r2": 0.8826
       },
       "seasonal_naive_test": {
-        "rmse": 5480.2132,
-        "mae": 1555.2151,
-        "r2": 0.9421
+        "rmse": 3078.0606,
+        "mae": 1201.6748,
+        "r2": 0.9814
       },
       "ridge_linear_test": {
-        "rmse": 3745.5854,
-        "mae": 1824.0622,
-        "r2": 0.973
+        "rmse": 2632.7281,
+        "mae": 1517.4853,
+        "r2": 0.9864
       }
     },
     "wind_forecasting": {
       "persistence_test": {
-        "rmse": 799.116,
-        "mae": 602.8804,
-        "r2": 0.9787
+        "rmse": 801.178,
+        "mae": 606.3918,
+        "r2": 0.9788
       },
       "seasonal_naive_test": {
-        "rmse": 2552.1002,
-        "mae": 1954.1784,
-        "r2": 0.7831
+        "rmse": 2559.3845,
+        "mae": 1962.4774,
+        "r2": 0.7833
       },
       "ridge_linear_test": {
-        "rmse": 707.6789,
-        "mae": 527.7512,
-        "r2": 0.9833
+        "rmse": 709.3305,
+        "mae": 529.081,
+        "r2": 0.9834
       }
     },
     "renewable_forecasting": {
       "persistence_test": {
-        "rmse": 7344.6338,
-        "mae": 4690.087,
-        "r2": 0.888
+        "rmse": 7471.7311,
+        "mae": 4857.0202,
+        "r2": 0.8836
       },
       "seasonal_naive_test": {
-        "rmse": 6019.7668,
-        "mae": 2944.2828,
-        "r2": 0.9248
+        "rmse": 3871.5477,
+        "mae": 2645.5373,
+        "r2": 0.9687
       },
       "ridge_linear_test": {
-        "rmse": 3623.6414,
-        "mae": 2370.1426,
-        "r2": 0.9727
+        "rmse": 3118.503,
+        "mae": 2256.4956,
+        "r2": 0.9797
       }
     },
     "anomaly_detection": {

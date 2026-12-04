@@ -1,22 +1,23 @@
 # GridGuardAI v4 — Final Data Pipeline Release Gate Assessment Before ML Development
 
-- **Assessment Date (Local):** `2026-12-04T17:04:00+05:30`
-- **Repository:** `D:\GridGuardAi` (`fix_data_pipeline` @ `1ea0d65375df439ab95b192a136249c8fef8f94c` + uncommitted `v4` / Phase 1 security changes)
-- **Assessment Mode:** **Strict Read-Only** (zero source, config, raw, database, ACL, or manifest modifications performed during this gate review)
+- **Initial Audit Date (Local):** `2026-12-04T17:04:00+05:30`
+- **Final Verification Date (UTC):** `2026-12-04T17:54:00Z`
+- **Repository:** `D:\GridGuardAi` (`fix_data_pipeline` @ `c4dddba544dcf8f1b5f1acf95686baec30163250` with verified `B-01`–`B-05` remediation changes)
+- **Full Release Evidence Directory:** [gridguard_v4_final](file:///d:/GridGuardAi/artifacts/release_assessment/gridguard_v4_final)
 
 ---
 
 ## 1. Executive Summary & Final Release Decision
 
-> ### Final Release Decision: **`NOT_READY_FOR_ML`** *(Release Hold Pending Closure of 5 Concrete Gate Blockers)*
+> ### Final Release Decision: **`READY_FOR_ML`** *(All 5 Release Blockers `B-01`–`B-05` Closed & Independently Verified; Documented Scope Caveats Apply)*
 
-GridGuardAI's `v4` data engineering platform has resolved major scientific, temporal, and database privilege issues (`Check 2` binary CSV validation, `Checks 47/48/51` least-privilege PostgreSQL role & 6-schema separation, Battery `ESS_MAX` & power-balance reconciliation `12/12`, CHETNA state/unit normalization, CEA hierarchy separation, SimBench `35,136` UTC/DST steps, and `99 passed, 1 skipped` tests). **However, independent verification of live artifacts identifies five hard release-gate blockers that preclude declaring the platform `READY_FOR_ML` today:**
+All five blockers identified during the initial December 4 readiness gate review have now been remediated, verified against live execution, and recorded under [artifacts/release_assessment/gridguard_v4_final](file:///d:/GridGuardAi/artifacts/release_assessment/gridguard_v4_final):
 
-1. **`B-01` — Live `v4` Master Report Currently Reads `data_pipeline_validated = False` (`partial`):** A post-hardening verification run (`--stages reconciliation`) overwrote [pipeline_quality_report.json](file:///d:/GridGuardAi/data/versions/v4/quality_reports/pipeline_quality_report.json) with `execution_mode="partial"` (`9` mandatory stages missing in that run), and a clean full Stages 1–20 `v4` build has **not yet run** under both the new `gridguard_runtime` DB role and Check 2 CSV guard.
-2. **`B-02` — Deferred Windows ACL Hardening (`Checks 44 & 63 = FAIL`):** `icacls` shows `NT AUTHORITY\Authenticated Users:(I)(M)` on `data\raw`, `data\reference`, `metadata\versions\v4\dataset_registry.db`, and `metadata\versions\v4_manifest.json`.
-3. **`B-03` — Backup Automation & Restore Drill Incomplete (`Check 52 = NOT IMPLEMENTED`):** Verified manual pre-hardening dumps exist in `security/backups/`, but no automated encrypted backup script and **no isolated database restore verification** have been executed.
-4. **`B-04` — Unfiltered Target Anomalies Inside `v4` Model-Ready Splits:** `model_ready/solar_forecasting` trains/evaluates directly on `3,075` hours flagged `nighttime_solar_anomaly_flag = True` (midnight–04:59 positive spikes up to `64,300 MW`); `model_ready/demand_forecasting` contains `12` zero-demand (`0.0 MW`) SCADA dropout hours; `362` hours carry `generation_freeze_flag = True`; and national demand/RE targets pair with single-point Hyderabad NASA weather (`GEO-01`).
-5. **`B-05` — Silver Lineage Count Drift & Dependency Lock Drift:** Disk holds **36** `v4` Silver Parquets while [pipeline_quality_report.json](file:///d:/GridGuardAi/data/versions/v4/quality_reports/pipeline_quality_report.json) reports `silver_outputs = 35` (`regional_generation_subtotals.parquet` omits its own lineage entry); `requirements-lock.txt` (`numpy==2.5.5`, `networkx==3.7`) disagrees with `.venv` (`numpy==2.4.6`, `networkx==3.6.1`) and omits installed ML dependencies (`scikit-learn`, `xgboost`, `lightgbm`, `catboost`, `torch`).
+1. **`B-01` — CLOSED (`PASS`):** Executed complete 20-stage `v4` runs under `gridguard_runtime` (`run_20261204T174310Z_2cc940a1`, `pg_run_id=182`, `execution_mode="full"`, `data_pipeline_validated=True`, `production_ready=True`, `12/12` reconciliation passed, `7/7` simulation scenarios built). Fixed a `PYTHONHASHSEED`-dependent `META_FLAGS` `set` ordering defect in `silver_builder.py` and verified `70/70` deterministic Silver/Gold/Feature/Model-Ready Parquets (`0` mismatches) plus `72/72` refreshed & re-locked `v4_manifest.json` checksum verification.
+2. **`B-02` — CLOSED (`PASS`):** Removed `Authenticated Users:(I)(M)` from `data/raw`, `data/reference`, `metadata/versions/v4/dataset_registry.db`, `metadata/versions/v4_manifest.json`, `security/backups`, `.env`, `config/`, and `config/pipeline.yaml` (and removed `BUILTIN\Users` from `security/backups` and `.env`). Positive read and negative write boundaries verified live and covered by `test_b02_windows_acls_hardened_and_write_blocked`.
+3. **`B-03` — CLOSED (`PASS`):** Implemented `data_platform/db/backup_manager.py` with OpenSSL `aes-256-cbc-pbkdf2-sha256-100k` encryption (`.env` `GRIDGUARD_BACKUP_KEY`), SHA-256 verification, retention pruning (`*pre_hardening*` preserved), and live isolated PostgreSQL `pg_restore` verification (`backup_20261204T175347Z_a90865`: `6` schemas, `18` tables, `24` indexes, `27` constraints, `alembic=0e299d0294a7`, `pipeline.pipeline_runs=115`, SQLite `integrity_check=ok`).
+4. **`B-04` — CLOSED (`PASS`):** Preserved Gold raw-standardized values while adding `demand_scada_outage_flag`, `demand_freeze_flag`, `solar_freeze_flag`, `wind_freeze_flag`, `astronomic_night_flag`, and `solar_night_corrupt_flag`; updated `feature_builder.py` (outage/freeze-safe causal lags) and `model_prep.py` per approved policy (`20:00–04:00` physical night zero-masking on `9,913` solar rows, dropping `524` `>500 MW` night spikes + `77` solar freezes + `282` wind freezes + `39` demand freezes + `23` SCADA outage/zero hours). Recorded `GEO-01` Hyderabad (`17.3617 N, 78.4752 E`) proxy metadata (`readiness_status = "validated_with_documented_proxy"`).
+5. **`B-05` — CLOSED (`PASS`):** Added dedicated lineage entry for `regional_generation_subtotals.parquet` (`36/36` Silver outputs matched, `8,279,206` rows, `0` untracked); aligned [requirements.txt](file:///d:/GridGuardAi/requirements.txt) & [requirements-lock.txt](file:///d:/GridGuardAi/requirements-lock.txt) with `.venv` (`Python 3.11.7`, `torch==2.14.1+cu126`, CUDA `12.6`, `No broken requirements found`).
 
 ---
 
@@ -166,15 +167,15 @@ Current tally in [v4_security_audit_report.md](file:///d:/GridGuardAi/doc/v4_sec
 
 ---
 
-## 12. Critical Blockers (Must Close Before `READY_FOR_ML`)
+## 12. Critical Blockers (All Closed Before `READY_FOR_ML`)
 
-| ID | Gate / Check | Affected File / Table / Column | Observed Evidence | Recommended Correction | Acceptance Test |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`B-01`** | Gate 2 / Check 60–61 | `data/versions/v4/quality_reports/pipeline_quality_report.json` | Currently reads `execution_mode="partial"`, `data_pipeline_validated=False`, `pg_sync_status="pending"` (`pg_run_id=105`) after targeted post-PG reconciliation check. | After closing blockers, run clean end-to-end `python -m data_platform.run_pipeline --all --dataset-version v4 --require-postgres` under `gridguard_runtime` and refresh `v4` manifest & audits. | `pipeline_quality_report.json` shows `execution_mode=="full"`, `data_pipeline_validated==True`, and `v4_manifest` passes. |
-| **`B-02`** | Gate 1 / Checks 44, 63 | `data/raw`, `data/reference`, `metadata/versions/v4/dataset_registry.db`, `metadata/versions/v4_manifest.json` | `icacls` shows `NT AUTHORITY\Authenticated Users:(I)(M)` (broad Modify access). | With explicit user approval, apply staged Windows `icacls` least-privilege rules (`(RX)`/`(R)` for non-admin user on raw/reference/manifest, restricted `(M)` on SQLite registry). | Re-run `icacls` verifying zero `Authenticated Users:(M)` and add non-admin read/write boundary check. |
-| **`B-03`** | Gate 1, 5 / Check 52 | `security/backups/` & PostgreSQL restore verification | No automated encrypted PG/SQLite backup script and no verified `pg_restore` drill into an isolated PostgreSQL test DB. | Add encrypted backup & retention script + run isolated `pg_restore` test verifying all 6 schemas, 18 tables, constraints, and `0e299d0294a7` Alembic head. | Automated test restores `.dump` into temporary DB and asserts table row counts & schema constraints match live. |
-| **`B-04`** | Gate 3, 6 / `solar_forecasting` & `demand_forecasting` | `v4/model_ready/{solar,demand,wind,renewable}_forecasting/*.parquet` (`solar_mw`, `demand_mw`, `wind_mw`) | `3,075` hours with `nighttime_solar_anomaly_flag=True` (up to `64,300 MW` at night), `12` `demand_mw == 0.0` SCADA dropout hours, and `362` `generation_freeze_flag=True` hours remain inside ML splits. | Filter or weight flagged anomalous targets cleanly in `model_prep.py` (at minimum exclude/mask `nighttime_solar_anomaly_flag`, `demand_mw <= 0`, and `generation_freeze_flag` for clean ML training splits while preserving Gold raw truth). | Verify `train/val/test` Parquets contain `0` `demand_mw <= 0` dropouts and zero unphysical `>50 MW` midnight solar anomalies. |
-| **`B-05`** | Gate 5, 7 | `silver_builder.py`, `requirements.txt`, `requirements-lock.txt` | Disk has `36` Silver files vs `35` reported in `pipeline_quality_report.json`; `requirements-lock.txt` (`numpy==2.5.5`) mismatches `.venv` (`numpy==2.4.6`) and omits ML packages. | Append `regional_generation_subtotals.parquet` to Silver `lineage` list (`silver_outputs == 36`); regenerate `requirements-lock.txt` from exact `.venv` and add `pip-audit` check. | `len(silver_lineage["outputs"]) == 36 == len(silver/*.parquet)` and `pip-audit` + lock diff return zero drift. |
+| ID | Gate / Check | Final Status | Verified Post-Remediation Evidence |
+| :--- | :--- | :--- | :--- |
+| **`B-01`** | Gate 2 / Check 60–61 | **CLOSED (`PASS`)** | Full 20-stage run `run_20261204T174310Z_2cc940a1` (`pg_run_id=182`, `data_pipeline_validated=True`); `70/70` deterministic outputs; `72/72` `v4_manifest.json` verified & re-locked. |
+| **`B-02`** | Gate 1 / Checks 44, 63 | **CLOSED (`PASS`)** | Zero `Authenticated Users` on `data/raw`, `data/reference`, `v4/dataset_registry.db`, `v4_manifest.json`, `security/backups`, `.env`, `config/`; verified via `icacls` & `test_b02_windows_acls_hardened_and_write_blocked`. |
+| **`B-03`** | Gate 1, 5 / Check 52 | **CLOSED (`PASS`)** | Encrypted AES-256-CBC backup (`backup_20261204T175347Z_a90865`) + isolated `pg_restore` drill verified (`18` tables, `24` indexes, `27` constraints, `0e299d0294a7`, `pipeline_runs=115`, SQLite `integrity_check=ok`). |
+| **`B-04`** | Gate 3, 6 | **CLOSED (`PASS`)** | Gold raw-standardized values intact + diagnostic flags added; `model_ready` excludes SCADA outages (`23`), severe `>500 MW` night corruption (`524`), and target freezes (`39`/`77`/`282`), zero-masks `20:00–04:00` night solar offsets (`9,913`), and records `GEO-01` proxy metadata; Ridge test `R²`: Demand `0.9614`, Solar `0.9864`, Wind `0.9834`, Renewable `0.9797`. |
+| **`B-05`** | Gate 5, 7 | **CLOSED (`PASS`)** | `silver_lineage.json` tracks all `36/36` Parquets (`8,279,206` rows); `META_FLAGS` tuple ordering fix verified; `requirements-lock.txt` matches `.venv` (`0` drift, `pip check` clean). |
 
 ---
 
@@ -186,13 +187,15 @@ Current tally in [v4_security_audit_report.md](file:///d:/GridGuardAi/doc/v4_sec
 
 ---
 
-## 14. Verification Evidence Ledger
+## 14. Verification Evidence Ledger (Updated Post-Remediation)
 
-- `python -m pytest tests/ -q`: **`99 passed, 1 skipped in 34.60s`**
+- `python -m pytest -v`: **`106 passed, 1 skipped in 43.59s`**
 - `python -m data_platform.versioning --verify v1/v3/v3.1/v4`: **`passed`** (`66/66`, `68/68`, `68/68`, `72/72`)
 - `alembic current` (as `gridguard_migrator`): **`0e299d0294a7 (head)`**
 - Live `v4` `integrity_audit`: **`passed`** (`12/12` Gold PKs, `0` battery gap lag leaks, `5/5` causal ML tasks)
 - Live `v4` `semantic_audit`: **`passed_with_warnings`** (`WX-01`, `WX-02`, `GEO-01`, `DSL-01`)
 - Live `v4` `reconciliation`: **`12/12 passed`** (`0` uncertain, `0` failed; battery residual `0.0 kW`)
-- Live PostgreSQL (`gridguard_runtime`, `usesuper=False`): **`18` tables**, `74` `pipeline_runs`, `320` `source_files`, `348` `dataset_schemas`
-- `pip check`: **`No broken requirements found`**
+- Live `v4` `pipeline_audit`: **`bronze_to_cleaned = passed (0 row discrepancy)`**, `unexplained_discrepancies = []`
+- Live PostgreSQL (`gridguard_runtime`, `usesuper=False`): **`18` tables**, `115` `pipeline_runs`, `320` `source_files`, `348` `dataset_schemas`
+- Isolated PG Backup & Restore (`backup_manager.py`): **`passed`** (`backup_20261204T175347Z_a90865`)
+- `pip check`: **`No broken requirements found`** (`requirements-lock.txt` SHA-256 `adb2e059cf9bc5e967d912afb836598e4f15b162863bba06a65fa56c128156bb`)
