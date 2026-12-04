@@ -16,7 +16,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ProgrammingError
 
-from data_platform.config import load_pipeline_config
+from data_platform.config import is_symlink_or_junction, is_unsafe_source_path, load_pipeline_config
 from data_platform.db.backup_manager import (
     _openssl_decrypt_bytes,
     _openssl_encrypt_bytes,
@@ -28,7 +28,7 @@ from data_platform.db.session import (
     get_database_url,
     get_migration_database_url,
 )
-from data_platform.discovery.scanner import SourceFileRecord, compute_sha256_streaming
+from data_platform.discovery.scanner import SourceFileRecord, compute_sha256_streaming, discover_sources
 from data_platform.ingestion.csv_connector import CSVConnector, validate_text_csv_content
 from data_platform.ingestion.runner import run_milestone2
 from data_platform.registry.sqlite_registry import SQLiteDatasetRegistry
@@ -347,4 +347,122 @@ def test_b03_wrong_backup_key_rejected() -> None:
     assert _openssl_decrypt_bytes(enc, "correct-key-123456") == payload
     with pytest.raises(RuntimeError, match="decryption failed"):
         _openssl_decrypt_bytes(enc, "wrong-key-999999")
+
+
+def test_fs_sec_03_scanner_and_config_reject_symlinks_traversal_and_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    import logging
+
+    root = _seed_workspace(tmp_path)
+    nested_dir = root / "data" / "raw" / "demand" / "nested"
+    nested_dir.mkdir(parents=True, exist_ok=True)
+    good_csv = root / "data" / "raw" / "demand" / "good.csv"
+    nested_csv = nested_dir / "nested.csv"
+    good_csv.write_text("a,b\n1,2\n", encoding="utf-8")
+    nested_csv.write_text("a,b\n3,4\n", encoding="utf-8")
+
+    # Normal files & nested dirs accepted
+    raw_root = root / "data" / "raw"
+    assert is_unsafe_source_path(good_csv, raw_root) == (False, "")
+    assert is_unsafe_source_path(nested_csv, raw_root) == (False, "")
+
+    # Missing file and ../ traversal rejected safely
+    assert is_unsafe_source_path(raw_root / "demand" / "missing.csv", raw_root)[0] is True
+    outside = tmp_path / "secret.csv"
+    outside.write_text("secret\n", encoding="utf-8")
+    assert is_unsafe_source_path(raw_root / ".." / ".." / "secret.csv", raw_root)[0] is True
+
+    # Config version path traversal rejected
+    cfg_raw = root / "config" / "pipeline.yaml"
+    assert "../" not in cfg_raw.read_text(encoding="utf-8")
+    bad_cfg = tmp_path / "bad_pipeline.yaml"
+    bad_cfg.write_text(cfg_raw.read_text(encoding="utf-8").replace("bronze_dir: data/bronze", "bronze_dir: ../escape"), encoding="utf-8")
+    with pytest.raises(ValueError, match="escapes"):
+        load_pipeline_config(project_root=root, config_path=bad_cfg, dataset_version="v4")
+
+    # External file symlink, external dir symlink, and broken symlink via deterministic symlink hooks
+    ext_file_link = root / "data" / "raw" / "demand" / "ext_file_link.csv"
+    ext_file_link.write_text("x\n", encoding="utf-8")
+    broken_link = root / "data" / "raw" / "demand" / "broken_link.csv"
+    ext_dir_link = root / "data" / "raw" / "demand" / "ext_dir_link"
+    ext_dir_link.mkdir()
+    (ext_dir_link / "secret.csv").write_text("leak\n", encoding="utf-8")
+
+    real_is_sym = is_symlink_or_junction
+    sym_targets = {ext_file_link.resolve(), broken_link.absolute(), ext_dir_link.resolve()}
+
+    def _fake_sym(p: Path) -> bool:
+        try:
+            if p.absolute() in sym_targets or p.resolve() in sym_targets:
+                return True
+        except OSError:
+            return True
+        return real_is_sym(p)
+
+    monkeypatch.setattr("data_platform.config.is_symlink_or_junction", _fake_sym)
+    monkeypatch.setattr("data_platform.discovery.scanner.is_symlink_or_junction", _fake_sym)
+
+    assert is_unsafe_source_path(ext_file_link, raw_root) == (True, "symlink_or_junction_rejected")
+    assert is_unsafe_source_path(broken_link, raw_root) == (True, "symlink_or_junction_rejected")
+    assert is_unsafe_source_path(ext_dir_link, raw_root) == (True, "symlink_or_junction_rejected")
+
+    cfg = load_pipeline_config(project_root=root, dataset_version="v4")
+    logger = logging.getLogger("test.fs_sec_03")
+    with caplog.at_level(logging.WARNING, logger="test.fs_sec_03"):
+        recs, rep = discover_sources(cfg, logger=logger)
+
+    discovered_names = {r.file_name for r in recs}
+    assert discovered_names == {"good.csv", "nested.csv"}
+    assert "ext_file_link.csv" not in discovered_names
+    assert "secret.csv" not in discovered_names
+    assert rep["security_rejections_count"] >= 2
+    assert any("discovery_unsafe_path_rejected" in m for m in caplog.messages)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows NTFS junction integration test")
+def test_fs_sec_03_real_windows_junction_rejected_by_scanner_and_config(tmp_path: Path) -> None:
+    root = _seed_workspace(tmp_path)
+    good_csv = root / "data" / "raw" / "demand" / "good.csv"
+    good_csv.write_text("a,b\n1,2\n", encoding="utf-8")
+
+    # Real external NTFS directory junction + internal NTFS directory junction (unprivileged mklink /J)
+    ext_target = tmp_path / "external_secret_dir"
+    ext_target.mkdir()
+    (ext_target / "outside.csv").write_text("secret,val\n1,99\n", encoding="utf-8")
+    ext_junc = root / "data" / "raw" / "demand" / "junc_external"
+
+    int_target = root / "data" / "cleaned"
+    int_target.mkdir(parents=True, exist_ok=True)
+    (int_target / "inside.csv").write_text("x,y\n1,2\n", encoding="utf-8")
+    int_junc = root / "data" / "raw" / "demand" / "junc_internal"
+
+    ver_target = root / "data" / "silver"
+    ver_target.mkdir(parents=True, exist_ok=True)
+    (root / "data" / "versions").mkdir(parents=True, exist_ok=True)
+    ver_junc = root / "data" / "versions" / "v2"
+
+    try:
+        for link, tgt in ((ext_junc, ext_target), (int_junc, int_target), (ver_junc, ver_target)):
+            proc = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(tgt)], capture_output=True, text=True)
+            assert proc.returncode == 0, f"mklink /J failed: {proc.stderr} {proc.stdout}"
+            assert is_symlink_or_junction(link) is True
+
+        # 1. Config loader must reject NTFS junction in version directory
+        with pytest.raises(ValueError, match="Symlink or junction not permitted"):
+            load_pipeline_config(project_root=root, dataset_version="v2")
+
+        # 2. Scanner must reject both external AND internal junctions while discovering legitimate CSV
+        cfg = load_pipeline_config(project_root=root, dataset_version="v4")
+        recs, rep = discover_sources(cfg)
+        assert [r.file_name for r in recs] == ["good.csv"]
+        rejected_paths = {x["relative_path"] for x in rep["security_rejections"]}
+        assert "data/raw/demand/junc_external" in rejected_paths
+        assert "data/raw/demand/junc_internal" in rejected_paths
+    finally:
+        # Remove only junctions via rmdir (never deleting junction target contents)
+        for link in (ext_junc, int_junc, ver_junc):
+            if link.exists() or is_symlink_or_junction(link):
+                subprocess.run(["cmd", "/c", "rmdir", str(link)], capture_output=True, text=True)
+
 

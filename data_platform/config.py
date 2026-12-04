@@ -125,7 +125,7 @@ class PipelineConfig:
     dataset_version: str = "v1"
 
 
-def _is_symlink_or_junction(path: Path) -> bool:
+def is_symlink_or_junction(path: Path) -> bool:
     """Return True if ``path`` is a POSIX symlink or Windows junction/reparse point."""
     try:
         if path.is_symlink():
@@ -139,6 +139,38 @@ def _is_symlink_or_junction(path: Path) -> bool:
     except OSError:
         return False
     return False
+
+
+_is_symlink_or_junction = is_symlink_or_junction
+
+
+def is_unsafe_source_path(path: Path, approved_root: Path) -> tuple[bool, str]:
+    """Check whether ``path`` is a symlink/junction, broken link, or escapes ``approved_root``."""
+    if is_symlink_or_junction(approved_root):
+        return True, "approved_root_is_symlink_or_junction"
+    try:
+        root_resolved = approved_root.resolve(strict=True)
+    except (OSError, RuntimeError):
+        return True, "approved_root_missing_or_unresolvable"
+
+    # Reject reparse points/symlinks anywhere between approved_root and path
+    cur = path
+    root_abs = approved_root.absolute()
+    while True:
+        if is_symlink_or_junction(cur):
+            return True, "symlink_or_junction_rejected"
+        if cur.absolute() == root_abs or cur.parent == cur:
+            break
+        cur = cur.parent
+
+    try:
+        resolved = path.resolve(strict=True)
+        resolved.relative_to(root_resolved)
+    except ValueError:
+        return True, "path_outside_approved_root"
+    except (OSError, RuntimeError):
+        return True, "missing_or_broken_path"
+    return False, ""
 
 
 def _assert_no_symlinks_in_hierarchy(base: Path, target: Path) -> None:

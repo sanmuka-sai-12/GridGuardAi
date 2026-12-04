@@ -35,8 +35,36 @@ def _consecutive_freeze_mask(
     return mask.astype(bool)
 
 
-def _add_v4_hourly_quality_flags(out_hourly: Path) -> int:
-    """Attach non-destructive per-target freeze, outage, and night corruption flags on v4 Gold hourly."""
+def is_suspicious_winter_twilight(
+    timestamp: Any,
+    solar_mw: float,
+    irradiance_18: float | None,
+    irradiance_19: float | None,
+) -> bool:
+    """Flag winter 19:00 IST solar spikes >500 MW only when valid 18:00 and 19:00 irradiance are <= 0."""
+    ts = pd.Timestamp(timestamp)
+    if pd.isna(ts) or pd.isna(solar_mw):
+        return False
+    if irradiance_18 is None or irradiance_19 is None or pd.isna(irradiance_18) or pd.isna(irradiance_19):
+        return False
+    return bool(
+        ts.hour == 19
+        and ts.month in {10, 11, 12, 1, 2}
+        and float(solar_mw) > 500.0
+        and float(irradiance_18) <= 0.0
+        and float(irradiance_19) <= 0.0
+    )
+
+
+def _to_naive_ist_series(series: pd.Series) -> pd.Series:
+    ts = pd.to_datetime(series, errors="coerce")
+    if getattr(ts.dt, "tz", None) is not None:
+        ts = ts.dt.tz_convert("Asia/Kolkata").dt.tz_localize(None)
+    return ts
+
+
+def _add_v4_hourly_quality_flags(out_hourly: Path, nasa_silver_path: Path | None = None) -> int:
+    """Attach non-destructive per-target freeze, outage, twilight, and night corruption flags on v4 Gold hourly."""
     df = pq.read_table(out_hourly).to_pandas()
     if df.empty:
         return 0
@@ -46,7 +74,9 @@ def _add_v4_hourly_quality_flags(out_hourly: Path) -> int:
     med_dem = float(pos_dem.median()) if not pos_dem.empty else 0.0
     outage_cutoff = 0.50 * med_dem if med_dem >= 10000.0 else 0.0
 
-    hr = pd.to_datetime(df["timestamp_hour"], errors="coerce").dt.hour
+    ts_dt = pd.to_datetime(df["timestamp_hour"], errors="coerce")
+    hr = ts_dt.dt.hour
+    mo = ts_dt.dt.month
     astronomic_night = hr.isin([20, 21, 22, 23, 0, 1, 2, 3, 4])
     sol = pd.to_numeric(df["solar_mw"], errors="coerce")
 
@@ -56,6 +86,57 @@ def _add_v4_hourly_quality_flags(out_hourly: Path) -> int:
     df["demand_scada_outage_flag"] = ((dem <= 0.0) | ((outage_cutoff > 0.0) & (dem < outage_cutoff))).astype(bool)
     df["astronomic_night_flag"] = astronomic_night.astype(bool)
     df["solar_night_corrupt_flag"] = (astronomic_night & (sol > 500.0)).astype(bool)
+
+    # Physical consistency check for winter 19:00 IST using concurrent IST-aligned irradiance (never treating NaN as 0)
+    irr_missing = pd.Series(True, index=df.index, dtype=bool)
+    irr_18 = pd.Series(np.nan, index=df.index, dtype=float)
+    irr_19 = pd.Series(np.nan, index=df.index, dtype=float)
+    if nasa_silver_path is not None and nasa_silver_path.exists():
+        wdf = pq.read_table(nasa_silver_path).to_pandas()
+        if not wdf.empty and "solar_irradiance_wh_m2" in wdf.columns:
+            w_ts_col = "ts_ist" if ("ts_ist" in wdf.columns and wdf["ts_ist"].notna().any()) else "timestamp"
+            wdf = wdf.assign(_wx_ist=_to_naive_ist_series(wdf[w_ts_col])).dropna(subset=["_wx_ist"])
+            wdf = wdf.sort_values("_wx_ist").drop_duplicates(subset=["_wx_ist"], keep="last").reset_index(drop=True)
+            wdf["_irr_cur"] = pd.to_numeric(wdf["solar_irradiance_wh_m2"], errors="coerce")
+            wdf["_irr_prev"] = wdf["_irr_cur"].shift(1)
+            merged = pd.merge_asof(
+                pd.DataFrame({"_ts": ts_dt, "_orig_idx": df.index}).sort_values("_ts"),
+                wdf[["_wx_ist", "_irr_cur", "_irr_prev"]],
+                left_on="_ts",
+                right_on="_wx_ist",
+                direction="backward",
+                tolerance=pd.Timedelta(hours=1),
+            ).sort_values("_orig_idx")
+            irr_19 = merged["_irr_cur"].reset_index(drop=True)
+            irr_18 = merged["_irr_prev"].reset_index(drop=True)
+            irr_missing = (irr_18.isna() | irr_19.isna()).astype(bool)
+
+    twilight_corrupt = (
+        (hr == 19)
+        & mo.isin([10, 11, 12, 1, 2])
+        & (sol > 500.0)
+        & (~irr_missing)
+        & (irr_18 <= 0.0)
+        & (irr_19 <= 0.0)
+    ).astype(bool)
+
+    df["solar_irradiance_missing_flag"] = irr_missing
+    df["solar_twilight_corruption_flag"] = twilight_corrupt
+    df["solar_physical_consistency_flag"] = np.select(
+        [
+            twilight_corrupt,
+            df["solar_night_corrupt_flag"],
+            df["solar_freeze_flag"],
+            irr_missing,
+        ],
+        [
+            "winter_twilight_zero_irradiance_gt500mw",
+            "nighttime_corrupt_gt500mw",
+            "solar_freeze",
+            "weather_missing_unverified",
+        ],
+        default="consistent",
+    )
     pq.write_table(pa.Table.from_pandas(df, preserve_index=False), out_hourly, compression="snappy")
     return len(df)
 
@@ -222,7 +303,8 @@ def _build_gold_demand(
         """
         rows = _copy_query_to_parquet(con, q, out_hourly)
         if is_v4:
-            rows = _add_v4_hourly_quality_flags(out_hourly)
+            nasa_silver_p = config.silver_dir / "india" / "weather" / "nasa_weather_hourly.parquet"
+            rows = _add_v4_hourly_quality_flags(out_hourly, nasa_silver_path=nasa_silver_p)
         rel = out_hourly.relative_to(config.project_root).as_posix()
         lineage.append({"domain": "demand", "gold_path": rel, "row_count": rows, "sources": ["nldc_generation_hourly.parquet"]})
         pg_summaries.append({"domain": "demand", "dataset_id": "gold_india_demand_hourly", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
@@ -350,6 +432,9 @@ def _build_gold_renewable(
                 "demand_scada_outage_flag",
                 "astronomic_night_flag",
                 "solar_night_corrupt_flag",
+                "solar_irradiance_missing_flag",
+                "solar_twilight_corruption_flag",
+                "solar_physical_consistency_flag",
             ):
                 if is_v4 and v4_flag in dem_cols:
                     extra_solar += f"\n                {v4_flag},"

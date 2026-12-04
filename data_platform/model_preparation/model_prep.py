@@ -160,6 +160,7 @@ _METADATA_EXCLUDE_COLS: frozenset[str] = frozenset({
     "weather_spatial_scope", "is_proxy_weather", "segment_id", "gap_flag",
     "nighttime_solar_flag", "nighttime_solar_anomaly_flag", "solar_quality_flag",
     "astronomic_night_flag", "solar_night_corrupt_flag", "demand_scada_outage_flag",
+    "solar_twilight_corruption_flag", "solar_physical_consistency_flag", "solar_irradiance_missing_flag",
     "generation_freeze_flag", "demand_freeze_flag", "solar_freeze_flag", "wind_freeze_flag",
     "is_statistical_anomaly", "is_confirmed_fault", "anomaly_label_source",
 })
@@ -214,11 +215,12 @@ def _apply_v4_target_quality_policy(
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Enforce B-04 physical/telemetry target quality policies on v4 model-ready splits."""
     policy: dict[str, Any] = {
-        "policy_version": "v4_b04_target_hygiene",
+        "policy_version": "v4_b04_ml_solar_01_target_hygiene",
         "rows_before": int(len(df)),
         "rows_after": int(len(df)),
         "dropped_counts": {},
         "masked_counts": {},
+        "quality_flag_counts": {},
     }
     if df.empty or spec.task_name == "anomaly_detection":
         return df, policy
@@ -242,18 +244,28 @@ def _apply_v4_target_quality_policy(
     elif spec.task_name == "solar_forecasting":
         sol_val = pd.to_numeric(out["solar_mw"], errors="coerce")
         sol_corrupt = _bool_flag(out, "solar_night_corrupt_flag") | (astro_night & (sol_val > 500.0))
+        sol_twilight = _bool_flag(out, "solar_twilight_corruption_flag")
         sol_freeze = _bool_flag(out, "solar_freeze_flag")
-        drop_mask = outage | sol_corrupt | sol_freeze
+        sol_irr_miss = _bool_flag(out, "solar_irradiance_missing_flag")
+        drop_mask = outage | sol_corrupt | sol_twilight | sol_freeze
         mask_zero = astro_night & (~drop_mask) & (sol_val > 0.0)
         if mask_zero.any():
             out.loc[mask_zero, "solar_mw"] = 0.0
         policy["dropped_counts"] = {
             "scada_outage": int(outage.sum()),
             "solar_night_corrupt_gt500mw": int(sol_corrupt.sum()),
+            "solar_twilight_corruption_gt500mw": int(sol_twilight.sum()),
             "solar_freeze": int(sol_freeze.sum()),
             "total_dropped": int(drop_mask.sum()),
         }
         policy["masked_counts"] = {"astronomic_night_zero_masked": int(mask_zero.sum())}
+        policy["quality_flag_counts"] = {
+            "astronomic_night_flag": int(astro_night.sum()),
+            "solar_night_corrupt_flag": int(sol_corrupt.sum()),
+            "solar_twilight_corruption_flag": int(sol_twilight.sum()),
+            "solar_freeze_flag": int(sol_freeze.sum()),
+            "solar_irradiance_missing_flag": int(sol_irr_miss.sum()),
+        }
     elif spec.task_name == "wind_forecasting":
         wind_freeze = _bool_flag(out, "wind_freeze_flag")
         drop_mask = outage | wind_freeze
@@ -265,9 +277,11 @@ def _apply_v4_target_quality_policy(
     elif spec.task_name == "renewable_forecasting":
         sol_val = pd.to_numeric(out["solar_mw"], errors="coerce") if "solar_mw" in out.columns else pd.Series(0.0, index=out.index)
         sol_corrupt = _bool_flag(out, "solar_night_corrupt_flag") | (astro_night & (sol_val > 500.0))
+        sol_twilight = _bool_flag(out, "solar_twilight_corruption_flag")
         sol_freeze = _bool_flag(out, "solar_freeze_flag")
         wind_freeze = _bool_flag(out, "wind_freeze_flag")
-        drop_mask = outage | sol_corrupt | sol_freeze | wind_freeze
+        sol_irr_miss = _bool_flag(out, "solar_irradiance_missing_flag")
+        drop_mask = outage | sol_corrupt | sol_twilight | sol_freeze | wind_freeze
         mask_zero = astro_night & (~drop_mask) & (sol_val > 0.0)
         if mask_zero.any() and "wind_mw" in out.columns:
             out.loc[mask_zero, "solar_mw"] = 0.0
@@ -275,14 +289,137 @@ def _apply_v4_target_quality_policy(
         policy["dropped_counts"] = {
             "scada_outage": int(outage.sum()),
             "solar_night_corrupt_gt500mw": int(sol_corrupt.sum()),
+            "solar_twilight_corruption_gt500mw": int(sol_twilight.sum()),
             "solar_freeze": int(sol_freeze.sum()),
             "wind_freeze": int(wind_freeze.sum()),
             "total_dropped": int(drop_mask.sum()),
         }
         policy["masked_counts"] = {"astronomic_night_zero_masked": int(mask_zero.sum())}
+        policy["quality_flag_counts"] = {
+            "astronomic_night_flag": int(astro_night.sum()),
+            "solar_night_corrupt_flag": int(sol_corrupt.sum()),
+            "solar_twilight_corruption_flag": int(sol_twilight.sum()),
+            "solar_freeze_flag": int(sol_freeze.sum()),
+            "wind_freeze_flag": int(wind_freeze.sum()),
+            "solar_irradiance_missing_flag": int(sol_irr_miss.sum()),
+        }
+
+    if drop_mask.any():
+        reasons = np.select(
+            [
+                outage,
+                _bool_flag(out, "solar_twilight_corruption_flag"),
+                _bool_flag(out, "solar_night_corrupt_flag") | (astro_night & (pd.to_numeric(out.get("solar_mw", np.nan), errors="coerce") > 500.0)),
+                _bool_flag(out, "solar_freeze_flag"),
+                _bool_flag(out, "wind_freeze_flag"),
+                _bool_flag(out, "demand_freeze_flag"),
+            ],
+            [
+                "scada_outage_or_zero_demand",
+                "winter_twilight_zero_irradiance_gt500mw",
+                "nighttime_corrupt_gt500mw",
+                "solar_freeze",
+                "wind_freeze",
+                "demand_freeze",
+            ],
+            default="quality_exclusion",
+        )
+        excl_rows = []
+        for idx in out.index[drop_mask]:
+            rec: dict[str, Any] = {
+                "timestamp": str(out.loc[idx, spec.timestamp_col]),
+                "original_target_value": float(out.loc[idx, spec.target_col]) if pd.notna(out.loc[idx, spec.target_col]) else None,
+                "exclusion_reason": str(reasons[idx]),
+                "rule_version": policy["policy_version"],
+            }
+            if "solar_mw" in out.columns and spec.target_col != "solar_mw":
+                rec["original_solar_mw"] = float(out.loc[idx, "solar_mw"]) if pd.notna(out.loc[idx, "solar_mw"]) else None
+            if "solar_irradiance_wh_m2" in out.columns:
+                val = out.loc[idx, "solar_irradiance_wh_m2"]
+                rec["aligned_irradiance_wh_m2"] = float(val) if pd.notna(val) else None
+            excl_rows.append(rec)
+        policy["_excluded_dispositions"] = excl_rows
 
     out["_b04_drop_row"] = drop_mask
     return out, policy
+
+
+def _compute_solar_eval_block(
+    y_true: np.ndarray,
+    y_pred: np.ndarray,
+    mask: np.ndarray,
+    *,
+    excluded_rows: int,
+    quality_flag_counts: dict[str, int],
+) -> dict[str, Any]:
+    """Compute ML-SOLAR-01 stratified test metrics with r2=None when target variance is zero."""
+    cnt = int(mask.sum())
+    if cnt == 0:
+        return {
+            "sample_count": 0,
+            "mae": None,
+            "rmse": None,
+            "r2": None,
+            "actual_mean": None,
+            "actual_max": None,
+            "prediction_min": None,
+            "prediction_max": None,
+            "excluded_rows": excluded_rows,
+            "quality_flag_counts": quality_flag_counts,
+        }
+    yt = y_true[mask]
+    yp = y_pred[mask]
+    diff = yt - yp
+    mae = float(np.mean(np.abs(diff)))
+    rmse = float(np.sqrt(np.mean(diff ** 2)))
+    denom = float(np.sum((yt - np.mean(yt)) ** 2))
+    r2: float | None = round(float(1.0 - (np.sum(diff ** 2) / denom)), 4) if denom > 1e-12 else None
+    return {
+        "sample_count": cnt,
+        "mae": round(mae, 4),
+        "rmse": round(rmse, 4),
+        "r2": r2,
+        "actual_mean": round(float(np.mean(yt)), 4),
+        "actual_max": round(float(np.max(yt)), 4),
+        "prediction_min": round(float(np.min(yp)), 4),
+        "prediction_max": round(float(np.max(yp)), 4),
+        "excluded_rows": excluded_rows,
+        "quality_flag_counts": quality_flag_counts,
+    }
+
+
+def _build_solar_evaluation_blocks(
+    test_df: pd.DataFrame,
+    ts_col: str,
+    y_te: np.ndarray,
+    y_pred: np.ndarray,
+    quality_policy: dict[str, Any] | None,
+) -> dict[str, Any]:
+    hrs = pd.to_datetime(test_df[ts_col], errors="coerce").dt.hour.to_numpy()
+    day_mask = (hrs >= 6) & (hrs <= 18)
+    night_mask = np.isin(hrs, [20, 21, 22, 23, 0, 1, 2, 3, 4])
+    if day_mask.any():
+        p90 = float(np.quantile(y_te[day_mask], 0.90))
+        extreme_mask = day_mask & (y_te >= p90)
+    else:
+        extreme_mask = np.zeros(len(y_te), dtype=bool)
+
+    excluded_rows = int((quality_policy or {}).get("dropped_counts", {}).get("total_dropped", 0))
+    flag_counts = dict((quality_policy or {}).get("quality_flag_counts", {}))
+    return {
+        "all_hours_test": _compute_solar_eval_block(
+            y_te, y_pred, np.ones(len(y_te), dtype=bool), excluded_rows=excluded_rows, quality_flag_counts=flag_counts
+        ),
+        "daylight_only_test": _compute_solar_eval_block(
+            y_te, y_pred, day_mask, excluded_rows=excluded_rows, quality_flag_counts=flag_counts
+        ),
+        "nighttime_only_test": _compute_solar_eval_block(
+            y_te, y_pred, night_mask, excluded_rows=excluded_rows, quality_flag_counts=flag_counts
+        ),
+        "extreme_p90_daylight_test": _compute_solar_eval_block(
+            y_te, y_pred, extreme_mask, excluded_rows=excluded_rows, quality_flag_counts=flag_counts
+        ),
+    }
 
 
 def _prepare_single_task(
@@ -470,6 +607,10 @@ def _prepare_single_task(
         w, intercept = _fit_ridge_regression(X_tr, y_tr, alpha=1.0)
         y_pred_ridge = (X_te @ w) + intercept
         baselines["ridge_linear_test"] = _regression_metrics(y_te, y_pred_ridge)
+        if is_v4 and spec.task_name in {"solar_forecasting", "renewable_forecasting"}:
+            baselines["solar_evaluation_blocks"] = _build_solar_evaluation_blocks(
+                test_df, spec.timestamp_col, y_te, y_pred_ridge, quality_policy
+            )
     else:
         majority_class = int(pd.Series(y_tr).mode().iloc[0]) if len(y_tr) else 0
         baselines["majority_test"] = _classification_metrics(y_te, np.full_like(y_te, majority_class))
@@ -545,6 +686,13 @@ def _prepare_single_task(
         "train_only_fit": True,
     }
     if is_v4 and quality_policy is not None:
+        excl_list = quality_policy.pop("_excluded_dispositions", None)
+        if excl_list is not None:
+            (task_dir / "excluded_row_dispositions.json").write_text(
+                json.dumps({"count": len(excl_list), "dispositions": excl_list}, indent=2),
+                encoding="utf-8",
+            )
+            quality_policy["excluded_dispositions_file"] = "excluded_row_dispositions.json"
         feature_defs["data_quality_policy"] = quality_policy
     if is_v4 and spec.prediction_horizon == "1h_ahead":
         feature_defs["weather_proxy_metadata"] = {

@@ -334,6 +334,9 @@ def build_solar_and_wind_features(
         "demand_scada_outage_flag",
         "astronomic_night_flag",
         "solar_night_corrupt_flag",
+        "solar_irradiance_missing_flag",
+        "solar_twilight_corruption_flag",
+        "solar_physical_consistency_flag",
     )
     r_flag_cols = "".join(
         f"\n            r.{fc}," for fc in r_flag_candidates if (is_v4 and fc in r_schema_names)
@@ -394,7 +397,12 @@ def build_solar_and_wind_features(
                 else solar_df["hour"].isin([20, 21, 22, 23, 0, 1, 2, 3, 4])
             )
             bad_sol = pd.Series(False, index=solar_df.index)
-            for fc in ("solar_night_corrupt_flag", "solar_freeze_flag", "demand_scada_outage_flag"):
+            for fc in (
+                "solar_night_corrupt_flag",
+                "solar_twilight_corruption_flag",
+                "solar_freeze_flag",
+                "demand_scada_outage_flag",
+            ):
                 if fc in solar_df.columns:
                     bad_sol = bad_sol | solar_df[fc].fillna(False).astype(bool)
             sol_clean_lags = pd.to_numeric(solar_df["solar_mw"], errors="coerce").copy()

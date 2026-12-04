@@ -20,7 +20,7 @@ from data_platform.model_preparation.model_prep import run_milestone10
 from data_platform.orchestration.pipeline_runner import run_full_pipeline
 from data_platform.reconciliation.reconciler import run_milestone8
 from data_platform.simulation_preparation.sim_prep import run_milestone11
-from data_platform.transformations.gold_builder import run_milestone9
+from data_platform.transformations.gold_builder import is_suspicious_winter_twilight, run_milestone9
 from data_platform.standardization.normalizer import load_standardization_context
 from data_platform.transformations.silver_builder import (
     _build_diesel_and_generation_silver,
@@ -407,5 +407,113 @@ def test_b04_target_quality_policies_mask_night_drop_outages_and_freeze(tmp_path
     assert sol_defs["weather_proxy_metadata"]["weather_spatial_scope"] == "Hyderabad_Point_0.5x0.625deg"
     assert sol_defs["data_quality_policy"]["dropped_counts"]["solar_night_corrupt_gt500mw"] >= 2
     assert sol_defs["data_quality_policy"]["masked_counts"]["astronomic_night_zero_masked"] >= 1
+
+
+def test_ml_solar_01_winter_twilight_detection_preservation_and_eval_blocks(tmp_path: Path) -> None:
+    # 1. Direct unit checks on is_suspicious_winter_twilight helper
+    assert is_suspicious_winter_twilight(pd.Timestamp("2024-12-15 19:00:00"), 6061.35, 0.0, 0.0) is True
+    # Summer evening June 19:00 preserved
+    assert is_suspicious_winter_twilight(pd.Timestamp("2024-06-15 19:00:00"), 950.0, 0.0, 0.0) is False
+    # Missing irradiance NEVER treated as zero
+    assert is_suspicious_winter_twilight(pd.Timestamp("2024-12-15 19:00:00"), 6061.35, np.nan, 0.0) is False
+    assert is_suspicious_winter_twilight(pd.Timestamp("2024-12-15 19:00:00"), 6061.35, 0.0, None) is False
+    # Valid dusk irradiance > 0 at 18:00 preserved
+    assert is_suspicious_winter_twilight(pd.Timestamp("2025-02-23 19:00:00"), 810.64, 34.67, 0.0) is False
+
+    # 2. End-to-end Gold + Features + ModelReady propagation & evaluation blocks
+    repo_root = Path(__file__).resolve().parents[2]
+    shutil.copytree(repo_root / "config", tmp_path / "config")
+    shutil.copytree(repo_root / "catalog" / "dictionaries", tmp_path / "catalog" / "dictionaries")
+    cfg = load_pipeline_config(project_root=tmp_path, dataset_version="v4")
+
+    # 72 hours across Dec 14-16 winter + synthetic half-hour LST->IST weather timestamps (:30 IST)
+    ts = pd.date_range("2024-12-14 00:00:00", periods=72, freq="h")
+    hrs = ts.hour
+    solar = np.where((hrs >= 7) & (hrs <= 17), 38000.0 + (np.arange(72) % 10) * 150.0, 40.0)
+    # Two winter 19:00 anomalies with zero aligned irradiance -> MUST be flagged & dropped
+    solar[19] = 5427.29   # 2024-12-14 19:00
+    solar[43] = 6061.35   # 2024-12-15 19:00
+    # One winter 19:00 anomaly where weather is missing (NaN) -> MUST NOT treat missing as zero
+    solar[67] = 1200.00   # 2024-12-16 19:00
+
+    silver_gen = cfg.silver_dir / "india" / "generation" / "nldc_generation_hourly.parquet"
+    silver_gen.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(
+        pa.Table.from_pandas(
+            pd.DataFrame({
+                "timestamp": ts,
+                "demand_mw": 180000.0 + np.arange(72) * 100.0,
+                "wind_mw": 4500.0 + (np.arange(72) % 5) * 90.0,
+                "solar_mw": solar,
+                "total_generation_mw": 185000.0 + np.arange(72) * 100.0,
+                "source_dataset": "nldc_report_hourly",
+                "generation_freeze_flag": False,
+            }),
+            preserve_index=False,
+        ),
+        silver_gen,
+    )
+
+    # Weather timestamps at :30 IST matching real NASA_LST_78E -> ts_ist conversion; leave Dec 16 18:30 as NaN
+    w_ts = pd.date_range("2024-12-13 23:30:00", periods=74, freq="h")
+    w_hrs = w_ts.hour
+    irr = np.where((w_hrs >= 7) & (w_hrs <= 16), 550.0, 0.0).astype(float)
+    irr[w_ts == pd.Timestamp("2024-12-16 18:30:00")] = np.nan
+    silver_wx = cfg.silver_dir / "india" / "weather" / "nasa_weather_hourly.parquet"
+    silver_wx.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(
+        pa.Table.from_pandas(
+            pd.DataFrame({
+                "timestamp": w_ts - pd.Timedelta(minutes=30),
+                "ts_ist": w_ts,
+                "temperature_2m_c": 22.0 + np.sin(np.arange(74) / 4.0) * 4.0,
+                "specific_humidity_g_kg": 10.0,
+                "solar_irradiance_wh_m2": irr,
+                "wind_speed_10m_ms": 3.5,
+            }),
+            preserve_index=False,
+        ),
+        silver_wx,
+    )
+    wt_p = cfg.silver_dir / "equipment" / "wind_turbine_power_curves.parquet"
+    wt_p.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(
+        pa.Table.from_pandas(
+            pd.DataFrame({"wind_speed_m_s": [0.0, 3.0, 12.0, 25.0], "power_kw": [0.0, 50.0, 3400.0, 0.0], "turbine_model": ["IEA"] * 4}),
+            preserve_index=False,
+        ),
+        wt_p,
+    )
+
+    run_milestone9(project_root=tmp_path, sync_postgres=False, dataset_version="v4")
+    dem_h = pq.read_table(cfg.gold_dir / "demand" / "india_demand_hourly.parquet").to_pandas()
+    # Gold preserves original solar_mw while setting flags accurately
+    assert float(dem_h.loc[19, "solar_mw"]) == 5427.29
+    assert float(dem_h.loc[43, "solar_mw"]) == 6061.35
+    assert bool(dem_h.loc[19, "solar_twilight_corruption_flag"]) is True
+    assert bool(dem_h.loc[43, "solar_twilight_corruption_flag"]) is True
+    assert dem_h.loc[19, "solar_physical_consistency_flag"] == "winter_twilight_zero_irradiance_gt500mw"
+    # Dec 16 19:00 has missing irradiance -> must NOT be flagged as twilight corruption
+    assert bool(dem_h.loc[67, "solar_irradiance_missing_flag"]) is True
+    assert bool(dem_h.loc[67, "solar_twilight_corruption_flag"]) is False
+
+    run_milestone10(project_root=tmp_path, sync_postgres=False, dataset_version="v4")
+    for task in ("solar_forecasting", "renewable_forecasting"):
+        tdir = cfg.model_ready_dir / task
+        fdef = json.loads((tdir / "feature_definitions.json").read_text(encoding="utf-8"))
+        dver = json.loads((tdir / "dataset_version.json").read_text(encoding="utf-8"))
+        disp = json.loads((tdir / "excluded_row_dispositions.json").read_text(encoding="utf-8"))
+        assert fdef["data_quality_policy"]["dropped_counts"]["solar_twilight_corruption_gt500mw"] == 2
+        assert disp["count"] == 2
+        assert all(d["exclusion_reason"] == "winter_twilight_zero_irradiance_gt500mw" for d in disp["dispositions"])
+
+        blocks = dver["baselines"]["solar_evaluation_blocks"]
+        assert set(blocks.keys()) == {
+            "all_hours_test", "daylight_only_test", "nighttime_only_test", "extreme_p90_daylight_test"
+        }
+        if task == "solar_forecasting" and blocks["nighttime_only_test"]["sample_count"] > 0:
+            # Zero-variance nighttime solar target must emit r2=None (null in JSON)
+            assert blocks["nighttime_only_test"]["r2"] is None
+
 
 

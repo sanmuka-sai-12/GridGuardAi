@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import logging
+import os
 import re
 from collections import defaultdict
 from dataclasses import asdict, dataclass
@@ -14,7 +15,12 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
-from data_platform.config import ClassificationRule, PipelineConfig
+from data_platform.config import (
+    ClassificationRule,
+    PipelineConfig,
+    is_symlink_or_junction,
+    is_unsafe_source_path,
+)
 
 MANIFEST_FIELDS: tuple[str, ...] = (
     "source_file_id",
@@ -133,14 +139,53 @@ def discover_sources(
     supported = set(config.supported_extensions)
     raw_entries: list[dict[str, object]] = []
     skipped_unsupported = 0
+    security_rejections: list[dict[str, str]] = []
+
+    def _record_rejection(p: Path, reason: str) -> None:
+        try:
+            rel_repr = p.relative_to(config.project_root).as_posix()
+        except ValueError:
+            rel_repr = str(p)
+        security_rejections.append({"relative_path": rel_repr, "reason": reason})
+        if logger:
+            logger.warning("discovery_unsafe_path_rejected path=%s reason=%s", rel_repr, reason)
 
     for root in config.source_roots:
-        if not root.exists():
+        if not root.exists() and not is_symlink_or_junction(root):
             if logger:
                 logger.warning("source_root_missing path=%s", root)
             continue
+        if is_symlink_or_junction(root):
+            _record_rejection(root, "source_root_is_symlink_or_junction")
+            continue
 
-        for file_path in sorted(root.rglob("*")):
+        candidate_files: list[Path] = []
+        for dirpath, dirnames, filenames in os.walk(root, topdown=True, followlinks=False):
+            dp = Path(dirpath)
+            safe_dirs: list[str] = []
+            for dname in sorted(dirnames):
+                sub_dir = dp / dname
+                unsafe, reason = is_unsafe_source_path(sub_dir, root)
+                if unsafe:
+                    _record_rejection(sub_dir, reason)
+                else:
+                    safe_dirs.append(dname)
+            dirnames[:] = safe_dirs
+
+            for fname in sorted(filenames):
+                fp = dp / fname
+                unsafe, reason = is_unsafe_source_path(fp, root)
+                if unsafe:
+                    _record_rejection(fp, reason)
+                else:
+                    candidate_files.append(fp)
+
+        for file_path in sorted(candidate_files):
+            # Re-verify path containment immediately before reading to reduce TOCTOU risk
+            unsafe, reason = is_unsafe_source_path(file_path, root)
+            if unsafe:
+                _record_rejection(file_path, reason)
+                continue
             if not file_path.is_file():
                 continue
             ext = file_path.suffix.lower()
@@ -241,6 +286,8 @@ def discover_sources(
         "counts_by_format": dict(sorted(format_counts.items())),
         "unclassified_count": len(unclassified_files),
         "unclassified_files": unclassified_files,
+        "security_rejections_count": len(security_rejections),
+        "security_rejections": security_rejections,
     }
 
     if logger:
