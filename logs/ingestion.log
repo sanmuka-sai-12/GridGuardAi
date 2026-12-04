@@ -1,6 +1,0 @@
-2026-11-27T00:02:19+0530 | level=INFO | logger=gridguard.milestone2 | ingestion_registry_updated run_id=1 processed=320 skipped=0 failed=0 rows=12496702
-2026-11-27T00:02:32+0530 | level=INFO | logger=gridguard.milestone2 | ingestion_registry_updated run_id=2 processed=0 skipped=320 failed=0 rows=0
-2026-11-27T00:10:38+0530 | level=INFO | logger=gridguard.milestone2 | ingestion_registry_updated run_id=3 processed=0 skipped=320 failed=0 rows=0
-2026-11-27T00:10:38+0530 | level=INFO | logger=gridguard.milestone2 | postgres_registry_synced datasets=16 files=320 disc_runs=3 ing_runs=3 ing_records=348
-2026-11-27T16:43:51+0530 | level=INFO | logger=gridguard.milestone2 | ingestion_registry_updated run_id=4 processed=0 skipped=320 failed=0 rows=0
-2026-11-27T16:43:51+0530 | level=INFO | logger=gridguard.milestone2 | postgres_registry_synced datasets=16 files=320 disc_runs=4 ing_runs=4 ing_records=348

@@ -1,3 +1,0 @@
-2026-12-04T17:09:48+0530 | level=ERROR | logger=gridguard.db.backup | backup_failed error=NotADirectoryError: [WinError 267] The directory name is invalid: 'C:\\Users\\kudir\\AppData\\Local\\Temp\\tmp5igocwss\\sqlite_snap.db'
-2026-12-04T17:10:38+0530 | level=INFO | logger=gridguard.db.backup | backup_created id=backup_20261204T114038Z_25aade pg_sha=93d2fa49d0d5 sqlite_sha=f1d98c5a2654 pruned=0
-2026-12-04T17:10:39+0530 | level=INFO | logger=gridguard.db.backup | restore_verification_passed backup_id=backup_20261204T114038Z_25aade tables=18 alembic=0e299d0294a7
