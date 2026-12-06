@@ -1,0 +1,422 @@
+{
+  "generated_at": "2026-12-06T10:49:23Z",
+  "reference_version": "v5.1",
+  "overall_status": "FAIL",
+  "total_rules_executed": 22,
+  "classification_counts": {
+    "PASS": 13,
+    "VALID_EVENT": 4,
+    "SUSPICIOUS": 4,
+    "INVALID": 1
+  },
+  "total_invalid_rows": 10454,
+  "total_suspicious_rows": 124491,
+  "total_valid_event_rows": 43665,
+  "rules": [
+    {
+      "rule_id": "DEM-001",
+      "domain": "demand",
+      "table": "gold/demand/india_demand_hourly.parquet",
+      "rule": "Non-negative hourly demand and documented SCADA freeze/outage events",
+      "bound_source": "Physical non-negativity + NLDC SCADA telemetry flags",
+      "checked_rows": 33432,
+      "invalid_count": 0,
+      "suspicious_count": 39,
+      "valid_event_count": 23,
+      "classification": "VALID_EVENT",
+      "sample_records": [
+        {
+          "timestamp_hour": "2021-10-08 20:00:00",
+          "demand_mw": 0.0,
+          "freeze": true,
+          "outage": true
+        },
+        {
+          "timestamp_hour": "2021-10-08 21:00:00",
+          "demand_mw": 0.0,
+          "freeze": true,
+          "outage": true
+        },
+        {
+          "timestamp_hour": "2021-10-08 22:00:00",
+          "demand_mw": 0.0,
+          "freeze": true,
+          "outage": true
+        },
+        {
+          "timestamp_hour": "2021-10-08 23:00:00",
+          "demand_mw": 0.0,
+          "freeze": true,
+          "outage": true
+        },
+        {
+          "timestamp_hour": "2021-10-09 00:00:00",
+          "demand_mw": 0.0,
+          "freeze": true,
+          "outage": true
+        }
+      ]
+    },
+    {
+      "rule_id": "DEM-002",
+      "domain": "demand",
+      "table": "gold/demand/india_demand_daily.parquet",
+      "rule": "Daily load factor consistency: (E_MWh / 24h) / P_peak_MW in (0, 1.05]",
+      "bound_source": "Energy-to-peak physical identity (avg power <= peak power)",
+      "checked_rows": 3888,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "DEM-003",
+      "domain": "demand",
+      "table": "gold/substation/godishala_substation_hourly.parquet",
+      "rule": "3-phase active power identity sqrt(3)*V_kV*I_A*PF vs measured power_kw & shutdown 0V events",
+      "bound_source": "3-phase AC electrical power law + Godishala 33/11kV shutdown logs",
+      "checked_rows": 8760,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "DEM-004",
+      "domain": "demand",
+      "table": "gold/smart_meter/ceew_hourly.parquet",
+      "rule": "Non-negative CEEW smart meter consumption and 0V power-cut preservation",
+      "bound_source": "Meter register monotonicity & CEEW zero-voltage outage flag",
+      "checked_rows": 36912,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 28756,
+      "classification": "VALID_EVENT",
+      "sample_records": []
+    },
+    {
+      "rule_id": "SOL-001",
+      "domain": "solar",
+      "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+      "rule": "Solar generation >= 0, nighttime cleaned = 0 MW, and twilight/night raw corruption flagged",
+      "bound_source": "Astronomic solar elevation + MNRE Oct-2022 state capacity sum (60768.9 MW ref)",
+      "checked_rows": 33432,
+      "invalid_count": 10454,
+      "suspicious_count": 9053,
+      "valid_event_count": 0,
+      "classification": "INVALID",
+      "sample_records": [
+        {
+          "timestamp_hour": "2021-09-13 20:00:00",
+          "solar_raw_mw": 1617.6874294281006,
+          "solar_mw": 1617.6874294281006,
+          "flag": "valid"
+        },
+        {
+          "timestamp_hour": "2021-10-25 19:00:00",
+          "solar_raw_mw": 540.9324544270834,
+          "solar_mw": 540.9324544270834,
+          "flag": "valid"
+        },
+        {
+          "timestamp_hour": "2021-11-09 19:00:00",
+          "solar_raw_mw": 512.9915466308594,
+          "solar_mw": 512.9915466308594,
+          "flag": "valid"
+        },
+        {
+          "timestamp_hour": "2021-12-22 19:00:00",
+          "solar_raw_mw": 1897.8686625162761,
+          "solar_mw": 1897.8686625162761,
+          "flag": "valid"
+        },
+        {
+          "timestamp_hour": "2021-12-22 20:00:00",
+          "solar_raw_mw": 1827.9216918945312,
+          "solar_mw": 1827.9216918945312,
+          "flag": "valid"
+        }
+      ]
+    },
+    {
+      "rule_id": "SOL-002",
+      "domain": "solar",
+      "table": "gold/renewable/india_renewable_modeled_hourly.parquet",
+      "rule": "Solar irradiance in [0, 1361] W/m2, PV CF in [0, 1], 100kW PV output in [0, 100] kW",
+      "bound_source": "Solar constant (1361 W/m2) & modeled 100kW PV nameplate rating",
+      "checked_rows": 51696,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "WND-001",
+      "domain": "wind",
+      "table": "silver/equipment/wind_turbine_power_curves.parquet",
+      "rule": "Wind power curve monotonicity >= 0 and Betz power coefficient Cp <= 16/27 (0.593)",
+      "bound_source": "Betz aerodynamic limit & Silver equipment power curve",
+      "checked_rows": 50,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "WND-002",
+      "domain": "wind",
+      "table": "gold/renewable/india_renewable_modeled_hourly.parquet",
+      "rule": "Modeled wind outputs within [0, nameplate kW] (3400kW & 85kW) and respect low-wind cut-in",
+      "bound_source": "Wind turbine rated bounds (3400kW / 85kW; curve ref max=3370.1kW)",
+      "checked_rows": 51696,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "WND-003",
+      "domain": "wind",
+      "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+      "rule": "Non-negative observed national wind_mw and telemetry freeze tracking",
+      "bound_source": "Physical non-negativity + NLDC SCADA freeze flags",
+      "checked_rows": 33432,
+      "invalid_count": 0,
+      "suspicious_count": 282,
+      "valid_event_count": 0,
+      "classification": "SUSPICIOUS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "BAT-001",
+      "domain": "battery",
+      "table": "gold/battery/battery_operations.parquet",
+      "rule": "SOC in [0, 100]%, daily DoD in [0, 100]%, SOC + instantaneous_dod == 100%, E_stored == ESS_max * SOC / 100, and calendar gaps",
+      "bound_source": "Battery energy storage identity + published ess_max_kwh column",
+      "checked_rows": 367200,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 30,
+      "classification": "VALID_EVENT",
+      "sample_records": [
+        {
+          "timestamp": "2019-03-04 00:00:00",
+          "soc_pct": 64.34026066522881,
+          "dod_pct": 28.78801268336145,
+          "ess_kwh": 19.76532807635829
+        },
+        {
+          "timestamp": "2019-04-16 00:00:00",
+          "soc_pct": 30.53128398736038,
+          "dod_pct": 46.74885637125254,
+          "ess_kwh": 9.379210440917108
+        },
+        {
+          "timestamp": "2019-05-02 00:00:00",
+          "soc_pct": 30.65207373903509,
+          "dod_pct": 36.35989118847425,
+          "ess_kwh": 9.41631705263158
+        },
+        {
+          "timestamp": "2019-05-06 00:00:00",
+          "soc_pct": 0.0,
+          "dod_pct": 37.15491286302823,
+          "ess_kwh": 0.0
+        },
+        {
+          "timestamp": "2019-05-24 00:00:00",
+          "soc_pct": 86.83010544008151,
+          "dod_pct": 13.1698945599185,
+          "ess_kwh": 26.674208391193037
+        }
+      ]
+    },
+    {
+      "rule_id": "BAT-002",
+      "domain": "battery",
+      "table": "gold/battery/zenodo_nasa_rw_clean.parquet",
+      "rule": "NASA Li-ion reference capacity > 0 Ah, SOH% in (0, 115]%, and SOH == 100 * capacity / initial_capacity",
+      "bound_source": "NASA Random Walk cell initial_capacity_ah reference",
+      "checked_rows": 141455,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "DSL-001",
+      "domain": "diesel",
+      "table": "gold/diesel/diesel_generator_50hz_parameters.parquet",
+      "rule": "50 Hz diesel generator rated_power_kw > 0, fuel_l_per_hour > 0, load_percent in (0, 110]",
+      "bound_source": "Manufacturer 50Hz datasheet parameters",
+      "checked_rows": 8,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "DSL-002",
+      "domain": "diesel",
+      "table": "gold/diesel/diesel_fleet_daily.parquet",
+      "rule": "Daily fleet MWh <= installed_capacity_mw * 24h (+15% overload margin); track negative net auxiliary consumption & vendor flags",
+      "bound_source": "Daily capacity-energy ceiling (24h * rated MW) + CHETNA vendor flags",
+      "checked_rows": 24729,
+      "invalid_count": 0,
+      "suspicious_count": 6225,
+      "valid_event_count": 0,
+      "classification": "SUSPICIOUS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "WTH-001",
+      "domain": "weather",
+      "table": "gold/weather/india_weather_external_hourly.parquet",
+      "rule": "Temperature in [-20.0, 58.0] C, RH/cloud in [0,100]%, irradiance in [0,1361] W/m2, dew_point <= temp_c+0.5",
+      "bound_source": "quality_rules/weather_external.yaml + atmospheric saturation physics",
+      "checked_rows": 526008,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "WTH-002",
+      "domain": "weather",
+      "table": "gold/weather/india_weather_hourly.parquet",
+      "rule": "NASA POWER hourly temperature, downward shortwave irradiance, and 10m wind speed bounds",
+      "bound_source": "NASA POWER MERRA-2 physical limits & atmospheric constant",
+      "checked_rows": 51696,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "GRD-001",
+      "domain": "grid",
+      "table": "gold/grid/grid_sentinel_scada_15min.parquet",
+      "rule": "India 50 Hz SCADA frequency sensor range [45, 55] Hz and IEGC grid excursion classification",
+      "bound_source": "IEGC operational band [49.90, 50.05] Hz & meter validity [45, 55] Hz",
+      "checked_rows": 70044,
+      "invalid_count": 0,
+      "suspicious_count": 53,
+      "valid_event_count": 14856,
+      "classification": "VALID_EVENT",
+      "sample_records": [
+        {
+          "timestamp": "2025-09-08 19:15:00",
+          "frequency_hz": 49.46
+        },
+        {
+          "timestamp": "2026-07-25 19:30:00",
+          "frequency_hz": 49.44
+        },
+        {
+          "timestamp": "2026-09-01 19:15:00",
+          "frequency_hz": 49.49
+        },
+        {
+          "timestamp": "2026-09-10 18:45:00",
+          "frequency_hz": 49.49
+        },
+        {
+          "timestamp": "2026-09-11 06:30:00",
+          "frequency_hz": 49.46
+        }
+      ]
+    },
+    {
+      "rule_id": "GRD-002",
+      "domain": "grid",
+      "table": "gold/grid/india_outage_daily.parquet",
+      "rule": "Daily outage capacity <= monitored fleet capacity and non-negative",
+      "bound_source": "CEA daily monitored generation fleet capacity",
+      "checked_rows": 2657,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "GRD-003",
+      "domain": "grid",
+      "table": "silver/simbench/Node.parquet",
+      "rule": "SimBench bus nominal voltage vmR > 0 and vmMin <= vmMax pu",
+      "bound_source": "SimBench benchmark bus parameters",
+      "checked_rows": 105814,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "GRD-004",
+      "domain": "grid",
+      "table": "silver/india/distribution_network/dist_752_sample_outputs.parquet",
+      "rule": "Distribution 752-bus OPF voltage envelope v_mag_lower <= v_mag_pred <= v_mag_upper",
+      "bound_source": "IEEE/Dist-752 nodal voltage bounds",
+      "checked_rows": 752,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "BAL-001",
+      "domain": "power_balance",
+      "table": "gold/grid/grid_sentinel_scada_15min.parquet",
+      "rule": "Grid Sentinel fuel-sum vs total_generation_mw (2% tol) & generation vs demand+exchange (5% tol)",
+      "bound_source": "Kirchhoff active power conservation across national SCADA fleet",
+      "checked_rows": 70044,
+      "invalid_count": 0,
+      "suspicious_count": 2589,
+      "valid_event_count": 0,
+      "classification": "SUSPICIOUS",
+      "sample_records": [
+        {
+          "fuel_sum_mismatches": 1015,
+          "system_balance_mismatches": 1574
+        }
+      ]
+    },
+    {
+      "rule_id": "BAL-002",
+      "domain": "power_balance",
+      "table": "gold/grid/india_grid_hourly.parquet",
+      "rule": "Sum of 5 regional hourly demands (NR+WR+ER+SR+NER) equals national_hourly_demand_mw within 2%",
+      "bound_source": "Grid-India 5-region aggregation identity",
+      "checked_rows": 46728,
+      "invalid_count": 0,
+      "suspicious_count": 0,
+      "valid_event_count": 0,
+      "classification": "PASS",
+      "sample_records": []
+    },
+    {
+      "rule_id": "BAL-003",
+      "domain": "power_balance",
+      "table": "gold/battery/battery_operations.parquet",
+      "rule": "Microgrid nodal active power conservation across PV + Battery + Grid == Load",
+      "bound_source": "Microgrid bus active power conservation law",
+      "checked_rows": 367200,
+      "invalid_count": 0,
+      "suspicious_count": 106250,
+      "valid_event_count": 0,
+      "classification": "SUSPICIOUS",
+      "sample_records": []
+    }
+  ]
+}

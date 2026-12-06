@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-12-06T10:49:25Z",
+  "reference_version": "v5.1",
+  "task_name": "demand_forecasting",
+  "task_type": "regression",
+  "prediction_horizon": "1h_ahead",
+  "prediction_issue_time": "T_minus_1h (observation interval end <= T)",
+  "target_time": "T",
+  "source_feature_file": "demand_hourly_features.parquet",
+  "target_column": "demand_mw",
+  "timestamp_column": "timestamp_hour",
+  "feature_columns": [
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "hour",
+    "sin_hour",
+    "cos_hour",
+    "lag_1h",
+    "lag_24h",
+    "lag_168h",
+    "rolling_24h_mean_24",
+    "rolling_168h_mean_168",
+    "is_evening_peak_hour",
+    "is_morning_peak_hour",
+    "temperature_2m_lag_1h",
+    "solar_irradiance_lag_1h",
+    "wind_speed_10m_lag_1h",
+    "is_monsoon_season",
+    "is_summer_season"
+  ],
+  "removed_leakage_columns": [
+    "total_generation_mw",
+    "solar_mw",
+    "wind_mw",
+    "interval_samples",
+    "source"
+  ],
+  "feature_audit": {
+    "predictor_count": 21,
+    "train_rows": 23354,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": [
+      {
+        "column": "lag_1h",
+        "pearson_r": 0.97066,
+        "min": 99139.884765625,
+        "max": 239406.03059895834
+      },
+      {
+        "column": "lag_24h",
+        "pearson_r": 0.95837,
+        "min": 99139.884765625,
+        "max": 239406.03059895834
+      }
+    ]
+  },
+  "target_audit": {
+    "target_column": "demand_mw",
+    "task_type": "regression",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 23354,
+        "nulls": 0,
+        "min": 99139.8848,
+        "mean": 174442.1037,
+        "max": 239406.0306
+      },
+      "val": {
+        "rows": 5004,
+        "nulls": 0,
+        "min": 133858.7,
+        "mean": 196799.7012,
+        "max": 248688.24
+      },
+      "test": {
+        "rows": 5005,
+        "nulls": 0,
+        "min": 97065.28,
+        "mean": 194535.0936,
+        "max": 241382.32
+      }
+    },
+    "semantic_warnings": [
+      "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+    ]
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "chronological",
+    "chronological_split_ok": true,
+    "time_bounds": {
+      "train": [
+        "2021-09-01 01:00:00",
+        "2024-05-02 12:00:00"
+      ],
+      "val": [
+        "2024-05-02 13:00:00",
+        "2024-11-27 04:00:00"
+      ],
+      "test": [
+        "2024-11-27 05:00:00",
+        "2025-06-24 23:00:00"
+      ]
+    },
+    "lag_1h_causality": {
+      "checked": true,
+      "lag_1h_column": "lag_1h",
+      "consecutive_hours": 23345,
+      "exact_prev_hour_matches": 23345,
+      "non_monotonic_timestamps": 0,
+      "causal_lag_1h_exact": true
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "demand_forecasting",
+    "verdict": "PASS_WITH_CAVEATS",
+    "findings_count": 1,
+    "fail_count": 0,
+    "warning_count": 1,
+    "findings": [
+      {
+        "severity": "WARNING",
+        "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+        "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+      }
+    ]
+  }
+}

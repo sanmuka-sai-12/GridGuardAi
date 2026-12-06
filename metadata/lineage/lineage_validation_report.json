@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-06T11:46:31Z",
+  "reference_version": "v5.2",
+  "status": "PASS",
+  "node_counts": {
+    "silver": 67,
+    "gold": 24,
+    "feature_store": 10,
+    "model_ready": 8
+  },
+  "edge_count": 582,
+  "source_records_tracked": 494,
+  "unique_source_files_tracked": 462,
+  "missing_sha256_count": 0,
+  "column_mappings_count": 1727,
+  "transformations_registered": 6,
+  "orphans": {
+    "gold": [],
+    "feature_store": [],
+    "model_ready": []
+  }
+}

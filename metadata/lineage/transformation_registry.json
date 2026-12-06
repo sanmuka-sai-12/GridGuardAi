@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-06T11:46:31Z",
+  "config_version": "v5.2",
+  "config_sha256": "86f35675d455c10a8414df532f831a8c2467e8f77fa2a3753cf5020538050322",
+  "transformations_count": 6,
+  "transformations": [
+    {
+      "transform_id": "94250157f19e6f69a65ae63b96775bac",
+      "stage": "ingestion",
+      "target_table": "stage:ingestion",
+      "source_tables_json": [],
+      "script_path": "data_platform/ingestion/runner.py",
+      "code_sha256": "2fec2f2a8b678eafc4c21c3ebbbd213f595e8730a47f3fe09d9d9f78f4554f55",
+      "config_version": "v5.2",
+      "rules_summary": "Bronze parquet conversion, encoding/MIME checks, raw immutability",
+      "recorded_at": "2026-12-06T11:46:31Z"
+    },
+    {
+      "transform_id": "02d7de56967f6acac790c267bfe68cac",
+      "stage": "cleaning",
+      "target_table": "stage:cleaning",
+      "source_tables_json": [],
+      "script_path": "data_platform/cleaning/engine.py",
+      "code_sha256": "8725df2ebb7314a8d045cce5e6170ef7a373c56e239ed70dc50b6a45d19ecbf2",
+      "config_version": "v5.2",
+      "rules_summary": "Type parsing, unit extraction, quarantine routing, deduplication",
+      "recorded_at": "2026-12-06T11:46:31Z"
+    },
+    {
+      "transform_id": "e36f602b106e90f9d78f29bd56074fc2",
+      "stage": "silver",
+      "target_table": "stage:silver",
+      "source_tables_json": [],
+      "script_path": "data_platform/transformations/silver_builder.py",
+      "code_sha256": "a9df56c6b7800121d4da2e103b2377d57d2a1e36b6543307b932484dccde9865",
+      "config_version": "v5.2",
+      "rules_summary": "Silver canonical schemas, UTC/IST normalization, standard units",
+      "recorded_at": "2026-12-06T11:46:31Z"
+    },
+    {
+      "transform_id": "25145a1def20b8a5fab06e975fe41d21",
+      "stage": "gold",
+      "target_table": "stage:gold",
+      "source_tables_json": [],
+      "script_path": "data_platform/transformations/gold_builder.py",
+      "code_sha256": "2c0db17c34def31ade595b9a244e8e5bcd902d542c2dc24f756b1323916583dc",
+      "config_version": "v5.2",
+      "rules_summary": "Domain-integrated analytical Gold tables across 8 energy domains",
+      "recorded_at": "2026-12-06T11:46:31Z"
+    },
+    {
+      "transform_id": "f18cb8c43676ad06c8326b3e5effa038",
+      "stage": "feature_engineering",
+      "target_table": "stage:feature_engineering",
+      "source_tables_json": [],
+      "script_path": "data_platform/feature_engineering/feature_builder.py",
+      "code_sha256": "a28f8b135e3938d57ea02bada8d5c0bd31ae8c0643e5e01ac6ba19fe28f1ef2f",
+      "config_version": "v5.2",
+      "rules_summary": "Strictly causal lag, rolling, calendar, and cyclical features",
+      "recorded_at": "2026-12-06T11:46:31Z"
+    },
+    {
+      "transform_id": "5a588420f1cb8c20dd744c34de850252",
+      "stage": "model_ready",
+      "target_table": "stage:model_ready",
+      "source_tables_json": [],
+      "script_path": "data_platform/model_preparation/model_prep.py",
+      "code_sha256": "803b343601c5a1a01c7c8c40ec1bb08d9c1ac513708ce9ad96c17d4d1706ee01",
+      "config_version": "v5.2",
+      "rules_summary": "Chronological train/val/test and cell-grouped splits for 8 tasks",
+      "recorded_at": "2026-12-06T11:46:31Z"
+    }
+  ]
+}

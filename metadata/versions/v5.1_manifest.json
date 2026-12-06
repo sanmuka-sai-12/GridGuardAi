@@ -1,0 +1,2277 @@
+{
+  "dataset_version": "v5.1",
+  "label": "v5.1 \u2014 corrected dataset version (provisional where source tz/definitions unverified).",
+  "generated_at": "2026-12-05T19:18:31Z",
+  "git": {
+    "commit_sha": "e2f06ac01a18ef95988ddb52fa383c44ac1256fb",
+    "dirty_working_tree": true,
+    "working_tree_diff_hash": "215b8eb80ecd75e255647b16b898d1aa6076cb5f72aa9f14492888705b4c3c89"
+  },
+  "upstream_provenance": {
+    "source_registry_db": "metadata/versions/v5.1/dataset_registry.db",
+    "bronze_dir": "data/versions/v5.1/bronze",
+    "cleaned_dir": "data/versions/v5.1/cleaned",
+    "v1_manifest_sha256": "8cc0d1c41a60af32afb372259b5d7fbca7e5e4fdd7c5cccf3302d82089ae29f1"
+  },
+  "artifact_count": 138,
+  "artifacts": [
+    {
+      "relative_path": "data/versions/v5.1/silver/battery_external/battery_alt_discharge_segments.parquet",
+      "layer": "silver",
+      "sha256": "05e01c3c04cc276dbfd6db7c7bbc09017ecd5448960a6020e519d72f7a0735cf",
+      "content_sha256": "d0d71a53e68426557937ac59272a97da1b36410aa576d35fa8632ade528fffcd",
+      "file_size_bytes": 658956,
+      "row_count": 9926,
+      "column_count": 22,
+      "schema_fingerprint": "6dd505b9e25c013f"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/battery_external/battery_alt_observations.parquet",
+      "layer": "silver",
+      "sha256": "418bbcef9701bfdaeecedac950cf2ec3140413a7aa8b70e262afdfd6e0675ac4",
+      "content_sha256": "6d0bad3d958ea119162616fa99d26277c4fe71fd3bffa1a4a279b5567456504b",
+      "file_size_bytes": 594935542,
+      "row_count": 53519274,
+      "column_count": 15,
+      "schema_fingerprint": "5c817cfffae1c79b"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/battery_external/battery_alt_pack_summary.parquet",
+      "layer": "silver",
+      "sha256": "9eb0992f22bf21e39ffa2143e8cd579e761769110c1f837b83605230d3d61b73",
+      "content_sha256": "a18e0186ddb2883defbfa5c0f28389c212df8465867e9e552020fa4e5c71d27d",
+      "file_size_bytes": 7759,
+      "row_count": 26,
+      "column_count": 10,
+      "schema_fingerprint": "d8306dce71ac16d4"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/battery_external/zenodo_event_features.parquet",
+      "layer": "silver",
+      "sha256": "626c6a7915dc88a24b0f4ee92e75f0da8de802d89ddee168e6b4074c0cd96d18",
+      "content_sha256": "bcdbb2bdaa2fc5c0e42dfa4e3d458514c7a8afb9db5da07abbcd0b19d8d1d3f7",
+      "file_size_bytes": 21759941,
+      "row_count": 141455,
+      "column_count": 44,
+      "schema_fingerprint": "4a7529f198d9f0f1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/battery_external/zenodo_event_features_clean.parquet",
+      "layer": "silver",
+      "sha256": "b6e3716fad7525e491d55275139e88450f45cafdafffb335ed2bba6ba37adee7",
+      "content_sha256": "b1863b5af5013634b88a95c01cafaf7aae048711c1321c6af043b78d0a632927",
+      "file_size_bytes": 17917278,
+      "row_count": 141455,
+      "column_count": 40,
+      "schema_fingerprint": "305e66786d7ce63a"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/battery_external/zenodo_qc_issues.parquet",
+      "layer": "silver",
+      "sha256": "e2a1fe1e03bffb4146dfd7695d0410e47695bd0c612fee70e52e01e5e104dd8d",
+      "content_sha256": "4b2ff0b3063e4b312c5d763a5dfd9847ca9fd27d3a708612d07fc0c5ef1f233e",
+      "file_size_bytes": 3206,
+      "row_count": 0,
+      "column_count": 6,
+      "schema_fingerprint": "28be928559e1048a"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/battery_external/zenodo_reference_capacity.parquet",
+      "layer": "silver",
+      "sha256": "aab343212b1343ae38d207477e42cfa37afd408a44690e2ee672dada228f7f26",
+      "content_sha256": "ca4d664cddce722fefbb902c53f7364e37c3353147a9464983e0018c00f0af80",
+      "file_size_bytes": 12434,
+      "row_count": 234,
+      "column_count": 10,
+      "schema_fingerprint": "edc90f2391cb1d8d"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment/diesel_50hz_fuel_curves.parquet",
+      "layer": "silver",
+      "sha256": "0d099bf90991e1a29cd57f0cc570e80312b62aee8b523f7040878b48ba3bb875",
+      "content_sha256": "da73c5ace23b4e1b6d98c3e8b9a0b443dfa0affb11d2d318f28e2f3a18004b5c",
+      "file_size_bytes": 5586,
+      "row_count": 8,
+      "column_count": 8,
+      "schema_fingerprint": "0054345def255f78"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment/diesel_datasheet_pages.parquet",
+      "layer": "silver",
+      "sha256": "574c642280f33fca75647d3b88ed55f4b520a70b0dc86d6344b85d8bb9968f34",
+      "content_sha256": "1f1a40edc1b4e584ed25e8dac280cbfabdd0c3ea8eadf362864ff009ba88c7b1",
+      "file_size_bytes": 25778,
+      "row_count": 12,
+      "column_count": 8,
+      "schema_fingerprint": "b1f1a770b171dc4c"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment/diesel_fuel_curves.parquet",
+      "layer": "silver",
+      "sha256": "fffb67b4a74d9e9c412feb4c9b88b1121d7193c00a9c5863b4c63adf804e0ebd",
+      "content_sha256": "6be106e5bb8e9d6a4060b7b65e2efcc8623dc387833f75fc3dc5cef581238edc",
+      "file_size_bytes": 7209,
+      "row_count": 4,
+      "column_count": 11,
+      "schema_fingerprint": "bfd3984f3fd348b9"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment/pv_inverters.parquet",
+      "layer": "silver",
+      "sha256": "a55400ce1f87dc350d849b6ad3de313a9db694cdebc9a3d5563e7ebd23bc9b9f",
+      "content_sha256": "da5b461c28b8ccb31e1a6db90fa2e68f4a60639f9458fb46376451668248739f",
+      "file_size_bytes": 162882,
+      "row_count": 2343,
+      "column_count": 21,
+      "schema_fingerprint": "94eccf44e0659379"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment/pv_modules.parquet",
+      "layer": "silver",
+      "sha256": "0a4cc3c0a0d9d2b77a1364ab34b53e574a913e959792b2d0ee48e4f33160fd21",
+      "content_sha256": "b270d631e17111deb768360e85315075d2e8483378a1183bc879043720b3b7d4",
+      "file_size_bytes": 1704676,
+      "row_count": 21677,
+      "column_count": 31,
+      "schema_fingerprint": "5f1eab555918ef6b"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment/wind_turbine_power_curves.parquet",
+      "layer": "silver",
+      "sha256": "134ea041c5c3c33f29249d3333945200c669ff1ea20b3642ffd1a4d7e96a193d",
+      "content_sha256": "36a772a55835563bcf6957be96dbc33b83cb1b73f33f0614ea785ce8b91fbd2e",
+      "file_size_bytes": 7620,
+      "row_count": 50,
+      "column_count": 9,
+      "schema_fingerprint": "c00ac7c26c2805db"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment_external/diesel_c71_datasheet_pages.parquet",
+      "layer": "silver",
+      "sha256": "01440e0ff0e5239bce6f8e11e3092a52f13d6bc9454ceb49a098a8982885b763",
+      "content_sha256": "827b423738b75abf23d5cc08bcb4f2938d372b5996b728b91737d118896b9dae",
+      "file_size_bytes": 21150,
+      "row_count": 4,
+      "column_count": 10,
+      "schema_fingerprint": "976e58609c5d8f32"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/equipment_external/nrel_turbine_power_curves.parquet",
+      "layer": "silver",
+      "sha256": "5385ab0c250097000bb501c332e7fdc0fd43b83edbf01270ae99b984c9ef9c83",
+      "content_sha256": "b05354db2c2a34157d33239981d781712ab36b1b4f78c2bddf2ba927ea551499",
+      "file_size_bytes": 52907,
+      "row_count": 3550,
+      "column_count": 11,
+      "schema_fingerprint": "75192f5a1bb5815e"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/battery/battery_observations.parquet",
+      "layer": "silver",
+      "sha256": "f396914b212f4e8d5cdacb6e1674d1a4d28ab1735826554048cf1b73d6575259",
+      "content_sha256": "51ad9736b37764378e64fafa38410bb248ac4c0ea6ab00980f851093ac4c8a96",
+      "file_size_bytes": 22321711,
+      "row_count": 367200,
+      "column_count": 27,
+      "schema_fingerprint": "674a7a4f10d2bbe7"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/demand/daily_demand.parquet",
+      "layer": "silver",
+      "sha256": "f31fb2ed6228e167a7763c1ababca067bb9cfa39197725f7fb6ff32c1e2ae156",
+      "content_sha256": "e9c8f0ba80e0235f024f626d4aecca431a2e3764410246b3e977f3e76869316e",
+      "file_size_bytes": 354063,
+      "row_count": 3912,
+      "column_count": 46,
+      "schema_fingerprint": "4c0df6ae8e078181"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/demand/daily_peak.parquet",
+      "layer": "silver",
+      "sha256": "2e3659244ef19997fa2850755a537023297c0383f8a77f5730673d40fb66df36",
+      "content_sha256": "ec59dde3598bad8957b9b1c2c8d87e8d9c86894b1626d5910afb7ba2f881012f",
+      "file_size_bytes": 494341,
+      "row_count": 3912,
+      "column_count": 45,
+      "schema_fingerprint": "742d0e21657782cc"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/diesel/diesel_daily_generation.parquet",
+      "layer": "silver",
+      "sha256": "9accc99cd5b07b9f1d475269bd581971f2d571e1e8d3d668bc9323a26e33cd49",
+      "content_sha256": "bfc0b07bf9bbccf2de14f7313bee64d1c691ad9544093282cce9f58c6e82d220",
+      "file_size_bytes": 53260493,
+      "row_count": 3256434,
+      "column_count": 30,
+      "schema_fingerprint": "41f7d44fd29975be"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/diesel/diesel_plant_inventory.parquet",
+      "layer": "silver",
+      "sha256": "2e19d8de58303d89f30c25c01fd644b45b91b0a36f04d9f9745fa5637a828f2a",
+      "content_sha256": "deeee3d3175051f65564cd8d3dba5256297114f2c508cd3ce42e99be6f1eaaf7",
+      "file_size_bytes": 602038,
+      "row_count": 10704,
+      "column_count": 47,
+      "schema_fingerprint": "1d24a66ecb1e4c28"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/distribution_network/dist_752_feeder_branches.parquet",
+      "layer": "silver",
+      "sha256": "70a90f93fd0eb6554061fb67d2194ee99c92f66b9b870d326e5f84f60f0690d3",
+      "content_sha256": "1018efcf0b9b0419b93a0ae47071bc02fcec76b2a34334054f30205df101ccc0",
+      "file_size_bytes": 16537,
+      "row_count": 407,
+      "column_count": 16,
+      "schema_fingerprint": "510f44018501e293"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/distribution_network/dist_752_sample_edge_mask.parquet",
+      "layer": "silver",
+      "sha256": "2e54ca4412b7990c201c3dd6e1eb67aaf35211d091cd53b30afd7f6abe5e2b3b",
+      "content_sha256": "6c17df1f71d9d9e151ea25b51496256bd34ce300ea203b35361c1060696f700d",
+      "file_size_bytes": 13460,
+      "row_count": 1636,
+      "column_count": 7,
+      "schema_fingerprint": "390173eb9d58e63b"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/distribution_network/dist_752_sample_inputs.parquet",
+      "layer": "silver",
+      "sha256": "0e5a606bced443013f205227f478d6a3f926a75bc37f58f57c93cdc8991bbb2b",
+      "content_sha256": "b192e331a08f38e9cbea3254bb06979270b554b54b331a2b75dc5f3106171104",
+      "file_size_bytes": 11501,
+      "row_count": 752,
+      "column_count": 10,
+      "schema_fingerprint": "5a6c43a3836f28a1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/distribution_network/dist_752_sample_outputs.parquet",
+      "layer": "silver",
+      "sha256": "4076ba956d906a1c9eeb0e7d60760918e715dea38eaf9e3c377c60d9ee7bd349",
+      "content_sha256": "5f831a13b5a006cff29850ff4ded0ba89a3968647e4d743ec674d2227350c180",
+      "file_size_bytes": 30594,
+      "row_count": 752,
+      "column_count": 9,
+      "schema_fingerprint": "9092a02da26b5c72"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/distribution_network/dist_752_sample_topology.parquet",
+      "layer": "silver",
+      "sha256": "fcccf11fe5ffcd61959f36f177aea1727c56fe83c4c6d94867e9dfeeb13b10c0",
+      "content_sha256": "45fd57baf14034bac8add81346746a02ae05fe10b6ef733a85d5b25dfc21bdad",
+      "file_size_bytes": 19371,
+      "row_count": 1636,
+      "column_count": 9,
+      "schema_fingerprint": "198aae843de7ee34"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/distribution_network/dist_752_transformers.parquet",
+      "layer": "silver",
+      "sha256": "4c070ea6fca18744db152182db23daa29a6e5d27a93566f7535d5e06751c12b2",
+      "content_sha256": "c81a23597a451fd5bd98ab5a2d64e0430704379ac9b8e262ca18341e73dc0cac",
+      "file_size_bytes": 6685,
+      "row_count": 51,
+      "column_count": 9,
+      "schema_fingerprint": "704d4027fad71b8c"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/generation/nldc_generation_hourly.parquet",
+      "layer": "silver",
+      "sha256": "5a6bebb8ee35ae2af9cd428784e30fed06a27839c61d1ffd19f7ba9d38a9e7b0",
+      "content_sha256": "2b79552886b96857b783702ac3614542cd0180955986d2003bd5f32a399dc829",
+      "file_size_bytes": 261547416,
+      "row_count": 4075224,
+      "column_count": 26,
+      "schema_fingerprint": "720e87c538129161"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/generation/regional_generation_reference.parquet",
+      "layer": "silver",
+      "sha256": "79f1c08faa9ca679abe1cd8e677847926ab2f65b1313038777cd1d5535e5bdde",
+      "content_sha256": "f17cdea648fedb537ee23aaf662807cd875799ad1c9be8d7641d43ee1837b589",
+      "file_size_bytes": 68924,
+      "row_count": 1199,
+      "column_count": 24,
+      "schema_fingerprint": "dccc9b8941538b7e"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/generation/regional_generation_subtotals.parquet",
+      "layer": "silver",
+      "sha256": "27f6ed2b641e2372545c08fa2332bd9761c6aa1553b00ddd2b6b74fbe82f6415",
+      "content_sha256": "4cd92616915c180a27522c954b74a0f463a1f82e272552b7b9940b71bfddf14b",
+      "file_size_bytes": 23803,
+      "row_count": 238,
+      "column_count": 24,
+      "schema_fingerprint": "dccc9b8941538b7e"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/generation_external/posoco_solar_daily_regional_mu.parquet",
+      "layer": "silver",
+      "sha256": "a9ca5fe9534d138581935c8ccc9f95fec4db4f573da6f9f7951d2a547da5b3cd",
+      "content_sha256": "c9cd7bcc73994d08313e4ec1a11bcab9f63585510f86602d49adc5550c7852c8",
+      "file_size_bytes": 37819,
+      "row_count": 1918,
+      "column_count": 12,
+      "schema_fingerprint": "de587061accfad8d"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/generation_external/posoco_wind_daily_regional_mu.parquet",
+      "layer": "silver",
+      "sha256": "58a1704d04fa3635ac8482fc716bd155a3d98a73edbca227d297f529b26cf04a",
+      "content_sha256": "33f28d62d587339311f32939f592ad5f3adc41d95e3850b59ce98cb467cbf9ec",
+      "file_size_bytes": 71420,
+      "row_count": 3866,
+      "column_count": 12,
+      "schema_fingerprint": "de587061accfad8d"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/generation_external/state_installed_re_capacity_oct2022.parquet",
+      "layer": "silver",
+      "sha256": "611ed3e78d0faa2e40ba971ab2303ead08fd3300f6471dd0ac991a9a77f11786",
+      "content_sha256": "b8d641fb65faa0aebf7aba65165731160e19c09f3e12358e67a5a26d8ee5ee93",
+      "file_size_bytes": 12127,
+      "row_count": 38,
+      "column_count": 15,
+      "schema_fingerprint": "fee9a0a10615ca1b"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_outage/cea_daily_power_outages.parquet",
+      "layer": "silver",
+      "sha256": "a489d8c20e9018a343d0c9c6b01cebe22b8120c0dccc2bea86b804fca38dc746",
+      "content_sha256": "44226d5b0f8ecdbdb2ad72ce45280d337f7e099abc402c4931ed6c5368b25e53",
+      "file_size_bytes": 21225462,
+      "row_count": 2664042,
+      "column_count": 19,
+      "schema_fingerprint": "b8b8bfcae7fa2ebe"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_sentinel/grid_sentinel_data_dictionary.parquet",
+      "layer": "silver",
+      "sha256": "ef8b04a7bb5d79c05e1809899090115df770545a36dc1374c5c38263ff8f56aa",
+      "content_sha256": "3f71ec76fcd837761fee8ab9b876f593fc450d0ae4de2a3619608da2e9092e0d",
+      "file_size_bytes": 15715,
+      "row_count": 655,
+      "column_count": 12,
+      "schema_fingerprint": "5d29aebe2457de64"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_sentinel/grid_sentinel_hourly_clean.parquet",
+      "layer": "silver",
+      "sha256": "c1ba364e5efbbf0f287bf1ba13492d6a6d2b938658bf941a96bca8bb313ce130",
+      "content_sha256": "8e60052d93f93e3450107e653887f7f4d4c8eac795bdb4d3e51b91ae645be1a4",
+      "file_size_bytes": 2384328,
+      "row_count": 46728,
+      "column_count": 11,
+      "schema_fingerprint": "9b82d985e8fd38db"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_sentinel/grid_sentinel_scada_clean.parquet",
+      "layer": "silver",
+      "sha256": "d1028ec6f405e8c93834913d489d5923f5ee2bd052f0f08118ff0e2517469a7d",
+      "content_sha256": "6a632aa2ec46af524a6cf2dd9dcb534722a58e327d42b82b0677066145b9152f",
+      "file_size_bytes": 3523378,
+      "row_count": 70044,
+      "column_count": 22,
+      "schema_fingerprint": "8083a00a16cc3c47"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_sentinel/grid_sentinel_study1_daily.parquet",
+      "layer": "silver",
+      "sha256": "343a02dda8a4d168e6d1a535a849bac685315e5e6f508d9741427ef964b32892",
+      "content_sha256": "5c2ac4fa6c700a53e609925de958ecf490b83849384701f20975a9770bdc9ba3",
+      "file_size_bytes": 1494469,
+      "row_count": 2815,
+      "column_count": 149,
+      "schema_fingerprint": "66759787bd9d238a"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_sentinel/grid_sentinel_study1_hourly.parquet",
+      "layer": "silver",
+      "sha256": "989586cab1ccb2830e88afae538b99680bde741c7d3e3d93d6da5ef7996512f7",
+      "content_sha256": "a718c67669e7919ef11b10a6c192ecf41cb9ab3656ad90b88b19be997855924c",
+      "file_size_bytes": 3543343,
+      "row_count": 46728,
+      "column_count": 156,
+      "schema_fingerprint": "20edcb8fac344417"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_sentinel/grid_sentinel_study2_scada.parquet",
+      "layer": "silver",
+      "sha256": "190890176d517cee60725c06502a4112f6ff6693554c0f6e1fadc6a7c9ab9666",
+      "content_sha256": "f115cace6776ec9803f06254e37503044477066b3d1765dc0b6ebf97380b4072",
+      "file_size_bytes": 3490471,
+      "row_count": 70044,
+      "column_count": 29,
+      "schema_fingerprint": "69a4539d3c2bb488"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/grid_sentinel/grid_sentinel_study3_states.parquet",
+      "layer": "silver",
+      "sha256": "bae9130dcdecc45e7c01be907075cf808f65d78117daed1404e30297bd76eb7c",
+      "content_sha256": "76048ae8f54c8b4eef1d2fcf60ced597a918e6a2c759068c8b69c244843625be",
+      "file_size_bytes": 1280831,
+      "row_count": 104703,
+      "column_count": 18,
+      "schema_fingerprint": "5549de3400e613e8"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/smart_meter/ceew_smart_meter_daily.parquet",
+      "layer": "silver",
+      "sha256": "74bc1f9fcae953735bb931c670fd2ec20ebc4dd8eb559ca2eab8b3b19d061a55",
+      "content_sha256": "d22727862c2db8d8f6d73735bcb8829a0649ff8bf3ac2aceb581dbe0b4bb5d5c",
+      "file_size_bytes": 386293,
+      "row_count": 44610,
+      "column_count": 6,
+      "schema_fingerprint": "ca4d9067b8068208"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/smart_meter/ceew_smart_meter_interval.parquet",
+      "layer": "silver",
+      "sha256": "8fbc9a1345773ec4f07fefd02da1c503a90ad154fdd1797a91a619dda21b6714",
+      "content_sha256": "fbffe09a53c48a7eb37e73cc9f8165447a6547481615df8d8f805d646a9b91b5",
+      "file_size_bytes": 219331387,
+      "row_count": 21393969,
+      "column_count": 9,
+      "schema_fingerprint": "29af56439dbe0e38"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/substation_load/godishala_33_11kv_hourly.parquet",
+      "layer": "silver",
+      "sha256": "3d19f6c9c0e66859f491d63ad1e1f6eac41e30744069548ff685eb4cc5149018",
+      "content_sha256": "779f0013800acc3631f022d1ac546e4532dbe2e536de1e100e75ba01c3e99729",
+      "file_size_bytes": 253604,
+      "row_count": 8760,
+      "column_count": 31,
+      "schema_fingerprint": "2a67edc6c197884a"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/weather/nasa_weather_hourly.parquet",
+      "layer": "silver",
+      "sha256": "7dfb4f712affe87a4c3d7046d88d5d44eca602cb321105ee87d3d9052aba0173",
+      "content_sha256": "9b0bbab8295f81015eb925f77e7196cda1b7c710289dff6727f9218befdbface",
+      "file_size_bytes": 1758029,
+      "row_count": 51696,
+      "column_count": 10,
+      "schema_fingerprint": "87bdd23a1f2c4712"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/weather/telangana_weather_daily.parquet",
+      "layer": "silver",
+      "sha256": "064787926de6bf197e123290016dc3b1506f8758a53b8d622b36828b44df27c8",
+      "content_sha256": "ba4fe951761b5cf08b58d95531ce9a4183dfdc4ca5ae4016ed08e106bcddebd3",
+      "file_size_bytes": 4642023,
+      "row_count": 16554,
+      "column_count": 41,
+      "schema_fingerprint": "ec5fc9440a3f1f7e"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/weather_external/open_meteo_era5_hourly.parquet",
+      "layer": "silver",
+      "sha256": "1d33bd9bfb2be48e189ee2bb32c0316b62a5634de22ae286ccd725a2e2f6f410",
+      "content_sha256": "40726d584c724a447e4c19eb34e0ea325973ed00597f09ad04c33dd3893db79f",
+      "file_size_bytes": 8130035,
+      "row_count": 350688,
+      "column_count": 28,
+      "schema_fingerprint": "88689861b1d1a94f"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/india/weather_external/open_meteo_forecast_archive_hourly.parquet",
+      "layer": "silver",
+      "sha256": "3ff49165c7e2287987fd5a66eff86dee8f5e6820215701e345b4e62fc68615b8",
+      "content_sha256": "5cd55c1d7142f8a2230e17293f4e534a71fdc3be047467a51fb941a775bb09b8",
+      "file_size_bytes": 4085289,
+      "row_count": 175320,
+      "column_count": 30,
+      "schema_fingerprint": "1e9b8e342d89f90a"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Coordinates.parquet",
+      "layer": "silver",
+      "sha256": "cf863bb6c1e05a627a9a5564c7d24930834f56868bc65d5e83e456813140559f",
+      "content_sha256": "73eb8e9e32eb2a442e707520f10c0294ba7b3cb6e9ff84a70e0d688de6d78226",
+      "file_size_bytes": 417699,
+      "row_count": 37800,
+      "column_count": 9,
+      "schema_fingerprint": "7f3e0232475a6379"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/DCLineType.parquet",
+      "layer": "silver",
+      "sha256": "c1f7f098300562c88f36889019075aa7f800ff10817b4e6962d61b8993fa25fd",
+      "content_sha256": "882981cc368e53562b5cc829b82be36ad771d8e87022aed0bfa240bce3e34f54",
+      "file_size_bytes": 7416,
+      "row_count": 2,
+      "column_count": 13,
+      "schema_fingerprint": "8e9e1b542e1b1071"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/ExternalNet.parquet",
+      "layer": "silver",
+      "sha256": "73ef3e1f45fd39f959fc11441d9118af76aa9caf10253cf523a47941a04f4f82",
+      "content_sha256": "1153c16d3756b4d352fa724de6b9ed327dfed30b38c51b1269297d1403592591",
+      "file_size_bytes": 17209,
+      "row_count": 444,
+      "column_count": 17,
+      "schema_fingerprint": "11a803692d193b78"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Line.parquet",
+      "layer": "silver",
+      "sha256": "001239b3a3d01f5176cdd6597abe648f5cb23a107da722a722948e21b6f677ed",
+      "content_sha256": "cd94f834b89b13f18cd27a30fee265748d9edf50d106ec81748fe0ffe90de4c1",
+      "file_size_bytes": 750980,
+      "row_count": 34772,
+      "column_count": 12,
+      "schema_fingerprint": "900ab90ef6a56497"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/LineType.parquet",
+      "layer": "silver",
+      "sha256": "2ef8201da37bfc73b35dfe14c16b7776e9bd630a8feaf1d97286243259556752",
+      "content_sha256": "820e5ecd65488d1c5a1237e8ebc1a2328225a4044ade31282da3aa60d25c7311",
+      "file_size_bytes": 7291,
+      "row_count": 33,
+      "column_count": 10,
+      "schema_fingerprint": "952e7eec25c8a1c0"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Load.parquet",
+      "layer": "silver",
+      "sha256": "6286f8a1888a8b2e8ca816b227d99bbc46826b518d3a3e0a4ee5fc5a00ed49b4",
+      "content_sha256": "c5528bdc23b8f05748d944585e3fecdb9ae1120980bb89774221d7cc615436bd",
+      "file_size_bytes": 609650,
+      "row_count": 45041,
+      "column_count": 12,
+      "schema_fingerprint": "22df3281bcee2e6f"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Measurement.parquet",
+      "layer": "silver",
+      "sha256": "8ae719175d6e5096f01fc18f4003ac65934b47430eb1ddf3a9006a612a14f5fc",
+      "content_sha256": "a5342df8c5970816a88bb0cba99a0e1145f8879cc0fcc448773e5fe203c91d8e",
+      "file_size_bytes": 155588,
+      "row_count": 13878,
+      "column_count": 10,
+      "schema_fingerprint": "c1cd2314c148e0db"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Node.parquet",
+      "layer": "silver",
+      "sha256": "83978b9a55193c7d28c460a6f62e5bdbfbd2ca03fc7a6e81b657fc81293dec9b",
+      "content_sha256": "56db8215a6d001935fcdf51510361e7d6117537820bb9184859de891edf11147",
+      "file_size_bytes": 978407,
+      "row_count": 105814,
+      "column_count": 15,
+      "schema_fingerprint": "c414cb33869d4e9f"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/PowerPlant.parquet",
+      "layer": "silver",
+      "sha256": "c8c442a86114ec1486831b6d2da6f7a4f73dcd8322eb90abe071c067047bb7c9",
+      "content_sha256": "98b2cff5305821889246cb7593997c0df928a6dfb85e00f52c75935ad9df6c84",
+      "file_size_bytes": 24728,
+      "row_count": 345,
+      "column_count": 19,
+      "schema_fingerprint": "a50868cc95da6626"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/profiles/LoadProfile.parquet",
+      "layer": "silver",
+      "sha256": "4dfd2d8787c13589ab9e713065fe219615d9da4f205322d5af63a90be6f32a42",
+      "content_sha256": "16b80916b55b2161c1584f238de100928414b3e31544d9459970d51b81a7ef2a",
+      "file_size_bytes": 31897782,
+      "row_count": 35136,
+      "column_count": 197,
+      "schema_fingerprint": "9e48bdb2068b1e88"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/profiles/PowerPlantProfile.parquet",
+      "layer": "silver",
+      "sha256": "274fe6a197c29c99233ebcfba62d76826bbe67c4374039e06158af6ab5e43ab3",
+      "content_sha256": "cb5ecd59c5c3f426bb9dcdc89cb3f39249a42ddf64a689c13b89cf07ca9172d4",
+      "file_size_bytes": 2084101,
+      "row_count": 35136,
+      "column_count": 329,
+      "schema_fingerprint": "3ffb7adcf09184f5"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/profiles/RESProfile.parquet",
+      "layer": "silver",
+      "sha256": "4dfb5af2f4f8df809c2f1d658ec6d20dbaf03dba47ce2d8266d5bd7494f1897e",
+      "content_sha256": "a86ae4187cbe38d46a91f9d8d8440f044aac1a882d84f393721259a176224fa8",
+      "file_size_bytes": 10404954,
+      "row_count": 35136,
+      "column_count": 50,
+      "schema_fingerprint": "ffbb99bd095803ba"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/profiles/StorageProfile.parquet",
+      "layer": "silver",
+      "sha256": "9f840056017c77d33618a77a9f076a8900c6c1bb51d2cdec2afe56c89147821f",
+      "content_sha256": "e327b2481283646c17aad72ed5b5742e4b80b7c932a1d0aaf589bc3fbd26a59b",
+      "file_size_bytes": 10343812,
+      "row_count": 35136,
+      "column_count": 69,
+      "schema_fingerprint": "69c8eb12a13b0556"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/RES.parquet",
+      "layer": "silver",
+      "sha256": "05ca50e3f7c21d540247227409b8eba8faa4827a4d1fc653fd6043df2465ba71",
+      "content_sha256": "4e29765e479695a42f0c9f559acbcc96cc91d2fdbcf4316ebe16763a9d70bf36",
+      "file_size_bytes": 143496,
+      "row_count": 8497,
+      "column_count": 14,
+      "schema_fingerprint": "6745c70d695ab895"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Storage.parquet",
+      "layer": "silver",
+      "sha256": "fd8f834363d58ac8b13b23cb29ce1cf64ec185766235addcafa263aad9f5b813",
+      "content_sha256": "7e85b146b96c62d6937d0bf74f050a7658782365c0a70c1683605887fe1e3b69",
+      "file_size_bytes": 120666,
+      "row_count": 6533,
+      "column_count": 21,
+      "schema_fingerprint": "8228ec08e2735ae3"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/StudyCases.parquet",
+      "layer": "silver",
+      "sha256": "353bbc3d7411ac7b93ef44dcd3ff9d75fe28bc7b825934e1d712b399d335deba",
+      "content_sha256": "e01dc3bfc2716f6d1e92a5e60023a3157c8c877a8f37982b7d8035c5ce3ee08e",
+      "file_size_bytes": 6833,
+      "row_count": 6,
+      "column_count": 11,
+      "schema_fingerprint": "4922a567a4403abe"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Substation.parquet",
+      "layer": "silver",
+      "sha256": "f1db195f44b2432bc1447ecfe43105ac3e174abaa65c8a442c22bf611b965aee",
+      "content_sha256": "4d96411eba967854df22343e1b014aecb2de0519a2e6b59170f74da06299f61d",
+      "file_size_bytes": 5032,
+      "row_count": 41,
+      "column_count": 7,
+      "schema_fingerprint": "87324869cb3030e8"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Switch.parquet",
+      "layer": "silver",
+      "sha256": "3a88b3d802f73602f459239e0139b209fb62cbdf8e0fd51d299487f54d11343d",
+      "content_sha256": "cbc7949c43c0414d237a7d29c406e1d4c842c0793a44d724f6c85da1dd2a19ea",
+      "file_size_bytes": 1176770,
+      "row_count": 73589,
+      "column_count": 12,
+      "schema_fingerprint": "367630584f2aa731"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/Transformer.parquet",
+      "layer": "silver",
+      "sha256": "4dd6628ede6f47b94449b4fe880f86a71771e26ba2151ab3176b55f9822f8ab1",
+      "content_sha256": "1efa4108bbe450f35c41e277641a14b384a8cb01ce9addd20732fc2fa7f3e76d",
+      "file_size_bytes": 24632,
+      "row_count": 686,
+      "column_count": 15,
+      "schema_fingerprint": "deff64a0710072c5"
+    },
+    {
+      "relative_path": "data/versions/v5.1/silver/simbench/TransformerType.parquet",
+      "layer": "silver",
+      "sha256": "6a425274682b8759d1a5ab835716df158aa45c7464224fd25802542116eea9de",
+      "content_sha256": "d67fc133ade570798b2b5b14b84d37c4853d1a730bc5d0e98a40df24a3636a58",
+      "file_size_bytes": 12034,
+      "row_count": 14,
+      "column_count": 20,
+      "schema_fingerprint": "0e0e04656b67b7dc"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/battery/battery_alt_discharge_segments.parquet",
+      "layer": "gold",
+      "sha256": "3d67fdf66348c57f7e59cb25984a8b58a40e319cd1b2c55914f9610bba06dffd",
+      "content_sha256": "8ba01d3bab27403f6cfc4f6661c4df015a300915686131559644e0ae54823e01",
+      "file_size_bytes": 661665,
+      "row_count": 9926,
+      "column_count": 22,
+      "schema_fingerprint": "6dd505b9e25c013f"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/battery/battery_daily_summary.parquet",
+      "layer": "gold",
+      "sha256": "95e9b62a9dbc8af31ad76b843b12cadce0d05e1e36a4e04aaf0e6861f26b6da8",
+      "content_sha256": "df82b2f6070dddccf527aded71c27b4fa9e999482cbd034960e5c6e605f6e9e7",
+      "file_size_bytes": 12216,
+      "row_count": 255,
+      "column_count": 9,
+      "schema_fingerprint": "8fdcd2bdfd455460"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/battery/battery_operations.parquet",
+      "layer": "gold",
+      "sha256": "193995a9b9463a9b4240ce43e4ca595e2fc51b7cffa60c5e9ca3eb320d28e61e",
+      "content_sha256": "ac860fa4f0f35b789767ab51a611e53c3bbdb139923f268c7202d88b725927aa",
+      "file_size_bytes": 21085755,
+      "row_count": 367200,
+      "column_count": 18,
+      "schema_fingerprint": "800dac74ad2f01c3"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/battery/zenodo_nasa_rw_clean.parquet",
+      "layer": "gold",
+      "sha256": "af8fe3738922a74f7a13cf71b711306666b96183ab67cc38482eee6becd1b724",
+      "content_sha256": "6396385b516cdbcd04bd3965fa0fb6601772ca24422a515766c8559210f0941b",
+      "file_size_bytes": 16276822,
+      "row_count": 141455,
+      "column_count": 40,
+      "schema_fingerprint": "75a3292423ececcd"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/demand/india_demand_daily.parquet",
+      "layer": "gold",
+      "sha256": "dd87fcfa0fcd2d12ab577f2c03bbffb09f1d5c052eb7b95f28ff3309199e7a49",
+      "content_sha256": "8560814afaf495231d57c7ba6b20c44fbdae6faff041ed3cd375b40eda9b2174",
+      "file_size_bytes": 161726,
+      "row_count": 3888,
+      "column_count": 10,
+      "schema_fingerprint": "2efad23f96ff2372"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/demand/india_demand_hourly.parquet",
+      "layer": "gold",
+      "sha256": "fedbd1adc1fca941350d597bacb5f5756c0110721e6cae0531d9dda7d150c9e5",
+      "content_sha256": "0a612ff6b33f8a3ef41866fe8ddf8c7820537d225cb01b0d5371a1ff5166b3c3",
+      "file_size_bytes": 1664939,
+      "row_count": 33432,
+      "column_count": 22,
+      "schema_fingerprint": "a48447206818db93"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/demand/telangana_demand_weather_daily.parquet",
+      "layer": "gold",
+      "sha256": "10ed5fd7d69f6967a1d408d6face53fcf49825a1e271c258abc95390ea5c21e1",
+      "content_sha256": "eaafece1121ed233b3cb2708f23e137511a659404786f94226a2cb8ba4b0a7b3",
+      "file_size_bytes": 168339,
+      "row_count": 3887,
+      "column_count": 11,
+      "schema_fingerprint": "fa71209672e1f438"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/diesel/diesel_fleet_daily.parquet",
+      "layer": "gold",
+      "sha256": "90f1f246c30b86f37d59cb3ad60c732ff4e4bbf4f9d597812b39e5d0e102cb9a",
+      "content_sha256": "557f3a8393d493a2d160d48659d074265394a9ee2b2b141a1cfc3ff6fb5a727c",
+      "file_size_bytes": 43257,
+      "row_count": 24729,
+      "column_count": 24,
+      "schema_fingerprint": "b0181987d787b080"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/diesel/diesel_generator_50hz_parameters.parquet",
+      "layer": "gold",
+      "sha256": "fa7a3e246804f26ee41cc34b1c40e74fecaca171c964365e9dfa10aeb10f7a12",
+      "content_sha256": "1aa743e3a6296f58a43a3680db2f51f0aa241fd29411ac1ba8d1810ed5692bf9",
+      "file_size_bytes": 1668,
+      "row_count": 8,
+      "column_count": 8,
+      "schema_fingerprint": "68d0d86cef71ffd7"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/diesel/diesel_generator_parameters.parquet",
+      "layer": "gold",
+      "sha256": "f6928fca7ae6f6966f9b428ab77ff52bc74a0c9f05847604eac9fec32f9d36a9",
+      "content_sha256": "fb1632d7366962246833fbf96fb3903f8ab246584f5f4607d8e11dff88884048",
+      "file_size_bytes": 1816,
+      "row_count": 4,
+      "column_count": 11,
+      "schema_fingerprint": "b02ebd175d19c57e"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/grid/grid_sentinel_scada_15min.parquet",
+      "layer": "gold",
+      "sha256": "ec988d816ff74fe2258b095c62ec6ceea13c55904b4005f3d879ee4fe4ca6a78",
+      "content_sha256": "67c6e9ff9fab276bf2504e5abddf7bba37a3942c3a49bf627f46bb357a18ff36",
+      "file_size_bytes": 3445180,
+      "row_count": 70044,
+      "column_count": 22,
+      "schema_fingerprint": "fa99edc67aca994c"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/grid/india_daily_outage_features.parquet",
+      "layer": "gold",
+      "sha256": "21f263e7154ee4c13c10ba78e446858ec08706a10268ca469937651c8229fa93",
+      "content_sha256": "0ea968c176fc67695a7a0b5ad334bef29ea9849a8e982add943f2e0e45937350",
+      "file_size_bytes": 5890914,
+      "row_count": 2571131,
+      "column_count": 15,
+      "schema_fingerprint": "7639ed43f375748d"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/grid/india_grid_hourly.parquet",
+      "layer": "gold",
+      "sha256": "4fd512d496d1766e1e522c3d8b664da4e9405098d0aaa2f642975746cbd5d697",
+      "content_sha256": "45e4791aa518637805a793c1a77e15bd12796e1c8b60d40efd4a28357e160fdf",
+      "file_size_bytes": 1785658,
+      "row_count": 46728,
+      "column_count": 12,
+      "schema_fingerprint": "d6ef4637479bbd95"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/grid/india_outage_daily.parquet",
+      "layer": "gold",
+      "sha256": "bcfb7d085d0b78a47a8fcda38a6f0129b55ca04d3c70a401bcb3c648fa5eccbd",
+      "content_sha256": "39ce6f281412308c54afd0fe35ebca270dc746a547a601e0073a3e5c72cbdf87",
+      "file_size_bytes": 137863,
+      "row_count": 2657,
+      "column_count": 14,
+      "schema_fingerprint": "817d73fe514bb871"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/grid/simbench_network_summary.parquet",
+      "layer": "gold",
+      "sha256": "6d211a384660cfcc0a974da237e2f916baf1e36f2d3edc48e40ccbbef288dd0e",
+      "content_sha256": "dda28902380f9597f3d8335c6b19ff91870da79736bd095f8c06d4dd26a39ddd",
+      "file_size_bytes": 9071,
+      "row_count": 1159,
+      "column_count": 10,
+      "schema_fingerprint": "27c098eb3be48f50"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/renewable/india_renewable_modeled_hourly.parquet",
+      "layer": "gold",
+      "sha256": "5c9abbadc7463f75e3d452c7c01bcd2d3de40cb4e14edb4073c6e409bd717abd",
+      "content_sha256": "b3022b1fe61c9d4d640e76054041d5b5c54875c0e374a513a30711ffbb25682d",
+      "file_size_bytes": 2365354,
+      "row_count": 51696,
+      "column_count": 20,
+      "schema_fingerprint": "c4bc21fc01869d58"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/renewable/india_renewable_observations_hourly.parquet",
+      "layer": "gold",
+      "sha256": "b239b158fc099cc75380d944a1cc9e0cf5be170652ad5636972e425f59e0aa09",
+      "content_sha256": "e8b2905142bebc0d14c6dc53ab5385360e6a9c70c2f393db2e5103f826d0b571",
+      "file_size_bytes": 1356679,
+      "row_count": 33432,
+      "column_count": 21,
+      "schema_fingerprint": "7b63c340563426eb"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/renewable/posoco_grid_sentinel_reconciliation.parquet",
+      "layer": "gold",
+      "sha256": "f27eb065e512dd15b07a1ff53fda53309901f15639e191e83fa523f1c48f8ba8",
+      "content_sha256": "d3bcde4183212d1d79114aba8185c10f1b0eb2f52a3dbf2d11517b5499c852d6",
+      "file_size_bytes": 23409,
+      "row_count": 2668,
+      "column_count": 8,
+      "schema_fingerprint": "51f8ba4e183dc123"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/smart_meter/ceew_15min.parquet",
+      "layer": "gold",
+      "sha256": "1adcfa729d12847daa5de6ce10fab43861b367033a2171f57d91d30d2da4eb34",
+      "content_sha256": "5ac0315bcf17dc4ac0008622a0549a919bf2cf8e8d7749b0a4ac6cfe2f50677a",
+      "file_size_bytes": 4766539,
+      "row_count": 147648,
+      "column_count": 14,
+      "schema_fingerprint": "5fdadd1108b964f7"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/smart_meter/ceew_hourly.parquet",
+      "layer": "gold",
+      "sha256": "1d12b319c281a329e45e2a0d170d96bdcda91d251aadbdd9647eb073b4dd4800",
+      "content_sha256": "62fb69cd4795313e60cc8175e608cfe42bd54b9508da054ced29ffd4b36b4b3a",
+      "file_size_bytes": 1383360,
+      "row_count": 36912,
+      "column_count": 14,
+      "schema_fingerprint": "5fdadd1108b964f7"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/substation/godishala_substation_hourly.parquet",
+      "layer": "gold",
+      "sha256": "9a08756c87cd8833a9fdf539eb742469fb30d561059508f220286d3bb796295c",
+      "content_sha256": "d9fd732a78cce763c6e5e73420fc3968a6db3a5d70b13d1d23b1fbdd010e01b6",
+      "file_size_bytes": 203743,
+      "row_count": 8760,
+      "column_count": 20,
+      "schema_fingerprint": "482e90faef43ada0"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/weather/india_weather_daily.parquet",
+      "layer": "gold",
+      "sha256": "c2e0e29cbdf114e37891b4cb1b0ea95b1e1610c01b6c81283d290166fafff9bb",
+      "content_sha256": "b42cded73a485746f0d7babcb235e164bb6f8e23962ab335662de9c9e2e002e1",
+      "file_size_bytes": 832620,
+      "row_count": 16554,
+      "column_count": 14,
+      "schema_fingerprint": "db855b008411ba13"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/weather/india_weather_external_hourly.parquet",
+      "layer": "gold",
+      "sha256": "52fad36ed9fa3df2be67b5899920caa1e0ea30361716dd06bfb0cc27f625d5f7",
+      "content_sha256": "b51af2cca4bc1935eb3143c4dc1710b14b90a24bbec948588bb848d2cb65b376",
+      "file_size_bytes": 12397231,
+      "row_count": 526008,
+      "column_count": 22,
+      "schema_fingerprint": "6803cccc487b1540"
+    },
+    {
+      "relative_path": "data/versions/v5.1/gold/weather/india_weather_hourly.parquet",
+      "layer": "gold",
+      "sha256": "6037895ea28dc75106be6bd802230da747548994bff1eebd7d3d90c766ee74ae",
+      "content_sha256": "0db2a38fd79283ba75207f62004ea598d449fc327bb34084bda8df21ba4a9f8f",
+      "file_size_bytes": 1457547,
+      "row_count": 51696,
+      "column_count": 14,
+      "schema_fingerprint": "b02027c7ccb7325d"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/battery_features.parquet",
+      "layer": "features",
+      "sha256": "67d7ad53bd2c968b77cb5bae1a91c00137c0d01dbbe7f74467a3191c5d53d1a9",
+      "content_sha256": "a761f11072ee023c7415ba4023a3f10182b14a72fa72e7efe3b0fcf303eeeaf1",
+      "file_size_bytes": 36057743,
+      "row_count": 367200,
+      "column_count": 43,
+      "schema_fingerprint": "3645cc867bd9ac38"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/battery_nasa_rw_features.parquet",
+      "layer": "features",
+      "sha256": "57abaeb74066089eb260c19c187ef319430268a5c3f671bf8db931043830fda0",
+      "content_sha256": "b1863b5af5013634b88a95c01cafaf7aae048711c1321c6af043b78d0a632927",
+      "file_size_bytes": 17918696,
+      "row_count": 141455,
+      "column_count": 41,
+      "schema_fingerprint": "c6f94c97ce105213"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/ceew_smart_meter_features.parquet",
+      "layer": "features",
+      "sha256": "a075459ecab3f67f52a45abb95cc3f2fb7f39ae7fdba927e50c54225d7ebfa36",
+      "content_sha256": "221f6517f70e610076c3346d36cd8fa67d9f998f124f2915392b993450f7ada0",
+      "file_size_bytes": 3426324,
+      "row_count": 36912,
+      "column_count": 35,
+      "schema_fingerprint": "f16ebbf7ab839bfa"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/demand_daily_features.parquet",
+      "layer": "features",
+      "sha256": "31612bc86118b456839ad56de51e22b256a5c5de3b80ed737aef03f15900aaec",
+      "content_sha256": "d635f6330867967758e267d58746d78b2d1edbcd7208517f125ee0b11ad6f06b",
+      "file_size_bytes": 374803,
+      "row_count": 3888,
+      "column_count": 26,
+      "schema_fingerprint": "990f43d104ecb9d3"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/demand_hourly_features.parquet",
+      "layer": "features",
+      "sha256": "3fcf2a51568ee10652c0146299c020e4db5b9a1ee843abee625d41be187bcf48",
+      "content_sha256": "13979d2526da9a3e4bee06795cced55e18f3b9f21e7aa32b57ae1a9713331424",
+      "file_size_bytes": 3596869,
+      "row_count": 33432,
+      "column_count": 52,
+      "schema_fingerprint": "4fd7831eade4df04"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/godishala_substation_features.parquet",
+      "layer": "features",
+      "sha256": "78a498bf48fb2f2cf6bfcf7e9e7b6740c2dde83599a5524d84eaa50e89720019",
+      "content_sha256": "6449a19e6de223adf4f369747bfd9468a9941767f68b2d4272cafb06ba52b370",
+      "file_size_bytes": 623028,
+      "row_count": 8760,
+      "column_count": 41,
+      "schema_fingerprint": "0530ce87adcfe916"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/grid_sentinel_demand_features.parquet",
+      "layer": "features",
+      "sha256": "19542d198453b84a6f120a84a01c3e920edb7c006c7571893da76dc89750cd2a",
+      "content_sha256": "c9fcfc9152598a5f4dd712904df57948572212ceb5628e1777643806f960bc81",
+      "file_size_bytes": 6608365,
+      "row_count": 46728,
+      "column_count": 49,
+      "schema_fingerprint": "08049d305fed84f4"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/simbench_grid_features.parquet",
+      "layer": "features",
+      "sha256": "1c187b0cdac8c48e0db77a4831be4fc47479fccbdebeef7a5ac80a7a505786cc",
+      "content_sha256": "19f08078b0b96830bd7cd35a80d0e3e1948df411ced7355bd0b7b4f1828ee8c7",
+      "file_size_bytes": 23030,
+      "row_count": 1159,
+      "column_count": 19,
+      "schema_fingerprint": "933415cc10fe8ecb"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/solar_features.parquet",
+      "layer": "features",
+      "sha256": "a3633445362a20c91e33ca36bc02b0bc31d1be243fe5a89740058e7dde18f7e8",
+      "content_sha256": "5a80129088ead9a9b54ffb07e5f4436dddbb686fa5f01341cbbfdf5d02975ce2",
+      "file_size_bytes": 3530998,
+      "row_count": 33432,
+      "column_count": 52,
+      "schema_fingerprint": "8e5354b14a604a1f"
+    },
+    {
+      "relative_path": "data/versions/v5.1/features/wind_features.parquet",
+      "layer": "features",
+      "sha256": "eb182b7fad72a3f95188049fbcbc561bb9a50d1c2c17dd5811ba2c105fddeb38",
+      "content_sha256": "6bb7ebff7da35302a3518ec2982a5fd54e2576acb912d152e052945173e908a7",
+      "file_size_bytes": 3261249,
+      "row_count": 33432,
+      "column_count": 49,
+      "schema_fingerprint": "2dc7dd681b13e716"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/anomaly_detection/test.parquet",
+      "layer": "model_ready",
+      "sha256": "9686ff3493d9013ec4e25c598eaf323e189f7e901df4b079df96906110f85972",
+      "content_sha256": "566114d20b52a8d53827583c1d008f19882a5745438604d5c518197a281af044",
+      "file_size_bytes": 4434777,
+      "row_count": 55080,
+      "column_count": 28,
+      "schema_fingerprint": "4238f450090b31b6"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/anomaly_detection/train.parquet",
+      "layer": "model_ready",
+      "sha256": "45a4724512118637381f7536b199b5488a725fd972f7b4e21e8ab316d2a53ec1",
+      "content_sha256": "b8a912b00021a2b3de7f5292eb584a30da09ebfc61817db783722be4207ee52e",
+      "file_size_bytes": 26746573,
+      "row_count": 257039,
+      "column_count": 28,
+      "schema_fingerprint": "4238f450090b31b6"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/anomaly_detection/val.parquet",
+      "layer": "model_ready",
+      "sha256": "c2a7c4b2624c59740d8b6b7fbbd44581ed167ae8d364d56e2c1aef4307a72425",
+      "content_sha256": "bd6d8a2ae21ef2a47c4fd809546068c5cc96d42c4c47510beafb5bb812d9d260",
+      "file_size_bytes": 5901693,
+      "row_count": 55081,
+      "column_count": 28,
+      "schema_fingerprint": "4238f450090b31b6"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/demand_forecasting/test.parquet",
+      "layer": "model_ready",
+      "sha256": "5335a726d0ab6baa72c913c4f95454d9f1135076e43aee732429eaaff80d45ed",
+      "content_sha256": "709f3593b639e5b8dea7df69a6bd19549140df47169a74f3ea644d4f591c6066",
+      "file_size_bytes": 326830,
+      "row_count": 5005,
+      "column_count": 23,
+      "schema_fingerprint": "f8b4fb80b02f6a66"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/demand_forecasting/train.parquet",
+      "layer": "model_ready",
+      "sha256": "79f486e09895af5233184f82b5931ad7943df253f001923412dc507efb14480c",
+      "content_sha256": "0e973687a65abb4763b1866e2c78f3e05a0b70a9cb6bcd9e9f18021bd13c5868",
+      "file_size_bytes": 1541470,
+      "row_count": 23354,
+      "column_count": 23,
+      "schema_fingerprint": "f8b4fb80b02f6a66"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/demand_forecasting/val.parquet",
+      "layer": "model_ready",
+      "sha256": "fd56e62f7c8058769021d354e8645001f01a4dc0757788d9ce05eb35632171de",
+      "content_sha256": "e00c21194053aa69493562d5669b891990528aa08e8d85eafc37fab9d418aa87",
+      "file_size_bytes": 328120,
+      "row_count": 5004,
+      "column_count": 23,
+      "schema_fingerprint": "f8b4fb80b02f6a66"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/godishala_feeder_substation_forecasting/test.parquet",
+      "layer": "model_ready",
+      "sha256": "65293744fdfec0e2b5bb796990818870f31ed6f1b94a587945bace40f95de640",
+      "content_sha256": "416e6d29fbf1e864756dd7195ad7a502d2832b61075b2104259b692de2709c26",
+      "file_size_bytes": 92283,
+      "row_count": 1314,
+      "column_count": 24,
+      "schema_fingerprint": "4eb9164f5b5994f0"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/godishala_feeder_substation_forecasting/train.parquet",
+      "layer": "model_ready",
+      "sha256": "9a0b96a989447e06f0f79118570a14e1dddf301f814ee64b3f84ee44c11ca3c8",
+      "content_sha256": "333a16bced1e4f082002b0a3b43e1da2bf5b496507f74199084e3c1dea772013",
+      "file_size_bytes": 363625,
+      "row_count": 6131,
+      "column_count": 24,
+      "schema_fingerprint": "4eb9164f5b5994f0"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/godishala_feeder_substation_forecasting/val.parquet",
+      "layer": "model_ready",
+      "sha256": "ab4dc98cad8cba48a5802faf443d6225a1a93c340d0beeb344c5bc85d9edb3a3",
+      "content_sha256": "f30e22893a2beb6793b5a4243614697152c3689e79f7924343b9e5cb990197ee",
+      "file_size_bytes": 95395,
+      "row_count": 1314,
+      "column_count": 24,
+      "schema_fingerprint": "4eb9164f5b5994f0"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/grid_sentinel_demand_forecasting/test.parquet",
+      "layer": "model_ready",
+      "sha256": "b0a0a5efd54f6bf1b52a0fb8faf148cc0492be2513be55418e4465bfe37d34ec",
+      "content_sha256": "5f87fb6c20f524c8451134aa07e68ee8cfd7dd3b34774efd024a1a424c7e2940",
+      "file_size_bytes": 767398,
+      "row_count": 7010,
+      "column_count": 35,
+      "schema_fingerprint": "5394dffe265e9149"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/grid_sentinel_demand_forecasting/train.parquet",
+      "layer": "model_ready",
+      "sha256": "a145957dda2bfcfa795e8e17003d85e19a3b6de2146d4d68456bd5dce237b75d",
+      "content_sha256": "093fabe02ce86dff06fd4f7b1a76170f54d1ed0e538c7691c550e1d2a7f021a1",
+      "file_size_bytes": 3466665,
+      "row_count": 32708,
+      "column_count": 35,
+      "schema_fingerprint": "5394dffe265e9149"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/grid_sentinel_demand_forecasting/val.parquet",
+      "layer": "model_ready",
+      "sha256": "2facc8218dc002b3d65fc7cad239fdcd31dafd8978debeb74a559acad9ca6d0c",
+      "content_sha256": "014e45a8a3bd02a1496263eef45a1f3a2c80cdf97b8da755d34ea972fd2404d4",
+      "file_size_bytes": 768215,
+      "row_count": 7009,
+      "column_count": 35,
+      "schema_fingerprint": "5394dffe265e9149"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/nasa_battery_soh_cell_grouped/test.parquet",
+      "layer": "model_ready",
+      "sha256": "0d969c8f0f0eadf13bff11abf980e761302441228b36d04f51dbf3733415b38b",
+      "content_sha256": "0c1ab6436bb891fe99db8f71125644d382662245b95cd3cfc9c791a0b2154dd1",
+      "file_size_bytes": 5330979,
+      "row_count": 46490,
+      "column_count": 26,
+      "schema_fingerprint": "3d71d56c6ae472d1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/nasa_battery_soh_cell_grouped/train.parquet",
+      "layer": "model_ready",
+      "sha256": "0c6588083d914b8251b1efa80fb2fcc931509f1a8ac38305493156dcd52affba",
+      "content_sha256": "b4f7c170e8aebd2337c1263630103b4c8af6f1be0f1add1f8d03e169c3e3a58c",
+      "file_size_bytes": 5427608,
+      "row_count": 47741,
+      "column_count": 26,
+      "schema_fingerprint": "3d71d56c6ae472d1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/nasa_battery_soh_cell_grouped/val.parquet",
+      "layer": "model_ready",
+      "sha256": "5c74b3bef083a1a16789942db4856e10fb2af6696f72c83e3e3a7809379c0172",
+      "content_sha256": "78b2c2b41735dda3b1d9f25dc50cfded5cc98540652802ef89fcd23e1cf1a8f6",
+      "file_size_bytes": 5345090,
+      "row_count": 47224,
+      "column_count": 26,
+      "schema_fingerprint": "3d71d56c6ae472d1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/renewable_forecasting/test.parquet",
+      "layer": "model_ready",
+      "sha256": "2dae4bdb8bd4f505defb11576c1881a39e8ee19df5fc7e9e06609bf691993377",
+      "content_sha256": "8035a889f649c9403c1cc97a9a646502e9df6f510ae6f780f507125174c5c356",
+      "file_size_bytes": 287342,
+      "row_count": 4862,
+      "column_count": 22,
+      "schema_fingerprint": "39c774440c50ecd1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/renewable_forecasting/train.parquet",
+      "layer": "model_ready",
+      "sha256": "09d9ebd8183988e277531e8a765b3bb64fde0d5dfd8a72af39f80ab5741fdd13",
+      "content_sha256": "c2b06aef9bb5a5922a26e1e38166e273274f8d0c52f48caa52c60bde71428cae",
+      "file_size_bytes": 1370054,
+      "row_count": 22687,
+      "column_count": 22,
+      "schema_fingerprint": "39c774440c50ecd1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/renewable_forecasting/val.parquet",
+      "layer": "model_ready",
+      "sha256": "d0ff58a63cebdf67cfdc642cf7da16345c38d6f47a1220951fb2ed80fdf37248",
+      "content_sha256": "2c91be880317d069b6c4bda2bbd512ab66fc959e6adc60ce5c23bd0d46dc5b1d",
+      "file_size_bytes": 290743,
+      "row_count": 4861,
+      "column_count": 22,
+      "schema_fingerprint": "39c774440c50ecd1"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/solar_forecasting/test.parquet",
+      "layer": "model_ready",
+      "sha256": "1c29d49852be3473367fd2791195c0a173c4349c3537bb5b61a6b25c3751bd47",
+      "content_sha256": "eac93d34457c71714326d5384f9c0baaf41c23c2acc0b74c77a53a9d703b5fe3",
+      "file_size_bytes": 209647,
+      "row_count": 4899,
+      "column_count": 20,
+      "schema_fingerprint": "de01b95a002ae463"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/solar_forecasting/train.parquet",
+      "layer": "model_ready",
+      "sha256": "6fc613cd8cee1a499721ac133bd16481d306f09a5cde985a8fd19127010ba792",
+      "content_sha256": "54fb40f7c49df4ed3dd84fc5384f9b56eac2476a8413c066c5cbd36e394415cf",
+      "file_size_bytes": 960074,
+      "row_count": 22862,
+      "column_count": 20,
+      "schema_fingerprint": "de01b95a002ae463"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/solar_forecasting/val.parquet",
+      "layer": "model_ready",
+      "sha256": "786a755d7cc110d21bf42338d7831bcd3cd0ae17ac230e17961c5fed36de99cc",
+      "content_sha256": "2a93dcc06f79da8fcd5e25ef4c5768afaf86d4bdde8771a2bb9325befd46ecde",
+      "file_size_bytes": 206902,
+      "row_count": 4899,
+      "column_count": 20,
+      "schema_fingerprint": "de01b95a002ae463"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/wind_forecasting/test.parquet",
+      "layer": "model_ready",
+      "sha256": "c4ae186c01efe0f938d6662f273c8c3e428cbfbb5f461540f5856291177f1b80",
+      "content_sha256": "f375f54d4b8f29b5e3dfd3e3353153d3c31fe2619234e08ef702ab88791521d6",
+      "file_size_bytes": 234727,
+      "row_count": 4966,
+      "column_count": 18,
+      "schema_fingerprint": "5e0033beb4ec6516"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/wind_forecasting/train.parquet",
+      "layer": "model_ready",
+      "sha256": "7f8d22fafea40776ee58f351481b6010f81124e655ea039890b29b7443cd1cea",
+      "content_sha256": "189d1b107d8639bfe3bee4e44fe1094b3e4189f501826f5c4f1a6b1da2c32668",
+      "file_size_bytes": 1133333,
+      "row_count": 23170,
+      "column_count": 18,
+      "schema_fingerprint": "5e0033beb4ec6516"
+    },
+    {
+      "relative_path": "data/versions/v5.1/model_ready/wind_forecasting/val.parquet",
+      "layer": "model_ready",
+      "sha256": "806a27907c2e264f65065a931fc1448843d72a7e5dc9b28121af6a360524b5e1",
+      "content_sha256": "9ac2388e6e3458c35d1ab1ae9b677f494db938dc3341a8cf653981d239578dbd",
+      "file_size_bytes": 235642,
+      "row_count": 4965,
+      "column_count": 18,
+      "schema_fingerprint": "5e0033beb4ec6516"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/battery_external/battery22_b2deac.parquet",
+      "layer": "quarantine",
+      "sha256": "14975c3a5f1682e4282b8d8f05357325ad7ddaad02dccca3bbd1a6c71ba1a7b6",
+      "content_sha256": "e5511cc3029722ae76905f465379870dcecfa3d27e5f7dfc1dd1bdc342f8a55d",
+      "file_size_bytes": 60752,
+      "row_count": 2875,
+      "column_count": 14,
+      "schema_fingerprint": "015ea01e0c5f97cb"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/battery_external/battery23_0bb4b2.parquet",
+      "layer": "quarantine",
+      "sha256": "a0c028f412f8d01cbbc73e9803c90cd8e1cb96a99469747a4c51ece6ed7fd138",
+      "content_sha256": "6ea3ced78626a2369383333c459303071d875e18252bdde7bddc5b0dbb41df07",
+      "file_size_bytes": 12630,
+      "row_count": 84,
+      "column_count": 14,
+      "schema_fingerprint": "015ea01e0c5f97cb"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/battery_external/battery24_2b6394.parquet",
+      "layer": "quarantine",
+      "sha256": "d07141e81182246033fd7f26b2ea4d206ef44f0b2426b791e402ccda05ba0cf6",
+      "content_sha256": "d7cd47952aef54a28f8e935c712a76af62131feb1875777903835d7920acb08f",
+      "file_size_bytes": 18743,
+      "row_count": 440,
+      "column_count": 14,
+      "schema_fingerprint": "015ea01e0c5f97cb"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/battery_external/battery25_edb49d.parquet",
+      "layer": "quarantine",
+      "sha256": "86bb558ed9a95a778ab88e444d6a30f00c11b4acf539ac4b6db3686f580a311c",
+      "content_sha256": "0e4b3e36bfba9b738afab9b32b2baeb39ab8b9614bd8aa3653e739b88ff1635e",
+      "file_size_bytes": 46507,
+      "row_count": 2944,
+      "column_count": 14,
+      "schema_fingerprint": "015ea01e0c5f97cb"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/battery_external/battery30_0249c3.parquet",
+      "layer": "quarantine",
+      "sha256": "afdc4e14e25809033b0c543c018445a27408f78831207f15c81980be92298f12",
+      "content_sha256": "47a4d92f2cf23fbf2c241d1965436db4020618098fe8d725a17a8657d1134866",
+      "file_size_bytes": 55318,
+      "row_count": 3679,
+      "column_count": 14,
+      "schema_fingerprint": "015ea01e0c5f97cb"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/demand/January_2024-_June_2025__Report_a12146.parquet",
+      "layer": "quarantine",
+      "sha256": "869b9cbcad9d4b603a82e4cd3510788cbd0c9c49d8210b97dfe94ef0ca86c1bc",
+      "content_sha256": "fc418834685ee226d24a3f04bf9cf4793ff51cd5bf1bc07ae13ba5b463ba6c24",
+      "file_size_bytes": 4243,
+      "row_count": 4,
+      "column_count": 6,
+      "schema_fingerprint": "9e04e5baaa843572"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/gold_demand_daily_conflicts.parquet",
+      "layer": "quarantine",
+      "sha256": "5efaa3ea9cffa1e1f97c5cc8134d2c20c4688c216d5f8224fbf10efa01b4764e",
+      "content_sha256": "8557e2bd66c2781d3d50ab57c268dd3899d59b727d0978dffbb4d147c00e3823",
+      "file_size_bytes": 5456,
+      "row_count": 44,
+      "column_count": 7,
+      "schema_fingerprint": "4771717c3bd66528"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/smart_meter/CEEW_-_Smart_meter_data_Bareilly_2019_e1e47d.parquet",
+      "layer": "quarantine",
+      "sha256": "4858c8aec0101928cbcdf9b86131ad914872f26c5c4e6dff2ebd0b5c5b5c08ac",
+      "content_sha256": "ce7798d8c4ba7573f924eebe6965fe066ec481af78193eb2d72564a5e4a2577f",
+      "file_size_bytes": 7367,
+      "row_count": 20,
+      "column_count": 10,
+      "schema_fingerprint": "487375ca4d2bc633"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/smart_meter/CEEW_-_Smart_meter_data_Bareilly_2020_c90854.parquet",
+      "layer": "quarantine",
+      "sha256": "0d66c4e5fee327d2dc2e80ae485981a9d0bba5cae526687095b8cc4982878940",
+      "content_sha256": "4a92043bb06d08cf2bd29c000901c3ac03ee981d773886e5506ab1eb53a7183f",
+      "file_size_bytes": 10459,
+      "row_count": 223,
+      "column_count": 10,
+      "schema_fingerprint": "487375ca4d2bc633"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/smart_meter/CEEW_-_Smart_meter_data_Bareilly_2021_c32f04.parquet",
+      "layer": "quarantine",
+      "sha256": "9cc9fcf4e9a23441947043f748c45f466c64b51d2875f63c75bbc26eff94f3c3",
+      "content_sha256": "be25fe317d776772b7396806b6afc2b0bb5ad04e30c5f26e22ae45e0fb2dae72",
+      "file_size_bytes": 8756,
+      "row_count": 84,
+      "column_count": 10,
+      "schema_fingerprint": "487375ca4d2bc633"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/smart_meter/CEEW_-_Smart_meter_data_Mathura_2019_ab1e00.parquet",
+      "layer": "quarantine",
+      "sha256": "8e7b97bdb32922a14cbd825cbd5a6f3941a701811983206c686dbf4092551005",
+      "content_sha256": "bf88fe509b65c9156a7d053aed529001a628bc87c695127f822f5cba29691d49",
+      "file_size_bytes": 8882,
+      "row_count": 83,
+      "column_count": 10,
+      "schema_fingerprint": "487375ca4d2bc633"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/smart_meter/CEEW_-_Smart_meter_data_Mathura_2020_f20d12.parquet",
+      "layer": "quarantine",
+      "sha256": "0f2102c2ff03dc1256c348f6c12ba38355172bca1d26c9f721b29bacf0423c68",
+      "content_sha256": "42882394818665a1d9c1a51988e2d8a76a57750b08a92decd54d2c343a7d3ac9",
+      "file_size_bytes": 7250,
+      "row_count": 19,
+      "column_count": 10,
+      "schema_fingerprint": "487375ca4d2bc633"
+    },
+    {
+      "relative_path": "data/versions/v5.1/quarantine/smart_meter/CEEW_-_Smart_meter_data_Mathura_2021_d08c6f.parquet",
+      "layer": "quarantine",
+      "sha256": "862534e11924024780594594511597018d75e56c535877363f6d89f96f572188",
+      "content_sha256": "e324322224e1348db3cabbb72cae8550a4efc4a997475dedadf56d59f2ae2c00",
+      "file_size_bytes": 7365,
+      "row_count": 31,
+      "column_count": 10,
+      "schema_fingerprint": "487375ca4d2bc633"
+    }
+  ],
+  "split_boundaries": {
+    "anomaly_detection": {
+      "train": {
+        "rows": 257039,
+        "min_timestamp": "2019-02-13 00:00:00",
+        "max_timestamp": "2019-09-17 11:58:00"
+      },
+      "val": {
+        "rows": 55081,
+        "min_timestamp": "2019-09-17 11:59:00",
+        "max_timestamp": "2019-10-31 17:59:00"
+      },
+      "test": {
+        "rows": 55080,
+        "min_timestamp": "2019-10-31 18:00:00",
+        "max_timestamp": "2019-12-22 23:59:00"
+      }
+    },
+    "demand_forecasting": {
+      "train": {
+        "rows": 23354,
+        "min_timestamp": "2021-09-01 01:00:00",
+        "max_timestamp": "2024-05-02 12:00:00"
+      },
+      "val": {
+        "rows": 5004,
+        "min_timestamp": "2024-05-02 13:00:00",
+        "max_timestamp": "2024-11-27 04:00:00"
+      },
+      "test": {
+        "rows": 5005,
+        "min_timestamp": "2024-11-27 05:00:00",
+        "max_timestamp": "2025-06-24 23:00:00"
+      }
+    },
+    "godishala_feeder_substation_forecasting": {
+      "train": {
+        "rows": 6131,
+        "min_timestamp": "2021-01-01 02:00:00",
+        "max_timestamp": "2021-09-13 12:00:00"
+      },
+      "val": {
+        "rows": 1314,
+        "min_timestamp": "2021-09-13 13:00:00",
+        "max_timestamp": "2021-11-07 06:00:00"
+      },
+      "test": {
+        "rows": 1314,
+        "min_timestamp": "2021-11-07 07:00:00",
+        "max_timestamp": "2022-01-01 00:00:00"
+      }
+    },
+    "grid_sentinel_demand_forecasting": {
+      "train": {
+        "rows": 32708,
+        "min_timestamp": "2019-01-01 01:00:00",
+        "max_timestamp": "2022-09-24 20:00:00"
+      },
+      "val": {
+        "rows": 7009,
+        "min_timestamp": "2022-09-24 21:00:00",
+        "max_timestamp": "2023-07-13 21:00:00"
+      },
+      "test": {
+        "rows": 7010,
+        "min_timestamp": "2023-07-13 22:00:00",
+        "max_timestamp": "2024-04-30 23:00:00"
+      }
+    },
+    "nasa_battery_soh_cell_grouped": {
+      "train": {
+        "rows": 47741
+      },
+      "val": {
+        "rows": 47224
+      },
+      "test": {
+        "rows": 46490
+      }
+    },
+    "renewable_forecasting": {
+      "train": {
+        "rows": 22687,
+        "min_timestamp": "2021-09-01 01:00:00",
+        "max_timestamp": "2024-04-22 18:00:00"
+      },
+      "val": {
+        "rows": 4861,
+        "min_timestamp": "2024-04-22 19:00:00",
+        "max_timestamp": "2024-11-23 15:00:00"
+      },
+      "test": {
+        "rows": 4862,
+        "min_timestamp": "2024-11-23 16:00:00",
+        "max_timestamp": "2025-06-24 23:00:00"
+      }
+    },
+    "solar_forecasting": {
+      "train": {
+        "rows": 22862,
+        "min_timestamp": "2021-09-01 01:00:00",
+        "max_timestamp": "2024-04-28 22:00:00"
+      },
+      "val": {
+        "rows": 4899,
+        "min_timestamp": "2024-04-28 23:00:00",
+        "max_timestamp": "2024-11-22 06:00:00"
+      },
+      "test": {
+        "rows": 4899,
+        "min_timestamp": "2024-11-22 07:00:00",
+        "max_timestamp": "2025-06-24 23:00:00"
+      }
+    },
+    "wind_forecasting": {
+      "train": {
+        "rows": 23170,
+        "min_timestamp": "2021-09-01 01:00:00",
+        "max_timestamp": "2024-04-27 04:00:00"
+      },
+      "val": {
+        "rows": 4965,
+        "min_timestamp": "2024-04-27 05:00:00",
+        "max_timestamp": "2024-11-28 19:00:00"
+      },
+      "test": {
+        "rows": 4966,
+        "min_timestamp": "2024-11-28 20:00:00",
+        "max_timestamp": "2025-06-24 23:00:00"
+      }
+    }
+  },
+  "baseline_metrics": {
+    "demand_forecasting": {
+      "persistence_test": {
+        "rmse": 6706.3895,
+        "mae": 4901.4958,
+        "r2": 0.908
+      },
+      "seasonal_naive_test": {
+        "rmse": 7875.0679,
+        "mae": 5409.6868,
+        "r2": 0.8731
+      },
+      "ridge_linear_test": {
+        "rmse": 4343.2854,
+        "mae": 3111.5603,
+        "r2": 0.9614
+      },
+      "rolling_origin_cv": [
+        {
+          "fold": 1,
+          "train_rows": 12761,
+          "eval_rows": 4253,
+          "eval_range": [
+            "2023-02-16 00:00:00",
+            "2023-08-12 04:00:00"
+          ],
+          "rmse": 3343.9479,
+          "mae": 2586.2743,
+          "r2": 0.9542
+        },
+        {
+          "fold": 2,
+          "train_rows": 18432,
+          "eval_rows": 4254,
+          "eval_range": [
+            "2023-10-10 07:00:00",
+            "2024-04-04 12:00:00"
+          ],
+          "rmse": 3483.3974,
+          "mae": 2653.1242,
+          "r2": 0.9745
+        },
+        {
+          "fold": 3,
+          "train_rows": 22686,
+          "eval_rows": 4254,
+          "eval_range": [
+            "2024-04-04 13:00:00",
+            "2024-09-29 02:00:00"
+          ],
+          "rmse": 3903.9934,
+          "mae": 2806.3479,
+          "r2": 0.9096
+        }
+      ]
+    },
+    "solar_forecasting": {
+      "persistence_test": {
+        "rmse": 7746.6829,
+        "mae": 4878.6755,
+        "r2": 0.8824
+      },
+      "seasonal_naive_test": {
+        "rmse": 3078.6977,
+        "mae": 1202.1238,
+        "r2": 0.9814
+      },
+      "ridge_linear_test": {
+        "rmse": 2634.2763,
+        "mae": 1518.8948,
+        "r2": 0.9864
+      },
+      "rolling_origin_cv": [
+        {
+          "fold": 1,
+          "train_rows": 12492,
+          "eval_rows": 4164,
+          "eval_range": [
+            "2023-02-09 11:00:00",
+            "2023-08-11 12:00:00"
+          ],
+          "rmse": 1463.0998,
+          "mae": 1025.9293,
+          "r2": 0.9906
+        },
+        {
+          "fold": 2,
+          "train_rows": 18044,
+          "eval_rows": 4164,
+          "eval_range": [
+            "2023-10-08 09:00:00",
+            "2024-04-01 06:00:00"
+          ],
+          "rmse": 1582.5728,
+          "mae": 1057.6184,
+          "r2": 0.9904
+        },
+        {
+          "fold": 3,
+          "train_rows": 22208,
+          "eval_rows": 4164,
+          "eval_range": [
+            "2024-04-01 07:00:00",
+            "2024-09-23 21:00:00"
+          ],
+          "rmse": 2117.173,
+          "mae": 1209.969,
+          "r2": 0.9848
+        }
+      ],
+      "solar_evaluation_blocks": {
+        "all_hours_test": {
+          "sample_count": 4899,
+          "mae": 1518.8948,
+          "rmse": 2634.2763,
+          "r2": 0.9864,
+          "actual_mean": 18389.8495,
+          "actual_max": 64701.19,
+          "prediction_min": -1101.4139,
+          "prediction_max": 64919.4543,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "daylight_only_test": {
+          "sample_count": 2760,
+          "mae": 2298.815,
+          "rmse": 3456.325,
+          "r2": 0.9731,
+          "actual_mean": 32594.9459,
+          "actual_max": 64701.19,
+          "prediction_min": -975.7362,
+          "prediction_max": 64919.4543,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "nighttime_only_test": {
+          "sample_count": 1736,
+          "mae": 380.9932,
+          "rmse": 492.4781,
+          "r2": null,
+          "actual_mean": 0.0,
+          "actual_max": 0.0,
+          "prediction_min": -805.4183,
+          "prediction_max": 1830.1449,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "extreme_p90_daylight_test": {
+          "sample_count": 276,
+          "mae": 1505.1264,
+          "rmse": 4436.9896,
+          "r2": -10.1094,
+          "actual_mean": 61623.2491,
+          "actual_max": 64701.19,
+          "prediction_min": 20190.3391,
+          "prediction_max": 64919.4543,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        }
+      },
+      "solar_seasonal_breakdown": {
+        "Winter": {
+          "sample_count": 1163,
+          "mae": 2235.2568,
+          "rmse": 3071.2032,
+          "r2": 0.9785,
+          "actual_mean": 29044.3326,
+          "actual_max": 63603.63,
+          "prediction_min": -761.5936,
+          "prediction_max": 63431.4963,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "Summer": {
+          "sample_count": 1169,
+          "mae": 2319.7205,
+          "rmse": 3908.1995,
+          "r2": 0.9664,
+          "actual_mean": 36875.7782,
+          "actual_max": 64701.19,
+          "prediction_min": 1616.9329,
+          "prediction_max": 64919.4543,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "Monsoon": {
+          "sample_count": 312,
+          "mae": 2526.6595,
+          "rmse": 3293.9128,
+          "r2": 0.9661,
+          "actual_mean": 32637.8071,
+          "actual_max": 61806.15,
+          "prediction_min": 2534.9758,
+          "prediction_max": 62471.3624,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "PostMonsoon": {
+          "sample_count": 116,
+          "mae": 2112.541,
+          "rmse": 2561.6904,
+          "r2": 0.9807,
+          "actual_mean": 24937.1657,
+          "actual_max": 52421.95,
+          "prediction_min": -975.7362,
+          "prediction_max": 52455.9051,
+          "excluded_rows": 637,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "solar_irradiance_missing_flag": 0
+          }
+        }
+      }
+    },
+    "wind_forecasting": {
+      "persistence_test": {
+        "rmse": 801.178,
+        "mae": 606.3918,
+        "r2": 0.9788
+      },
+      "seasonal_naive_test": {
+        "rmse": 2559.3845,
+        "mae": 1962.4774,
+        "r2": 0.7833
+      },
+      "ridge_linear_test": {
+        "rmse": 709.3305,
+        "mae": 529.081,
+        "r2": 0.9834
+      },
+      "rolling_origin_cv": [
+        {
+          "fold": 1,
+          "train_rows": 12660,
+          "eval_rows": 4221,
+          "eval_range": [
+            "2023-02-11 19:00:00",
+            "2023-08-06 15:00:00"
+          ],
+          "rmse": 672.1392,
+          "mae": 504.6518,
+          "r2": 0.9874
+        },
+        {
+          "fold": 2,
+          "train_rows": 18287,
+          "eval_rows": 4221,
+          "eval_range": [
+            "2023-10-04 06:00:00",
+            "2024-03-29 15:00:00"
+          ],
+          "rmse": 569.9761,
+          "mae": 408.8256,
+          "r2": 0.9625
+        },
+        {
+          "fold": 3,
+          "train_rows": 22508,
+          "eval_rows": 4220,
+          "eval_range": [
+            "2024-03-29 16:00:00",
+            "2024-10-01 04:00:00"
+          ],
+          "rmse": 758.8474,
+          "mae": 566.2104,
+          "r2": 0.9835
+        }
+      ]
+    },
+    "renewable_forecasting": {
+      "persistence_test": {
+        "rmse": 7482.9893,
+        "mae": 4867.4891,
+        "r2": 0.8833
+      },
+      "seasonal_naive_test": {
+        "rmse": 3875.0225,
+        "mae": 2649.3335,
+        "r2": 0.9687
+      },
+      "ridge_linear_test": {
+        "rmse": 3122.7636,
+        "mae": 2259.387,
+        "r2": 0.9797
+      },
+      "rolling_origin_cv": [
+        {
+          "fold": 1,
+          "train_rows": 12396,
+          "eval_rows": 4132,
+          "eval_range": [
+            "2023-02-05 11:00:00",
+            "2023-08-05 18:00:00"
+          ],
+          "rmse": 1929.4245,
+          "mae": 1492.0024,
+          "r2": 0.9844
+        },
+        {
+          "fold": 2,
+          "train_rows": 17906,
+          "eval_rows": 4132,
+          "eval_range": [
+            "2023-10-02 15:00:00",
+            "2024-03-26 17:00:00"
+          ],
+          "rmse": 2126.3545,
+          "mae": 1618.0388,
+          "r2": 0.9797
+        },
+        {
+          "fold": 3,
+          "train_rows": 22038,
+          "eval_rows": 4132,
+          "eval_range": [
+            "2024-03-26 18:00:00",
+            "2024-09-25 17:00:00"
+          ],
+          "rmse": 2865.2957,
+          "mae": 1946.8455,
+          "r2": 0.973
+        }
+      ],
+      "solar_evaluation_blocks": {
+        "all_hours_test": {
+          "sample_count": 4862,
+          "mae": 2259.387,
+          "rmse": 3122.7636,
+          "r2": 0.9797,
+          "actual_mean": 27278.9406,
+          "actual_max": 81418.07,
+          "prediction_min": 1077.0613,
+          "prediction_max": 79403.9101,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "daylight_only_test": {
+          "sample_count": 2735,
+          "mae": 3019.8304,
+          "rmse": 3905.5514,
+          "r2": 0.9653,
+          "actual_mean": 40429.2897,
+          "actual_max": 81418.07,
+          "prediction_min": 1077.0613,
+          "prediction_max": 79403.9101,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "nighttime_only_test": {
+          "sample_count": 1727,
+          "mae": 1139.0486,
+          "rmse": 1451.5342,
+          "r2": 0.9094,
+          "actual_mean": 10464.9572,
+          "actual_max": 27963.48,
+          "prediction_min": 2080.5295,
+          "prediction_max": 27020.3095,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "extreme_p90_daylight_test": {
+          "sample_count": 274,
+          "mae": 1815.2127,
+          "rmse": 2389.8194,
+          "r2": 0.3469,
+          "actual_mean": 69090.6186,
+          "actual_max": 81418.07,
+          "prediction_min": 58037.4094,
+          "prediction_max": 79403.9101,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        }
+      },
+      "solar_seasonal_breakdown": {
+        "Winter": {
+          "sample_count": 1160,
+          "mae": 2955.3087,
+          "rmse": 3792.6578,
+          "r2": 0.9647,
+          "actual_mean": 34614.0124,
+          "actual_max": 72163.46,
+          "prediction_min": 3118.8723,
+          "prediction_max": 72892.2948,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "Summer": {
+          "sample_count": 1169,
+          "mae": 3020.8759,
+          "rmse": 4004.2655,
+          "r2": 0.9617,
+          "actual_mean": 44410.2849,
+          "actual_max": 75723.52,
+          "prediction_min": 6865.6617,
+          "prediction_max": 75693.1425,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "Monsoon": {
+          "sample_count": 312,
+          "mae": 3360.3157,
+          "rmse": 4130.0449,
+          "r2": 0.9478,
+          "actual_mean": 50980.656,
+          "actual_max": 81418.07,
+          "prediction_min": 11298.4791,
+          "prediction_max": 79403.9101,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        },
+        "PostMonsoon": {
+          "sample_count": 94,
+          "mae": 2672.9313,
+          "rmse": 3206.2897,
+          "r2": 0.9672,
+          "actual_mean": 27662.3957,
+          "actual_max": 55823.27,
+          "prediction_min": 1077.0613,
+          "prediction_max": 54654.2943,
+          "excluded_rows": 875,
+          "quality_flag_counts": {
+            "astronomic_night_flag": 12537,
+            "solar_night_corrupt_flag": 524,
+            "solar_twilight_corruption_flag": 34,
+            "solar_freeze_flag": 77,
+            "wind_freeze_flag": 282,
+            "solar_irradiance_missing_flag": 0
+          }
+        }
+      }
+    },
+    "anomaly_detection": {
+      "majority_test": {
+        "accuracy": 0.7626,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.0,
+        "confusion_matrix": {
+          "tn": 42003,
+          "fp": 0,
+          "fn": 13077,
+          "tp": 0
+        }
+      },
+      "linear_threshold_test": {
+        "accuracy": 0.769,
+        "precision": 0.7229,
+        "recall": 0.0439,
+        "f1": 0.0828,
+        "false_alarm_rate": 0.0052,
+        "confusion_matrix": {
+          "tn": 41783,
+          "fp": 220,
+          "fn": 12503,
+          "tp": 574
+        },
+        "roc_auc": 0.8589,
+        "pr_auc": 0.5418
+      },
+      "logistic_regression_test": {
+        "accuracy": 0.7814,
+        "precision": 0.5309,
+        "recall": 0.6797,
+        "f1": 0.5961,
+        "false_alarm_rate": 0.187,
+        "confusion_matrix": {
+          "tn": 34149,
+          "fp": 7854,
+          "fn": 4189,
+          "tp": 8888
+        },
+        "roc_auc": 0.859,
+        "pr_auc": 0.55,
+        "selected_val_threshold": 0.3
+      },
+      "random_forest_test": {
+        "accuracy": 0.8261,
+        "precision": 0.6002,
+        "recall": 0.8016,
+        "f1": 0.6865,
+        "false_alarm_rate": 0.1662,
+        "confusion_matrix": {
+          "tn": 35021,
+          "fp": 6982,
+          "fn": 2594,
+          "tp": 10483
+        },
+        "roc_auc": 0.9,
+        "pr_auc": 0.6507,
+        "selected_val_threshold": 0.5
+      },
+      "xgboost_test": {
+        "accuracy": 0.8007,
+        "precision": 0.5525,
+        "recall": 0.8435,
+        "f1": 0.6677,
+        "false_alarm_rate": 0.2127,
+        "confusion_matrix": {
+          "tn": 33070,
+          "fp": 8933,
+          "fn": 2047,
+          "tp": 11030
+        },
+        "roc_auc": 0.8838,
+        "pr_auc": 0.6106,
+        "selected_val_threshold": 0.35
+      },
+      "lightgbm_test": {
+        "accuracy": 0.8079,
+        "precision": 0.5631,
+        "recall": 0.8504,
+        "f1": 0.6776,
+        "false_alarm_rate": 0.2054,
+        "confusion_matrix": {
+          "tn": 33376,
+          "fp": 8627,
+          "fn": 1956,
+          "tp": 11121
+        },
+        "roc_auc": 0.8895,
+        "pr_auc": 0.6167,
+        "selected_val_threshold": 0.3
+      }
+    },
+    "grid_sentinel_demand_forecasting": {
+      "persistence_test": {
+        "rmse": 5518.872,
+        "mae": 4313.521,
+        "r2": 0.9307
+      },
+      "seasonal_naive_test": {
+        "rmse": 6291.0645,
+        "mae": 4621.4999,
+        "r2": 0.9099
+      },
+      "ridge_linear_test": {
+        "rmse": 2819.2844,
+        "mae": 2149.546,
+        "r2": 0.9819
+      },
+      "rolling_origin_cv": [
+        {
+          "fold": 1,
+          "train_rows": 17872,
+          "eval_rows": 5958,
+          "eval_range": [
+            "2021-01-14 17:00:00",
+            "2021-09-19 22:00:00"
+          ],
+          "rmse": 2407.2736,
+          "mae": 1831.601,
+          "r2": 0.9717
+        },
+        {
+          "fold": 2,
+          "train_rows": 25816,
+          "eval_rows": 5957,
+          "eval_range": [
+            "2021-12-11 17:00:00",
+            "2022-08-16 21:00:00"
+          ],
+          "rmse": 2710.2671,
+          "mae": 2051.0011,
+          "r2": 0.9791
+        },
+        {
+          "fold": 3,
+          "train_rows": 31773,
+          "eval_rows": 5958,
+          "eval_range": [
+            "2022-08-16 22:00:00",
+            "2023-04-22 03:00:00"
+          ],
+          "rmse": 2560.7376,
+          "mae": 1975.4785,
+          "r2": 0.9821
+        }
+      ]
+    },
+    "godishala_feeder_substation_forecasting": {
+      "persistence_test": {
+        "rmse": 480.1994,
+        "mae": 217.3585,
+        "r2": 0.8125
+      },
+      "seasonal_naive_test": {
+        "rmse": 398.8683,
+        "mae": 215.5861,
+        "r2": 0.8706
+      },
+      "ridge_linear_test": {
+        "rmse": 378.1974,
+        "mae": 244.4488,
+        "r2": 0.8837
+      },
+      "rolling_origin_cv": [
+        {
+          "fold": 1,
+          "train_rows": 3350,
+          "eval_rows": 1117,
+          "eval_range": [
+            "2021-05-20 16:00:00",
+            "2021-07-06 04:00:00"
+          ],
+          "rmse": 260.1057,
+          "mae": 205.6363,
+          "r2": 0.7278
+        },
+        {
+          "fold": 2,
+          "train_rows": 4839,
+          "eval_rows": 1117,
+          "eval_range": [
+            "2021-07-21 17:00:00",
+            "2021-09-06 05:00:00"
+          ],
+          "rmse": 591.4764,
+          "mae": 400.0129,
+          "r2": 0.8206
+        },
+        {
+          "fold": 3,
+          "train_rows": 5956,
+          "eval_rows": 1116,
+          "eval_range": [
+            "2021-09-06 06:00:00",
+            "2021-10-22 17:00:00"
+          ],
+          "rmse": 389.2294,
+          "mae": 275.6497,
+          "r2": 0.8584
+        }
+      ]
+    },
+    "nasa_battery_soh_cell_grouped": {
+      "ridge_linear_test": {
+        "rmse": 6.7699,
+        "mae": 5.7908,
+        "r2": 0.7777
+      }
+    }
+  },
+  "known_semantic_limitations": [
+    "india_demand_daily.parquet contains 33 duplicate date primary keys from many-to-many daily join.",
+    "battery_features.parquet contains 30 cross-gap lag values across missing calendar days and used 1/15 hr throughput.",
+    "battery_observations.parquet DELTA_ESS is stored energy (SOC/100*ESS_MAX), not step delta; site identity unverified.",
+    "1h_ahead forecasting tasks include same-timestamp observed NASA POWER weather (nowcast/NWP-assisted assumption).",
+    "NASA POWER hourly LST (UTC+05:00 at 78.48E) joined naively to demand timestamps without explicit tz metadata.",
+    "National All-India demand/renewable features joined with Hyderabad-only proxy weather.",
+    "diesel_fleet_daily.parquet mixes unflagged records with CHETNA prediction_flag S/PS/P and annual FY capacity."
+  ]
+}

@@ -1,0 +1,16 @@
+dataset_family: weather_external
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: true
+essential_columns_by_table:
+  default: ["time"]
+physical_bounds:
+  "temperature_2m (°C)": [-50.0, 65.0]
+  "relative_humidity_2m (%)": [0.0, 100.0]
+  "cloud_cover (%)": [0.0, 100.0]
+  "shortwave_radiation (W/m²)": [0.0, 1600.0]
+outlier_columns: []

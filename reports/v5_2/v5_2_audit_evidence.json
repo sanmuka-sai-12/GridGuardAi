@@ -1,0 +1,1046 @@
+{
+  "generated_at": "2026-12-06T11:46:28Z",
+  "remediation_run_id": "rem_v5_2_20261206T114623Z",
+  "sol001_investigation": {
+    "total_rows": 33432,
+    "astronomical_night_rows": 13971,
+    "positive_nighttime_solar_rows": 11744,
+    "gt_50mw_nighttime_rows": 6963,
+    "gt_500mw_nighttime_rows": 629,
+    "max_nighttime_solar_mw": 64300.61,
+    "flag_vs_noaa_elevation_match_rows": 31998,
+    "flag_vs_noaa_elevation_mismatch_rows": 1434,
+    "categories": [
+      {
+        "root_cause_category": "CONFIRMED_EVENING_UNFLAGGED_SCADA_DRIFT_20_23IST",
+        "count": 4663,
+        "min_mw": 0.0001,
+        "median_mw": 64.21,
+        "max_mw": 498.0761
+      },
+      {
+        "root_cause_category": "CONFIRMED_MORNING_LOW_DRIFT_LE50MW",
+        "count": 2848,
+        "min_mw": 0.0002,
+        "median_mw": 19.7897,
+        "max_mw": 49.9765
+      },
+      {
+        "root_cause_category": "CONFIRMED_MORNING_NIGHT_OFFSET_50_TO_500MW",
+        "count": 3604,
+        "min_mw": 50.0099,
+        "median_mw": 109.8184,
+        "max_mw": 498.6978
+      },
+      {
+        "root_cause_category": "CONFIRMED_SCADA_FREEZE_OR_CORRUPT_GT500MW",
+        "count": 629,
+        "min_mw": 502.3667,
+        "median_mw": 1312.73,
+        "max_mw": 64300.61
+      }
+    ]
+  },
+  "solar_v51_vs_v52": {
+    "v51_blocks": {
+      "all_hours_test": {
+        "sample_count": 4899,
+        "mae": 1518.8948,
+        "rmse": 2634.2763,
+        "r2": 0.9864,
+        "actual_mean": 18389.8495,
+        "actual_max": 64701.19,
+        "prediction_min": -1101.4139,
+        "prediction_max": 64919.4543,
+        "excluded_rows": 637,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 12537,
+          "solar_night_corrupt_flag": 524,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      },
+      "daylight_only_test": {
+        "sample_count": 2760,
+        "mae": 2298.815,
+        "rmse": 3456.325,
+        "r2": 0.9731,
+        "actual_mean": 32594.9459,
+        "actual_max": 64701.19,
+        "prediction_min": -975.7362,
+        "prediction_max": 64919.4543,
+        "excluded_rows": 637,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 12537,
+          "solar_night_corrupt_flag": 524,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      },
+      "nighttime_only_test": {
+        "sample_count": 1736,
+        "mae": 380.9932,
+        "rmse": 492.4781,
+        "r2": null,
+        "actual_mean": 0.0,
+        "actual_max": 0.0,
+        "prediction_min": -805.4183,
+        "prediction_max": 1830.1449,
+        "excluded_rows": 637,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 12537,
+          "solar_night_corrupt_flag": 524,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      },
+      "extreme_p90_daylight_test": {
+        "sample_count": 276,
+        "mae": 1505.1264,
+        "rmse": 4436.9896,
+        "r2": -10.1094,
+        "actual_mean": 61623.2491,
+        "actual_max": 64701.19,
+        "prediction_min": 20190.3391,
+        "prediction_max": 64919.4543,
+        "excluded_rows": 637,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 12537,
+          "solar_night_corrupt_flag": 524,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      }
+    },
+    "v52_blocks": {
+      "all_hours_test": {
+        "sample_count": 4988,
+        "mae": 1488.5636,
+        "rmse": 2607.6404,
+        "r2": 0.9866,
+        "actual_mean": 17844.1572,
+        "actual_max": 64701.19,
+        "prediction_min": -1297.0194,
+        "prediction_max": 64941.0076,
+        "excluded_rows": 134,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 13971,
+          "solar_night_corrupt_flag": 0,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      },
+      "daylight_only_test": {
+        "sample_count": 2719,
+        "mae": 2302.8309,
+        "rmse": 3475.488,
+        "r2": 0.9728,
+        "actual_mean": 32703.9535,
+        "actual_max": 64701.19,
+        "prediction_min": -934.7007,
+        "prediction_max": 64941.0076,
+        "excluded_rows": 134,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 13971,
+          "solar_night_corrupt_flag": 0,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      },
+      "nighttime_only_test": {
+        "sample_count": 1861,
+        "mae": 387.9571,
+        "rmse": 497.3883,
+        "r2": null,
+        "actual_mean": 0.0,
+        "actual_max": 0.0,
+        "prediction_min": -779.2883,
+        "prediction_max": 1690.2523,
+        "excluded_rows": 134,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 13971,
+          "solar_night_corrupt_flag": 0,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      },
+      "extreme_p90_daylight_test": {
+        "sample_count": 272,
+        "mae": 1513.9485,
+        "rmse": 4500.5592,
+        "r2": -10.7713,
+        "actual_mean": 61656.7483,
+        "actual_max": 64701.19,
+        "prediction_min": 19845.8498,
+        "prediction_max": 64941.0076,
+        "excluded_rows": 134,
+        "quality_flag_counts": {
+          "astronomic_night_flag": 13971,
+          "solar_night_corrupt_flag": 0,
+          "solar_twilight_corruption_flag": 34,
+          "solar_freeze_flag": 77,
+          "solar_irradiance_missing_flag": 0
+        }
+      }
+    },
+    "v52_raw_vs_physics_clipped": {
+      "raw_ridge": {
+        "all_hours": {
+          "rmse": 2607.6404,
+          "mae": 1488.5636,
+          "r2": 0.9866
+        },
+        "daylight_only": {
+          "rmse": 3475.488,
+          "mae": 2302.8309,
+          "r2": 0.9728
+        },
+        "extreme_p90_daylight": {
+          "rmse": 4500.5592,
+          "mae": 1513.9485,
+          "r2": -10.7713
+        },
+        "nighttime_mae": 387.9571,
+        "nighttime_actual_max": 0.0
+      },
+      "physics_clipped_ridge": {
+        "all_hours": {
+          "rmse": 2587.7556,
+          "mae": 1330.7085,
+          "r2": 0.9868
+        },
+        "daylight_only": {
+          "rmse": 3475.0325,
+          "mae": 2300.1734,
+          "r2": 0.9728
+        },
+        "extreme_p90_daylight": {
+          "rmse": 4500.5592,
+          "mae": 1513.9485,
+          "r2": -10.7713
+        },
+        "nighttime_mae": 0.0,
+        "nighttime_actual_max": 0.0
+      }
+    }
+  },
+  "nasa_v51_vs_v52": {
+    "excluded_features": [
+      "assigned_checkpoint_cycle",
+      "battery",
+      "capacity_ah",
+      "end_abs_time_s",
+      "event_order_chronological",
+      "event_order_type",
+      "event_type",
+      "initial_capacity_ah",
+      "is_initial_capacity_available_at_prediction_time",
+      "label_charge_count",
+      "mat_step_index",
+      "source_file",
+      "start_abs_time_s"
+    ],
+    "approved_features_count": 21,
+    "approved_features": [
+      "event_type_discharge",
+      "sample_count",
+      "duration_s",
+      "current_mean_a",
+      "current_abs_mean_a",
+      "current_throughput_signed_ah",
+      "throughput_magnitude_ah",
+      "energy_signed_wh",
+      "energy_magnitude_wh",
+      "power_mean_signed_w",
+      "power_mean_magnitude_w",
+      "voltage_start",
+      "voltage_end",
+      "voltage_delta_signed",
+      "dq_dv_max_ahpv",
+      "voltage_pdf_std",
+      "voltage_pdf_min",
+      "voltage_pdf_q75",
+      "voltage_pdf_q90",
+      "voltage_pdf_max",
+      "voltage_pdf_skew"
+    ],
+    "old_ridge_test": {
+      "rmse": 6.7699,
+      "mae": 5.7908,
+      "r2": 0.7777
+    },
+    "new_ridge_test": {
+      "rmse": 9.8534,
+      "mae": 7.2937,
+      "r2": 0.5291
+    }
+  },
+  "verification": {
+    "catalog": {
+      "generated_at": "2026-12-06T11:46:28Z",
+      "reference_version": "v5.2",
+      "catalog_dir": "D:\\GridGuardAi\\metadata\\catalog",
+      "counts": {
+        "dataset_catalog": 127,
+        "source_registry": 33,
+        "column_dictionary": 3480,
+        "dataset_relationships": 51,
+        "dataset_quality_summary": 127
+      },
+      "postgres_sync": {
+        "dataset_catalog": 127
+      }
+    },
+    "lineage": {
+      "generated_at": "2026-12-06T11:46:31Z",
+      "reference_version": "v5.2",
+      "status": "PASS",
+      "node_counts": {
+        "silver": 67,
+        "gold": 24,
+        "feature_store": 10,
+        "model_ready": 8
+      },
+      "edge_count": 582,
+      "source_records_tracked": 494,
+      "unique_source_files_tracked": 462,
+      "missing_sha256_count": 0,
+      "column_mappings_count": 1727,
+      "transformations_registered": 6,
+      "orphans": {
+        "gold": [],
+        "feature_store": [],
+        "model_ready": []
+      },
+      "postgres_sync": {
+        "source_lineage": 494,
+        "transformation_registry": 6,
+        "column_lineage_inserted": 0,
+        "column_lineage_total_seen": 1727,
+        "pipeline_run_lineage": 1
+      },
+      "lineage_dir": "D:\\GridGuardAi\\metadata\\lineage"
+    },
+    "physics": {
+      "generated_at": "2026-12-06T11:46:31Z",
+      "reference_version": "v5.2",
+      "overall_status": "WARNING",
+      "total_rules_executed": 27,
+      "classification_counts": {
+        "PASS": 19,
+        "VALID_EVENT": 4,
+        "SUSPICIOUS": 4,
+        "INVALID": 0
+      },
+      "total_invalid_rows": 0,
+      "total_suspicious_rows": 115438,
+      "total_valid_event_rows": 57636
+    },
+    "physics_rules": [
+      {
+        "rule_id": "DEM-001",
+        "domain": "demand",
+        "table": "gold/demand/india_demand_hourly.parquet",
+        "rule": "Non-negative hourly demand and documented SCADA freeze/outage events",
+        "bound_source": "Physical non-negativity + NLDC SCADA telemetry flags",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 39,
+        "valid_event_count": 23,
+        "classification": "VALID_EVENT",
+        "sample_records": [
+          {
+            "timestamp_hour": "2021-10-08 20:00:00",
+            "demand_mw": 0.0,
+            "freeze": true,
+            "outage": true
+          },
+          {
+            "timestamp_hour": "2021-10-08 21:00:00",
+            "demand_mw": 0.0,
+            "freeze": true,
+            "outage": true
+          },
+          {
+            "timestamp_hour": "2021-10-08 22:00:00",
+            "demand_mw": 0.0,
+            "freeze": true,
+            "outage": true
+          },
+          {
+            "timestamp_hour": "2021-10-08 23:00:00",
+            "demand_mw": 0.0,
+            "freeze": true,
+            "outage": true
+          },
+          {
+            "timestamp_hour": "2021-10-09 00:00:00",
+            "demand_mw": 0.0,
+            "freeze": true,
+            "outage": true
+          }
+        ]
+      },
+      {
+        "rule_id": "DEM-002",
+        "domain": "demand",
+        "table": "gold/demand/india_demand_daily.parquet",
+        "rule": "Daily load factor consistency: (E_MWh / 24h) / P_peak_MW in (0, 1.05]",
+        "bound_source": "Energy-to-peak physical identity (avg power <= peak power)",
+        "checked_rows": 3888,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "DEM-003",
+        "domain": "demand",
+        "table": "gold/substation/godishala_substation_hourly.parquet",
+        "rule": "3-phase active power identity sqrt(3)*V_kV*I_A*PF vs measured power_kw & shutdown 0V events",
+        "bound_source": "3-phase AC electrical power law + Godishala 33/11kV shutdown logs",
+        "checked_rows": 8760,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "DEM-004",
+        "domain": "demand",
+        "table": "gold/smart_meter/ceew_hourly.parquet",
+        "rule": "Non-negative CEEW smart meter consumption and 0V power-cut preservation",
+        "bound_source": "Meter register monotonicity & CEEW zero-voltage outage flag",
+        "checked_rows": 36912,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 28756,
+        "classification": "VALID_EVENT",
+        "sample_records": []
+      },
+      {
+        "rule_id": "SOL-001",
+        "domain": "solar",
+        "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+        "rule": "No positive solar generation during verified India astronomical night (max solar elevation <= 0 deg)",
+        "bound_source": "7-point India NOAA astronomical elevation model (68.7E..97.0E, 8.1N..28.6N)",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 13971,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "SOL-002",
+        "domain": "solar",
+        "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+        "rule": "Solar generation <= 82,038.0 MW capacity envelope",
+        "bound_source": "MNRE Oct-2022 state capacity (60768.9 MW * 1.35)",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "SOL-003",
+        "domain": "solar",
+        "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+        "rule": "Non-negative solar generation (solar_mw >= 0 MW)",
+        "bound_source": "Physical non-negativity of PV inverter output",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "SOL-004",
+        "domain": "solar",
+        "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+        "rule": "Solar timestamp non-null, unique, and strictly monotonically increasing (IST)",
+        "bound_source": "Canonical hourly IST time-series index invariant",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "SOL-005",
+        "domain": "solar",
+        "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+        "rule": "Solar unit/MW consistency between renewable Gold and demand Gold hourly series",
+        "bound_source": "Cross-table MW canonical equality",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "SOL-006",
+        "domain": "solar",
+        "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+        "rule": "Geographic daylight flag matches multi-point India NOAA solar elevation <= 0 deg",
+        "bound_source": "7-point India bounding grid astronomical twilight verification",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "SOL-003-MOD",
+        "domain": "solar",
+        "table": "gold/renewable/india_renewable_modeled_hourly.parquet",
+        "rule": "Modeled irradiance [0, 1361] W/m2, PV CF [0, 1], and 100kW output [0, 100] kW",
+        "bound_source": "Solar constant (1361 W/m2) & modeled 100kW PV nameplate rating",
+        "checked_rows": 51696,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "WND-001",
+        "domain": "wind",
+        "table": "silver/equipment/wind_turbine_power_curves.parquet",
+        "rule": "Wind power curve monotonicity >= 0 and Betz power coefficient Cp <= 16/27 (0.593)",
+        "bound_source": "Betz aerodynamic limit & Silver equipment power curve",
+        "checked_rows": 50,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "WND-002",
+        "domain": "wind",
+        "table": "gold/renewable/india_renewable_modeled_hourly.parquet",
+        "rule": "Modeled wind outputs within [0, nameplate kW] (3400kW & 85kW) and respect low-wind cut-in",
+        "bound_source": "Wind turbine rated bounds (3400kW / 85kW; curve ref max=3370.1kW)",
+        "checked_rows": 51696,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "WND-003",
+        "domain": "wind",
+        "table": "gold/renewable/india_renewable_observations_hourly.parquet",
+        "rule": "Non-negative observed national wind_mw and telemetry freeze tracking",
+        "bound_source": "Physical non-negativity + NLDC SCADA freeze flags",
+        "checked_rows": 33432,
+        "invalid_count": 0,
+        "suspicious_count": 282,
+        "valid_event_count": 0,
+        "classification": "SUSPICIOUS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "BAT-001",
+        "domain": "battery",
+        "table": "gold/battery/battery_operations.parquet",
+        "rule": "SOC in [0, 100]%, daily DoD in [0, 100]%, SOC + instantaneous_dod == 100%, E_stored == ESS_max * SOC / 100, and calendar gaps",
+        "bound_source": "Battery energy storage identity + published ess_max_kwh column",
+        "checked_rows": 367200,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 30,
+        "classification": "VALID_EVENT",
+        "sample_records": [
+          {
+            "timestamp": "2019-03-04 00:00:00",
+            "soc_pct": 64.34026066522881,
+            "dod_pct": 28.78801268336145,
+            "ess_kwh": 19.76532807635829
+          },
+          {
+            "timestamp": "2019-04-16 00:00:00",
+            "soc_pct": 30.53128398736038,
+            "dod_pct": 46.74885637125254,
+            "ess_kwh": 9.379210440917108
+          },
+          {
+            "timestamp": "2019-05-02 00:00:00",
+            "soc_pct": 30.65207373903509,
+            "dod_pct": 36.35989118847425,
+            "ess_kwh": 9.41631705263158
+          },
+          {
+            "timestamp": "2019-05-06 00:00:00",
+            "soc_pct": 0.0,
+            "dod_pct": 37.15491286302823,
+            "ess_kwh": 0.0
+          },
+          {
+            "timestamp": "2019-05-24 00:00:00",
+            "soc_pct": 86.83010544008151,
+            "dod_pct": 13.1698945599185,
+            "ess_kwh": 26.674208391193037
+          }
+        ]
+      },
+      {
+        "rule_id": "BAT-002",
+        "domain": "battery",
+        "table": "gold/battery/zenodo_nasa_rw_clean.parquet",
+        "rule": "NASA Li-ion reference capacity > 0 Ah, SOH% in (0, 115]%, and SOH == 100 * capacity / initial_capacity",
+        "bound_source": "NASA Random Walk cell initial_capacity_ah reference",
+        "checked_rows": 141455,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "DSL-001",
+        "domain": "diesel",
+        "table": "gold/diesel/diesel_generator_50hz_parameters.parquet",
+        "rule": "50 Hz diesel generator rated_power_kw > 0, fuel_l_per_hour > 0, load_percent in (0, 110]",
+        "bound_source": "Manufacturer 50Hz datasheet parameters",
+        "checked_rows": 8,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "DSL-002",
+        "domain": "diesel",
+        "table": "gold/diesel/diesel_fleet_daily.parquet",
+        "rule": "Daily fleet MWh <= installed_capacity_mw * 24h (+15% overload margin); track negative net auxiliary consumption & vendor flags",
+        "bound_source": "Daily capacity-energy ceiling (24h * rated MW) + CHETNA vendor flags",
+        "checked_rows": 24729,
+        "invalid_count": 0,
+        "suspicious_count": 6225,
+        "valid_event_count": 0,
+        "classification": "SUSPICIOUS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "WTH-001",
+        "domain": "weather",
+        "table": "gold/weather/india_weather_external_hourly.parquet",
+        "rule": "Temperature in [-20.0, 58.0] C, RH/cloud in [0,100]%, irradiance in [0,1361] W/m2, dew_point <= temp_c+0.5",
+        "bound_source": "quality_rules/weather_external.yaml + atmospheric saturation physics",
+        "checked_rows": 526008,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "WTH-002",
+        "domain": "weather",
+        "table": "gold/weather/india_weather_hourly.parquet",
+        "rule": "NASA POWER hourly temperature, downward shortwave irradiance, and 10m wind speed bounds",
+        "bound_source": "NASA POWER MERRA-2 physical limits & atmospheric constant",
+        "checked_rows": 51696,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "GRD-001",
+        "domain": "grid",
+        "table": "gold/grid/grid_sentinel_scada_15min.parquet",
+        "rule": "India 50 Hz SCADA frequency sensor range [45, 55] Hz and IEGC grid excursion classification",
+        "bound_source": "IEGC operational band [49.90, 50.05] Hz & meter validity [45, 55] Hz",
+        "checked_rows": 70044,
+        "invalid_count": 0,
+        "suspicious_count": 53,
+        "valid_event_count": 14856,
+        "classification": "VALID_EVENT",
+        "sample_records": [
+          {
+            "timestamp": "2025-09-08 19:15:00",
+            "frequency_hz": 49.46
+          },
+          {
+            "timestamp": "2026-07-25 19:30:00",
+            "frequency_hz": 49.44
+          },
+          {
+            "timestamp": "2026-09-01 19:15:00",
+            "frequency_hz": 49.49
+          },
+          {
+            "timestamp": "2026-09-10 18:45:00",
+            "frequency_hz": 49.49
+          },
+          {
+            "timestamp": "2026-09-11 06:30:00",
+            "frequency_hz": 49.46
+          }
+        ]
+      },
+      {
+        "rule_id": "GRD-002",
+        "domain": "grid",
+        "table": "gold/grid/india_outage_daily.parquet",
+        "rule": "Daily outage capacity <= monitored fleet capacity and non-negative",
+        "bound_source": "CEA daily monitored generation fleet capacity",
+        "checked_rows": 2657,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "GRD-003",
+        "domain": "grid",
+        "table": "silver/simbench/Node.parquet",
+        "rule": "SimBench bus nominal voltage vmR > 0 and vmMin <= vmMax pu",
+        "bound_source": "SimBench benchmark bus parameters",
+        "checked_rows": 105814,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "GRD-004",
+        "domain": "grid",
+        "table": "silver/india/distribution_network/dist_752_sample_outputs.parquet",
+        "rule": "Distribution 752-bus OPF voltage envelope v_mag_lower <= v_mag_pred <= v_mag_upper",
+        "bound_source": "IEEE/Dist-752 nodal voltage bounds",
+        "checked_rows": 752,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "BAL-001",
+        "domain": "power_balance",
+        "table": "gold/grid/grid_sentinel_scada_15min.parquet",
+        "rule": "Grid Sentinel fuel-sum vs total_generation_mw (2% tol) & generation vs demand+exchange (5% tol)",
+        "bound_source": "Kirchhoff active power conservation across national SCADA fleet",
+        "checked_rows": 70044,
+        "invalid_count": 0,
+        "suspicious_count": 2589,
+        "valid_event_count": 0,
+        "classification": "SUSPICIOUS",
+        "sample_records": [
+          {
+            "fuel_sum_mismatches": 1015,
+            "system_balance_mismatches": 1574
+          }
+        ]
+      },
+      {
+        "rule_id": "BAL-002",
+        "domain": "power_balance",
+        "table": "gold/grid/india_grid_hourly.parquet",
+        "rule": "Sum of 5 regional hourly demands (NR+WR+ER+SR+NER) equals national_hourly_demand_mw within 2%",
+        "bound_source": "Grid-India 5-region aggregation identity",
+        "checked_rows": 46728,
+        "invalid_count": 0,
+        "suspicious_count": 0,
+        "valid_event_count": 0,
+        "classification": "PASS",
+        "sample_records": []
+      },
+      {
+        "rule_id": "BAL-003",
+        "domain": "power_balance",
+        "table": "gold/battery/battery_operations.parquet",
+        "rule": "Microgrid nodal active power conservation across PV + Battery + Grid == Load",
+        "bound_source": "Microgrid bus active power conservation law",
+        "checked_rows": 367200,
+        "invalid_count": 0,
+        "suspicious_count": 106250,
+        "valid_event_count": 0,
+        "classification": "SUSPICIOUS",
+        "sample_records": []
+      }
+    ],
+    "missing_data": {
+      "generated_at": "2026-12-06T11:46:31Z",
+      "reference_version": "v5.2",
+      "status": "PASS",
+      "total_missing_signals": 397,
+      "category_counts": {
+        "SENSOR_OR_REPORTING_GAP": 341,
+        "SPARSE_EVENT_FLAG_COLUMN": 8,
+        "METEOROLOGICAL_SENSOR_OR_CHANNEL_NULL": 18,
+        "STRUCTURAL_POST_DATE_UNAVAILABLE": 3,
+        "SCHEDULED_OR_INDEFINITE_OUTAGE_OPEN_END": 2,
+        "MODEL_LAG_WARMUP_NULL": 5,
+        "UNPOPULATED_OR_SPARSE_FEEDER_CHANNEL": 10,
+        "POWER_CUT_OUTAGE_EVENT": 1,
+        "STRUCTURAL_REGIONAL_UNREPORTED": 5,
+        "LEGACY_TELEMETRY_OPTIONAL_METRIC": 4
+      },
+      "temporal_gaps": [
+        {
+          "table_name": "gold/demand/india_demand_hourly.parquet",
+          "timestamp_column": "timestamp_hour",
+          "expected_cadence_seconds": 3600,
+          "distinct_intervals": 33431,
+          "gap_events_count": 0,
+          "max_gap_seconds": 3600.0,
+          "max_gap_hours": 1.0,
+          "continuity_status": "CONTINUOUS"
+        },
+        {
+          "table_name": "gold/grid/grid_sentinel_scada_15min.parquet",
+          "timestamp_column": "timestamp",
+          "expected_cadence_seconds": 900,
+          "distinct_intervals": 70043,
+          "gap_events_count": 22,
+          "max_gap_seconds": 173700.0,
+          "max_gap_hours": 48.25,
+          "continuity_status": "HAS_GAPS"
+        },
+        {
+          "table_name": "gold/battery/battery_operations.parquet",
+          "timestamp_column": "timestamp",
+          "expected_cadence_seconds": 60,
+          "distinct_intervals": 367199,
+          "gap_events_count": 30,
+          "max_gap_seconds": 777660.0,
+          "max_gap_hours": 216.02,
+          "continuity_status": "HAS_GAPS"
+        },
+        {
+          "table_name": "gold/substation/godishala_substation_hourly.parquet",
+          "timestamp_column": "timestamp",
+          "expected_cadence_seconds": 3600,
+          "distinct_intervals": 8759,
+          "gap_events_count": 0,
+          "max_gap_seconds": 3600.0,
+          "max_gap_hours": 1.0,
+          "continuity_status": "CONTINUOUS"
+        },
+        {
+          "table_name": "gold/smart_meter/ceew_hourly.parquet",
+          "timestamp_column": "timestamp",
+          "expected_cadence_seconds": 3600,
+          "distinct_intervals": 21743,
+          "gap_events_count": 5,
+          "max_gap_seconds": 262800.0,
+          "max_gap_hours": 73.0,
+          "continuity_status": "HAS_GAPS"
+        }
+      ],
+      "policy_audit": {
+        "protected_outage_and_structural_events": 16,
+        "all_protected_from_silent_zero_fill": true
+      },
+      "postgres_sync": {
+        "missing_data_events": 397
+      }
+    },
+    "reconciliation": {
+      "generated_at": "2026-12-06T11:46:33Z",
+      "reference_version": "v5.2",
+      "overall_status": "PASS",
+      "total_checks": 33,
+      "counts": {
+        "PASS": 33,
+        "WARNING": 0,
+        "FAIL": 0
+      },
+      "v5_1_milestone8_reference": {}
+    },
+    "ml_readiness": {
+      "generated_at": "2026-12-06T11:46:34Z",
+      "reference_version": "v5.2",
+      "overall_status": "WARNING",
+      "tasks_audited": 8,
+      "verdict_counts": {
+        "PASS_CLEAN": 3,
+        "PASS_WITH_CAVEATS": 5,
+        "FAIL_LEAKAGE_DETECTED": 0
+      },
+      "contracts_dir": "D:\\GridGuardAi\\reports\\v5_2\\contracts",
+      "tasks": [
+        {
+          "task_name": "demand_forecasting",
+          "prediction_horizon": "1h_ahead",
+          "target_column": "demand_mw",
+          "predictors": 21,
+          "train_rows": 23354,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_WITH_CAVEATS",
+          "findings": [
+            {
+              "severity": "WARNING",
+              "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+              "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+            }
+          ]
+        },
+        {
+          "task_name": "solar_forecasting",
+          "prediction_horizon": "1h_ahead",
+          "target_column": "solar_mw",
+          "predictors": 18,
+          "train_rows": 23275,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_WITH_CAVEATS",
+          "findings": [
+            {
+              "severity": "WARNING",
+              "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+              "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+            },
+            {
+              "severity": "WARNING",
+              "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+              "detail": "Upstream SOL-001 finding: nighttime residual solar > 0 present in Gold observations"
+            }
+          ]
+        },
+        {
+          "task_name": "wind_forecasting",
+          "prediction_horizon": "1h_ahead",
+          "target_column": "wind_mw",
+          "predictors": 16,
+          "train_rows": 23170,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_WITH_CAVEATS",
+          "findings": [
+            {
+              "severity": "WARNING",
+              "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+              "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+            }
+          ]
+        },
+        {
+          "task_name": "renewable_forecasting",
+          "prediction_horizon": "1h_ahead",
+          "target_column": "renewable_total_mw",
+          "predictors": 20,
+          "train_rows": 22687,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_WITH_CAVEATS",
+          "findings": [
+            {
+              "severity": "WARNING",
+              "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+              "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+            }
+          ]
+        },
+        {
+          "task_name": "anomaly_detection",
+          "prediction_horizon": "current_step",
+          "target_column": "is_anomalous",
+          "predictors": 26,
+          "train_rows": 257039,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_WITH_CAVEATS",
+          "findings": [
+            {
+              "severity": "WARNING",
+              "type": "SYNTHETIC_OUTLIER_LABEL_NO_CONFIRMED_FAULTS",
+              "detail": "Current-step predictors detect synthetic statistical outliers only (0 physical hardware fault labels)."
+            }
+          ]
+        },
+        {
+          "task_name": "grid_sentinel_demand_forecasting",
+          "prediction_horizon": "1h_ahead",
+          "target_column": "national_hourly_demand_mw",
+          "predictors": 33,
+          "train_rows": 32708,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_CLEAN",
+          "findings": []
+        },
+        {
+          "task_name": "godishala_feeder_substation_forecasting",
+          "prediction_horizon": "1h_ahead",
+          "target_column": "power_kw",
+          "predictors": 22,
+          "train_rows": 6131,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_CLEAN",
+          "findings": []
+        },
+        {
+          "task_name": "nasa_battery_soh_cell_grouped",
+          "prediction_horizon": "current_step",
+          "target_column": "soh_percent",
+          "predictors": 21,
+          "train_rows": 47741,
+          "chronological_or_group_ok": true,
+          "lag_causality_ok": true,
+          "verdict": "PASS_CLEAN",
+          "findings": []
+        }
+      ]
+    },
+    "v5_manifest_post": {
+      "status": "passed",
+      "dataset_version": "v5",
+      "manifest_path": "D:\\GridGuardAi\\metadata\\versions\\v5_manifest.json",
+      "verified_count": 110,
+      "exact_match_count": 110,
+      "content_equivalent_count": 0,
+      "total_expected": 110,
+      "missing": [],
+      "mismatches": [],
+      "runtime_metadata_only_diffs": []
+    },
+    "v51_manifest_post": {
+      "status": "passed",
+      "dataset_version": "v5.1",
+      "manifest_path": "D:\\GridGuardAi\\metadata\\versions\\v5.1_manifest.json",
+      "verified_count": 138,
+      "exact_match_count": 138,
+      "content_equivalent_count": 0,
+      "total_expected": 138,
+      "missing": [],
+      "mismatches": [],
+      "runtime_metadata_only_diffs": []
+    },
+    "pg_v52_sync": {
+      "solar_correction_events": 11744,
+      "solar_investigation_results": 8,
+      "feature_exclusion_registry": 2,
+      "feature_audit_results": 23,
+      "remediation_runs": 1,
+      "transformation_registry_upserted": 6
+    }
+  }
+}

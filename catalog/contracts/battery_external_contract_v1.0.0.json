@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "battery_external",
+  "tables": {
+    "event_features": {
+      "required_columns": [
+        "battery",
+        "event_type",
+        "capacity_ah",
+        "soh_percent",
+        "duration_s"
+      ],
+      "non_negative_columns": [
+        "capacity_ah",
+        "soh_percent",
+        "duration_s"
+      ]
+    },
+    "reference_discharge": {
+      "required_columns": [
+        "battery_id",
+        "step_index",
+        "date",
+        "capacity_ah"
+      ],
+      "non_negative_columns": [
+        "capacity_ah"
+      ]
+    },
+    "qc_issues": {
+      "required_columns": [
+        "battery_id",
+        "step_index",
+        "issue_type",
+        "details"
+      ]
+    },
+    "default": {
+      "required_columns": [
+        "start_time",
+        "time",
+        "mode",
+        "voltage_charger",
+        "temperature_battery",
+        "voltage_load",
+        "current_load",
+        "temperature_mosfet",
+        "temperature_resistor",
+        "mission_type"
+      ],
+      "non_negative_columns": [
+        "time"
+      ]
+    }
+  }
+}

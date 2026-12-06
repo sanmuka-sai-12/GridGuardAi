@@ -125,6 +125,15 @@ def _inspect_csv_structure(
                 break
         if header_idx == 0 or header_idx >= len(lines):
             raise ValueError(f"Malformed -BEGIN HEADER-/-END HEADER- block in {file_path}")
+    elif (
+        len(lines) >= 4
+        and lines[0].lower().startswith("latitude,longitude,")
+        and lines[2].strip() == ""
+        and lines[3].lower().startswith("time,")
+    ):
+        # Open-Meteo ERA5 / forecast CSVs store site coordinates on lines 0-1, blank line 2, and hourly table at line 3
+        preamble.extend(lines[:3])
+        header_idx = 3
 
     sample_lines = [ln for ln in lines[header_idx : header_idx + 15] if ln.strip()]
     if not sample_lines:
@@ -221,11 +230,12 @@ class CSVConnector(BaseConnector):
         def _run() -> IngestionResult:
             validate_text_csv_content(src_path)
             encoding = detect_encoding(src_path, self.config.ingestion.encoding_fallbacks)
+            forced_delim = self.forced_delimiter or ("\t" if record.extension.lower() == ".tab" else None)
             info = _inspect_csv_structure(
                 file_path=src_path,
                 encoding=encoding,
                 candidate_delimiters=self.config.ingestion.candidate_delimiters,
-                forced_delimiter=self.forced_delimiter,
+                forced_delimiter=forced_delim,
             )
             delimiter = str(info["delimiter"])
             raw_columns: list[str] = list(info["raw_columns"])

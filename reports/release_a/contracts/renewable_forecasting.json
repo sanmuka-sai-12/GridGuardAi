@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-06T10:49:25Z",
+  "reference_version": "v5.1",
+  "task_name": "renewable_forecasting",
+  "task_type": "regression",
+  "prediction_horizon": "1h_ahead",
+  "prediction_issue_time": "T_minus_1h (observation interval end <= T)",
+  "target_time": "T",
+  "source_feature_file": "solar_features.parquet",
+  "target_column": "renewable_total_mw",
+  "timestamp_column": "timestamp_hour",
+  "feature_columns": [
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "hour",
+    "sin_hour",
+    "cos_hour",
+    "irradiance_lag_1h",
+    "irradiance_rolling_3h",
+    "is_daylight",
+    "temperature_2m_lag_1h",
+    "ren_lag_1h",
+    "ren_lag_24h",
+    "ren_rolling_24h_mean",
+    "wind_speed_lag_1h",
+    "wind_speed_rolling_6h",
+    "is_monsoon_season",
+    "is_summer_season"
+  ],
+  "removed_leakage_columns": [
+    "solar_mw",
+    "wind_mw",
+    "renewable_share_pct",
+    "data_origin",
+    "solar_lag_1h",
+    "solar_lag_24h",
+    "solar_rolling_24h_mean_24"
+  ],
+  "feature_audit": {
+    "predictor_count": 20,
+    "train_rows": 22687,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": [
+      {
+        "column": "ren_lag_24h",
+        "pearson_r": 0.97892,
+        "min": 676.564019838969,
+        "max": 63541.674218750006
+      }
+    ]
+  },
+  "target_audit": {
+    "target_column": "renewable_total_mw",
+    "task_type": "regression",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 22687,
+        "nulls": 0,
+        "min": 511.7511,
+        "mean": 18116.3087,
+        "max": 63541.6742
+      },
+      "val": {
+        "rows": 4861,
+        "nulls": 0,
+        "min": 744.41,
+        "mean": 24697.4417,
+        "max": 72579.7
+      },
+      "test": {
+        "rows": 4862,
+        "nulls": 0,
+        "min": 2537.6,
+        "mean": 27278.9406,
+        "max": 81418.07
+      }
+    },
+    "semantic_warnings": [
+      "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+    ]
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "chronological",
+    "chronological_split_ok": true,
+    "time_bounds": {
+      "train": [
+        "2021-09-01 01:00:00",
+        "2024-04-22 18:00:00"
+      ],
+      "val": [
+        "2024-04-22 19:00:00",
+        "2024-11-23 15:00:00"
+      ],
+      "test": [
+        "2024-11-23 16:00:00",
+        "2025-06-24 23:00:00"
+      ]
+    },
+    "lag_1h_causality": {
+      "checked": true,
+      "lag_1h_column": "ren_lag_1h",
+      "consecutive_hours": 22605,
+      "exact_prev_hour_matches": 22605,
+      "non_monotonic_timestamps": 0,
+      "causal_lag_1h_exact": true
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "renewable_forecasting",
+    "verdict": "PASS_WITH_CAVEATS",
+    "findings_count": 1,
+    "fail_count": 0,
+    "warning_count": 1,
+    "findings": [
+      {
+        "severity": "WARNING",
+        "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+        "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+      }
+    ]
+  }
+}

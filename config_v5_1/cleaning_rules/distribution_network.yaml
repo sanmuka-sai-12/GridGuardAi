@@ -1,0 +1,17 @@
+dataset_family: distribution_network
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: false
+essential_columns_by_table:
+  disttf: ["node_id"]
+  branch_: ["EdgeNo"]
+  sample_edge_mask: ["edge_id"]
+  sample_input: ["nd_id"]
+  sample_output: ["nd_id"]
+  sample_topology: ["from_nd_id"]
+physical_bounds: {}
+outlier_columns: []

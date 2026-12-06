@@ -1,0 +1,545 @@
+{
+  "dataset_family": "smart_meter",
+  "generated_at": "2026-12-05T18:53:17Z",
+  "tables_count": 8,
+  "unique_schema_fingerprints": [
+    "16816ab33022295f29072d702dc7493b9d455f1a838f726bc588863fade60f65",
+    "ca777a9fee36c72b40cebb862321bc952bbd4d5a1e18e11133b2fc541a830c2c"
+  ],
+  "tables": {
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly 2019.tab": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "ca777a9fee36c72b40cebb862321bc952bbd4d5a1e18e11133b2fc541a830c2c",
+      "evolution_status": "initial",
+      "row_count": 2919315,
+      "column_count": 6,
+      "columns": [
+        {
+          "name": "x_Timestamp",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 106079,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 247,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Voltage (Volt)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 17464,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Current (Amp)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1998,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "y_Freq (Hz)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 830,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 46,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly 2020.csv": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "ca777a9fee36c72b40cebb862321bc952bbd4d5a1e18e11133b2fc541a830c2c",
+      "evolution_status": "initial",
+      "row_count": 6627360,
+      "column_count": 6,
+      "columns": [
+        {
+          "name": "x_Timestamp",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 172800,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 288,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Voltage (Volt)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 17706,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Current (Amp)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2298,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "y_Freq (Hz)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 846,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 46,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly 2021.csv": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "ca777a9fee36c72b40cebb862321bc952bbd4d5a1e18e11133b2fc541a830c2c",
+      "evolution_status": "initial",
+      "row_count": 3948960,
+      "column_count": 6,
+      "columns": [
+        {
+          "name": "x_Timestamp",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 145920,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 289,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Voltage (Volt)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 19597,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Current (Amp)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2525,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "y_Freq (Hz)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 725,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 38,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly Aggregated.tab": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "16816ab33022295f29072d702dc7493b9d455f1a838f726bc588863fade60f65",
+      "evolution_status": "initial",
+      "row_count": 28119,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 46,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Date",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 885,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 25705,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura 2019.csv": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "ca777a9fee36c72b40cebb862321bc952bbd4d5a1e18e11133b2fc541a830c2c",
+      "evolution_status": "initial",
+      "row_count": 3588874,
+      "column_count": 6,
+      "columns": [
+        {
+          "name": "x_Timestamp",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 116160,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 285,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Voltage (Volt)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 19789,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Current (Amp)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2439,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "y_Freq (Hz)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 948,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 38,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura 2020.csv": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "ca777a9fee36c72b40cebb862321bc952bbd4d5a1e18e11133b2fc541a830c2c",
+      "evolution_status": "initial",
+      "row_count": 3759360,
+      "column_count": 6,
+      "columns": [
+        {
+          "name": "x_Timestamp",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 172800,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 261,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Voltage (Volt)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 16844,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Current (Amp)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2185,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "y_Freq (Hz)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 617,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 38,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura 2021.tab": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "ca777a9fee36c72b40cebb862321bc952bbd4d5a1e18e11133b2fc541a830c2c",
+      "evolution_status": "initial",
+      "row_count": 550560,
+      "column_count": 6,
+      "columns": [
+        {
+          "name": "x_Timestamp",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 24480,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 209,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Voltage (Volt)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 8921,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "z_Avg Current (Amp)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1321,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "y_Freq (Hz)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 210,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 35,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura Aggregated.tab": {
+      "dataset_id": "india_ceew_smart_meters",
+      "schema_fingerprint": "16816ab33022295f29072d702dc7493b9d455f1a838f726bc588863fade60f65",
+      "evolution_status": "initial",
+      "row_count": 16491,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "meter",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 38,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Date",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 653,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "t_kWh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 15924,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

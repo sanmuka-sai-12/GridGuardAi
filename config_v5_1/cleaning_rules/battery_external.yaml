@@ -1,0 +1,20 @@
+dataset_family: battery_external
+trim_column_names: true
+trim_string_values: false
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: false
+essential_columns_by_table:
+  event_features: ["battery", "event_type"]
+  reference_discharge: ["battery_id", "capacity_ah"]
+  qc_issues: []
+  default: ["start_time", "time"]
+physical_bounds:
+  capacity_ah: [0.0, 200.0]
+  soh_percent: [0.0, 150.0]
+  voltage_charger: [-5.0, 100.0]
+  voltage_load: [-5.0, 100.0]
+  temperature_battery: [-50.0, 150.0]
+outlier_columns: []

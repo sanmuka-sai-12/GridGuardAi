@@ -1,0 +1,17 @@
+dataset_family: grid_sentinel
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", "NA", ""]
+drop_exact_duplicate_rows: true
+essential_columns_by_table:
+  data_dictionary: ["column_name"]
+  study1_daily: ["date"]
+  study1_hourly: ["date", "datetime"]
+  study2_scada: ["date", "time"]
+  study3_states: ["date", "state"]
+physical_bounds:
+  freq_hz: [40.0, 60.0]
+outlier_columns: []

@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-06T11:46:34Z",
+  "reference_version": "v5.2",
+  "task_name": "solar_forecasting",
+  "task_type": "regression",
+  "prediction_horizon": "1h_ahead",
+  "prediction_issue_time": "T_minus_1h (observation interval end <= T)",
+  "target_time": "T",
+  "source_feature_file": "solar_features.parquet",
+  "target_column": "solar_mw",
+  "timestamp_column": "timestamp_hour",
+  "feature_columns": [
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "hour",
+    "sin_hour",
+    "cos_hour",
+    "irradiance_lag_1h",
+    "irradiance_rolling_3h",
+    "is_daylight",
+    "solar_lag_1h",
+    "solar_lag_24h",
+    "solar_rolling_24h_mean_24",
+    "temperature_2m_lag_1h",
+    "is_monsoon_season",
+    "is_summer_season"
+  ],
+  "removed_leakage_columns": [
+    "renewable_total_mw",
+    "renewable_share_pct",
+    "wind_mw",
+    "wind_3400kw_modeled_kw",
+    "wind_85kw_modeled_kw",
+    "data_origin"
+  ],
+  "feature_audit": {
+    "predictor_count": 18,
+    "train_rows": 23275,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": [
+      {
+        "column": "solar_lag_24h",
+        "pearson_r": 0.99203,
+        "min": 0.0,
+        "max": 51798.77
+      }
+    ]
+  },
+  "target_audit": {
+    "target_column": "solar_mw",
+    "task_type": "regression",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 23275,
+        "nulls": 0,
+        "min": 0.0,
+        "mean": 10565.5684,
+        "max": 51798.77
+      },
+      "val": {
+        "rows": 4987,
+        "nulls": 0,
+        "min": 0.0,
+        "mean": 13933.5488,
+        "max": 53153.72
+      },
+      "test": {
+        "rows": 4988,
+        "nulls": 0,
+        "min": 0.0,
+        "mean": 17844.1572,
+        "max": 64701.19
+      }
+    },
+    "semantic_warnings": [
+      "National target paired with single-cell weather proxy (Hyderabad MERRA-2)",
+      "Upstream SOL-001 finding: nighttime residual solar > 0 present in Gold observations"
+    ]
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "chronological",
+    "chronological_split_ok": true,
+    "time_bounds": {
+      "train": [
+        "2021-09-01 01:00:00",
+        "2024-04-30 19:00:00"
+      ],
+      "val": [
+        "2024-04-30 20:00:00",
+        "2024-11-25 08:00:00"
+      ],
+      "test": [
+        "2024-11-25 09:00:00",
+        "2025-06-24 23:00:00"
+      ]
+    },
+    "lag_1h_causality": {
+      "checked": true,
+      "lag_1h_column": "solar_lag_1h",
+      "consecutive_hours": 23247,
+      "exact_prev_hour_matches": 23247,
+      "non_monotonic_timestamps": 0,
+      "causal_lag_1h_exact": true
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "solar_forecasting",
+    "verdict": "PASS_WITH_CAVEATS",
+    "findings_count": 2,
+    "fail_count": 0,
+    "warning_count": 2,
+    "findings": [
+      {
+        "severity": "WARNING",
+        "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+        "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+      },
+      {
+        "severity": "WARNING",
+        "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+        "detail": "Upstream SOL-001 finding: nighttime residual solar > 0 present in Gold observations"
+      }
+    ]
+  }
+}

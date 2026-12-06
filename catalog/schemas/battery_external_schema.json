@@ -1,0 +1,3598 @@
+{
+  "dataset_family": "battery_external",
+  "generated_at": "2026-12-05T18:53:17Z",
+  "tables_count": 29,
+  "unique_schema_fingerprints": [
+    "1e5b5effc95e7c7ee977776536a27339586ecab21322399608531579fb3e35c1",
+    "239cde35fda253bda7c001de8a5c982b041a87593c90231dc722e5cea12bc7d6",
+    "517ae30518b2c31281b0428c3559a1b9d119d54ef137a2a3e441572ecd62354b",
+    "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+    "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+    "ecffcdbbf8de5b6fa3f7aa153c42774a52c49290f4d939d1766e993b346e704f"
+  ],
+  "tables": {
+    "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/event_features_rw9_rw11.csv": {
+      "dataset_id": "external_battery_nasa_rw",
+      "schema_fingerprint": "239cde35fda253bda7c001de8a5c982b041a87593c90231dc722e5cea12bc7d6",
+      "evolution_status": "initial",
+      "row_count": 141455,
+      "column_count": 34,
+      "columns": [
+        {
+          "name": "battery",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "event_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "event_type_discharge",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "event_order_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 24325,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mat_step_index",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 67641,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "date",
+          "inferred_type": "string",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 138822,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "start_abs_time",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 141447,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "end_abs_time",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 141446,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "label_charge_count",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 23417,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "assigned_checkpoint_cycle",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 115,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "capacity_ah",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 115,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "soh_percent",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 115,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "initial_capacity_ah",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "sample_count",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 300,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "duration_s",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 23076,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_mean_a",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 25448,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_abs_mean_a",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 19288,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_throughput_signed_ah",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 77876,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "throughput_magnitude_ah",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 73946,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "energy_signed_wh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 136231,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "energy_magnitude_wh",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 136231,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "power_mean_signed_w",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 138183,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "power_mean_magnitude_w",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 138181,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_start",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1523,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_end",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1522,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_delta_signed",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2732,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "dq_dv_max_ahpv",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 15154,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_pdf_std",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 125965,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_pdf_min",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1523,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_pdf_q75",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3097,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_pdf_q90",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 6260,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_pdf_max",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1523,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_pdf_skew",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 126267,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "event_order_chronological",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 47741,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/qc_issues.csv": {
+      "dataset_id": "external_battery_nasa_rw",
+      "schema_fingerprint": "1e5b5effc95e7c7ee977776536a27339586ecab21322399608531579fb3e35c1",
+      "evolution_status": "initial",
+      "row_count": 0,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "battery_id",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "step_index",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "issue_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "details",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/reference_discharge_capacity.csv": {
+      "dataset_id": "external_battery_nasa_rw",
+      "schema_fingerprint": "ecffcdbbf8de5b6fa3f7aa153c42774a52c49290f4d939d1766e993b346e704f",
+      "evolution_status": "initial",
+      "row_count": 234,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "battery_id",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "step_index",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 190,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "date",
+          "inferred_type": "string",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 232,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "capacity_ah",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 234,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery02.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 2069667,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 27,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2069667,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4826,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11934,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 87.4104,
+          "unique_count": 4490,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 87.4104,
+          "unique_count": 52924,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 87.4104,
+          "unique_count": 1422,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 87.4104,
+          "unique_count": 1321,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 87.4104,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery03.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 2161444,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 36,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2161444,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4775,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11856,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.1159,
+          "unique_count": 4470,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.1159,
+          "unique_count": 80239,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.1159,
+          "unique_count": 1255,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.1159,
+          "unique_count": 1176,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.1159,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery12.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 3041084,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 42,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3041084,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4772,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12157,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 83.8648,
+          "unique_count": 4522,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 83.8648,
+          "unique_count": 124574,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 83.8648,
+          "unique_count": 1475,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 83.8648,
+          "unique_count": 1351,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 83.8648,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery24.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 3285619,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 44,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3285619,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4802,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14479,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 85.0938,
+          "unique_count": 4515,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 85.0938,
+          "unique_count": 139297,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 85.0938,
+          "unique_count": 1393,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 85.0938,
+          "unique_count": 1342,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 85.0938,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery25.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 2169910,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 36,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2169910,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4781,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11778,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.248,
+          "unique_count": 4482,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.248,
+          "unique_count": 92078,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.248,
+          "unique_count": 1196,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.248,
+          "unique_count": 1149,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.248,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery32.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 1829938,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 26,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1829938,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4744,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 10466,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.3486,
+          "unique_count": 4484,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.3486,
+          "unique_count": 41117,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.3486,
+          "unique_count": 1197,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.3486,
+          "unique_count": 1078,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.3486,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery33.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 2353426,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 32,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2353426,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4768,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11691,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.3977,
+          "unique_count": 4483,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.3977,
+          "unique_count": 53608,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.3977,
+          "unique_count": 1381,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.3977,
+          "unique_count": 1334,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.3977,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery53.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 1139972,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 16,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1139972,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4699,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11812,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.9681,
+          "unique_count": 4449,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.9681,
+          "unique_count": 28797,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.9681,
+          "unique_count": 1305,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.9681,
+          "unique_count": 1088,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 87.9681,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery00.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 1101244,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 17,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1101244,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 5035,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12489,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.374,
+          "unique_count": 4118,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.374,
+          "unique_count": 16194,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.374,
+          "unique_count": 1233,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.374,
+          "unique_count": 1218,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.374,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery01.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 4918193,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 74,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4918193,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4780,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11118,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.7715,
+          "unique_count": 4509,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.7715,
+          "unique_count": 152002,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.7715,
+          "unique_count": 1173,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.7715,
+          "unique_count": 991,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 84.7715,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery10.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 907341,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 907341,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4558,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12282,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.0981,
+          "unique_count": 4111,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.0981,
+          "unique_count": 13482,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.0981,
+          "unique_count": 1148,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.0981,
+          "unique_count": 1032,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.0981,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery11.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 4914864,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 74,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4914864,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4873,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9567,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.5424,
+          "unique_count": 4513,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.5424,
+          "unique_count": 171668,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.5424,
+          "unique_count": 1137,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.5424,
+          "unique_count": 788,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 84.5424,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery20.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 207391,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 5,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 207391,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4456,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12762,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.8738,
+          "unique_count": 3671,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.8738,
+          "unique_count": 6973,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.8738,
+          "unique_count": 918,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.8738,
+          "unique_count": 861,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.8738,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery21.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "517ae30518b2c31281b0428c3559a1b9d119d54ef137a2a3e441572ecd62354b",
+      "evolution_status": "initial",
+      "row_count": 530718,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 7,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 530718,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3931,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 8253,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.2044,
+          "unique_count": 3485,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.2044,
+          "unique_count": 16513,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.2044,
+          "unique_count": 1226,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.2044,
+          "unique_count": 1356,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.2044,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery22.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 2690545,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 43,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2690545,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4109,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12737,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 88.3807,
+          "unique_count": 3680,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 88.3807,
+          "unique_count": 58994,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 88.3807,
+          "unique_count": 1256,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 88.3807,
+          "unique_count": 954,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 88.3807,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery23.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 1344130,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 19,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1344130,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4725,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11168,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.0517,
+          "unique_count": 4451,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.0517,
+          "unique_count": 48065,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.0517,
+          "unique_count": 1159,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.0517,
+          "unique_count": 918,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.0517,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery30.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 597316,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 597316,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4829,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12809,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 92.354,
+          "unique_count": 3940,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 92.354,
+          "unique_count": 16281,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 92.354,
+          "unique_count": 1121,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 92.354,
+          "unique_count": 1092,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 92.354,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery31.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 3341603,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 53,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3341603,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3905,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9759,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5732,
+          "unique_count": 3680,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5732,
+          "unique_count": 89419,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5732,
+          "unique_count": 1259,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5732,
+          "unique_count": 1164,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5732,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery40.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 753257,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 753257,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4512,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12883,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.7184,
+          "unique_count": 4018,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.7184,
+          "unique_count": 27838,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.7184,
+          "unique_count": 1211,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.7184,
+          "unique_count": 1292,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 91.7184,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery41.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 2926443,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 46,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2926443,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3943,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 10423,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 91.1625,
+          "unique_count": 3647,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 91.1625,
+          "unique_count": 114335,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 91.1625,
+          "unique_count": 1287,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 91.1625,
+          "unique_count": 1346,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 91.1625,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery50.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 791869,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 791869,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4690,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 12717,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.128,
+          "unique_count": 4024,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.128,
+          "unique_count": 33144,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.128,
+          "unique_count": 1295,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.128,
+          "unique_count": 1379,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 90.128,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery51.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 1822787,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 29,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1822787,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3898,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 10811,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 89.1996,
+          "unique_count": 3669,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 89.1996,
+          "unique_count": 87376,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 89.1996,
+          "unique_count": 1265,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 89.1996,
+          "unique_count": 1138,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 89.1996,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery52.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 1510563,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 23,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1510563,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4500,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11223,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5864,
+          "unique_count": 3659,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5864,
+          "unique_count": 37532,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5864,
+          "unique_count": 1169,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5864,
+          "unique_count": 939,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 88.5864,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery13.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 1736149,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 39,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1736149,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4842,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9673,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 86.1625,
+          "unique_count": 4262,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 86.1625,
+          "unique_count": 75696,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 86.1625,
+          "unique_count": 921,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 86.1625,
+          "unique_count": 556,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 86.1625,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery36.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "87e3128938166cc1a09734e2f4899e869d3cf7af71c39a9d141e38babcd7fd9b",
+      "evolution_status": "initial",
+      "row_count": 3394365,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 74,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3394365,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4825,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 9149,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 81.4358,
+          "unique_count": 4238,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 81.4358,
+          "unique_count": 122678,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 81.4358,
+          "unique_count": 825,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 81.4358,
+          "unique_count": 495,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 81.4358,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery54.csv": {
+      "dataset_id": "external_battery_alt_aging",
+      "schema_fingerprint": "de63834e79bd7714188f2d0363981f3497dfd8dd97fc8a2a0fe26982307635bc",
+      "evolution_status": "initial",
+      "row_count": 1989458,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "start_time",
+          "inferred_type": "datetime",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 46,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "time",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1989458,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mode",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_charger",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 4787,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_battery",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 8478,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "voltage_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 75.9127,
+          "unique_count": 4238,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "current_load",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 75.9127,
+          "unique_count": 31211,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_mosfet",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 75.9127,
+          "unique_count": 652,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "temperature_resistor",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 75.9127,
+          "unique_count": 317,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "mission_type",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 75.9127,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

@@ -10,10 +10,11 @@ import os
 from pathlib import Path
 import tempfile
 
-from data_platform.config import PipelineConfig, ensure_platform_directories, load_pipeline_config
+from data_platform.config import PipelineConfig, ensure_platform_directories, is_unsafe_source_path, load_pipeline_config
 from data_platform.db.postgres_sync import register_pipeline_run_pg, resolve_pg_sync_mode, sync_sqlite_registry_to_postgres
 from data_platform.discovery.scanner import (
     SourceFileRecord,
+    _matches_exclude_pattern,
     compute_sha256_streaming,
     discover_sources,
     write_discovery_outputs,
@@ -36,7 +37,7 @@ def select_connector(
     if record.dataset_family == "simbench" or record.source_format == "SimBench":
         return connectors["simbench"]
     ext = record.extension.lower()
-    if ext == ".csv":
+    if ext in {".csv", ".tab"}:
         return connectors["csv"]
     if ext in {".xlsx", ".xls"}:
         return connectors["excel"]
@@ -90,7 +91,12 @@ def _load_records_from_registry_or_discover(
             continue
         for fp in root.rglob("*"):
             if fp.is_file() and fp.suffix.lower() in supported:
+                unsafe, _ = is_unsafe_source_path(fp, root)
+                if unsafe:
+                    continue
                 rel = fp.relative_to(config.project_root).as_posix()
+                if config.exclude_patterns and _matches_exclude_pattern(rel, config.exclude_patterns):
+                    continue
                 if rel not in existing_paths:
                     has_new_files = True
                     break

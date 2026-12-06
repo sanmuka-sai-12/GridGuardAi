@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-12-06T10:49:25Z",
+  "reference_version": "v5.1",
+  "task_name": "grid_sentinel_demand_forecasting",
+  "task_type": "regression",
+  "prediction_horizon": "1h_ahead",
+  "prediction_issue_time": "T_minus_1h (observation interval end <= T)",
+  "target_time": "T",
+  "source_feature_file": "grid_sentinel_demand_features.parquet",
+  "target_column": "national_hourly_demand_mw",
+  "timestamp_column": "timestamp_hour",
+  "feature_columns": [
+    "demand_lag_1h",
+    "demand_lag_3h",
+    "demand_lag_6h",
+    "demand_lag_24h",
+    "demand_lag_48h",
+    "demand_lag_168h",
+    "demand_rolling_mean_6h",
+    "demand_rolling_mean_24h",
+    "demand_rolling_mean_168h",
+    "demand_rolling_std_24h",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "hour",
+    "sin_hour",
+    "cos_hour",
+    "is_holiday",
+    "is_monsoon",
+    "era5_4city_mean_temp_lag_1h",
+    "era5_4city_mean_ghi_lag_1h",
+    "era5_4city_mean_wind100m_lag_1h",
+    "delhi_temp_lag_1h",
+    "mumbai_temp_lag_1h",
+    "chennai_temp_lag_1h",
+    "kolkata_temp_lag_1h",
+    "outage_mw_lag_1d",
+    "outage_mw_rolling_7d",
+    "thermal_outage_rate_lag_1d",
+    "is_monsoon_season",
+    "is_summer_season"
+  ],
+  "removed_leakage_columns": [
+    "northern_region_hourly_demand_mw",
+    "western_region_hourly_demand_mw",
+    "eastern_region_hourly_demand_mw",
+    "southern_region_hourly_demand_mw",
+    "north_eastern_region_hourly_demand_mw",
+    "source",
+    "source_tz",
+    "quality_flag"
+  ],
+  "feature_audit": {
+    "predictor_count": 33,
+    "train_rows": 32708,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": [
+      {
+        "column": "demand_lag_1h",
+        "pearson_r": 0.97519,
+        "min": 95336.56,
+        "max": 209949.44
+      },
+      {
+        "column": "demand_lag_24h",
+        "pearson_r": 0.96074,
+        "min": 95336.56,
+        "max": 209949.44
+      }
+    ]
+  },
+  "target_audit": {
+    "target_column": "national_hourly_demand_mw",
+    "task_type": "regression",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 32708,
+        "nulls": 0,
+        "min": 95336.56,
+        "mean": 153177.2998,
+        "max": 209949.44
+      },
+      "val": {
+        "rows": 7009,
+        "nulls": 0,
+        "min": 106691.74,
+        "mean": 171544.6637,
+        "max": 220356.87
+      },
+      "test": {
+        "rows": 7010,
+        "nulls": 0,
+        "min": 117602.11,
+        "mean": 183543.6866,
+        "max": 237361.97
+      }
+    },
+    "semantic_warnings": []
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "chronological",
+    "chronological_split_ok": true,
+    "time_bounds": {
+      "train": [
+        "2019-01-01 01:00:00",
+        "2022-09-24 20:00:00"
+      ],
+      "val": [
+        "2022-09-24 21:00:00",
+        "2023-07-13 21:00:00"
+      ],
+      "test": [
+        "2023-07-13 22:00:00",
+        "2024-04-30 23:00:00"
+      ]
+    },
+    "lag_1h_causality": {
+      "checked": true,
+      "lag_1h_column": "demand_lag_1h",
+      "consecutive_hours": 32707,
+      "exact_prev_hour_matches": 32707,
+      "non_monotonic_timestamps": 0,
+      "causal_lag_1h_exact": true
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "grid_sentinel_demand_forecasting",
+    "verdict": "PASS_CLEAN",
+    "findings_count": 0,
+    "fail_count": 0,
+    "warning_count": 0,
+    "findings": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "weather_external",
+  "tables": {
+    "default": {
+      "required_columns": [
+        "time",
+        "temperature_2m (\u00b0C)",
+        "relative_humidity_2m (%)",
+        "wind_speed_10m (km/h)",
+        "shortwave_radiation (W/m\u00b2)"
+      ],
+      "ranges": {
+        "temperature_2m (\u00b0C)": [
+          -50.0,
+          65.0
+        ],
+        "relative_humidity_2m (%)": [
+          0.0,
+          100.0
+        ],
+        "cloud_cover (%)": [
+          0.0,
+          100.0
+        ]
+      }
+    }
+  }
+}

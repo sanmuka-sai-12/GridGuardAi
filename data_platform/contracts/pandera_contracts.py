@@ -163,6 +163,18 @@ def _resolve_rule_block(
             return f"{family}.pdf_manual", str(block.get("version", "1.0.0")), {"required_columns": ["page_number", "text"]}
         return f"{family}.{sub}", str(block.get("version", "1.0.0")), dict(block.get("tables", {}).get(sub, {}))
 
+    if family in rules_by_family:
+        block = rules_by_family[family]
+        ver = str(block.get("version", "1.0.0"))
+        if "tables" in block:
+            tables_map: dict[str, Any] = block["tables"]
+            for tkey, trule in tables_map.items():
+                if tkey != "default" and tkey.lower() in low_key:
+                    return f"{family}.{tkey}", ver, dict(trule)
+            if "default" in tables_map:
+                return f"{family}.default", ver, dict(tables_map["default"])
+        return f"{family}.rule", ver, dict(block)
+
     return f"{family}.generic", "1.0.0", {}
 
 

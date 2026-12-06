@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "smart_meter",
+  "tables": {
+    "aggregated": {
+      "required_columns": [
+        "meter",
+        "Date",
+        "t_kWh"
+      ]
+    },
+    "default": {
+      "required_columns": [
+        "x_Timestamp",
+        "t_kWh",
+        "z_Avg Voltage (Volt)",
+        "z_Avg Current (Amp)",
+        "y_Freq (Hz)",
+        "meter"
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "dataset_family": "diesel_equipment",
-  "generated_at": "2026-12-04T17:43:14Z",
+  "generated_at": "2026-12-05T18:53:17Z",
   "tables_count": 3,
   "unique_schema_fingerprints": [
     "32bc3eb9e27842014633dd3a8908f806ab615e1a459d667a711f60ce3effe953",
@@ -10,7 +10,7 @@
     "data/reference/equipment_specs/diesel/CAT_C7.1_fuel_curve.csv": {
       "dataset_id": "equipment_diesel_cat_specs",
       "schema_fingerprint": "32bc3eb9e27842014633dd3a8908f806ab615e1a459d667a711f60ce3effe953",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 4,
       "column_count": 4,
       "columns": [
@@ -63,7 +63,7 @@
     "data/reference/equipment_specs/diesel/LEHE1245-05.pdf::pages": {
       "dataset_id": "equipment_diesel_cat_specs",
       "schema_fingerprint": "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 9,
       "column_count": 3,
       "columns": [
@@ -105,7 +105,7 @@
     "data/reference/equipment_specs/diesel/LEHE1585-03.pdf::pages": {
       "dataset_id": "equipment_diesel_cat_specs",
       "schema_fingerprint": "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 3,
       "column_count": 3,
       "columns": [

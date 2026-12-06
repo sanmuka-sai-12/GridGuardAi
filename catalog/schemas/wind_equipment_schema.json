@@ -1,6 +1,6 @@
 {
   "dataset_family": "wind_equipment",
-  "generated_at": "2026-12-04T17:43:14Z",
+  "generated_at": "2026-12-05T18:53:17Z",
   "tables_count": 1,
   "unique_schema_fingerprints": [
     "f7e7b8e72553301ad51a19429bd9ad57206078c372ae5f17e79830ce806d71e5"
@@ -9,7 +9,7 @@
     "data/raw/india/weather/wind/turbine_specs/IEA_Reference_3.4MW_130.csv": {
       "dataset_id": "equipment_wind_iea_curve",
       "schema_fingerprint": "f7e7b8e72553301ad51a19429bd9ad57206078c372ae5f17e79830ce806d71e5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 50,
       "column_count": 5,
       "columns": [

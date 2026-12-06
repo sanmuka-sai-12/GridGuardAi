@@ -1,6 +1,6 @@
 {
   "dataset_family": "battery",
-  "generated_at": "2026-12-04T17:43:14Z",
+  "generated_at": "2026-12-05T18:53:17Z",
   "tables_count": 255,
   "unique_schema_fingerprints": [
     "38b81b2c995469d5edc4077b8bcb72a01bd1d41c5acbc816104267e47f7e145c",
@@ -11,7 +11,7 @@
     "data/raw/india/battery_reference/02.February/20190213.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -185,7 +185,7 @@
     "data/raw/india/battery_reference/02.February/20190214.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -359,7 +359,7 @@
     "data/raw/india/battery_reference/02.February/20190215.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -533,7 +533,7 @@
     "data/raw/india/battery_reference/02.February/20190216.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -707,7 +707,7 @@
     "data/raw/india/battery_reference/02.February/20190217.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "6172320d5101c85b352ddcae9709c25de6288cbdde34e00c8d070d9a68843c1a",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -881,7 +881,7 @@
     "data/raw/india/battery_reference/02.February/20190218.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -1055,7 +1055,7 @@
     "data/raw/india/battery_reference/02.February/20190219.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "6172320d5101c85b352ddcae9709c25de6288cbdde34e00c8d070d9a68843c1a",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -1229,7 +1229,7 @@
     "data/raw/india/battery_reference/02.February/20190220.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -1403,7 +1403,7 @@
     "data/raw/india/battery_reference/02.February/20190221.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -1577,7 +1577,7 @@
     "data/raw/india/battery_reference/02.February/20190222.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -1751,7 +1751,7 @@
     "data/raw/india/battery_reference/02.February/20190223.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -1925,7 +1925,7 @@
     "data/raw/india/battery_reference/02.February/20190224.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -2099,7 +2099,7 @@
     "data/raw/india/battery_reference/02.February/20190225.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -2273,7 +2273,7 @@
     "data/raw/india/battery_reference/02.February/20190226.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -2447,7 +2447,7 @@
     "data/raw/india/battery_reference/02.February/20190227.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -2621,7 +2621,7 @@
     "data/raw/india/battery_reference/02.February/20190228.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -2795,7 +2795,7 @@
     "data/raw/india/battery_reference/03.March/20190301.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -2969,7 +2969,7 @@
     "data/raw/india/battery_reference/03.March/20190302.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -3143,7 +3143,7 @@
     "data/raw/india/battery_reference/03.March/20190304.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -3317,7 +3317,7 @@
     "data/raw/india/battery_reference/03.March/20190305.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -3491,7 +3491,7 @@
     "data/raw/india/battery_reference/03.March/20190306.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -3665,7 +3665,7 @@
     "data/raw/india/battery_reference/03.March/20190307.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -3839,7 +3839,7 @@
     "data/raw/india/battery_reference/03.March/20190308.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -4013,7 +4013,7 @@
     "data/raw/india/battery_reference/03.March/20190309.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -4187,7 +4187,7 @@
     "data/raw/india/battery_reference/03.March/20190310.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "6172320d5101c85b352ddcae9709c25de6288cbdde34e00c8d070d9a68843c1a",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -4361,7 +4361,7 @@
     "data/raw/india/battery_reference/03.March/20190311.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -4535,7 +4535,7 @@
     "data/raw/india/battery_reference/03.March/20190312.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -4709,7 +4709,7 @@
     "data/raw/india/battery_reference/03.March/20190313.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "38b81b2c995469d5edc4077b8bcb72a01bd1d41c5acbc816104267e47f7e145c",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -4883,7 +4883,7 @@
     "data/raw/india/battery_reference/03.March/20190314.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -5057,7 +5057,7 @@
     "data/raw/india/battery_reference/03.March/20190315.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -5231,7 +5231,7 @@
     "data/raw/india/battery_reference/03.March/20190316.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -5405,7 +5405,7 @@
     "data/raw/india/battery_reference/03.March/20190317.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -5579,7 +5579,7 @@
     "data/raw/india/battery_reference/03.March/20190318.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -5753,7 +5753,7 @@
     "data/raw/india/battery_reference/03.March/20190319.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -5927,7 +5927,7 @@
     "data/raw/india/battery_reference/03.March/20190320.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -6101,7 +6101,7 @@
     "data/raw/india/battery_reference/03.March/20190321.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -6275,7 +6275,7 @@
     "data/raw/india/battery_reference/03.March/20190322.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -6449,7 +6449,7 @@
     "data/raw/india/battery_reference/03.March/20190323.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -6623,7 +6623,7 @@
     "data/raw/india/battery_reference/03.March/20190324.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -6797,7 +6797,7 @@
     "data/raw/india/battery_reference/03.March/20190325.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -6971,7 +6971,7 @@
     "data/raw/india/battery_reference/03.March/20190326.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -7145,7 +7145,7 @@
     "data/raw/india/battery_reference/03.March/20190327.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -7319,7 +7319,7 @@
     "data/raw/india/battery_reference/03.March/20190328.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -7493,7 +7493,7 @@
     "data/raw/india/battery_reference/03.March/20190329.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -7667,7 +7667,7 @@
     "data/raw/india/battery_reference/03.March/20190330.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -7841,7 +7841,7 @@
     "data/raw/india/battery_reference/03.March/20190331.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -8015,7 +8015,7 @@
     "data/raw/india/battery_reference/04.April/20190401.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -8189,7 +8189,7 @@
     "data/raw/india/battery_reference/04.April/20190402.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -8363,7 +8363,7 @@
     "data/raw/india/battery_reference/04.April/20190403.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -8537,7 +8537,7 @@
     "data/raw/india/battery_reference/04.April/20190404.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -8711,7 +8711,7 @@
     "data/raw/india/battery_reference/04.April/20190405.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -8885,7 +8885,7 @@
     "data/raw/india/battery_reference/04.April/20190406.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -9059,7 +9059,7 @@
     "data/raw/india/battery_reference/04.April/20190407.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -9233,7 +9233,7 @@
     "data/raw/india/battery_reference/04.April/20190408.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -9407,7 +9407,7 @@
     "data/raw/india/battery_reference/04.April/20190409.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "6172320d5101c85b352ddcae9709c25de6288cbdde34e00c8d070d9a68843c1a",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -9581,7 +9581,7 @@
     "data/raw/india/battery_reference/04.April/20190410.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -9755,7 +9755,7 @@
     "data/raw/india/battery_reference/04.April/20190411.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -9929,7 +9929,7 @@
     "data/raw/india/battery_reference/04.April/20190412.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -10103,7 +10103,7 @@
     "data/raw/india/battery_reference/04.April/20190413.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -10277,7 +10277,7 @@
     "data/raw/india/battery_reference/04.April/20190414.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -10451,7 +10451,7 @@
     "data/raw/india/battery_reference/04.April/20190416.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -10625,7 +10625,7 @@
     "data/raw/india/battery_reference/04.April/20190417.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -10799,7 +10799,7 @@
     "data/raw/india/battery_reference/04.April/20190418.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -10973,7 +10973,7 @@
     "data/raw/india/battery_reference/04.April/20190419.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -11147,7 +11147,7 @@
     "data/raw/india/battery_reference/04.April/20190420.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -11321,7 +11321,7 @@
     "data/raw/india/battery_reference/04.April/20190421.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -11495,7 +11495,7 @@
     "data/raw/india/battery_reference/04.April/20190422.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -11669,7 +11669,7 @@
     "data/raw/india/battery_reference/04.April/20190423.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -11843,7 +11843,7 @@
     "data/raw/india/battery_reference/05.May/20190502.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -12017,7 +12017,7 @@
     "data/raw/india/battery_reference/05.May/20190503.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -12191,7 +12191,7 @@
     "data/raw/india/battery_reference/05.May/20190506.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -12365,7 +12365,7 @@
     "data/raw/india/battery_reference/05.May/20190507.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -12539,7 +12539,7 @@
     "data/raw/india/battery_reference/05.May/20190508.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -12713,7 +12713,7 @@
     "data/raw/india/battery_reference/05.May/20190509.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -12887,7 +12887,7 @@
     "data/raw/india/battery_reference/05.May/20190510.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -13061,7 +13061,7 @@
     "data/raw/india/battery_reference/05.May/20190511.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -13235,7 +13235,7 @@
     "data/raw/india/battery_reference/05.May/20190512.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -13409,7 +13409,7 @@
     "data/raw/india/battery_reference/05.May/20190513.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -13583,7 +13583,7 @@
     "data/raw/india/battery_reference/05.May/20190514.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -13757,7 +13757,7 @@
     "data/raw/india/battery_reference/05.May/20190524.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -13931,7 +13931,7 @@
     "data/raw/india/battery_reference/05.May/20190525.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -14105,7 +14105,7 @@
     "data/raw/india/battery_reference/05.May/20190526.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -14279,7 +14279,7 @@
     "data/raw/india/battery_reference/05.May/20190527.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -14453,7 +14453,7 @@
     "data/raw/india/battery_reference/05.May/20190528.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -14627,7 +14627,7 @@
     "data/raw/india/battery_reference/05.May/20190529.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -14801,7 +14801,7 @@
     "data/raw/india/battery_reference/05.May/20190530.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -14975,7 +14975,7 @@
     "data/raw/india/battery_reference/05.May/20190531.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -15149,7 +15149,7 @@
     "data/raw/india/battery_reference/06.June/20190601.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -15323,7 +15323,7 @@
     "data/raw/india/battery_reference/06.June/20190602.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -15497,7 +15497,7 @@
     "data/raw/india/battery_reference/06.June/20190604.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -15671,7 +15671,7 @@
     "data/raw/india/battery_reference/06.June/20190605.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -15845,7 +15845,7 @@
     "data/raw/india/battery_reference/06.June/20190606.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -16019,7 +16019,7 @@
     "data/raw/india/battery_reference/06.June/20190607.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -16193,7 +16193,7 @@
     "data/raw/india/battery_reference/06.June/20190608.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -16367,7 +16367,7 @@
     "data/raw/india/battery_reference/06.June/20190610.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -16541,7 +16541,7 @@
     "data/raw/india/battery_reference/06.June/20190611.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -16715,7 +16715,7 @@
     "data/raw/india/battery_reference/06.June/20190612.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -16889,7 +16889,7 @@
     "data/raw/india/battery_reference/06.June/20190613.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -17063,7 +17063,7 @@
     "data/raw/india/battery_reference/06.June/20190614.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -17237,7 +17237,7 @@
     "data/raw/india/battery_reference/06.June/20190615.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -17411,7 +17411,7 @@
     "data/raw/india/battery_reference/06.June/20190616.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -17585,7 +17585,7 @@
     "data/raw/india/battery_reference/06.June/20190617.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -17759,7 +17759,7 @@
     "data/raw/india/battery_reference/06.June/20190618.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -17933,7 +17933,7 @@
     "data/raw/india/battery_reference/06.June/20190619.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -18107,7 +18107,7 @@
     "data/raw/india/battery_reference/06.June/20190620.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -18281,7 +18281,7 @@
     "data/raw/india/battery_reference/06.June/20190621.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -18455,7 +18455,7 @@
     "data/raw/india/battery_reference/06.June/20190622.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -18629,7 +18629,7 @@
     "data/raw/india/battery_reference/06.June/20190623.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -18803,7 +18803,7 @@
     "data/raw/india/battery_reference/06.June/20190624.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -18977,7 +18977,7 @@
     "data/raw/india/battery_reference/06.June/20190625.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -19151,7 +19151,7 @@
     "data/raw/india/battery_reference/06.June/20190626.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -19325,7 +19325,7 @@
     "data/raw/india/battery_reference/06.June/20190627.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -19499,7 +19499,7 @@
     "data/raw/india/battery_reference/06.June/20190628.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -19673,7 +19673,7 @@
     "data/raw/india/battery_reference/06.June/20190629.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -19847,7 +19847,7 @@
     "data/raw/india/battery_reference/07.July/20190701.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -20021,7 +20021,7 @@
     "data/raw/india/battery_reference/07.July/20190702.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -20195,7 +20195,7 @@
     "data/raw/india/battery_reference/07.July/20190703.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -20369,7 +20369,7 @@
     "data/raw/india/battery_reference/07.July/20190704.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -20543,7 +20543,7 @@
     "data/raw/india/battery_reference/07.July/20190705.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -20717,7 +20717,7 @@
     "data/raw/india/battery_reference/07.July/20190708.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -20891,7 +20891,7 @@
     "data/raw/india/battery_reference/07.July/20190709.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -21065,7 +21065,7 @@
     "data/raw/india/battery_reference/07.July/20190710.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -21239,7 +21239,7 @@
     "data/raw/india/battery_reference/07.July/20190711.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -21413,7 +21413,7 @@
     "data/raw/india/battery_reference/07.July/20190712.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -21587,7 +21587,7 @@
     "data/raw/india/battery_reference/07.July/20190713.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -21761,7 +21761,7 @@
     "data/raw/india/battery_reference/07.July/20190715.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -21935,7 +21935,7 @@
     "data/raw/india/battery_reference/07.July/20190716.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -22109,7 +22109,7 @@
     "data/raw/india/battery_reference/07.July/20190717.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -22283,7 +22283,7 @@
     "data/raw/india/battery_reference/07.July/20190718.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -22457,7 +22457,7 @@
     "data/raw/india/battery_reference/07.July/20190719.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -22631,7 +22631,7 @@
     "data/raw/india/battery_reference/07.July/20190722.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -22805,7 +22805,7 @@
     "data/raw/india/battery_reference/07.July/20190723.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -22979,7 +22979,7 @@
     "data/raw/india/battery_reference/07.July/20190724.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -23153,7 +23153,7 @@
     "data/raw/india/battery_reference/07.July/20190725.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -23327,7 +23327,7 @@
     "data/raw/india/battery_reference/07.July/20190726.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -23501,7 +23501,7 @@
     "data/raw/india/battery_reference/07.July/20190729.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -23675,7 +23675,7 @@
     "data/raw/india/battery_reference/07.July/20190730.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -23849,7 +23849,7 @@
     "data/raw/india/battery_reference/07.July/20190731.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -24023,7 +24023,7 @@
     "data/raw/india/battery_reference/08.August/20190801.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -24197,7 +24197,7 @@
     "data/raw/india/battery_reference/08.August/20190802.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -24371,7 +24371,7 @@
     "data/raw/india/battery_reference/08.August/20190803.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -24545,7 +24545,7 @@
     "data/raw/india/battery_reference/08.August/20190804.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -24719,7 +24719,7 @@
     "data/raw/india/battery_reference/08.August/20190805.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -24893,7 +24893,7 @@
     "data/raw/india/battery_reference/08.August/20190806.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -25067,7 +25067,7 @@
     "data/raw/india/battery_reference/08.August/20190808.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -25241,7 +25241,7 @@
     "data/raw/india/battery_reference/08.August/20190809.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -25415,7 +25415,7 @@
     "data/raw/india/battery_reference/08.August/20190810.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -25589,7 +25589,7 @@
     "data/raw/india/battery_reference/08.August/20190812.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -25763,7 +25763,7 @@
     "data/raw/india/battery_reference/08.August/20190813.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -25937,7 +25937,7 @@
     "data/raw/india/battery_reference/08.August/20190814.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -26111,7 +26111,7 @@
     "data/raw/india/battery_reference/08.August/20190815.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -26285,7 +26285,7 @@
     "data/raw/india/battery_reference/08.August/20190816.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -26459,7 +26459,7 @@
     "data/raw/india/battery_reference/08.August/20190817.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -26633,7 +26633,7 @@
     "data/raw/india/battery_reference/08.August/20190820.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -26807,7 +26807,7 @@
     "data/raw/india/battery_reference/08.August/20190821.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -26981,7 +26981,7 @@
     "data/raw/india/battery_reference/08.August/20190822.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -27155,7 +27155,7 @@
     "data/raw/india/battery_reference/08.August/20190823.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -27329,7 +27329,7 @@
     "data/raw/india/battery_reference/08.August/20190824.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -27503,7 +27503,7 @@
     "data/raw/india/battery_reference/08.August/20190825.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -27677,7 +27677,7 @@
     "data/raw/india/battery_reference/08.August/20190826.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -27851,7 +27851,7 @@
     "data/raw/india/battery_reference/08.August/20190827.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -28025,7 +28025,7 @@
     "data/raw/india/battery_reference/08.August/20190828.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -28199,7 +28199,7 @@
     "data/raw/india/battery_reference/08.August/20190829.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -28373,7 +28373,7 @@
     "data/raw/india/battery_reference/08.August/20190830.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -28547,7 +28547,7 @@
     "data/raw/india/battery_reference/08.August/20190831.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -28721,7 +28721,7 @@
     "data/raw/india/battery_reference/09.September/20190902.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -28895,7 +28895,7 @@
     "data/raw/india/battery_reference/09.September/20190903.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -29069,7 +29069,7 @@
     "data/raw/india/battery_reference/09.September/20190904.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -29243,7 +29243,7 @@
     "data/raw/india/battery_reference/09.September/20190905.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -29417,7 +29417,7 @@
     "data/raw/india/battery_reference/09.September/20190906.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -29591,7 +29591,7 @@
     "data/raw/india/battery_reference/09.September/20190907.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -29765,7 +29765,7 @@
     "data/raw/india/battery_reference/09.September/20190909.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -29939,7 +29939,7 @@
     "data/raw/india/battery_reference/09.September/20190910.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -30113,7 +30113,7 @@
     "data/raw/india/battery_reference/09.September/20190911.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -30287,7 +30287,7 @@
     "data/raw/india/battery_reference/09.September/20190912.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -30461,7 +30461,7 @@
     "data/raw/india/battery_reference/09.September/20190913.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -30635,7 +30635,7 @@
     "data/raw/india/battery_reference/09.September/20190914.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -30809,7 +30809,7 @@
     "data/raw/india/battery_reference/09.September/20190916.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -30983,7 +30983,7 @@
     "data/raw/india/battery_reference/09.September/20190917.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -31157,7 +31157,7 @@
     "data/raw/india/battery_reference/09.September/20190918.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -31331,7 +31331,7 @@
     "data/raw/india/battery_reference/09.September/20190919.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -31505,7 +31505,7 @@
     "data/raw/india/battery_reference/09.September/20190920.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -31679,7 +31679,7 @@
     "data/raw/india/battery_reference/09.September/20190921.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -31853,7 +31853,7 @@
     "data/raw/india/battery_reference/09.September/20190922.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -32027,7 +32027,7 @@
     "data/raw/india/battery_reference/09.September/20190923.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -32201,7 +32201,7 @@
     "data/raw/india/battery_reference/09.September/20190924.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -32375,7 +32375,7 @@
     "data/raw/india/battery_reference/09.September/20190925.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -32549,7 +32549,7 @@
     "data/raw/india/battery_reference/09.September/20190926.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -32723,7 +32723,7 @@
     "data/raw/india/battery_reference/09.September/20190927.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -32897,7 +32897,7 @@
     "data/raw/india/battery_reference/09.September/20190928.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -33071,7 +33071,7 @@
     "data/raw/india/battery_reference/09.September/20190930.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -33245,7 +33245,7 @@
     "data/raw/india/battery_reference/10.October/20191001.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -33419,7 +33419,7 @@
     "data/raw/india/battery_reference/10.October/20191002.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -33593,7 +33593,7 @@
     "data/raw/india/battery_reference/10.October/20191003.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -33767,7 +33767,7 @@
     "data/raw/india/battery_reference/10.October/20191004.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -33941,7 +33941,7 @@
     "data/raw/india/battery_reference/10.October/20191005.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -34115,7 +34115,7 @@
     "data/raw/india/battery_reference/10.October/20191007.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -34289,7 +34289,7 @@
     "data/raw/india/battery_reference/10.October/20191008.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -34463,7 +34463,7 @@
     "data/raw/india/battery_reference/10.October/20191009.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -34637,7 +34637,7 @@
     "data/raw/india/battery_reference/10.October/20191010.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -34811,7 +34811,7 @@
     "data/raw/india/battery_reference/10.October/20191011.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -34985,7 +34985,7 @@
     "data/raw/india/battery_reference/10.October/20191012.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -35159,7 +35159,7 @@
     "data/raw/india/battery_reference/10.October/20191015.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -35333,7 +35333,7 @@
     "data/raw/india/battery_reference/10.October/20191016.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -35507,7 +35507,7 @@
     "data/raw/india/battery_reference/10.October/20191017.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -35681,7 +35681,7 @@
     "data/raw/india/battery_reference/10.October/20191018.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -35855,7 +35855,7 @@
     "data/raw/india/battery_reference/10.October/20191019.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -36029,7 +36029,7 @@
     "data/raw/india/battery_reference/10.October/20191021.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -36203,7 +36203,7 @@
     "data/raw/india/battery_reference/10.October/20191022.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -36377,7 +36377,7 @@
     "data/raw/india/battery_reference/10.October/20191023.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -36551,7 +36551,7 @@
     "data/raw/india/battery_reference/10.October/20191024.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -36725,7 +36725,7 @@
     "data/raw/india/battery_reference/10.October/20191025.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -36899,7 +36899,7 @@
     "data/raw/india/battery_reference/10.October/20191026.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -37073,7 +37073,7 @@
     "data/raw/india/battery_reference/10.October/20191028.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -37247,7 +37247,7 @@
     "data/raw/india/battery_reference/10.October/20191029.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -37421,7 +37421,7 @@
     "data/raw/india/battery_reference/10.October/20191030.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -37595,7 +37595,7 @@
     "data/raw/india/battery_reference/10.October/20191031.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -37769,7 +37769,7 @@
     "data/raw/india/battery_reference/11.November/20191101.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -37943,7 +37943,7 @@
     "data/raw/india/battery_reference/11.November/20191102.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -38117,7 +38117,7 @@
     "data/raw/india/battery_reference/11.November/20191105.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -38291,7 +38291,7 @@
     "data/raw/india/battery_reference/11.November/20191106.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -38465,7 +38465,7 @@
     "data/raw/india/battery_reference/11.November/20191107.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -38639,7 +38639,7 @@
     "data/raw/india/battery_reference/11.November/20191108.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -38813,7 +38813,7 @@
     "data/raw/india/battery_reference/11.November/20191109.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -38987,7 +38987,7 @@
     "data/raw/india/battery_reference/11.November/20191112.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -39161,7 +39161,7 @@
     "data/raw/india/battery_reference/11.November/20191113.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -39335,7 +39335,7 @@
     "data/raw/india/battery_reference/11.November/20191114.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -39509,7 +39509,7 @@
     "data/raw/india/battery_reference/11.November/20191115.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -39683,7 +39683,7 @@
     "data/raw/india/battery_reference/11.November/20191116.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -39857,7 +39857,7 @@
     "data/raw/india/battery_reference/11.November/20191118.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -40031,7 +40031,7 @@
     "data/raw/india/battery_reference/11.November/20191119.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -40205,7 +40205,7 @@
     "data/raw/india/battery_reference/11.November/20191120.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -40379,7 +40379,7 @@
     "data/raw/india/battery_reference/11.November/20191121.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -40553,7 +40553,7 @@
     "data/raw/india/battery_reference/11.November/20191122.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -40727,7 +40727,7 @@
     "data/raw/india/battery_reference/11.November/20191123.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -40901,7 +40901,7 @@
     "data/raw/india/battery_reference/11.November/20191125.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -41075,7 +41075,7 @@
     "data/raw/india/battery_reference/11.November/20191126.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -41249,7 +41249,7 @@
     "data/raw/india/battery_reference/11.November/20191127.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -41423,7 +41423,7 @@
     "data/raw/india/battery_reference/11.November/20191128.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -41597,7 +41597,7 @@
     "data/raw/india/battery_reference/11.November/20191129.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -41771,7 +41771,7 @@
     "data/raw/india/battery_reference/12.December/20191202.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -41945,7 +41945,7 @@
     "data/raw/india/battery_reference/12.December/20191203.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -42119,7 +42119,7 @@
     "data/raw/india/battery_reference/12.December/20191204.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -42293,7 +42293,7 @@
     "data/raw/india/battery_reference/12.December/20191205.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -42467,7 +42467,7 @@
     "data/raw/india/battery_reference/12.December/20191206.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -42641,7 +42641,7 @@
     "data/raw/india/battery_reference/12.December/20191209.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -42815,7 +42815,7 @@
     "data/raw/india/battery_reference/12.December/20191210.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -42989,7 +42989,7 @@
     "data/raw/india/battery_reference/12.December/20191211.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -43163,7 +43163,7 @@
     "data/raw/india/battery_reference/12.December/20191212.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -43337,7 +43337,7 @@
     "data/raw/india/battery_reference/12.December/20191213.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -43511,7 +43511,7 @@
     "data/raw/india/battery_reference/12.December/20191218.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -43685,7 +43685,7 @@
     "data/raw/india/battery_reference/12.December/20191219.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -43859,7 +43859,7 @@
     "data/raw/india/battery_reference/12.December/20191220.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -44033,7 +44033,7 @@
     "data/raw/india/battery_reference/12.December/20191221.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [
@@ -44207,7 +44207,7 @@
     "data/raw/india/battery_reference/12.December/20191222.csv": {
       "dataset_id": "india_battery_reference",
       "schema_fingerprint": "dd3830dfe46633c11400645f8ad5479e5c1d2096e066c5602f5ae70338e26ed5",
-      "evolution_status": "unchanged",
+      "evolution_status": "initial",
       "row_count": 1440,
       "column_count": 15,
       "columns": [

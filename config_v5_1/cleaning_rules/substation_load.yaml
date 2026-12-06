@@ -1,0 +1,14 @@
+dataset_family: substation_load
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: false
+essential_columns_by_table:
+  default: ["TIME"]
+physical_bounds:
+  VOLTAGE: [0.0, 100.0]
+  PF: [-1.5, 1.5]
+outlier_columns: []

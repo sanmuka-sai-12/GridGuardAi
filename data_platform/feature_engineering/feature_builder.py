@@ -11,7 +11,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from data_platform.config import PipelineConfig, dataset_version_major
+from data_platform.config import PipelineConfig, dataset_version_major, is_version_at_least
 from data_platform.standardization.timezone_geo import align_intervals_backward_asof
 
 
@@ -608,5 +608,9 @@ def build_all_features(config: PipelineConfig, pipeline_run_id: str | None = Non
     build_solar_and_wind_features(con, config, lineage, pipeline_run_id=pipeline_run_id)
     build_battery_features(con, config, lineage, pipeline_run_id=pipeline_run_id)
     build_simbench_grid_features(con, config, lineage, pipeline_run_id=pipeline_run_id)
+    if is_version_at_least(config.dataset_version, 5, 1):
+        from data_platform.feature_engineering.features_v5_1_extensions import build_v5_1_feature_extensions
+
+        build_v5_1_feature_extensions(con, config, lineage, pipeline_run_id=pipeline_run_id)
     con.close()
     return lineage

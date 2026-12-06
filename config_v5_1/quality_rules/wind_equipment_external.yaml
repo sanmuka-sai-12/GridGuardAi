@@ -1,0 +1,6 @@
+version: "1.0.0"
+dataset_family: wind_equipment_external
+tables:
+  default:
+    required_columns: ["Wind Speed [m/s]"]
+    non_negative_columns: ["Wind Speed [m/s]"]

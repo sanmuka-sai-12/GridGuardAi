@@ -1,0 +1,150 @@
+rules:
+  - pattern: "data/raw/demand/corrected_daily_energy_met_MU.csv"
+    dataset_id: india_demand_daily_energy_mu
+    dataset_family: demand
+    description: State-wise daily electricity energy met (MU) in India
+
+  - pattern: "data/raw/demand/corrected_peak_met_MW.csv"
+    dataset_id: india_demand_daily_peak_mw
+    dataset_family: demand
+    description: State-wise daily peak demand met (MW) in India
+
+  - pattern: "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/**/*.xlsx"
+    dataset_id: india_nldc_demand_solar_wind
+    dataset_family: demand
+    description: National NLDC demand, solar, wind, and generation Excel workbooks
+
+  - pattern: "data/raw/grid_network/simbench/*.csv"
+    dataset_id: simbench_grid_and_profiles
+    dataset_family: simbench
+    description: SimBench electrical grid topology and time-series profiles
+
+  - pattern: "data/raw/india/battery_reference/**/*.csv"
+    dataset_id: india_battery_reference
+    dataset_family: battery
+    description: Daily battery storage and PV/load operation CSV logs
+
+  - pattern: "data/raw/india/diesel_reference/CHETNA_Power_Plants_daily.csv"
+    dataset_id: india_chetna_power_plants_daily
+    dataset_family: diesel
+    description: CHETNA daily plant-unit generation, outage, and emissions records
+
+  - pattern: "data/raw/india/diesel_reference/CHETNA_Power_Plants_inventory.csv"
+    dataset_id: india_chetna_power_plants_inventory
+    dataset_family: diesel
+    description: CHETNA annual power plant asset inventory and emission factors
+
+  - pattern: "data/raw/india/generation/*.xls*"
+    dataset_id: india_cea_regional_generation
+    dataset_family: generation
+    description: CEA regional and station generation and outage report
+
+  - pattern: "data/raw/india/weather/telangana.csv"
+    dataset_id: india_weather_telangana_daily
+    dataset_family: weather
+    description: Telangana daily ERA5 weather and UTCI features
+
+  - pattern: "data/raw/india/weather/humidity/*.csv"
+    dataset_id: india_weather_nasa_humidity
+    dataset_family: weather
+    description: NASA POWER hourly specific humidity at 2m
+
+  - pattern: "data/raw/india/weather/solar/pv_specs/*.csv"
+    dataset_id: equipment_solar_pv_cec
+    dataset_family: solar_equipment
+    description: CEC solar PV module and inverter specification libraries
+
+  - pattern: "data/raw/india/weather/solar/*.csv"
+    dataset_id: india_weather_nasa_solar
+    dataset_family: weather
+    description: NASA POWER hourly solar downward irradiance
+
+  - pattern: "data/raw/india/weather/temperature/*.csv"
+    dataset_id: india_weather_nasa_temperature
+    dataset_family: weather
+    description: NASA POWER hourly 2m air temperature
+
+  - pattern: "data/raw/india/weather/wind/turbine_specs/*.csv"
+    dataset_id: equipment_wind_iea_curve
+    dataset_family: wind_equipment
+    description: IEA 3.4 MW reference wind turbine power and thrust curve
+
+  - pattern: "data/raw/india/weather/wind/*.csv"
+    dataset_id: india_weather_nasa_wind
+    dataset_family: weather
+    description: NASA POWER hourly 10m wind speed
+
+  - pattern: "data/reference/equipment_specs/diesel/*"
+    dataset_id: equipment_diesel_cat_specs
+    dataset_family: diesel_equipment
+    description: Caterpillar diesel generator fuel curves and technical datasheets
+
+  - pattern: "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/*.csv"
+    dataset_id: external_battery_nasa_rw
+    dataset_family: battery_external
+    description: NASA RW9-RW11 processed event-level battery SOH and discharge capacity
+
+  - pattern: "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/**/*.csv"
+    dataset_id: external_battery_alt_aging
+    dataset_family: battery_external
+    description: UCF ALT Lithium-Ion accelerated life testing telemetry across regular, recommissioned, and second-life cells
+
+  - pattern: "data/raw/india/diesel/operational_parameters/cat_c71/*.pdf"
+    dataset_id: equipment_diesel_cat_c71_pdfs
+    dataset_family: diesel_equipment_external
+    description: Caterpillar C7.1 50/60 Hz diesel generator operational datasheets
+
+  - pattern: "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/**/*.csv"
+    dataset_id: equipment_wind_nrel_curves
+    dataset_family: wind_equipment_external
+    description: NREL distributed, onshore, and offshore wind turbine power and thrust curves
+
+  - pattern: "data/raw/india/generation/reference/installed-by-state-oct2022.csv"
+    dataset_id: india_re_installed_capacity_state
+    dataset_family: generation_external
+    description: State and territory renewable installed capacity breakdown (Oct 2022)
+
+  - pattern: "data/raw/india/generation/solar_regional/SOLAR_DAILY_REPORT.csv"
+    dataset_id: india_posoco_solar_daily_regional
+    dataset_family: generation_external
+    description: POSOCO regional daily solar generation MU (NR, WR, SR, ER, NER, Total)
+
+  - pattern: "data/raw/india/generation/wind_regional/POSOCO_reported_wind_MU_daily.csv"
+    dataset_id: india_posoco_wind_daily_regional
+    dataset_family: generation_external
+    description: POSOCO regional daily wind generation MU (NR, WR, SR, ER, NER, Total)
+
+  - pattern: "data/raw/india/grid/feeder_transformer/distribution_network_752node/**/*.csv"
+    dataset_id: india_dist_752node_feeder
+    dataset_family: distribution_network
+    description: 752-node distribution feeder topology, branch impedance, transformer, and power-flow samples
+
+  - pattern: "data/raw/india/grid/grid_sentinel/**/*"
+    dataset_id: india_grid_sentinel
+    dataset_family: grid_sentinel
+    description: Grid Sentinel national and regional daily, hourly, 15-min SCADA, and state PSP datasets
+
+  - pattern: "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/**/*"
+    dataset_id: india_ceew_smart_meters
+    dataset_family: smart_meter
+    description: CEEW Mathura and Bareilly household smart meter interval and daily aggregated datasets
+
+  - pattern: "data/raw/india/grid/substation_load/godishala_33_11kv/Electric power load dataset/*.xlsx"
+    dataset_id: india_godishala_substation_load
+    dataset_family: substation_load
+    description: Godishala 33/11 kV substation hourly active power load, feeder, and ambient dataset
+
+  - pattern: "data/raw/india/grid_events/power_station_outages/daily_power_outage.csv"
+    dataset_id: india_daily_power_station_outages
+    dataset_family: grid_outage
+    description: Daily power station unit-level outage events and capacity under outage across India
+
+  - pattern: "data/raw/india/weather/ERA5_HOURLY/*.csv"
+    dataset_id: india_weather_era5_cities_hourly
+    dataset_family: weather_external
+    description: Open-Meteo ERA5 historical hourly meteorology across major Indian cities
+
+  - pattern: "data/raw/india/weather/forecast_archive/*.csv"
+    dataset_id: india_weather_forecast_archive_hourly
+    dataset_family: weather_external
+    description: Open-Meteo historical weather forecast archive across five Indian cities

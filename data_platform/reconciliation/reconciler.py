@@ -9,7 +9,13 @@ from typing import Any
 
 import duckdb
 
-from data_platform.config import PipelineConfig, dataset_version_major, ensure_platform_directories, load_pipeline_config
+from data_platform.config import (
+    PipelineConfig,
+    dataset_version_major,
+    ensure_platform_directories,
+    is_version_at_least,
+    load_pipeline_config,
+)
 from data_platform.db.postgres_sync import record_validation_results_pg, register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.logging_utils import get_logger
 
@@ -395,6 +401,177 @@ def _check_simbench(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> l
     return checks
 
 
+def _check_v5_1_extensions(con: duckdb.DuckDBPyConnection, config: PipelineConfig) -> list[dict[str, Any]]:
+    """Run v5.1 cross-dataset reconciliation & critical-repair verification gates."""
+    checks: list[dict[str, Any]] = []
+
+    # 1. Godishala 8,760h date repair & 3-phase power physics check
+    god_p = config.silver_dir / "india" / "substation_load" / "godishala_33_11kv_hourly.parquet"
+    if god_p.exists():
+        r = con.execute(
+            f"""
+            SELECT
+                COUNT(*) AS total_rows,
+                COUNT(DISTINCT timestamp) AS distinct_ts,
+                COUNT(*) FILTER (WHERE timestamp IS NULL OR date IS NULL) AS null_ts,
+                AVG(power_physics_residual_kw) AS mae_kw,
+                MAX(humidity_pct) AS max_hum
+            FROM read_parquet('{_esc(god_p)}')
+            """
+        ).fetchone()
+        n_rows, d_ts, null_ts, mae_kw, max_hum = int(r[0]), int(r[1]), int(r[2]), float(r[3] or 0.0), float(r[4] or 0.0)
+        ok = (n_rows == d_ts) and (null_ts == 0) and (mae_kw < 0.1) and (max_hum <= 100.0) and (n_rows >= 8760)
+        checks.append({
+            "check_id": "v51_godishala_repair_and_physics",
+            "domain": "substation_load",
+            "check_name": "Godishala 8,760h timestamp reconstruction, physics residual, and humidity bounds",
+            "status": "passed" if ok else "failed",
+            "metrics": {"rows": n_rows, "distinct_timestamps": d_ts, "null_ts": null_ts, "power_mae_kw": round(mae_kw, 6), "max_humidity_pct": max_hum},
+            "explanation": f"Recovered {n_rows} continuous timestamps ({null_ts} nulls), three-phase physics MAE={mae_kw:.6f} kW, clamped max humidity={max_hum:.2f}%.",
+        })
+
+    # 2. CEEW 3-min interval SUM vs daily summary reconciliation
+    sm_int = config.silver_dir / "india" / "smart_meter" / "ceew_smart_meter_interval.parquet"
+    sm_day = config.silver_dir / "india" / "smart_meter" / "ceew_smart_meter_daily.parquet"
+    if sm_int.exists() and sm_day.exists():
+        r = con.execute(
+            f"""
+            WITH i_agg AS (
+                SELECT city, meter_id, CAST(timestamp AS DATE) AS d, SUM(energy_kwh) AS sum_kwh
+                FROM read_parquet('{_esc(sm_int)}')
+                WHERE timestamp IS NOT NULL
+                GROUP BY 1, 2, 3
+            )
+            SELECT
+                COUNT(*) AS paired_days,
+                COUNT(*) FILTER (WHERE ABS(i.sum_kwh - s.energy_kwh) <= 1e-3) AS matched_days,
+                AVG(ABS(i.sum_kwh - s.energy_kwh)) AS mae_kwh
+            FROM read_parquet('{_esc(sm_day)}') s
+            INNER JOIN i_agg i ON s.city = i.city AND s.meter_id = i.meter_id AND CAST(s.date AS DATE) = i.d
+            """
+        ).fetchone()
+        paired, matched, mae = int(r[0] or 0), int(r[1] or 0), float(r[2] or 0.0)
+        rate = (matched / paired) if paired else 0.0
+        checks.append({
+            "check_id": "v51_ceew_interval_sum_vs_daily",
+            "domain": "smart_meter",
+            "check_name": "CEEW 3-min SUM(energy_kwh) matches daily aggregated meter readings",
+            "status": "passed" if (paired > 0 and rate >= 0.99) else "failed",
+            "metrics": {"paired_meter_days": paired, "matched_within_1e3": matched, "match_rate": round(rate, 4), "mae_kwh": round(mae, 6)},
+            "explanation": f"SUM(3-min interval energy) matches CEEW daily totals within 1e-3 kWh on {matched}/{paired} ({rate*100:.2f}%) meter-days (MAE={mae:.6f} kWh).",
+        })
+
+    # 3. Grid Sentinel clean hourly vs NLDC IST alignment & 143-col leakage strip
+    gs_h = config.silver_dir / "india" / "grid_sentinel" / "grid_sentinel_hourly_clean.parquet"
+    nldc_p = config.silver_dir / "india" / "generation" / "nldc_generation_hourly.parquet"
+    if gs_h.exists() and nldc_p.exists():
+        r = con.execute(
+            f"""
+            WITH nldc_h AS (
+                SELECT DATE_TRUNC('hour', timestamp) AS ts_h, AVG(demand_mw) AS nldc_demand
+                FROM read_parquet('{_esc(nldc_p)}')
+                WHERE timestamp IS NOT NULL
+                GROUP BY 1
+            )
+            SELECT
+                COUNT(*) AS n_overlap,
+                CORR(g.national_hourly_demand, n.nldc_demand) AS r_lag0
+            FROM read_parquet('{_esc(gs_h)}') g
+            INNER JOIN nldc_h n ON g.datetime = n.ts_h
+            """
+        ).fetchone()
+        ncols = len(con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(gs_h)}')").fetchall())
+        n_ov, corr_0 = int(r[0] or 0), float(r[1] or 0.0)
+        ok = (n_ov > 0) and (corr_0 >= 0.95) and (ncols <= 15)
+        checks.append({
+            "check_id": "v51_grid_sentinel_hourly_clean_alignment",
+            "domain": "grid_sentinel",
+            "check_name": "Grid Sentinel leakage-free hourly demand aligns with NLDC at IST lag 0h",
+            "status": "passed" if ok else "failed",
+            "metrics": {"overlap_hours": n_ov, "lag0_corr_vs_nldc": round(corr_0, 4), "clean_column_count": ncols},
+            "explanation": f"Stripped 143 daily leakage cols ({ncols} clean cols remain); lag-0h IST correlation vs NLDC = {corr_0:.4f} over {n_ov} hours.",
+        })
+
+    # 4. Open-Meteo UTC -> IST conversion check (+330 min exact bijective offset)
+    era_p = config.silver_dir / "india" / "weather_external" / "open_meteo_era5_hourly.parquet"
+    if era_p.exists():
+        r = con.execute(
+            f"""
+            SELECT
+                COUNT(*) AS total_rows,
+                COUNT(*) FILTER (WHERE EPOCH(timestamp_ist) - EPOCH(timestamp_utc) != 19800) AS bad_offset_rows,
+                COUNT(*) FILTER (WHERE timestamp_ist IS NULL OR timestamp_utc IS NULL) AS null_ts
+            FROM read_parquet('{_esc(era_p)}')
+            """
+        ).fetchone()
+        n_tot, bad_off, n_null = int(r[0] or 0), int(r[1] or 0), int(r[2] or 0)
+        checks.append({
+            "check_id": "v51_weather_external_utc_to_ist",
+            "domain": "weather_external",
+            "check_name": "Open-Meteo weather preserves GMT timestamp_utc and exact +05:30 timestamp_ist",
+            "status": "passed" if (n_tot > 0 and bad_off == 0 and n_null == 0) else "failed",
+            "metrics": {"rows": n_tot, "bad_offset_rows": bad_off, "null_ts": n_null},
+            "explanation": f"Verified all {n_tot} ERA5 hourly rows enforce exact +19,800s (+05:30 IST) conversion with {bad_off} mismatches.",
+        })
+
+    # 5. CEA deduped domestic outage alignment vs Grid Sentinel daily outage
+    cea_p = config.silver_dir / "india" / "grid_outage" / "cea_daily_power_outages.parquet"
+    gs_d = config.silver_dir / "india" / "grid_sentinel" / "grid_sentinel_study1_daily.parquet"
+    if cea_p.exists() and gs_d.exists():
+        r = con.execute(
+            f"""
+            WITH cea_dedup AS (
+                SELECT CAST(date AS DATE) AS d, power_station, power_station_unit, MAX(cap_under_outage_mw) AS out_mw
+                FROM read_parquet('{_esc(cea_p)}')
+                WHERE date IS NOT NULL AND is_domestic_india
+                GROUP BY 1, 2, 3
+            ),
+            cea_daily AS (
+                SELECT d, SUM(COALESCE(out_mw, 0.0)) AS cea_out_mw FROM cea_dedup GROUP BY 1
+            )
+            SELECT COUNT(*), CORR(c.cea_out_mw, g.outage_total_total_mw)
+            FROM cea_daily c
+            INNER JOIN read_parquet('{_esc(gs_d)}') g ON c.d = CAST(g.date AS DATE)
+            """
+        ).fetchone()
+        n_days, corr_out = int(r[0] or 0), float(r[1] or 0.0)
+        checks.append({
+            "check_id": "v51_cea_dedup_domestic_vs_grid_sentinel",
+            "domain": "grid_outage",
+            "check_name": "Deduped domestic CEA outage MW correlates with Grid Sentinel total outage",
+            "status": "passed" if (n_days > 0 and corr_out >= 0.5) else "uncertain",
+            "metrics": {"overlap_days": n_days, "pearson_corr": round(corr_out, 4)},
+            "explanation": f"Deduped & Bhutan-excluded CEA domestic outage capacity correlates r={corr_out:.4f} against Grid Sentinel over {n_days} days.",
+        })
+
+    # 6. NASA RW9-11 clean leakage-free & chronological sort check
+    nasa_p = config.silver_dir / "battery_external" / "zenodo_event_features_clean.parquet"
+    if nasa_p.exists():
+        cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{_esc(nasa_p)}')").fetchall()}
+        r = con.execute(
+            f"""
+            WITH per_cell AS (
+                SELECT battery, COUNT(*) AS cnt, CORR(start_abs_time_s, event_order_chronological) AS corr_t
+                FROM read_parquet('{_esc(nasa_p)}')
+                GROUP BY battery
+            )
+            SELECT SUM(cnt), MIN(corr_t) FROM per_cell
+            """
+        ).fetchone()
+        n_rows, corr_t = int(r[0] or 0), float(r[1] or 0.0)
+        leak_absent = ("assigned_checkpoint_cycle" not in cols) and ("label_charge_count" not in cols)
+        checks.append({
+            "check_id": "v51_nasa_rw_leakage_free_and_chronological",
+            "domain": "battery_external",
+            "check_name": "NASA RW9-11 parsed numeric timestamps & checkpoint counter leakage removal",
+            "status": "passed" if (n_rows > 0 and corr_t >= 0.99 and leak_absent) else "failed",
+            "metrics": {"rows": n_rows, "min_cell_time_order_corr": round(corr_t, 4), "leakage_cols_removed": leak_absent},
+            "explanation": f"Per-cell start_abs_time_s correlates min r={corr_t:.4f} with event order; checkpoint/cycle counter leakage removed={leak_absent}.",
+        })
+
+    return checks
+
+
 def run_milestone8(
     project_root: Path | None = None,
     config_path: Path | None = None,
@@ -415,6 +592,8 @@ def run_milestone8(
         checks.extend(_check_weather_and_equipment(con, config))
         checks.extend(_check_battery(con, config))
         checks.extend(_check_simbench(con, config))
+        if is_version_at_least(config.dataset_version, 5, 1):
+            checks.extend(_check_v5_1_extensions(con, config))
     finally:
         con.close()
 
@@ -425,6 +604,7 @@ def run_milestone8(
 
     payload = {
         "generated_at": completed_at,
+        "dataset_version": config.dataset_version,
         "total_checks": len(checks),
         "passed": passed,
         "uncertain": uncertain,

@@ -1,0 +1,13 @@
+version: "1.0.0"
+dataset_family: generation_external
+tables:
+  installed-by-state:
+    required_columns: ["State/Territory", "Solar (MW)", "Wind (MW)", "Total"]
+  solar_daily_report:
+    required_columns: [Date, NR, WR, SR, ER, NER, Total]
+    timestamp_columns: [Date]
+    non_negative_columns: [Total]
+  posoco_reported_wind:
+    required_columns: [Date, NR, WR, SR, ER, NER, Total]
+    timestamp_columns: [Date]
+    non_negative_columns: [Total]

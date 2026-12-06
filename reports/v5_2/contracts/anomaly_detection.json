@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-06T11:46:34Z",
+  "reference_version": "v5.2",
+  "task_name": "anomaly_detection",
+  "task_type": "classification",
+  "prediction_horizon": "current_step",
+  "prediction_issue_time": "T (current_step)",
+  "target_time": "T",
+  "source_feature_file": "battery_features.parquet",
+  "target_column": "is_anomalous",
+  "timestamp_column": "timestamp",
+  "feature_columns": [
+    "pv_power_kw",
+    "load_power_kw",
+    "battery_power_kw",
+    "grid_power_kw",
+    "state_of_charge_pct",
+    "available_charge_kwh",
+    "available_discharge_kwh",
+    "ess_stored_energy_kwh",
+    "true_delta_ess_kwh",
+    "instantaneous_dod_pct",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "hour",
+    "sin_hour",
+    "cos_hour",
+    "remaining_energy_kwh",
+    "net_microgrid_kw",
+    "soc_lag_1",
+    "load_lag_1",
+    "pv_lag_1",
+    "net_load_rolling_12",
+    "degradation_cycle_equiv"
+  ],
+  "removed_leakage_columns": [
+    "quality_flag",
+    "outlier_flag",
+    "season",
+    "is_statistical_anomaly",
+    "is_confirmed_fault",
+    "anomaly_label_source"
+  ],
+  "feature_audit": {
+    "predictor_count": 26,
+    "train_rows": 257039,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": []
+  },
+  "target_audit": {
+    "target_column": "is_anomalous",
+    "task_type": "classification",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 257039,
+        "nulls": 0,
+        "min": 0.0,
+        "mean": 0.2347,
+        "max": 1.0
+      },
+      "val": {
+        "rows": 55081,
+        "nulls": 0,
+        "min": 0.0,
+        "mean": 0.22,
+        "max": 1.0
+      },
+      "test": {
+        "rows": 55080,
+        "nulls": 0,
+        "min": 0.0,
+        "mean": 0.2374,
+        "max": 1.0
+      }
+    },
+    "semantic_warnings": [
+      "Target is statistical_outlier_only (has_confirmed_fault_labels=False; 0 hardware faults)"
+    ]
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "chronological",
+    "chronological_split_ok": true,
+    "time_bounds": {
+      "train": [
+        "2019-02-13 00:00:00",
+        "2019-09-17 11:58:00"
+      ],
+      "val": [
+        "2019-09-17 11:59:00",
+        "2019-10-31 17:59:00"
+      ],
+      "test": [
+        "2019-10-31 18:00:00",
+        "2019-12-22 23:59:00"
+      ]
+    },
+    "lag_1h_causality": {
+      "checked": false
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "anomaly_detection",
+    "verdict": "PASS_WITH_CAVEATS",
+    "findings_count": 1,
+    "fail_count": 0,
+    "warning_count": 1,
+    "findings": [
+      {
+        "severity": "WARNING",
+        "type": "SYNTHETIC_OUTLIER_LABEL_NO_CONFIRMED_FAULTS",
+        "detail": "Current-step predictors detect synthetic statistical outliers only (0 physical hardware fault labels)."
+      }
+    ]
+  }
+}

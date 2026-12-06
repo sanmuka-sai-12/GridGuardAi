@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-06T10:49:25Z",
+  "reference_version": "v5.1",
+  "task_name": "godishala_feeder_substation_forecasting",
+  "task_type": "regression",
+  "prediction_horizon": "1h_ahead",
+  "prediction_issue_time": "T_minus_1h (observation interval end <= T)",
+  "target_time": "T",
+  "source_feature_file": "godishala_substation_features.parquet",
+  "target_column": "power_kw",
+  "timestamp_column": "timestamp",
+  "feature_columns": [
+    "hour",
+    "power_lag_1h",
+    "power_lag_24h",
+    "power_lag_168h",
+    "voltage_kv_lag_1h",
+    "current_a_lag_1h",
+    "power_factor_lag_1h",
+    "temp_c_lag_1h",
+    "humidity_pct_lag_1h",
+    "power_rolling_mean_24h",
+    "power_rolling_std_24h",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "sin_hour",
+    "cos_hour",
+    "is_holiday",
+    "is_monsoon_season",
+    "is_summer_season"
+  ],
+  "removed_leakage_columns": [
+    "voltage_kv",
+    "current_a",
+    "power_factor",
+    "power_kw_expected",
+    "power_physics_residual_kw",
+    "temp_c",
+    "humidity_pct",
+    "raw_humidity_pct",
+    "f1_load_kw",
+    "f2_load_kw",
+    "f3_load_kw",
+    "f4_load_kw",
+    "source_file",
+    "quality_flag"
+  ],
+  "feature_audit": {
+    "predictor_count": 22,
+    "train_rows": 6131,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": []
+  },
+  "target_audit": {
+    "target_column": "power_kw",
+    "task_type": "regression",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 6131,
+        "nulls": 0,
+        "min": 412.0341,
+        "mean": 2215.1502,
+        "max": 6306.2065
+      },
+      "val": {
+        "rows": 1314,
+        "nulls": 0,
+        "min": 516.7574,
+        "mean": 1854.5717,
+        "max": 5450.9094
+      },
+      "test": {
+        "rows": 1314,
+        "nulls": 0,
+        "min": 643.3703,
+        "mean": 2008.1553,
+        "max": 5373.5404
+      }
+    },
+    "semantic_warnings": []
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "chronological",
+    "chronological_split_ok": true,
+    "time_bounds": {
+      "train": [
+        "2021-01-01 02:00:00",
+        "2021-09-13 12:00:00"
+      ],
+      "val": [
+        "2021-09-13 13:00:00",
+        "2021-11-07 06:00:00"
+      ],
+      "test": [
+        "2021-11-07 07:00:00",
+        "2022-01-01 00:00:00"
+      ]
+    },
+    "lag_1h_causality": {
+      "checked": true,
+      "lag_1h_column": "power_lag_1h",
+      "consecutive_hours": 6130,
+      "exact_prev_hour_matches": 6130,
+      "non_monotonic_timestamps": 0,
+      "causal_lag_1h_exact": true
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "godishala_feeder_substation_forecasting",
+    "verdict": "PASS_CLEAN",
+    "findings_count": 0,
+    "fail_count": 0,
+    "warning_count": 0,
+    "findings": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "grid_outage",
+  "tables": {
+    "default": {
+      "required_columns": [
+        "id",
+        "date",
+        "region",
+        "state_name",
+        "power_station",
+        "monitored_capacity",
+        "cap_under_outage"
+      ],
+      "non_negative_columns": [
+        "monitored_capacity",
+        "cap_under_outage"
+      ]
+    }
+  }
+}

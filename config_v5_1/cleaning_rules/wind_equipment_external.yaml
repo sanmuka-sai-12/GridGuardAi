@@ -1,0 +1,13 @@
+dataset_family: wind_equipment_external
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: false
+essential_columns_by_table:
+  default: ["Wind Speed [m/s]"]
+physical_bounds:
+  "Wind Speed [m/s]": [0.0, 100.0]
+outlier_columns: []

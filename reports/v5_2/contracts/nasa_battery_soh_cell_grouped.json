@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-12-06T11:46:34Z",
+  "reference_version": "v5.2",
+  "task_name": "nasa_battery_soh_cell_grouped",
+  "task_type": "regression",
+  "prediction_horizon": "current_step",
+  "prediction_issue_time": "T (current_step)",
+  "target_time": "T",
+  "source_feature_file": "battery_nasa_rw_features.parquet",
+  "target_column": "soh_percent",
+  "timestamp_column": "event_timestamp",
+  "feature_columns": [
+    "event_type_discharge",
+    "sample_count",
+    "duration_s",
+    "current_mean_a",
+    "current_abs_mean_a",
+    "current_throughput_signed_ah",
+    "throughput_magnitude_ah",
+    "energy_signed_wh",
+    "energy_magnitude_wh",
+    "power_mean_signed_w",
+    "power_mean_magnitude_w",
+    "voltage_start",
+    "voltage_end",
+    "voltage_delta_signed",
+    "dq_dv_max_ahpv",
+    "voltage_pdf_std",
+    "voltage_pdf_min",
+    "voltage_pdf_q75",
+    "voltage_pdf_q90",
+    "voltage_pdf_max",
+    "voltage_pdf_skew"
+  ],
+  "removed_leakage_columns": [
+    "capacity_ah",
+    "initial_capacity_ah",
+    "event_order_chronological",
+    "start_abs_time_s",
+    "end_abs_time_s",
+    "battery",
+    "event_type",
+    "source_file",
+    "is_initial_capacity_available_at_prediction_time",
+    "event_order_type",
+    "mat_step_index"
+  ],
+  "feature_audit": {
+    "predictor_count": 21,
+    "train_rows": 47741,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": []
+  },
+  "target_audit": {
+    "target_column": "soh_percent",
+    "task_type": "regression",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 47741,
+        "nulls": 0,
+        "min": 35.7539,
+        "mean": 61.7636,
+        "max": 97.4481
+      },
+      "val": {
+        "rows": 47224,
+        "nulls": 0,
+        "min": 40.217,
+        "mean": 64.0793,
+        "max": 97.8448
+      },
+      "test": {
+        "rows": 46490,
+        "nulls": 0,
+        "min": 39.6948,
+        "mean": 65.0045,
+        "max": 98.1251
+      }
+    },
+    "semantic_warnings": []
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "cell_grouped_leave_one_cell_out",
+    "chronological_split_ok": true,
+    "group_exclusivity_ok": true,
+    "group_overlap": [],
+    "groups": {
+      "train": [
+        "RW9"
+      ],
+      "val": [
+        "RW10"
+      ],
+      "test": [
+        "RW11"
+      ]
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "nasa_battery_soh_cell_grouped",
+    "verdict": "PASS_CLEAN",
+    "findings_count": 0,
+    "fail_count": 0,
+    "warning_count": 0,
+    "findings": []
+  }
+}

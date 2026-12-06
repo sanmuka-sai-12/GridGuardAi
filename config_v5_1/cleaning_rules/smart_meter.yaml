@@ -1,0 +1,16 @@
+dataset_family: smart_meter
+trim_column_names: true
+trim_string_values: false
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: false
+essential_columns_by_table:
+  aggregated: ["meter", "Date"]
+  default: ["x_Timestamp", "meter"]
+physical_bounds:
+  t_kWh: [-10.0, 500.0]
+  "z_Avg Voltage (Volt)": [0.0, 500.0]
+  "y_Freq (Hz)": [0.0, 70.0]
+outlier_columns: []

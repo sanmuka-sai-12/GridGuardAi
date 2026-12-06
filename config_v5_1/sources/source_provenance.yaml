@@ -1,0 +1,763 @@
+# GridGuardAI v5.1 Data Source Provenance, Suitability, and Governance Registry
+# External URLs, DOIs, retrieval dates, and licenses not verifiable from files on disk are marked UNVERIFIED.
+
+sources:
+  # --- Baseline v4 Datasets (16) ---
+  - dataset_id: india_demand_daily_energy_mu
+    dataset_name: India State-wise Daily Electricity Energy Met
+    dataset_family: demand
+    provider: Grid-India / POSOCO Daily State Energy Met CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: daily
+    spatial_scope: India states and UTs (national sub-state panel)
+    expected_timezone: IST (date-level)
+    units: MU
+    data_origin_type: observed_telemetry_report
+    known_limitations:
+      - Covers 2021-10 to 2023-07; contains unmapped legacy state spelling variants normalized in Silver.
+    suitability:
+      forecasting_ml: suitable_secondary_benchmark
+      dispatch_simulation: unsuitable_daily_granularity
+
+  - dataset_id: india_demand_daily_peak_mw
+    dataset_name: India State-wise Daily Peak Demand Met
+    dataset_family: demand
+    provider: Grid-India / POSOCO Daily State Peak Demand Met CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: daily
+    spatial_scope: India states and UTs
+    expected_timezone: IST (date-level)
+    units: MW
+    data_origin_type: observed_telemetry_report
+    known_limitations:
+      - Shares date coverage with daily energy met CSV; state peak coincides across states differently than national demand.
+    suitability:
+      forecasting_ml: suitable_secondary_benchmark
+      dispatch_simulation: unsuitable_daily_granularity
+
+  - dataset_id: india_nldc_demand_solar_wind
+    dataset_name: National NLDC Demand, Solar, Wind & Total Generation
+    dataset_family: demand
+    provider: NLDC / Grid-India National SCADA & Daily Operational Workbooks
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: mixed (10-second / 2.5-minute SCADA in 2021-2023; hourly report in Jan 2024-Jun 2025)
+    spatial_scope: All-India national aggregate
+    expected_timezone: IST (UTC+05:30)
+    units: MW
+    data_origin_type: observed_scada_and_report
+    known_limitations:
+      - January 2024-June 2025 workbook uses lower-resolution Report sheets with intermittent frozen Wind and Total Generation blocks.
+      - SCADA workbooks contain anomalous nighttime positive solar readings and occasional negative solar values handled via Silver flags.
+    suitability:
+      forecasting_ml: primary_national_demand_solar_wind_series (filter generation_freeze_flag and solar night anomaly flags)
+      dispatch_simulation: suitable_after_hourly_qc
+
+  - dataset_id: simbench_grid_and_profiles
+    dataset_name: SimBench Reference Distribution Grid (1-LV-rural1--0-no_sw)
+    dataset_family: simbench
+    provider: SimBench Reference Distribution Grid (1-LV-rural1--0-no_sw)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: 15-minute (35,136 steps covering leap year 2016)
+    spatial_scope: Synthetic European 0.4 kV rural low-voltage feeder (Germany)
+    expected_timezone: Europe/Berlin (local wall time including DST transition on 2016-10-30 02:00-02:45)
+    units: MW, MVAr, kV, pu
+    data_origin_type: synthetic_benchmark
+    known_limitations:
+      - Geographic proxy only (European 50 Hz LV topology paired with Indian demand/weather context in hybrid digital twin).
+      - Autumn DST fallback repeats 4 local wall-clock timestamps on 2016-10-30; disambiguated to UTC in Silver.
+    suitability:
+      forecasting_ml: grid_profile_simulation_proxy
+      dispatch_simulation: primary_distribution_grid_twin
+
+  - dataset_id: india_battery_reference
+    dataset_name: Microgrid Battery / PV / Load Telemetry Archive
+    dataset_family: battery
+    provider: Microgrid Battery/PV/Load Telemetry Archive (Site/ESS Daily CSV Logs)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: 1-minute to 5-minute irregular telemetry across 255 daily files (2019)
+    spatial_scope: Single instrumented PV + BESS microgrid asset (ESS_MAX = 30.72 kWh)
+    expected_timezone: Local wall time (year 2019 daily files)
+    units: kW, kWh, %
+    data_origin_type: observed_telemetry
+    known_limitations:
+      - ESS_MAX and BDR (Kwh) and DOD(%) are reported in Row 0 of each daily file as daily summary metadata; DOD(%) is not a 1-minute time series.
+      - Source contains calendar gaps requiring gap-aware lag features rather than continuous differencing across missing days.
+      - Anomaly labels represent statistical cleaning outlier flags only (0 confirmed fault labels).
+    suitability:
+      forecasting_ml: statistical_telemetry_anomaly_detection_only (no confirmed fault labels)
+      dispatch_simulation: primary_bess_operating_envelope_reference
+
+  - dataset_id: india_chetna_power_plants_daily
+    dataset_name: CHETNA Daily Plant-Unit Generation & Outages
+    dataset_family: diesel
+    provider: CHETNA Daily Plant-Unit Generation & Outage CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: daily (plant x unit)
+    spatial_scope: India thermal/nuclear/hydro/diesel plants (only 9 DG plants, 2019-2023)
+    expected_timezone: IST (date-level)
+    units: GWh, MWh, tonnes
+    data_origin_type: observed_operational_log
+    known_limitations:
+      - Raw CSV mislabels all plants across India as MAHARASHTRA on 2019-10-29..31; corrected in Silver against plant inventory.
+      - Includes trailing whitespace on "THERMAL " plant_type and sparse DG coverage (only 9 DG plants nationwide).
+    suitability:
+      forecasting_ml: unsuitable_as_standalone_microgrid_diesel_dispatch_model
+      dispatch_simulation: national_fleet_context_only
+
+  - dataset_id: india_chetna_power_plants_inventory
+    dataset_name: CHETNA Power Plant Asset Inventory
+    dataset_family: diesel
+    provider: CHETNA Annual Plant Unit Asset & Emission Inventory CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: fiscal_year
+    spatial_scope: India power plant fleet
+    expected_timezone: FY-level
+    units: MW, metadata
+    data_origin_type: reference_inventory
+    known_limitations:
+      - Legacy integer unit IDs formatted with ".0" suffix; canonicalized to match daily table unit strings.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: reference_metadata
+
+  - dataset_id: india_cea_regional_generation
+    dataset_name: CEA Regional Generation & Outage Workbook
+    dataset_family: generation
+    provider: Central Electricity Authority (CEA) Regional Generation Excel Report
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: snapshot/daily report workbook
+    spatial_scope: India regions, states, sectors, and utility stations
+    expected_timezone: IST (report date)
+    units: MW, MU
+    data_origin_type: observed_report
+    known_limitations:
+      - Multi-level merged/indented Excel hierarchy mixing region, state, sector, fuel subtotals, and stations/units.
+    suitability:
+      forecasting_ml: reference_generation_mix_only
+      dispatch_simulation: benchmark_capacity_reference
+
+  - dataset_id: india_weather_telangana_daily
+    dataset_name: Telangana Daily ERA5 Weather & UTCI
+    dataset_family: weather
+    provider: ERA5 Reanalysis Daily Telangana Weather CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: daily
+    spatial_scope: Telangana, India
+    expected_timezone: UTC daily aggregation
+    units: C, m/s, Wh/m2, fraction
+    data_origin_type: reanalysis
+    known_limitations:
+      - Wind speed is ERA5 vector-mean magnitude from 10m wind components rather than scalar anemometer mean (semantic code WX-02).
+    suitability:
+      forecasting_ml: suitable_regional_daily_context
+      dispatch_simulation: coarse_daily_only
+
+  - dataset_id: india_weather_nasa_humidity
+    dataset_name: NASA POWER Hourly Specific Humidity (2m)
+    dataset_family: weather
+    provider: NASA POWER Hourly Specific Humidity at 2m
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header (Hyderabad 17.3617N, 78.4752E)
+    expected_timezone: LST (UTC+05:00 in NASA header; +30 min offset to IST handled in alignment)
+    units: g/kg
+    data_origin_type: reanalysis_satellite_model
+    known_limitations:
+      - Approximately 30-minute LST vs IST solar-noon phase offset relative to NLDC demand/solar series (WX-01).
+      - Sparse sentinel gaps (-999) mapped to NULL rather than fabricated values.
+    suitability:
+      forecasting_ml: suitable_hourly_feature_with_ist_alignment
+      dispatch_simulation: suitable_after_gap_awareness
+
+  - dataset_id: india_weather_nasa_solar
+    dataset_name: NASA POWER Hourly Solar Irradiance
+    dataset_family: weather
+    provider: NASA POWER Hourly All-Sky Surface Shortwave Irradiance
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header (Hyderabad 17.3617N, 78.4752E)
+    expected_timezone: LST (UTC+05:00)
+    units: Wh/m2
+    data_origin_type: reanalysis_satellite_model
+    known_limitations:
+      - Same LST UTC+05:00 solar noon phase (~11:00 LST peak vs ~12:00 IST NLDC solar peak).
+    suitability:
+      forecasting_ml: primary_solar_irradiance_input
+      dispatch_simulation: primary_pv_yield_input (null inputs yield null modeled output)
+
+  - dataset_id: india_weather_nasa_temperature
+    dataset_name: NASA POWER Hourly Air Temperature (2m)
+    dataset_family: weather
+    provider: NASA POWER Hourly 2m Air Temperature
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header (Hyderabad 17.3617N, 78.4752E)
+    expected_timezone: LST (UTC+05:00)
+    units: C
+    data_origin_type: reanalysis_satellite_model
+    known_limitations:
+      - Representative single-location weather paired with national NLDC demand (GEO-01 scope limitation).
+    suitability:
+      forecasting_ml: primary_temperature_input
+      dispatch_simulation: primary_temperature_input
+
+  - dataset_id: india_weather_nasa_wind
+    dataset_name: NASA POWER Hourly 10m Wind Speed
+    dataset_family: weather
+    provider: NASA POWER Hourly 10m Wind Speed
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: hourly
+    spatial_scope: India point coordinate in NASA POWER header (Hyderabad 17.3617N, 78.4752E)
+    expected_timezone: LST (UTC+05:00)
+    units: m/s
+    data_origin_type: reanalysis_satellite_model
+    known_limitations:
+      - Representative point wind series compared against all-India aggregated wind generation.
+    suitability:
+      forecasting_ml: primary_wind_speed_input
+      dispatch_simulation: primary_wind_yield_input (null inputs yield null modeled output)
+
+  - dataset_id: equipment_solar_pv_cec
+    dataset_name: CEC SAM Solar PV Module and Inverter Library
+    dataset_family: solar_equipment
+    provider: CEC SAM Solar PV Module and Inverter Library CSVs
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: static_catalog
+    spatial_scope: Equipment specification library
+    expected_timezone: N/A
+    units: W, V, A, C
+    data_origin_type: equipment_catalog
+    known_limitations:
+      - Static technical parameters; paired dynamically with hourly weather.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: primary_pv_inverter_parameters
+
+  - dataset_id: equipment_wind_iea_curve
+    dataset_name: IEA 3.4 MW Reference Wind Turbine Curve
+    dataset_family: wind_equipment
+    provider: IEA 3.4 MW Reference Wind Turbine Curve CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: static_curve
+    spatial_scope: Equipment power & thrust curve
+    expected_timezone: N/A
+    units: m/s, kW, kN
+    data_origin_type: equipment_catalog
+    known_limitations:
+      - Single reference wind turbine curve scaled in modeled RE proxy.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: primary_wind_turbine_curve
+
+  - dataset_id: equipment_diesel_cat_specs
+    dataset_name: Caterpillar C7.1 & 3512B/C15/3516 Diesel Specs
+    dataset_family: diesel_equipment
+    provider: Caterpillar C7.1 Fuel Curve CSV & Caterpillar Datasheets (PDF)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_baseline
+    temporal_resolution: static_equipment_spec
+    spatial_scope: Diesel generator specifications (50 Hz & 60 Hz ratings explicitly tagged)
+    expected_timezone: N/A
+    units: kW, L/h, %
+    data_origin_type: equipment_catalog
+    known_limitations:
+      - CAT_C7.1_fuel_curve.csv reflects 60 Hz continuous/standby operation; LEHE1245-05.pdf covers 50 Hz Cat 3512B 1500 rpm specs.
+    suitability:
+      forecasting_ml: reference_metadata
+      dispatch_simulation: primary_diesel_genset_fuel_curves
+
+  # --- New v5 / v5.1 Logical Datasets (14) ---
+  - dataset_id: external_battery_nasa_rw
+    dataset_name: NASA Randomized Battery Usage RW9-RW11 Event Dataset
+    dataset_family: battery_external
+    provider: NASA PCoE source processed via nimrishog/NASA-RW-Battery-Dataset- (Zenodo bundle)
+    official_url: https://github.com/nimrishog/NASA-RW-Battery-Dataset-
+    doi: UNVERIFIED
+    license: MIT License (analysis/processing code); NASA source data under original NASA terms
+    license_status: VERIFIED_LOCAL_README_WITH_EXTERNAL_DOI_PENDING
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: 20261006_bundle
+    temporal_resolution: irregular event-level (141,455 events across 234 reference checkpoints, 2014)
+    spatial_scope: Laboratory 18650 cells (RW9, RW10, RW11)
+    expected_timezone: Relative experiment seconds (start_abs_time) & string date timestamps
+    units: Ah, %, s, V, A, C
+    data_origin_type: laboratory_accelerated_test_processed
+    local_attribution_files:
+      - data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/README.md
+      - data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/SHA256SUMS.txt
+      - data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/summary.json
+    known_limitations:
+      - assigned_checkpoint_cycle and label_charge_count strongly leak soh_percent (r = -0.975) and are excluded from ML predictors.
+      - Random row splits leak checkpoint trajectories; must use cell-grouped evaluation.
+    suitability:
+      forecasting_ml: suitable_for_cell_grouped_soh_modeling_after_leakage_removal
+      dispatch_simulation: unsuitable_external_cell_aging_domain
+
+  - dataset_id: external_battery_alt_aging
+    dataset_name: UCF ALT Lithium-Ion Accelerated Life Testing Dataset (26 Packs)
+    dataset_family: battery_external
+    provider: Probabilistic Mechanics Laboratory (PML @ UCF) - Fricke, Nascimento, Viana (2023)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: MIT License Copyright (c) 2019 PML @ UCF
+    license_status: VERIFIED_LOCAL_LICENSE_TXT
+    download_date: UNVERIFIED
+    publication_date: 2023-07
+    dataset_version: 0.0.1
+    temporal_resolution: continuous cycling telemetry (53.5M rows across 26 packs, 2022-2023)
+    spatial_scope: Laboratory battery packs (15 regular ALT, 8 recommissioned, 3 second-life)
+    expected_timezone: Local test start_time + continuous relative time_s
+    units: V, A, C, s
+    data_origin_type: laboratory_accelerated_test
+    local_attribution_files:
+      - data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/LICENSE.txt
+      - data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/README.txt
+    citation: "Kajetan Fricke, Renato G. Nascimento, Felipe A. C. Viana (2023), An accelerated Life Testing Dataset for Lithium-Ion Batteries with Constant and Variable Loading Conditions, v0.0.1."
+    known_limitations:
+      - No explicit supervised SOH (%) or reference capacity (Ah) column; mission_type=0 marks 2.5A reference discharges requiring cycle segmentation validation.
+      - Separate chemistry and voltage scale from GridGuard v4 microgrid BESS.
+    suitability:
+      forecasting_ml: unsupervised_and_segmented_cycle_analytics_only_until_capacity_validated
+      dispatch_simulation: separate_aging_research_domain
+
+  - dataset_id: india_ceew_smart_meters
+    dataset_name: CEEW Mathura & Bareilly Household Smart Meter Dataset (84 Meters)
+    dataset_family: smart_meter
+    provider: Council on Energy, Environment and Water (CEEW) - Shalu Agrawal, Sunil Mani, Abhishek Jain, Karthik Ganesan
+    official_url: UNVERIFIED (Harvard Dataverse reference noted in local CEEW ReadMe)
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: VERIFIED_LOCAL_README_LICENSE_PENDING
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: v5.1_raw_2019_2021
+    temporal_resolution: 3-minute interval + daily aggregated (2019-05 to 2021-10)
+    spatial_scope: Bareilly & Mathura districts, Uttar Pradesh, India (84 meters)
+    expected_timezone: IST (wall-clock interval timestamps)
+    units: kWh (interval consumption), V, A, Hz
+    data_origin_type: observed_smart_meter_telemetry
+    local_attribution_files:
+      - data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW -  ReadMe.txt
+    citation: "Shalu Agrawal, Sunil Mani, Abhishek Jain and Karthik Ganesan, What Smart Meters Can Tell Us (Insights on Electricity Supply and Use in Mathura and Bareilly Households), CEEW."
+    known_limitations:
+      - t_kWh is interval energy (verified via SUM match 99.76% vs daily aggregates); never difference consecutive rows.
+      - Contains 1,751,938 zero-voltage rows representing feeder power cuts.
+    suitability:
+      forecasting_ml: suitable_after_active_meter_normalized_15m_hourly_aggregation
+      dispatch_simulation: suitable_feeder_consumption_and_power_quality_profile
+
+  - dataset_id: india_grid_sentinel
+    dataset_name: Grid Sentinel National, Regional, State & 15-min SCADA Dataset
+    dataset_family: grid_sentinel
+    provider: Grid Sentinel / Grid-India PSP Operational Archive (bundled locally with data_dictionary.xlsx)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: 2018_2026_study1_2_3
+    temporal_resolution: daily (2018-2026), hourly (2019-2024), 15-min SCADA (2024-2026), state-daily (2018-2026)
+    spatial_scope: All-India national, 5 regional grids, and 44 state/utility entities
+    expected_timezone: IST (empirically verified lag 0h r=0.9827 vs NLDC; source header tz metadata absent)
+    units: MW, MU, Hz, %
+    data_origin_type: observed_grid_telemetry_and_psp_reports
+    known_limitations:
+      - Raw study1_hourly embeds 143 daily summary leakage columns (stripped in v5.1 grid_sentinel_hourly_clean).
+      - Raw study2_scada embeds 6 daily time_max_demand_met_* metadata columns and PSP storage begins 2026-06-01 only.
+      - study3_states mixes Indian states/UTs with industrial utility enclaves and has >99.8% nulls in max_ace_mw.
+    suitability:
+      forecasting_ml: primary_candidate_after_leakage_stripping
+      dispatch_simulation: high_resolution_national_scada_reference
+
+  - dataset_id: india_daily_power_station_outages
+    dataset_name: CEA Daily Power Station Unit Outages
+    dataset_family: grid_outage
+    provider: Central Electricity Authority (CEA) Daily Outage Archive (CSV scrape)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: 2017_2025_csv
+    temporal_resolution: daily station-unit snapshots (2017-09-01 to 2025-04-22)
+    spatial_scope: India domestic fleet plus Bhutan import units (13,089 Bhutan rows excluded from India totals)
+    expected_timezone: IST (date-level)
+    units: MW
+    data_origin_type: observed_operational_outage_log
+    known_limitations:
+      - Raw table contains 80,266 duplicate (date, power_station, power_station_unit) rows deduplicated deterministically in v5.1 Gold.
+      - expected_sync_date is 96.76% null with 115 stale (< date) entries.
+    suitability:
+      forecasting_ml: suitable_as_lagged_t_minus_1d_feature_after_dedup_and_bhutan_filter
+      dispatch_simulation: outage_availability_context
+
+  - dataset_id: india_godishala_substation_load
+    dataset_name: Godishala 33/11 kV Substation Hourly Load Dataset
+    dataset_family: substation_load
+    provider: Godishala 33/11 kV Substation Operational Workbook (2021)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: 2021_8760h
+    temporal_resolution: hourly (8,760 continuous hour-ending records across 2021)
+    spatial_scope: Godishala 33/11 kV Distribution Substation, India
+    expected_timezone: IST (hour-ending convention 01-00..24-00)
+    units: kV, A, kW, F, C, %
+    data_origin_type: observed_substation_log
+    known_limitations:
+      - Raw workbook stores Excel serial dates only on hour 01-00 per day (origin 1899-12-30); repaired in v5.1 Silver before deduplication.
+      - Feeder columns F1-F4 are >98.9% sparse event flags; humidity overshoots >100% clamped cleanly.
+    suitability:
+      forecasting_ml: suitable_for_feeder_substation_forecasting_in_v5_1
+      dispatch_simulation: substation_load_profile
+
+  - dataset_id: india_dist_752node_feeder
+    dataset_name: 752-Node Distribution Network Topology & Power-Flow Samples
+    dataset_family: distribution_network
+    provider: 752-Node Distribution Benchmark Dataset (GNN/OPF & 4-Feeder Extracts)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: static_snapshot
+    temporal_resolution: static_snapshot (0 timestamps)
+    spatial_scope: 752-node connected sample network & 405-node 4-feeder subset (F02, F09, F14, F31)
+    expected_timezone: N/A
+    units: pu, ohm/pu, MW, MVAr, A
+    data_origin_type: synthetic_or_benchmark_network_snapshot
+    known_limitations:
+      - DistTf (51 nodes) aligns 51/51 with branch_F* but shares 0/51 nodes with sample_topology (branch_F* shares only 6/405 nodes with sample_input).
+      - No timestamps; cannot be used for time-series forecasting ML.
+    suitability:
+      forecasting_ml: unsuitable_static_snapshot_only
+      dispatch_simulation: static_opf_and_qubo_switch_optimization_reference
+
+  - dataset_id: india_weather_era5_cities_hourly
+    dataset_name: Open-Meteo ERA5 Historical Hourly City Weather
+    dataset_family: weather_external
+    provider: Open-Meteo Historical Weather API (ERA5 Reanalysis)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: 2015_2024_4cities
+    temporal_resolution: hourly (87,672 hours/city across 2015-2024)
+    spatial_scope: 4 Indian metro ERA5 0.25deg grid points (Delhi, Kolkata, Chennai, Mumbai)
+    expected_timezone: GMT/UTC in raw CSV (explicitly converted to both timestamp_utc and timestamp_ist in v5.1)
+    units: C, %, hPa, mm, W/m2, m/s, deg
+    data_origin_type: reanalysis
+    known_limitations:
+      - NER regional grid unrepresented; Hyderabad present only in forecast archive & NASA baseline.
+    suitability:
+      forecasting_ml: primary_multi_city_historical_weather_after_ist_conversion
+      dispatch_simulation: suitable_multi_region_weather
+
+  - dataset_id: india_weather_forecast_archive_hourly
+    dataset_name: Open-Meteo Historical Weather Forecast Archive
+    dataset_family: weather_external
+    provider: Open-Meteo Historical Forecast Archive API
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: 2022_2025_5cities
+    temporal_resolution: hourly (35,064 hours/city across 2022-2025)
+    spatial_scope: 5 Indian cities (Chennai, Delhi, Hyderabad, Kolkata, Mumbai)
+    expected_timezone: GMT/UTC in raw CSV (explicitly converted to both timestamp_utc and timestamp_ist in v5.1)
+    units: C, %, hPa, mm, W/m2, m/s, deg
+    data_origin_type: forecast_archive_stitched_nwp
+    known_limitations:
+      - CSV omits model_run_init_time and lead_hours metadata; forecast horizon / issue time is UNVERIFIED.
+    suitability:
+      forecasting_ml: conditional_nwp_feature_with_unverified_lead_horizon_flag
+      dispatch_simulation: weather_scenario_reference
+
+  - dataset_id: india_posoco_solar_daily_regional
+    dataset_name: POSOCO Regional Daily Solar Generation (MU)
+    dataset_family: generation_external
+    provider: POSOCO / Grid-India Daily Solar Report CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: 2018_2022_daily
+    temporal_resolution: daily (1,918 rows)
+    spatial_scope: 5 Indian regions (NR, WR, SR, ER, NER) + Total
+    expected_timezone: IST (date-level)
+    units: MU
+    data_origin_type: observed_operational_report
+    known_limitations:
+      - Overlaps 2018-12 to 2022-10 with grid_sentinel_study1_daily; reconciled explicitly in v5.1 Gold.
+    suitability:
+      forecasting_ml: secondary_or_reconciled_regional_solar_daily
+      dispatch_simulation: validation_reference
+
+  - dataset_id: india_posoco_wind_daily_regional
+    dataset_name: POSOCO Regional Daily Wind Generation (MU)
+    dataset_family: generation_external
+    provider: POSOCO / Grid-India Daily Wind Report CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: daily_wind
+    temporal_resolution: daily (3,866 rows)
+    spatial_scope: 5 Indian regions (NR, WR, SR, ER, NER) + Total
+    expected_timezone: IST (date-level)
+    units: MU
+    data_origin_type: observed_operational_report
+    known_limitations:
+      - Overlaps with grid_sentinel_study1_daily; ER/NER wind mostly sparse/zero historically.
+    suitability:
+      forecasting_ml: secondary_or_reconciled_regional_wind_daily
+      dispatch_simulation: validation_reference
+
+  - dataset_id: india_re_installed_capacity_state
+    dataset_name: State-wise Renewable Installed Capacity Snapshot (Oct 2022)
+    dataset_family: generation_external
+    provider: MNRE / CEA Renewable Capacity Snapshot CSV
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: 2022-10
+    dataset_version: oct2022_snapshot
+    temporal_resolution: single_snapshot
+    spatial_scope: 38 Indian states/UTs + All-India
+    expected_timezone: N/A
+    units: MW, %
+    data_origin_type: official_capacity_snapshot
+    known_limitations:
+      - Single October 2022 cross-sectional snapshot; cannot normalize time-varying 2019-2026 RE growth dynamically.
+    suitability:
+      forecasting_ml: static_reference_metadata_only
+      dispatch_simulation: capacity_normalization_reference_oct2022
+
+  - dataset_id: equipment_wind_nrel_curves
+    dataset_name: NREL Turbine Power & Thrust Curves (75 Models)
+    dataset_family: wind_equipment_external
+    provider: NREL Turbine Models Library (Distributed, Onshore, Offshore)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: nrel_75_models
+    temporal_resolution: static_curve
+    spatial_scope: Wind turbine aerodynamic specification library
+    expected_timezone: N/A
+    units: m/s, kW, dimensionless pu, kN
+    data_origin_type: equipment_catalog
+    known_limitations:
+      - Mixes absolute kW curves and normalized power_normalized (-) curves; always filter is_normalized flag.
+    suitability:
+      forecasting_ml: reference_metadata_only
+      dispatch_simulation: primary_wind_turbine_library
+
+  - dataset_id: equipment_diesel_cat_c71_pdfs
+    dataset_name: Caterpillar C7.1 50/60 Hz Operational Datasheets
+    dataset_family: diesel_equipment_external
+    provider: Caterpillar Inc. Spec Sheets (LEHE0709-06, LEHE0711-08)
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: LEHE0709_06_and_LEHE0711_08
+    temporal_resolution: static_equipment_spec
+    spatial_scope: Equipment technical datasheets (4 PDF pages)
+    expected_timezone: N/A
+    units: kW, kVA, Hz, rpm
+    data_origin_type: equipment_catalog
+    known_limitations:
+      - Text-extracted datasheet pages; structured tabular lookup handled cleanly in diesel_fuel_curves baseline.
+    suitability:
+      forecasting_ml: reference_metadata_only
+      dispatch_simulation: equipment_spec_reference
+
+  # --- Skipped / Uninspected NetCDF Files (3) ---
+  - dataset_id: uningested_netcdf_renewable_historical
+    dataset_name: Modelled Historical Hourly Renewable Output (NetCDF)
+    dataset_family: generation_external_netcdf_pending
+    provider: UNVERIFIED
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: UNVERIFIED
+    dataset_version: pending_sandbox_inspection
+    temporal_resolution: UNVERIFIED (pending xarray/h5netcdf isolated inspection)
+    spatial_scope: India renewable generation (presumed from path)
+    expected_timezone: UNVERIFIED
+    units: UNVERIFIED
+    data_origin_type: uninspected_netcdf
+    raw_files:
+      - data/raw/india/generation/renewable_historical/modelled-historical-hourly-renewable_output.nc
+    known_limitations:
+      - Not ingested into Bronze/Silver; requires isolated NetCDF inspection outside locked production .venv.
+    suitability:
+      forecasting_ml: pending_sandbox_investigation
+      dispatch_simulation: pending_sandbox_investigation
+
+  - dataset_id: uningested_netcdf_solar_cf_2022
+    dataset_name: Solar Capacity Factor 2022 (NetCDF)
+    dataset_family: generation_external_netcdf_pending
+    provider: UNVERIFIED
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: 2022
+    dataset_version: pending_sandbox_inspection
+    temporal_resolution: UNVERIFIED (pending isolated inspection)
+    spatial_scope: UNVERIFIED
+    expected_timezone: UNVERIFIED
+    units: UNVERIFIED
+    data_origin_type: uninspected_netcdf
+    raw_files:
+      - data/raw/india/generation/solar_capacity_factor/solar_capacity_factor_2022.nc
+    known_limitations:
+      - Not ingested into Bronze/Silver; requires isolated NetCDF inspection outside locked production .venv.
+    suitability:
+      forecasting_ml: pending_sandbox_investigation
+      dispatch_simulation: pending_sandbox_investigation
+
+  - dataset_id: uningested_netcdf_wind_cf_2022
+    dataset_name: Wind Capacity Factor 2022 (NetCDF)
+    dataset_family: generation_external_netcdf_pending
+    provider: UNVERIFIED
+    official_url: UNVERIFIED
+    doi: UNVERIFIED
+    license: UNVERIFIED
+    license_status: UNVERIFIED
+    download_date: UNVERIFIED
+    publication_date: 2022
+    dataset_version: pending_sandbox_inspection
+    temporal_resolution: UNVERIFIED (pending isolated inspection)
+    spatial_scope: UNVERIFIED
+    expected_timezone: UNVERIFIED
+    units: UNVERIFIED
+    data_origin_type: uninspected_netcdf
+    raw_files:
+      - data/raw/india/generation/wind_capacity_factor/wind_capacity_factor_2022.nc
+    known_limitations:
+      - Not ingested into Bronze/Silver; requires isolated NetCDF inspection outside locked production .venv.
+    suitability:
+      forecasting_ml: pending_sandbox_investigation
+      dispatch_simulation: pending_sandbox_investigation

@@ -1,0 +1,14 @@
+dataset_family: generation_external
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: true
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", "NA", "-"]
+drop_exact_duplicate_rows: true
+essential_columns_by_table:
+  installed-by-state: ["State/Territory"]
+  solar_daily_report: ["Date"]
+  posoco_reported_wind: ["Date"]
+physical_bounds: {}
+outlier_columns: []

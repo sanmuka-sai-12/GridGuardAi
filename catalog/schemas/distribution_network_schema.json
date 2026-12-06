@@ -1,0 +1,745 @@
+{
+  "dataset_family": "distribution_network",
+  "generated_at": "2026-12-05T18:53:17Z",
+  "tables_count": 9,
+  "unique_schema_fingerprints": [
+    "128598025fbd005d1d25fa95238fec0f50abd194ec16115a9d0143d878cb0270",
+    "28e2cd135b54b632a5c8063c6749828cc8980d322a08cdeb8e9bc0f418cfd69b",
+    "46753b0f5ab36c24cb4160409abd10a0e500bd59821baeed5313ee09959b47df",
+    "50484e02798ad3fc4b8d003231d1897c24fa11fa0549365967668caa6928f50b",
+    "d26b52ca205fac957629c2bac0cf12d2adfa6190312fb53e29937c716e21640f",
+    "db1e24d5cf7fc0808ded4f5a934d70a38b33dc9423818a95e4930c16751af685"
+  ],
+  "tables": {
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/DistTf.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "28e2cd135b54b632a5c8063c6749828cc8980d322a08cdeb8e9bc0f418cfd69b",
+      "evolution_status": "initial",
+      "row_count": 51,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "node_id",
+          "inferred_type": "integer",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 51,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "P",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Q",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "I",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 31,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F02.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "50484e02798ad3fc4b8d003231d1897c24fa11fa0549365967668caa6928f50b",
+      "evolution_status": "initial",
+      "row_count": 19,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "EdgeNo",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 19,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 14,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "T-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 17,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "r",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "x",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "b",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Switch",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "SwitchState",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "maxAmp",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "type",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F09.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "50484e02798ad3fc4b8d003231d1897c24fa11fa0549365967668caa6928f50b",
+      "evolution_status": "initial",
+      "row_count": 168,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "EdgeNo",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 168,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 90,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "T-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 135,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "r",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 40,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "x",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 40,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "b",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Switch",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "SwitchState",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "maxAmp",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "type",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F14.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "50484e02798ad3fc4b8d003231d1897c24fa11fa0549365967668caa6928f50b",
+      "evolution_status": "initial",
+      "row_count": 166,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "EdgeNo",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 166,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 91,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "T-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 141,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "r",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 38,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "x",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 38,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "b",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Switch",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "SwitchState",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "maxAmp",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "type",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F31.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "50484e02798ad3fc4b8d003231d1897c24fa11fa0549365967668caa6928f50b",
+      "evolution_status": "initial",
+      "row_count": 54,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "EdgeNo",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 54,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 35,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "T-Node",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 46,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "r",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 15,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "x",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 15,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "b",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Switch",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "SwitchState",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "maxAmp",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "type",
+          "inferred_type": "string",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_edge_mask.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "d26b52ca205fac957629c2bac0cf12d2adfa6190312fb53e29937c716e21640f",
+      "evolution_status": "initial",
+      "row_count": 1636,
+      "column_count": 2,
+      "columns": [
+        {
+          "name": "edge_id",
+          "inferred_type": "integer",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1636,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "edge_mask",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_input.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "db1e24d5cf7fc0808ded4f5a934d70a38b33dc9423818a95e4930c16751af685",
+      "evolution_status": "initial",
+      "row_count": 752,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "nd_id",
+          "inferred_type": "integer",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 752,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "P_inj",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 52,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Q_inj",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 52,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "V_mag",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "V_angle",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_output.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "46753b0f5ab36c24cb4160409abd10a0e500bd59821baeed5313ee09959b47df",
+      "evolution_status": "initial",
+      "row_count": 752,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "nd_id",
+          "inferred_type": "integer",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 752,
+          "is_pk_candidate": true,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "V_mag_pred",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 736,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "V_mag_lower",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 751,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "V_mag_upper",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 751,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_topology.csv": {
+      "dataset_id": "india_dist_752node_feeder",
+      "schema_fingerprint": "128598025fbd005d1d25fa95238fec0f50abd194ec16115a9d0143d878cb0270",
+      "evolution_status": "initial",
+      "row_count": 1636,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "from_nd_id",
+          "inferred_type": "integer",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 752,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "to_nd_id",
+          "inferred_type": "integer",
+          "semantic_role": "identifier",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 752,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Y_real",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 99,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Y_imag",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 97,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

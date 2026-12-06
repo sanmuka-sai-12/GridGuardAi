@@ -1,0 +1,23 @@
+dataset_family: simbench
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: false
+sentinel_values: [""]
+preserve_null_literals: true
+drop_exact_duplicate_rows: false
+essential_columns_by_table:
+  Node: ["id"]
+  Line: ["id", "nodeA", "nodeB", "type"]
+  Load: ["id", "node"]
+  RES: ["id", "node"]
+  Storage: ["id", "node"]
+  PowerPlant: ["id", "node"]
+  Transformer: ["id", "nodeHV", "nodeLV", "type"]
+  Switch: ["id", "nodeA", "nodeB"]
+physical_bounds:
+  vmMin: [0.5, 1.5]
+  vmMax: [0.5, 1.5]
+  loadingMax: [0.001, 1000.0]
+outlier_columns: []

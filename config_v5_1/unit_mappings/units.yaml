@@ -1,0 +1,79 @@
+version: "1.0.0"
+standard_units:
+  power: MW
+  energy: MWh
+  temperature: degC
+  wind_speed: m/s
+  irradiance: W/m2
+  humidity: g/kg
+  battery_soc: "%"
+  diesel_fuel: L/hour
+  emissions: tonnes
+
+conversions:
+  kelvin_to_celsius:
+    offset: -273.15
+  mu_to_mwh:
+    factor: 1000.0
+  gwh_to_mwh:
+    factor: 1000.0
+  j_m2_day_to_wh_m2:
+    factor: 0.0002777777777777778
+  kw_to_mw:
+    factor: 0.001
+
+column_mappings:
+  battery:
+    TIME: timestamp
+    P_PV: pv_power_kw
+    LOAD: load_power_kw
+    P_BAT: battery_power_kw
+    P_GRID: grid_power_kw
+    P_BAT_kWh: battery_energy_kwh
+    DELTA_ESS: delta_ess_kwh
+    SOC_REAL: state_of_charge_pct
+    ESS_MAX: ess_max_kwh
+    ESS_INI: ess_initial_kwh
+    "BDR (Kwh)": bdr_kwh
+    BDR_Min: bdr_min_kwh
+    BDR_Max: bdr_max_kwh
+    "DOD(%)": depth_of_discharge_pct
+  nldc_sheet1:
+    Time: timestamp
+    "TOTAL_THM_ONLY|P": thermal_mw
+    "TOTAL_NLDC_HYD|P": hydro_mw
+    "TOTAL_NLDC_GAS|P": gas_mw
+    "TOTAL_NLDC_NPC|P": nuclear_mw
+    "ALL_INDIA_WIND|P": wind_mw
+    "ALL_IND_SOLAR|P": solar_nldc_mw
+    Solar: solar_mw
+    "Solar+Wind": solar_wind_mw
+    "Wind+Solar": solar_wind_mw
+    Total: total_generation_mw
+    "NLDC_DEMAND|P": demand_mw
+    "INTRA_SYSTEM_INTERTIA|P": intra_system_inertia
+    "ER_Total_Inertia|P": er_total_inertia
+    "SYS_IN|P": sys_in
+    "SPARE 05": spare_05
+  nldc_report:
+    Timestamp: timestamp
+    "Demand (MW)": demand_mw
+    "Wind (MW)": wind_mw
+    "Solar (MW)": solar_mw
+    "Total Generation (MW)": total_generation_mw
+  diesel_daily:
+    state: state_name
+    date: date
+    plant_name: plant_name
+    unit: unit
+    type: plant_type
+    fiscal_year: fiscal_year
+    actual_GWh: actual_gwh
+    net_generation: net_generation_gwh
+    outage_flag: outage_flag
+    emissions_tons: emissions_tonnes
+    prediction_flag: prediction_flag
+    emissions_tons_lower_95: emissions_tonnes_lower_95
+    emissions_tons_upper_95: emissions_tonnes_upper_95
+    emissions_tons_knn_q05: emissions_tonnes_knn_q05
+    emissions_tons_knn_q95: emissions_tonnes_knn_q95

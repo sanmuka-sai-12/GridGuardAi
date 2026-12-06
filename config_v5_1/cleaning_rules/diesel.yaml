@@ -1,0 +1,18 @@
+dataset_family: diesel
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: true
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: true
+essential_columns_by_table:
+  chetna_daily: ["date", "plant_name", "type"]
+  chetna_inventory: ["plant_name", "fiscal_year", "type"]
+business_key_columns_by_table:
+  chetna_daily: ["plant_name", "unit", "date"]
+physical_bounds:
+  actual_GWh: [0.0, 1000.0]
+  installed_capacity_mw: [0.0, 50000.0]
+  monitored_capacity_mw: [0.0, 50000.0]
+outlier_columns: ["actual_GWh", "net_generation"]

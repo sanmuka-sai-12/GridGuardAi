@@ -13,7 +13,13 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from data_platform.config import PipelineConfig, dataset_version_major, ensure_platform_directories, load_pipeline_config
+from data_platform.config import (
+    PipelineConfig,
+    dataset_version_major,
+    ensure_platform_directories,
+    is_version_at_least,
+    load_pipeline_config,
+)
 from data_platform.db.postgres_sync import register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.feature_engineering.feature_builder import add_gap_aware_lags, build_all_features
 from data_platform.logging_utils import get_logger
@@ -30,6 +36,7 @@ class ModelTaskSpec:
     leakage_cols: tuple[str, ...]
     persistence_col: str | None = None
     seasonal_col: str | None = None
+    group_split_col: str | None = None
 
 
 TASK_SPECS: tuple[ModelTaskSpec, ...] = (
@@ -85,6 +92,78 @@ TASK_SPECS: tuple[ModelTaskSpec, ...] = (
         task_type="classification",
         prediction_horizon="current_step",
         leakage_cols=("quality_flag", "outlier_flag", "season", "is_statistical_anomaly", "is_confirmed_fault", "anomaly_label_source"),
+    ),
+)
+
+V5_1_TASK_SPECS: tuple[ModelTaskSpec, ...] = (
+    ModelTaskSpec(
+        task_name="grid_sentinel_demand_forecasting",
+        feature_file="grid_sentinel_demand_features.parquet",
+        timestamp_col="timestamp_hour",
+        target_col="national_hourly_demand_mw",
+        task_type="regression",
+        prediction_horizon="1h_ahead",
+        leakage_cols=(
+            "northern_region_hourly_demand_mw",
+            "western_region_hourly_demand_mw",
+            "eastern_region_hourly_demand_mw",
+            "southern_region_hourly_demand_mw",
+            "north_eastern_region_hourly_demand_mw",
+            "source",
+            "source_tz",
+            "quality_flag",
+        ),
+        persistence_col="demand_lag_1h",
+        seasonal_col="demand_lag_24h",
+    ),
+    ModelTaskSpec(
+        task_name="godishala_feeder_substation_forecasting",
+        feature_file="godishala_substation_features.parquet",
+        timestamp_col="timestamp",
+        target_col="power_kw",
+        task_type="regression",
+        prediction_horizon="1h_ahead",
+        leakage_cols=(
+            "voltage_kv",
+            "current_a",
+            "power_factor",
+            "power_kw_expected",
+            "power_physics_residual_kw",
+            "temp_c",
+            "temp_f",
+            "humidity_pct",
+            "raw_humidity_pct",
+            "f1_load_kw",
+            "f2_load_kw",
+            "f3_load_kw",
+            "f4_load_kw",
+            "source_file",
+            "quality_flag",
+        ),
+        persistence_col="power_lag_1h",
+        seasonal_col="power_lag_24h",
+    ),
+    ModelTaskSpec(
+        task_name="nasa_battery_soh_cell_grouped",
+        feature_file="battery_nasa_rw_features.parquet",
+        timestamp_col="event_timestamp",
+        target_col="soh_percent",
+        task_type="regression",
+        prediction_horizon="current_step",
+        leakage_cols=(
+            "capacity_ah",
+            "assigned_checkpoint_cycle",
+            "label_charge_count",
+            "initial_capacity_ah",
+            "event_order_chronological",
+            "start_abs_time_s",
+            "end_abs_time_s",
+            "battery",
+            "event_type",
+            "source_file",
+            "is_initial_capacity_available_at_prediction_time",
+        ),
+        group_split_col="cell_group_id",
     ),
 )
 
@@ -165,8 +244,8 @@ _METADATA_EXCLUDE_COLS: frozenset[str] = frozenset({
     "is_statistical_anomaly", "is_confirmed_fault", "anomaly_label_source",
 })
 _COMMON_CALENDAR_FEATURES: frozenset[str] = frozenset({
-    "day_of_week", "is_weekend", "month", "quarter", "sin_doy", "cos_doy",
-    "hour", "sin_hour", "cos_hour", "is_monsoon_season", "is_summer_season",
+    "day_of_week", "is_weekend", "is_holiday", "month", "quarter", "sin_doy", "cos_doy",
+    "hour", "sin_hour", "cos_hour", "is_monsoon_season", "is_monsoon", "is_summer_season",
     "is_evening_peak_hour", "is_morning_peak_hour", "is_daylight",
 })
 APPROVED_FORECAST_FEATURES_BY_TASK: dict[str, frozenset[str]] = {
@@ -192,6 +271,20 @@ APPROVED_FORECAST_FEATURES_BY_TASK: dict[str, frozenset[str]] = {
         "irradiance_lag_1h", "irradiance_rolling_3h", "temperature_2m_lag_1h",
         "wind_speed_lag_1h", "wind_speed_rolling_6h",
         "ren_lag_1h", "ren_lag_24h", "ren_rolling_24h_mean",
+    }),
+    "grid_sentinel_demand_forecasting": _COMMON_CALENDAR_FEATURES | frozenset({
+        "demand_lag_1h", "demand_lag_3h", "demand_lag_6h", "demand_lag_24h", "demand_lag_48h", "demand_lag_168h",
+        "demand_rolling_mean_6h", "demand_rolling_mean_24h", "demand_rolling_mean_168h", "demand_rolling_std_24h",
+        "era5_4city_mean_temp_lag_1h", "era5_4city_mean_ghi_lag_1h", "era5_4city_mean_wind100m_lag_1h",
+        "era5_4city_mean_precip_lag_1h", "era5_4city_mean_pressure_lag_1h",
+        "delhi_temp_lag_1h", "mumbai_temp_lag_1h", "chennai_temp_lag_1h", "kolkata_temp_lag_1h",
+        "outage_mw_lag_1d", "outage_mw_rolling_7d", "thermal_outage_rate_lag_1d",
+    }),
+    "godishala_feeder_substation_forecasting": _COMMON_CALENDAR_FEATURES | frozenset({
+        "power_lag_1h", "power_lag_24h", "power_lag_168h",
+        "power_rolling_mean_24h", "power_rolling_std_24h",
+        "voltage_kv_lag_1h", "current_a_lag_1h", "power_factor_lag_1h",
+        "temp_c_lag_1h", "humidity_pct_lag_1h",
     }),
 }
 _ALL_APPROVED_FORECAST_FEATURES: frozenset[str] = frozenset().union(*APPROVED_FORECAST_FEATURES_BY_TASK.values())
@@ -388,6 +481,80 @@ def _compute_solar_eval_block(
     }
 
 
+def _compute_rolling_origin_cv(
+    df_pre_test: pd.DataFrame,
+    feature_cols: list[str],
+    target_col: str,
+    ts_col: str,
+    cutoffs: tuple[float, ...] = (0.45, 0.65, 0.80),
+) -> list[dict[str, Any]]:
+    """Evaluate expanding-window rolling-origin Ridge backtests strictly before held-out test."""
+    n = len(df_pre_test)
+    if n < 30 or not feature_cols:
+        return []
+    folds: list[dict[str, Any]] = []
+    for idx, frac in enumerate(cutoffs):
+        tr_end = int(n * frac)
+        va_end = int(n * min(frac + 0.15, 0.99))
+        if tr_end < 10 or (va_end - tr_end) < 5:
+            continue
+        tr_sub = df_pre_test.iloc[:tr_end].copy()
+        va_sub = df_pre_test.iloc[tr_end:va_end].copy()
+        tr_mats = []
+        va_mats = []
+        for col in feature_cols:
+            med = float(tr_sub[col].median()) if not tr_sub[col].dropna().empty else 0.0
+            tr_c = tr_sub[col].fillna(med).to_numpy(dtype=float)
+            va_c = va_sub[col].fillna(med).to_numpy(dtype=float)
+            m, s = float(tr_c.mean()), float(tr_c.std(ddof=0))
+            if s < 1e-12:
+                s = 1.0
+            tr_mats.append((tr_c - m) / s)
+            va_mats.append((va_c - m) / s)
+        X_f_tr = np.column_stack(tr_mats)
+        X_f_va = np.column_stack(va_mats)
+        y_f_tr = tr_sub[target_col].to_numpy(dtype=float)
+        y_f_va = va_sub[target_col].to_numpy(dtype=float)
+        w_f, b_f = _fit_ridge_regression(X_f_tr, y_f_tr, alpha=1.0)
+        m_dict = _regression_metrics(y_f_va, (X_f_va @ w_f) + b_f)
+        folds.append({
+            "fold": idx + 1,
+            "train_rows": int(len(tr_sub)),
+            "eval_rows": int(len(va_sub)),
+            "eval_range": [str(va_sub[ts_col].min()), str(va_sub[ts_col].max())],
+            **m_dict,
+        })
+    return folds
+
+
+def _build_solar_seasonal_breakdown(
+    test_df: pd.DataFrame,
+    ts_col: str,
+    y_te: np.ndarray,
+    y_pred: np.ndarray,
+    quality_policy: dict[str, Any] | None,
+) -> dict[str, Any]:
+    ts_parsed = pd.to_datetime(test_df[ts_col], errors="coerce")
+    hrs = ts_parsed.dt.hour.to_numpy()
+    months = ts_parsed.dt.month.to_numpy()
+    day_mask = (hrs >= 6) & (hrs <= 18)
+    excluded_rows = int((quality_policy or {}).get("dropped_counts", {}).get("total_dropped", 0))
+    flag_counts = dict((quality_policy or {}).get("quality_flag_counts", {}))
+    seasonal: dict[str, Any] = {}
+    for s_name, s_months in (
+        ("Winter", [12, 1, 2]),
+        ("Summer", [3, 4, 5]),
+        ("Monsoon", [6, 7, 8, 9]),
+        ("PostMonsoon", [10, 11]),
+    ):
+        smask = day_mask & np.isin(months, s_months)
+        if smask.any():
+            seasonal[s_name] = _compute_solar_eval_block(
+                y_te, y_pred, smask, excluded_rows=excluded_rows, quality_flag_counts=flag_counts
+            )
+    return seasonal
+
+
 def _build_solar_evaluation_blocks(
     test_df: pd.DataFrame,
     ts_col: str,
@@ -395,7 +562,8 @@ def _build_solar_evaluation_blocks(
     y_pred: np.ndarray,
     quality_policy: dict[str, Any] | None,
 ) -> dict[str, Any]:
-    hrs = pd.to_datetime(test_df[ts_col], errors="coerce").dt.hour.to_numpy()
+    ts_parsed = pd.to_datetime(test_df[ts_col], errors="coerce")
+    hrs = ts_parsed.dt.hour.to_numpy()
     day_mask = (hrs >= 6) & (hrs <= 18)
     night_mask = np.isin(hrs, [20, 21, 22, 23, 0, 1, 2, 3, 4])
     if day_mask.any():
@@ -479,8 +647,12 @@ def _prepare_single_task(
 
     # Remove explicit leakage and non-numeric string helper columns (e.g. season kept only as one-hot or dropped)
     removed_leakage: list[str] = []
-    for col in spec.leakage_cols:
-        if col in df.columns:
+    extra_leak: tuple[str, ...] = ()
+    if is_version_at_least(config.dataset_version, 5, 2) and spec.task_name == "nasa_battery_soh_cell_grouped":
+        from data_platform.ml_readiness.nasa_feature_policy import NASA_EXCLUDED_FEATURES
+        extra_leak = tuple(sorted(NASA_EXCLUDED_FEATURES))
+    for col in (*spec.leakage_cols, *extra_leak):
+        if col in df.columns and col not in removed_leakage:
             removed_leakage.append(col)
             df = df.drop(columns=[col])
 
@@ -507,7 +679,7 @@ def _prepare_single_task(
 
     numeric_cols = [
         c for c in df.columns
-        if c not in (spec.timestamp_col, spec.target_col)
+        if c not in (spec.timestamp_col, spec.target_col, spec.group_split_col)
         and c not in _METADATA_EXCLUDE_COLS
         and c not in {"quality_flag", "outlier_flag", "is_business_key_duplicate", "missing_fields_count"}
         and (
@@ -517,15 +689,47 @@ def _prepare_single_task(
         )
         and pd.api.types.is_numeric_dtype(df[c])
     ]
-    keep_cols = [spec.timestamp_col, *numeric_cols, spec.target_col]
-    df = df[keep_cols].copy()
+    if is_version_at_least(config.dataset_version, 5, 2) and spec.task_name == "nasa_battery_soh_cell_grouped":
+        from data_platform.ml_readiness.nasa_feature_policy import validate_nasa_predictors
+        if "dq_dv_max_ahpv" in numeric_cols or "voltage_pdf_max" in numeric_cols:
+            validate_nasa_predictors(numeric_cols)
+    split_groups_summary: dict[str, Any] = {}
+    if spec.group_split_col and spec.group_split_col in df.columns:
+        import re as _re
 
-    train_df = df.iloc[:train_end].copy()
-    val_df = df.iloc[train_end:val_end].copy()
-    test_df = df.iloc[val_end:].copy()
+        def _nat_key(val: str) -> tuple[Any, ...]:
+            return tuple(int(p) if p.isdigit() else p for p in _re.split(r"(\d+)", val))
 
-    # Verify strict chronological ordering & non-overlapping split boundaries
-    if config.dataset_version != "v1":
+        groups = sorted(df[spec.group_split_col].dropna().astype(str).unique(), key=_nat_key)
+        if len(groups) >= 3:
+            tr_g, va_g, te_g = [groups[0]], [groups[1]], groups[2:]
+        elif len(groups) == 2:
+            tr_g, va_g, te_g = [groups[0]], [groups[0]], [groups[1]]
+        else:
+            return None
+        g_series = df[spec.group_split_col].astype(str)
+        keep_cols = [spec.timestamp_col, spec.group_split_col, *numeric_cols, spec.target_col]
+        df_clean = df[keep_cols].copy()
+        train_df = df_clean.loc[g_series.isin(tr_g)].copy()
+        val_df = df_clean.loc[g_series.isin(va_g)].copy()
+        test_df = df_clean.loc[g_series.isin(te_g)].copy()
+        df = df_clean
+        split_groups_summary = {"split_strategy": "cell_grouped_leave_one_cell_out", "train_groups": tr_g, "val_groups": va_g, "test_groups": te_g}
+    else:
+        keep_cols = [spec.timestamp_col, *numeric_cols, spec.target_col]
+        df = df[keep_cols].copy()
+        train_df = df.iloc[:train_end].copy()
+        val_df = df.iloc[train_end:val_end].copy()
+        test_df = df.iloc[val_end:].copy()
+
+    # Verify strict chronological ordering or group-disjoint split boundaries
+    if spec.group_split_col and spec.group_split_col in train_df.columns:
+        tr_u = set(train_df[spec.group_split_col].astype(str).unique())
+        va_u = set(val_df[spec.group_split_col].astype(str).unique())
+        te_u = set(test_df[spec.group_split_col].astype(str).unique())
+        if len(groups) >= 3 and (tr_u & va_u or tr_u & te_u or va_u & te_u):
+            raise ValueError(f"Group split cell leakage detected in {spec.task_name}: {tr_u}, {va_u}, {te_u}")
+    elif config.dataset_version != "v1":
         if train_df[spec.timestamp_col].max() >= val_df[spec.timestamp_col].min():
             raise ValueError(
                 f"Chronological split boundary violation in {spec.task_name}: "
@@ -607,10 +811,23 @@ def _prepare_single_task(
         w, intercept = _fit_ridge_regression(X_tr, y_tr, alpha=1.0)
         y_pred_ridge = (X_te @ w) + intercept
         baselines["ridge_linear_test"] = _regression_metrics(y_te, y_pred_ridge)
+        if is_version_at_least(config.dataset_version, 5, 1) and spec.group_split_col is None:
+            ro_cv = _compute_rolling_origin_cv(
+                pd.concat([train_df, val_df], ignore_index=True),
+                usable_features,
+                spec.target_col,
+                spec.timestamp_col,
+            )
+            if ro_cv:
+                baselines["rolling_origin_cv"] = ro_cv
         if is_v4 and spec.task_name in {"solar_forecasting", "renewable_forecasting"}:
             baselines["solar_evaluation_blocks"] = _build_solar_evaluation_blocks(
                 test_df, spec.timestamp_col, y_te, y_pred_ridge, quality_policy
             )
+            if is_version_at_least(config.dataset_version, 5, 1):
+                baselines["solar_seasonal_breakdown"] = _build_solar_seasonal_breakdown(
+                    test_df, spec.timestamp_col, y_te, y_pred_ridge, quality_policy
+                )
     else:
         majority_class = int(pd.Series(y_tr).mode().iloc[0]) if len(y_tr) else 0
         baselines["majority_test"] = _classification_metrics(y_te, np.full_like(y_te, majority_class))
@@ -695,13 +912,35 @@ def _prepare_single_task(
             quality_policy["excluded_dispositions_file"] = "excluded_row_dispositions.json"
         feature_defs["data_quality_policy"] = quality_policy
     if is_v4 and spec.prediction_horizon == "1h_ahead":
-        feature_defs["weather_proxy_metadata"] = {
-            "weather_spatial_scope": "Hyderabad_Point_0.5x0.625deg",
-            "is_proxy_weather": True,
-            "coordinates": {"latitude": 17.3617, "longitude": 78.4752, "elevation_m": 494.59},
-            "limitation_note": "MERRA-2 weather inputs represent a single Hyderabad/Telangana grid cell proxy for All-India targets.",
-        }
+        if spec.task_name == "grid_sentinel_demand_forecasting":
+            feature_defs["weather_proxy_metadata"] = {
+                "weather_spatial_scope": "India_4Metro_ERA5_IST",
+                "is_proxy_weather": False,
+                "cities": ["Delhi", "Mumbai", "Chennai", "Kolkata"],
+                "limitation_note": "4-metro ERA5 IST-aligned weather composite paired with Grid Sentinel national demand and lagged t-1d CEA domestic outages.",
+            }
+        elif spec.task_name == "godishala_feeder_substation_forecasting":
+            feature_defs["weather_proxy_metadata"] = {
+                "weather_spatial_scope": "Godishala_33_11kV_Substation_Local",
+                "is_proxy_weather": False,
+                "limitation_note": "Local substation ambient sensors (lagged 1h) paired with repaired 8,760h Godishala 2021 active power load.",
+            }
+        else:
+            feature_defs["weather_proxy_metadata"] = {
+                "weather_spatial_scope": "Hyderabad_Point_0.5x0.625deg",
+                "is_proxy_weather": True,
+                "coordinates": {"latitude": 17.3617, "longitude": 78.4752, "elevation_m": 494.59},
+                "limitation_note": "MERRA-2 weather inputs represent a single Hyderabad/Telangana grid cell proxy for All-India targets.",
+            }
+    if split_groups_summary:
+        feature_defs.update(split_groups_summary)
     if spec.task_name == "anomaly_detection":
+        if is_version_at_least(config.dataset_version, 5, 1):
+            feature_defs.update({
+                "display_task_name": "statistical_telemetry_anomaly_detection",
+                "public_task_alias": "statistical_telemetry_anomaly_detection",
+                "warning": "Contains 0 verified hardware faults; must not be presented as confirmed battery failure diagnosis.",
+            })
         feature_defs.update({
             "statistical_anomaly_column": "is_statistical_anomaly",
             "confirmed_fault_column": "is_confirmed_fault",
@@ -760,7 +999,8 @@ def run_milestone10(
     )
 
     tasks_summary: list[dict[str, Any]] = []
-    for spec in TASK_SPECS:
+    specs_to_run = list(TASK_SPECS) + (list(V5_1_TASK_SPECS) if is_version_at_least(config.dataset_version, 5, 1) else [])
+    for spec in specs_to_run:
         res = _prepare_single_task(spec, config, started_at, pipeline_run_id=pipeline_run_id)
         if res is not None:
             tasks_summary.append(res)

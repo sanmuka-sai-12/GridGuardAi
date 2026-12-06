@@ -1,0 +1,3510 @@
+{
+  "generated_at": "2026-12-06T11:46:31Z",
+  "reference_version": "v5.2",
+  "node_counts": {
+    "silver": 67,
+    "gold": 24,
+    "feature_store": 10,
+    "model_ready": 8
+  },
+  "edge_count": 582,
+  "orphans": {
+    "gold": [],
+    "feature_store": [],
+    "model_ready": []
+  },
+  "edges": [
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/corrected_daily_energy_met_MU.csv",
+      "to_layer": "silver",
+      "to_node": "daily_demand.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/corrected_peak_met_MW.csv",
+      "to_layer": "silver",
+      "to_node": "daily_peak.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/April 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/April 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/August 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/August 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2021.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/December 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/February 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/February 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/January 2024- June 2025.xlsx::Report",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/July 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/July 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/June 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/June 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/March 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/March 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/May 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/May 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/November 2021.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/November 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/Novemeber 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2021.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/October 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2021.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2022.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/demand/Electricity Demand, Solar and Wind Generation Data/Electricity Demand, Solar and Wind Generation Data/September 2023.xlsx::Sheet1",
+      "to_layer": "silver",
+      "to_node": "nldc_generation_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/telangana.csv",
+      "to_layer": "silver",
+      "to_node": "telangana_weather_daily.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/humidity/Humidity.csv",
+      "to_layer": "silver",
+      "to_node": "nasa_weather_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/solar/Solar_radiation.csv",
+      "to_layer": "silver",
+      "to_node": "nasa_weather_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/temperature/Temperature.csv",
+      "to_layer": "silver",
+      "to_node": "nasa_weather_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/wind/wind.csv",
+      "to_layer": "silver",
+      "to_node": "nasa_weather_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190213.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190214.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190215.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190216.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190217.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190218.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190219.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190220.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190221.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190222.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190223.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190224.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190225.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190226.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190227.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/02.February/20190228.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190301.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190302.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190304.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190305.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190306.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190307.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190308.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190309.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190310.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190311.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190312.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190313.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190314.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190315.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190316.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190317.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190318.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190319.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190320.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190321.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190322.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190323.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190324.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190325.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190326.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190327.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190328.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190329.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190330.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/03.March/20190331.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190401.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190402.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190403.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190404.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190405.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190406.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190407.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190408.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190409.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190410.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190411.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190412.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190413.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190414.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190416.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190417.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190418.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190419.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190420.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190421.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190422.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/04.April/20190423.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190502.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190503.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190506.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190507.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190508.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190509.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190510.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190511.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190512.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190513.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190514.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190524.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190525.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190526.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190527.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190528.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190529.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190530.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/05.May/20190531.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190601.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190602.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190604.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190605.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190606.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190607.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190608.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190610.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190611.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190612.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190613.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190614.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190615.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190616.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190617.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190618.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190619.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190620.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190621.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190622.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190623.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190624.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190625.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190626.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190627.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190628.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/06.June/20190629.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190701.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190702.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190703.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190704.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190705.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190708.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190709.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190710.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190711.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190712.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190713.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190715.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190716.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190717.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190718.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190719.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190722.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190723.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190724.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190725.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190726.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190729.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190730.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/07.July/20190731.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190801.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190802.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190803.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190804.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190805.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190806.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190808.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190809.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190810.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190812.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190813.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190814.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190815.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190816.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190817.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190820.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190821.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190822.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190823.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190824.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190825.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190826.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190827.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190828.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190829.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190830.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/08.August/20190831.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190902.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190903.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190904.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190905.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190906.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190907.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190909.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190910.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190911.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190912.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190913.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190914.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190916.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190917.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190918.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190919.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190920.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190921.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190922.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190923.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190924.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190925.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190926.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190927.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190928.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/09.September/20190930.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191001.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191002.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191003.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191004.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191005.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191007.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191008.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191009.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191010.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191011.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191012.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191015.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191016.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191017.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191018.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191019.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191021.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191022.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191023.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191024.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191025.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191026.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191028.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191029.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191030.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/10.October/20191031.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191101.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191102.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191105.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191106.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191107.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191108.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191109.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191112.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191113.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191114.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191115.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191116.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191118.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191119.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191120.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191121.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191122.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191123.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191125.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191126.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191127.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191128.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/11.November/20191129.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191202.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191203.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191204.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191205.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191206.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191209.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191210.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191211.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191212.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191213.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191218.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191219.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191220.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191221.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference/12.December/20191222.csv",
+      "to_layer": "silver",
+      "to_node": "battery_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/diesel_reference/CHETNA_Power_Plants_inventory.csv",
+      "to_layer": "silver",
+      "to_node": "diesel_plant_inventory.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/diesel_reference/CHETNA_Power_Plants_daily.csv",
+      "to_layer": "silver",
+      "to_node": "diesel_daily_generation.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/regional-generation.xls",
+      "to_layer": "silver",
+      "to_node": "regional_generation_reference.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/regional-generation.xls",
+      "to_layer": "silver",
+      "to_node": "regional_generation_subtotals.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/solar/pv_specs/CEC Inverters.csv",
+      "to_layer": "silver",
+      "to_node": "pv_inverters.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/solar/pv_specs/CEC Modules.csv",
+      "to_layer": "silver",
+      "to_node": "pv_modules.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/wind/turbine_specs/IEA_Reference_3.4MW_130.csv",
+      "to_layer": "silver",
+      "to_node": "wind_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/reference/equipment_specs/diesel/CAT_C7.1_fuel_curve.csv",
+      "to_layer": "silver",
+      "to_node": "diesel_fuel_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/reference/equipment_specs/diesel/LEHE1245-05.pdf",
+      "to_layer": "silver",
+      "to_node": "diesel_datasheet_pages.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/reference/equipment_specs/diesel/LEHE1585-03.pdf",
+      "to_layer": "silver",
+      "to_node": "diesel_datasheet_pages.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/reference/equipment_specs/diesel/LEHE1245-05.pdf",
+      "to_layer": "silver",
+      "to_node": "diesel_50hz_fuel_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Coordinates.csv",
+      "to_layer": "silver",
+      "to_node": "Coordinates.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/DCLineType.csv",
+      "to_layer": "silver",
+      "to_node": "DCLineType.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/ExternalNet.csv",
+      "to_layer": "silver",
+      "to_node": "ExternalNet.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Line.csv",
+      "to_layer": "silver",
+      "to_node": "Line.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/LineType.csv",
+      "to_layer": "silver",
+      "to_node": "LineType.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Load.csv",
+      "to_layer": "silver",
+      "to_node": "Load.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/LoadProfile.csv",
+      "to_layer": "silver",
+      "to_node": "LoadProfile.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Measurement.csv",
+      "to_layer": "silver",
+      "to_node": "Measurement.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Node.csv",
+      "to_layer": "silver",
+      "to_node": "Node.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/PowerPlant.csv",
+      "to_layer": "silver",
+      "to_node": "PowerPlant.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/PowerPlantProfile.csv",
+      "to_layer": "silver",
+      "to_node": "PowerPlantProfile.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/RES.csv",
+      "to_layer": "silver",
+      "to_node": "RES.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/RESProfile.csv",
+      "to_layer": "silver",
+      "to_node": "RESProfile.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Storage.csv",
+      "to_layer": "silver",
+      "to_node": "Storage.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/StorageProfile.csv",
+      "to_layer": "silver",
+      "to_node": "StorageProfile.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/StudyCases.csv",
+      "to_layer": "silver",
+      "to_node": "StudyCases.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Substation.csv",
+      "to_layer": "silver",
+      "to_node": "Substation.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Switch.csv",
+      "to_layer": "silver",
+      "to_node": "Switch.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/Transformer.csv",
+      "to_layer": "silver",
+      "to_node": "Transformer.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/grid_network/simbench/TransformerType.csv",
+      "to_layer": "silver",
+      "to_node": "TransformerType.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/event_features_rw9_rw11.csv",
+      "to_layer": "silver",
+      "to_node": "zenodo_event_features.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/event_features_rw9_rw11.csv",
+      "to_layer": "silver",
+      "to_node": "zenodo_event_features_clean.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/qc_issues.csv",
+      "to_layer": "silver",
+      "to_node": "zenodo_qc_issues.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/Zenodo_processed_dataset_RW9_RW11_20261006/reference_discharge_capacity.csv",
+      "to_layer": "silver",
+      "to_node": "zenodo_reference_capacity.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery02.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery03.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery12.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery24.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery25.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery32.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery33.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery53.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery00.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery01.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery10.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery11.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery20.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery21.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery22.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery23.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery30.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery31.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery40.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery41.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery50.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery51.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery52.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery13.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery36.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery54.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_observations.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery02.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery03.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery12.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery24.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery25.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery32.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery33.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery53.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery00.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery01.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery10.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery11.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery20.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery21.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery22.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery23.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery30.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery31.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery40.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery41.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery50.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery51.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery52.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery13.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery36.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery54.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_pack_summary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery02.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery03.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery12.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery24.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery25.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery32.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery33.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/recommissioned_batteries/battery53.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery00.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery01.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery10.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery11.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery20.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery21.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery22.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery23.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery30.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery31.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery40.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery41.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery50.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery51.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/regular_alt_batteries/battery52.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery13.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery36.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/battery_reference_external/battery_alt_dataset/battery_alt_dataset/second_life_batteries/battery54.csv",
+      "to_layer": "silver",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/diesel/operational_parameters/cat_c71/LEHE0709-06.pdf",
+      "to_layer": "silver",
+      "to_node": "diesel_c71_datasheet_pages.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/diesel/operational_parameters/cat_c71/LEHE0711-08.pdf",
+      "to_layer": "silver",
+      "to_node": "diesel_c71_datasheet_pages.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/2019COE_DW100_100kW_27.6.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/2019COE_DW20_20kW_12.4.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/BergeyExcel10_8.9kW_7.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/BergeyExcel15_15.6kW_9.6.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/Bestwind30_27.2kW_13.1.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/CF10A_10kW_11.15.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/CF11A_11kW_11.15.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/CF11_11kW_9.36.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/CF15_15kW_11.15.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/CF20_20kW_13.1.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/EWT_DW52_900kW_51.5.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/EWT_DW54X_1MW_54.1.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/EWT_DW54_900kW_54.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/EWT_DW58_1MW_58.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/EWT_DW61_1MW_60.9.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/EntegrityEW50_50kW_15.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/FortisMontana_3.31kW_5.04.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/GhrepowerFD21-50_61.2kW_21.5.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/Jacobs31-20_12kW_9.45.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/Kestrele400nb_2.5kW_4.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100B-21_100kW_20.7.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100B-24C_95kW_24.4.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100B-24_95kW_23.6.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100C-21_100kW_20.7.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100C-24_95kW_24.4.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100C-27_90kW_27.4.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100C-28_90kW_27.6.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS100C-28_90kW_28.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/NPS60C-24_60kW_24.4.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/PikaT701_1.5kW_3.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/SD6_5.2kW_5.5.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/SWIFT_1kW_2.1.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/Skystream3.7_2.1kW_3.7.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/VestasV27_225kW_27.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Distributed/VestasV29_225kW_29.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2016CACost_NREL_Reference_10MW_205.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2016CACost_NREL_Reference_6MW_155.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2016CACost_NREL_Reference_8MW_180.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2019ORCost_NREL_Reference_12MW_222.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2019ORCost_NREL_Reference_15MW_248.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2020ATB_NREL_Reference_12MW_214.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2020ATB_NREL_Reference_15MW_240.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/2020ATB_NREL_Reference_18MW_263.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/DTU_Reference_v1_10MW_178.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/IEA_Reference_10MW_198.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/IEA_Reference_15MW_240.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/LEANWIND_Reference_8MW_164.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/NREL_Reference_5MW_126.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Offshore/WTK_Validation_offshore_normalized.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2017COE_Market_Average_2.3MW_113.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2018COE_Market_Average_2.4MW_116.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2019COE_Market_Average_2.6MW_121.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2020ATB_NREL_Reference_4MW_150.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2020ATB_NREL_Reference_5.5MW_175.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2020ATB_NREL_Reference_7MW_200.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2023NREL_Bespoke_3.3MW_148.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2023NREL_Bespoke_3MW_127.5.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2023NREL_Bespoke_6MW_170.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2023NREL_Bespoke_6MW_196.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/2023NREL_Bespoke_8.3MW_196.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/BAR_BAU-LBNL-IEA_3.3MW_156.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/BAR_BAU_LowSP_3.25MW_166.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/BAR_BAUa_5.0MW_167.4.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/BAR_HighSP_5.0MW_134.9.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/BAR_LowSP_4.5MW_194.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/BAR_LowSP_6.5MW_234.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/DOE_GE_1.5MW_77.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/IEC_Class1_Normalized_Industry_Composite.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/IEC_Class2_Normalized_Industry_Composite.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/IEC_Class3_Normalized_Industry_Composite.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/VestasV47_660kW_47.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/VestasV82_1.65MW_82.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/WTK_Validation_IEC-1_normalized.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/WTK_Validation_IEC-2_normalized.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/equipment_specs/wind/nrel_turbine_models/Onshore/WTK_Validation_IEC-3_normalized.csv",
+      "to_layer": "silver",
+      "to_node": "nrel_turbine_power_curves.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/reference/installed-by-state-oct2022.csv",
+      "to_layer": "silver",
+      "to_node": "state_installed_re_capacity_oct2022.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/solar_regional/SOLAR_DAILY_REPORT.csv",
+      "to_layer": "silver",
+      "to_node": "posoco_solar_daily_regional_mu.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/generation/wind_regional/POSOCO_reported_wind_MU_daily.csv",
+      "to_layer": "silver",
+      "to_node": "posoco_wind_daily_regional_mu.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/DistTf.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_transformers.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_edge_mask.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_sample_edge_mask.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_input.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_sample_inputs.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_output.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_sample_outputs.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/sample_topology.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_sample_topology.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F02.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_feeder_branches.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F09.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_feeder_branches.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F14.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_feeder_branches.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/feeder_transformer/distribution_network_752node/data_release/752system/FeederFiles/branch_F31.csv",
+      "to_layer": "silver",
+      "to_node": "dist_752_feeder_branches.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/study1_daily.csv",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_study1_daily.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/study1_hourly.csv",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_study1_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/study1_hourly.csv",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_hourly_clean.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/study2_scada.csv",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_study2_scada.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/study2_scada.csv",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_scada_clean.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/study3_states.csv",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_study3_states.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/data_dictionary.xlsx::master",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_data_dictionary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/data_dictionary.xlsx::study1_daily",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_data_dictionary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/data_dictionary.xlsx::study1_hourly",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_data_dictionary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/data_dictionary.xlsx::study2_scada",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_data_dictionary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/grid_sentinel/data_dictionary.xlsx::study3_states",
+      "to_layer": "silver",
+      "to_node": "grid_sentinel_data_dictionary.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly Aggregated.tab",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_daily.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura Aggregated.tab",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_daily.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly 2019.tab",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_interval.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly 2020.csv",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_interval.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Bareilly 2021.csv",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_interval.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura 2019.csv",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_interval.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura 2020.csv",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_interval.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/smart_meter/ceew_mathura_bareilly/dataverse_files/CEEW - Smart meter data Mathura 2021.tab",
+      "to_layer": "silver",
+      "to_node": "ceew_smart_meter_interval.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid/substation_load/godishala_33_11kv/Electric power load dataset/Active Power Load - 33_11KV - Godishala Substation .xlsx::Copy of Sheet1",
+      "to_layer": "silver",
+      "to_node": "godishala_33_11kv_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/grid_events/power_station_outages/daily_power_outage.csv",
+      "to_layer": "silver",
+      "to_node": "cea_daily_power_outages.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/ERA5_HOURLY/DELHI.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_era5_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/ERA5_HOURLY/EAST_KOLKATA.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_era5_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/ERA5_HOURLY/SOUTH_EAST_CHENNAI.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_era5_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/ERA5_HOURLY/WEST_MUMBI.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_era5_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/forecast_archive/chennai-forecaste.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_forecast_archive_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/forecast_archive/delhi-forcaste.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_forecast_archive_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/forecast_archive/hyd-forcaste.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_forecast_archive_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/forecast_archive/kolkata-forcaste.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_forecast_archive_hourly.parquet"
+    },
+    {
+      "from_layer": "raw",
+      "from_node": "data/raw/india/weather/forecast_archive/mumbai-forcaste.csv",
+      "to_layer": "silver",
+      "to_node": "open_meteo_forecast_archive_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "daily_demand.parquet",
+      "to_layer": "gold",
+      "to_node": "india_demand_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "daily_peak.parquet",
+      "to_layer": "gold",
+      "to_node": "india_demand_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "nldc_generation_hourly.parquet",
+      "to_layer": "gold",
+      "to_node": "india_demand_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "nasa_weather_hourly.parquet",
+      "to_layer": "gold",
+      "to_node": "india_weather_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "telangana_weather_daily.parquet",
+      "to_layer": "gold",
+      "to_node": "india_weather_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "india_demand_daily.parquet",
+      "to_layer": "gold",
+      "to_node": "telangana_demand_weather_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "india_weather_daily.parquet",
+      "to_layer": "gold",
+      "to_node": "telangana_demand_weather_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "india_demand_hourly.parquet",
+      "to_layer": "gold",
+      "to_node": "india_renewable_observations_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "india_weather_hourly.parquet",
+      "to_layer": "gold",
+      "to_node": "india_renewable_modeled_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "wind_turbine_power_curves.parquet",
+      "to_layer": "gold",
+      "to_node": "india_renewable_modeled_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "battery_observations.parquet",
+      "to_layer": "gold",
+      "to_node": "battery_operations.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "battery_operations.parquet",
+      "to_layer": "gold",
+      "to_node": "battery_daily_summary.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "diesel_daily_generation.parquet",
+      "to_layer": "gold",
+      "to_node": "diesel_fleet_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "diesel_plant_inventory.parquet",
+      "to_layer": "gold",
+      "to_node": "diesel_fleet_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "diesel_fuel_curves.parquet",
+      "to_layer": "gold",
+      "to_node": "diesel_generator_parameters.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "diesel_50hz_fuel_curves.parquet",
+      "to_layer": "gold",
+      "to_node": "diesel_generator_50hz_parameters.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "Node.parquet",
+      "to_layer": "gold",
+      "to_node": "simbench_network_summary.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "Load.parquet",
+      "to_layer": "gold",
+      "to_node": "simbench_network_summary.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "RES.parquet",
+      "to_layer": "gold",
+      "to_node": "simbench_network_summary.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "Storage.parquet",
+      "to_layer": "gold",
+      "to_node": "simbench_network_summary.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "grid_sentinel_hourly_clean.parquet",
+      "to_layer": "gold",
+      "to_node": "india_grid_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "grid_sentinel_scada_clean.parquet",
+      "to_layer": "gold",
+      "to_node": "grid_sentinel_scada_15min.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "cea_daily_power_outages.parquet",
+      "to_layer": "gold",
+      "to_node": "india_daily_outage_features.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "india_daily_outage_features.parquet",
+      "to_layer": "gold",
+      "to_node": "india_outage_daily.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "open_meteo_era5_hourly.parquet",
+      "to_layer": "gold",
+      "to_node": "india_weather_external_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "open_meteo_forecast_archive_hourly.parquet",
+      "to_layer": "gold",
+      "to_node": "india_weather_external_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "ceew_smart_meter_interval.parquet",
+      "to_layer": "gold",
+      "to_node": "ceew_15min.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "ceew_smart_meter_interval.parquet",
+      "to_layer": "gold",
+      "to_node": "ceew_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "godishala_33_11kv_hourly.parquet",
+      "to_layer": "gold",
+      "to_node": "godishala_substation_hourly.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "posoco_solar_daily_regional_mu.parquet",
+      "to_layer": "gold",
+      "to_node": "posoco_grid_sentinel_reconciliation.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "posoco_wind_daily_regional_mu.parquet",
+      "to_layer": "gold",
+      "to_node": "posoco_grid_sentinel_reconciliation.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "grid_sentinel_study1_daily.parquet",
+      "to_layer": "gold",
+      "to_node": "posoco_grid_sentinel_reconciliation.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "zenodo_event_features_clean.parquet",
+      "to_layer": "gold",
+      "to_node": "zenodo_nasa_rw_clean.parquet"
+    },
+    {
+      "from_layer": "silver",
+      "from_node": "battery_alt_discharge_segments.parquet",
+      "to_layer": "gold",
+      "to_node": "battery_alt_discharge_segments.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_demand_daily.parquet",
+      "to_layer": "feature_store",
+      "to_node": "demand_daily_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_demand_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "demand_hourly_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_weather_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "demand_hourly_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_renewable_observations_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "solar_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_weather_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "solar_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_renewable_observations_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "wind_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_weather_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "wind_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_renewable_modeled_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "wind_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "battery_operations.parquet",
+      "to_layer": "feature_store",
+      "to_node": "battery_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "simbench_network_summary.parquet",
+      "to_layer": "feature_store",
+      "to_node": "simbench_grid_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "Line.parquet",
+      "to_layer": "feature_store",
+      "to_node": "simbench_grid_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_grid_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "grid_sentinel_demand_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_weather_external_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "grid_sentinel_demand_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "india_outage_daily.parquet",
+      "to_layer": "feature_store",
+      "to_node": "grid_sentinel_demand_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "godishala_substation_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "godishala_substation_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "ceew_hourly.parquet",
+      "to_layer": "feature_store",
+      "to_node": "ceew_smart_meter_features.parquet"
+    },
+    {
+      "from_layer": "gold",
+      "from_node": "zenodo_nasa_rw_clean.parquet",
+      "to_layer": "feature_store",
+      "to_node": "battery_nasa_rw_features.parquet"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "demand_hourly_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "demand_forecasting"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "solar_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "solar_forecasting"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "wind_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "wind_forecasting"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "solar_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "renewable_forecasting"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "battery_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "anomaly_detection"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "grid_sentinel_demand_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "grid_sentinel_demand_forecasting"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "godishala_substation_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "godishala_feeder_substation_forecasting"
+    },
+    {
+      "from_layer": "feature_store",
+      "from_node": "battery_nasa_rw_features.parquet",
+      "to_layer": "model_ready",
+      "to_node": "nasa_battery_soh_cell_grouped"
+    }
+  ]
+}

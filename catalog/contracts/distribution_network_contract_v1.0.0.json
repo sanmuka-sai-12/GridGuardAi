@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "distribution_network",
+  "tables": {
+    "disttf": {
+      "required_columns": [
+        "node_id",
+        "P",
+        "Q",
+        "I"
+      ]
+    },
+    "branch_": {
+      "required_columns": [
+        "EdgeNo",
+        "F-Node",
+        "T-Node",
+        "r",
+        "x",
+        "b",
+        "maxAmp"
+      ]
+    },
+    "sample_edge_mask": {
+      "required_columns": [
+        "edge_id",
+        "edge_mask"
+      ]
+    },
+    "sample_input": {
+      "required_columns": [
+        "nd_id",
+        "P_inj",
+        "Q_inj",
+        "V_mag",
+        "V_angle"
+      ]
+    },
+    "sample_output": {
+      "required_columns": [
+        "nd_id",
+        "V_mag_pred",
+        "V_mag_lower",
+        "V_mag_upper"
+      ]
+    },
+    "sample_topology": {
+      "required_columns": [
+        "from_nd_id",
+        "to_nd_id",
+        "Y_real",
+        "Y_imag"
+      ]
+    }
+  }
+}

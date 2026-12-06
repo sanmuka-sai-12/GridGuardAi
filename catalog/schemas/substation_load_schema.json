@@ -1,0 +1,305 @@
+{
+  "dataset_family": "substation_load",
+  "generated_at": "2026-12-05T18:53:17Z",
+  "tables_count": 1,
+  "unique_schema_fingerprints": [
+    "1e78a8a90346a5e25aff13295658ec61c74e8545ae6fa5be99fdf9f6c7eba836"
+  ],
+  "tables": {
+    "data/raw/india/grid/substation_load/godishala_33_11kv/Electric power load dataset/Active Power Load - 33_11KV - Godishala Substation .xlsx::Copy of Sheet1": {
+      "dataset_id": "india_godishala_substation_load",
+      "schema_fingerprint": "1e78a8a90346a5e25aff13295658ec61c74e8545ae6fa5be99fdf9f6c7eba836",
+      "evolution_status": "initial",
+      "row_count": 8760,
+      "column_count": 26,
+      "columns": [
+        {
+          "name": "DATE",
+          "inferred_type": "integer",
+          "semantic_role": "timestamp",
+          "nullable": true,
+          "null_pct": 95.8333,
+          "unique_count": 365,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "TIME",
+          "inferred_type": "string",
+          "semantic_role": "timestamp",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 24,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "VOLTAGE",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 11,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "CURRENT",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 313,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "PF",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 46,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "POWER (KW)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 5055,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "\"WEEKEND/WEEKDAY\"",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "SEASON",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 3,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Temp (F)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 57,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Humidity (%)",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 87,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Substation Shutdown",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 99.2466,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F1",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 99.7146,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F2",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 99.1895,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F3",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 98.8927,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "F4",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 99.4749,
+          "unique_count": 1,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Jul-Oct-",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 99.9429,
+          "unique_count": 5,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "Rainy",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": true,
+          "null_pct": 99.9429,
+          "unique_count": 5,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "0",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": true,
+          "null_pct": 99.9772,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_18",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_19",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_20",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_21",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_22",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_23",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_24",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "__empty_col_25",
+          "inferred_type": "string",
+          "semantic_role": "metadata",
+          "nullable": true,
+          "null_pct": 100.0,
+          "unique_count": 0,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

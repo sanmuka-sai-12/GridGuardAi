@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-06T10:49:17Z",
+  "reference_version": "v5.1",
+  "overall_release_a_and_6_status": "FAIL",
+  "immutability_verified": {
+    "v5_pre": {
+      "status": "passed",
+      "dataset_version": "v5",
+      "manifest_path": "D:\\GridGuardAi\\metadata\\versions\\v5_manifest.json",
+      "verified_count": 110,
+      "exact_match_count": 110,
+      "content_equivalent_count": 0,
+      "total_expected": 110,
+      "missing": [],
+      "mismatches": [],
+      "runtime_metadata_only_diffs": []
+    },
+    "v5_post": {
+      "status": "passed",
+      "dataset_version": "v5",
+      "manifest_path": "D:\\GridGuardAi\\metadata\\versions\\v5_manifest.json",
+      "verified_count": 110,
+      "exact_match_count": 110,
+      "content_equivalent_count": 0,
+      "total_expected": 110,
+      "missing": [],
+      "mismatches": [],
+      "runtime_metadata_only_diffs": []
+    },
+    "v51_pre": {
+      "status": "passed",
+      "dataset_version": "v5.1",
+      "manifest_path": "D:\\GridGuardAi\\metadata\\versions\\v5.1_manifest.json",
+      "verified_count": 138,
+      "exact_match_count": 138,
+      "content_equivalent_count": 0,
+      "total_expected": 138,
+      "missing": [],
+      "mismatches": [],
+      "runtime_metadata_only_diffs": []
+    },
+    "v51_post": {
+      "status": "passed",
+      "dataset_version": "v5.1",
+      "manifest_path": "D:\\GridGuardAi\\metadata\\versions\\v5.1_manifest.json",
+      "verified_count": 138,
+      "exact_match_count": 138,
+      "content_equivalent_count": 0,
+      "total_expected": 138,
+      "missing": [],
+      "mismatches": [],
+      "runtime_metadata_only_diffs": []
+    }
+  },
+  "gates": [
+    {
+      "id": "IMP-01",
+      "name": "Centralized Dataset Catalog Enhancement",
+      "status": "PASS",
+      "summary": "125 tables, 33 provenance sources, 3447 columns"
+    },
+    {
+      "id": "IMP-02",
+      "name": "Complete Data Lineage & Transformation Tracking",
+      "status": "PASS",
+      "summary": "462 files -> 67 Silver -> 24 Gold -> 10 Features -> 8 ModelReady (0 orphans)"
+    },
+    {
+      "id": "IMP-03",
+      "name": "Energy-Specific Physics Validation Engine",
+      "status": "FAIL",
+      "summary": "22 rules: {'PASS': 13, 'VALID_EVENT': 4, 'SUSPICIOUS': 4, 'INVALID': 1}"
+    },
+    {
+      "id": "IMP-04",
+      "name": "Intelligent Missing-Data Management",
+      "status": "PASS",
+      "summary": "395 signals classified; 16 outage/structural signals protected against zero-fill"
+    },
+    {
+      "id": "IMP-05",
+      "name": "Advanced Cross-Layer Data Reconciliation",
+      "status": "PASS",
+      "summary": "33 checks: {'PASS': 33, 'WARNING': 0, 'FAIL': 0}"
+    },
+    {
+      "id": "IMP-06",
+      "name": "8-Task ModelReady Feature & Leakage Audit",
+      "status": "FAIL",
+      "summary": "8 tasks: {'PASS_CLEAN': 2, 'PASS_WITH_CAVEATS': 5, 'FAIL_LEAKAGE_DETECTED': 1}"
+    }
+  ]
+}

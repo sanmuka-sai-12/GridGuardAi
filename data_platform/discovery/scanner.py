@@ -116,6 +116,11 @@ def compute_sha256_streaming(file_path: Path, chunk_size: int = 1_048_576) -> st
     return hasher.hexdigest()
 
 
+def _matches_exclude_pattern(relative_path: str, exclude_patterns: Iterable[str]) -> bool:
+    norm = relative_path.replace("\\", "/")
+    return any(_compile_glob(pattern).match(norm) for pattern in exclude_patterns)
+
+
 def classify_source_file(
     relative_path: str,
     rules: Iterable[ClassificationRule],
@@ -139,6 +144,7 @@ def discover_sources(
     supported = set(config.supported_extensions)
     raw_entries: list[dict[str, object]] = []
     skipped_unsupported = 0
+    skipped_excluded = 0
     security_rejections: list[dict[str, str]] = []
 
     def _record_rejection(p: Path, reason: str) -> None:
@@ -188,6 +194,12 @@ def discover_sources(
                 continue
             if not file_path.is_file():
                 continue
+            rel_path = file_path.relative_to(config.project_root).as_posix()
+            if config.exclude_patterns and _matches_exclude_pattern(rel_path, config.exclude_patterns):
+                skipped_excluded += 1
+                if logger:
+                    logger.info("skipped_excluded_file path=%s", rel_path)
+                continue
             ext = file_path.suffix.lower()
             if ext not in supported:
                 skipped_unsupported += 1
@@ -195,7 +207,6 @@ def discover_sources(
                     logger.info("skipped_unsupported_file path=%s ext=%s", file_path, ext)
                 continue
 
-            rel_path = file_path.relative_to(config.project_root).as_posix()
             stat = file_path.stat()
             sha256 = compute_sha256_streaming(file_path, config.checksum_chunk_size_bytes)
             dataset_id, dataset_family, classification_status = classify_source_file(
@@ -270,6 +281,7 @@ def discover_sources(
         "source_roots": [p.relative_to(config.project_root).as_posix() for p in config.source_roots if p.exists()],
         "total_files_discovered": len(records),
         "skipped_unsupported_files": skipped_unsupported,
+        "skipped_excluded_files": skipped_excluded,
         "total_size_bytes": sum(r.file_size_bytes for r in records),
         "unique_checksums": len(sha_to_paths),
         "duplicate_content_groups_count": len(duplicate_groups),

@@ -7,6 +7,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool, text
 
+from data_platform.db import release_a_models as _release_a_models  # noqa: F401
 from data_platform.db.models import Base
 from data_platform.db.session import SCHEMAS, get_migration_database_url
 

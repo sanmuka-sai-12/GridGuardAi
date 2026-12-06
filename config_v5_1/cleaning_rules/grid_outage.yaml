@@ -1,0 +1,14 @@
+dataset_family: grid_outage
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: false
+drop_empty_unnamed_columns: true
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: false
+essential_columns_by_table:
+  default: ["date", "power_station"]
+physical_bounds:
+  monitored_capacity: [0.0, 100000.0]
+  cap_under_outage: [0.0, 100000.0]
+outlier_columns: []

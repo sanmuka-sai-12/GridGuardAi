@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-06T10:49:25Z",
+  "reference_version": "v5.1",
+  "task_name": "wind_forecasting",
+  "task_type": "regression",
+  "prediction_horizon": "1h_ahead",
+  "prediction_issue_time": "T_minus_1h (observation interval end <= T)",
+  "target_time": "T",
+  "source_feature_file": "wind_features.parquet",
+  "target_column": "wind_mw",
+  "timestamp_column": "timestamp_hour",
+  "feature_columns": [
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "quarter",
+    "sin_doy",
+    "cos_doy",
+    "hour",
+    "sin_hour",
+    "cos_hour",
+    "wind_speed_lag_1h",
+    "wind_speed_rolling_6h",
+    "wind_lag_1h",
+    "wind_lag_24h",
+    "wind_rolling_24h_mean_24",
+    "is_monsoon_season",
+    "is_summer_season"
+  ],
+  "removed_leakage_columns": [
+    "renewable_total_mw",
+    "renewable_share_pct",
+    "solar_mw",
+    "pv_capacity_factor_modeled",
+    "pv_100kw_modeled_kw",
+    "data_origin",
+    "wind_operating_region"
+  ],
+  "feature_audit": {
+    "predictor_count": 16,
+    "train_rows": 23170,
+    "zero_variance_columns": [],
+    "high_null_columns": [],
+    "high_target_corr_ge_0_95": [
+      {
+        "column": "wind_lag_1h",
+        "pearson_r": 0.99031,
+        "min": 263.91701566908097,
+        "max": 38700.992838541664
+      }
+    ]
+  },
+  "target_audit": {
+    "target_column": "wind_mw",
+    "task_type": "regression",
+    "total_target_nulls": 0,
+    "negative_target_splits": 0,
+    "split_distributions": {
+      "train": {
+        "rows": 23170,
+        "nulls": 0,
+        "min": 263.917,
+        "mean": 7506.1977,
+        "max": 38700.9928
+      },
+      "val": {
+        "rows": 4965,
+        "nulls": 0,
+        "min": 636.0,
+        "mean": 10398.3851,
+        "max": 28614.44
+      },
+      "test": {
+        "rows": 4966,
+        "nulls": 0,
+        "min": 703.99,
+        "mean": 9027.7304,
+        "max": 29304.95
+      }
+    },
+    "semantic_warnings": [
+      "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+    ]
+  },
+  "temporal_and_lag_audit": {
+    "split_strategy": "chronological",
+    "chronological_split_ok": true,
+    "time_bounds": {
+      "train": [
+        "2021-09-01 01:00:00",
+        "2024-04-27 04:00:00"
+      ],
+      "val": [
+        "2024-04-27 05:00:00",
+        "2024-11-28 19:00:00"
+      ],
+      "test": [
+        "2024-11-28 20:00:00",
+        "2025-06-24 23:00:00"
+      ]
+    },
+    "lag_1h_causality": {
+      "checked": true,
+      "lag_1h_column": "wind_lag_1h",
+      "consecutive_hours": 23156,
+      "exact_prev_hour_matches": 23156,
+      "non_monotonic_timestamps": 0,
+      "causal_lag_1h_exact": true
+    },
+    "lag_causality_verified": true
+  },
+  "leakage_audit": {
+    "task_name": "wind_forecasting",
+    "verdict": "PASS_WITH_CAVEATS",
+    "findings_count": 1,
+    "fail_count": 0,
+    "warning_count": 1,
+    "findings": [
+      {
+        "severity": "WARNING",
+        "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+        "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+      }
+    ]
+  }
+}

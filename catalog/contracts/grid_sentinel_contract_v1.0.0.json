@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "grid_sentinel",
+  "tables": {
+    "data_dictionary": {
+      "required_columns": [
+        "column_name",
+        "datasets",
+        "unit",
+        "source_section"
+      ]
+    },
+    "study1_daily": {
+      "required_columns": [
+        "date",
+        "evening_peak_demand_total_mw",
+        "energy_met_total_mu",
+        "gen_total_mu"
+      ],
+      "timestamp_columns": [
+        "date"
+      ]
+    },
+    "study1_hourly": {
+      "required_columns": [
+        "date",
+        "datetime",
+        "National Hourly Demand",
+        "energy_met_total_mu"
+      ],
+      "timestamp_columns": [
+        "date",
+        "datetime"
+      ]
+    },
+    "study2_scada": {
+      "required_columns": [
+        "date",
+        "time",
+        "freq_hz",
+        "demand_met_mw",
+        "total_gen_mw"
+      ],
+      "timestamp_columns": [
+        "date"
+      ]
+    },
+    "study3_states": {
+      "required_columns": [
+        "date",
+        "region",
+        "state",
+        "max_demand_met_mw",
+        "energy_met_mu"
+      ],
+      "timestamp_columns": [
+        "date"
+      ]
+    }
+  }
+}

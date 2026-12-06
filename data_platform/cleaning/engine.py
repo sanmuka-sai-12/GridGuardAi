@@ -99,6 +99,46 @@ def _resolve_cleaning_context(
         else:
             sub = ""
         essential = list(rules.get("essential_columns_by_table", {}).get(sub, []))
+    elif family == "battery_external":
+        if "event_features" in low_key:
+            sub = "nasa_rw_events"
+        elif "reference_discharge" in low_key:
+            sub = "nasa_rw_capacity"
+        elif "qc_issues" in low_key:
+            sub = "nasa_rw_qc"
+        else:
+            sub = "battery_alt_telemetry"
+        essential = list(rules.get("essential_columns_by_table", {}).get(sub, []))
+        ts_cols = list(rules.get("timestamp_columns_by_table", {}).get(sub, []))
+    elif family == "generation_external":
+        sub = "installed_state" if "installed-by-state" in low_key else "regional_daily"
+        essential = list(rules.get("essential_columns_by_table", {}).get(sub, []))
+        ts_cols = list(rules.get("timestamp_columns_by_table", {}).get(sub, []))
+    elif family == "grid_sentinel":
+        if "study1_daily" in low_key:
+            sub = "study1_daily"
+        elif "study1_hourly" in low_key:
+            sub = "study1_hourly"
+        elif "study2_scada" in low_key:
+            sub = "study2_scada"
+        elif "study3_states" in low_key:
+            sub = "study3_states"
+        else:
+            sub = "data_dictionary"
+        essential = list(rules.get("essential_columns_by_table", {}).get(sub, []))
+        ts_cols = list(rules.get("timestamp_columns_by_table", {}).get(sub, []))
+    elif family == "smart_meter":
+        sub = "aggregated" if "aggregated" in low_key else "interval"
+        essential = list(rules.get("essential_columns_by_table", {}).get(sub, []))
+        ts_cols = list(rules.get("timestamp_columns_by_table", {}).get(sub, []))
+    elif family == "grid_outage":
+        ts_cols = list(rules.get("timestamp_columns", ["date"]))
+    elif family == "weather_external":
+        ts_cols = list(rules.get("timestamp_columns", ["time"]))
+    elif family == "substation_load":
+        essential = list(rules.get("essential_columns", ["TIME"]))
+    elif family == "wind_equipment_external":
+        essential = list(rules.get("essential_columns", ["Wind Speed [m/s]"]))
 
     return rules, essential, ts_cols, bk_cols
 
@@ -127,7 +167,7 @@ def _clean_single_table(
     rows_quarantined = 0
 
     try:
-        batches = pf.iter_batches(batch_size=batch_size) if total_input_rows > 0 else [pa.RecordBatch.from_pandas(pf.read().to_pandas(), preserve_index=False)]
+        batches = pf.iter_batches(batch_size=batch_size) if total_input_rows > 0 else []
         for batch in batches:
             df = batch.to_pandas()
 
@@ -144,16 +184,17 @@ def _clean_single_table(
                 quarantine_frames.append(q_missing)
                 rows_quarantined += len(q_missing)
 
+            drop_exact = bool(rules.get("drop_exact_duplicate_rows", rules.get("drop_exact_duplicates", True)))
             # Stage 8: Deduplication (with cross-chunk exact hash tracking)
             df, s8 = apply_deduplication(
                 df,
-                drop_exact_duplicates=bool(rules.get("drop_exact_duplicates", True)),
+                drop_exact_duplicates=drop_exact,
                 business_key_columns=bk_cols,
             )
             for k, v in s8.items():
                 totals[k] += v
 
-            if bool(rules.get("drop_exact_duplicates", True)) and len(df) > 0 and total_input_rows > batch_size:
+            if drop_exact and len(df) > 0 and total_input_rows > batch_size:
                 feat_cols = [c for c in df.columns if c not in {"missing_fields_count", "quality_flag", "is_business_key_duplicate"}]
                 row_hashes = pd.util.hash_pandas_object(df[feat_cols].fillna("<NA>"), index=False)
                 keep_mask = []
@@ -182,17 +223,32 @@ def _clean_single_table(
                 quarantine_frames.append(q_phys)
                 rows_quarantined += len(q_phys)
 
-            # Convert to uniform string/basic PyArrow schema across chunks
+            # Convert to uniform string/basic PyArrow schema across chunks (avoid pa.null() drift across batches)
             for col in df.columns:
                 if df[col].dtype == object or str(df[col].dtype) == "str":
                     df[col] = df[col].where(df[col].notna(), None)
             table = pa.Table.from_pandas(df, preserve_index=False)
             if clean_writer is None:
-                clean_writer = pq.ParquetWriter(cleaned_abs, table.schema, compression="snappy")
+                norm_fields = [
+                    pa.field(f.name, pa.string() if pa.types.is_null(f.type) else f.type, nullable=True)
+                    for f in table.schema
+                ]
+                writer_schema = pa.schema(norm_fields)
+                table = table.cast(writer_schema)
+                clean_writer = pq.ParquetWriter(cleaned_abs, writer_schema, compression="snappy")
+            else:
+                table = table.cast(clean_writer.schema)
             clean_writer.write_table(table)
             rows_accepted += len(df)
     finally:
-        if clean_writer is not None:
+        if clean_writer is None:
+            empty_tbl = pq.ParquetFile(bronze_abs).read().slice(0, 0)
+            norm_fields = [
+                pa.field(f.name, pa.string() if pa.types.is_null(f.type) else f.type, nullable=True)
+                for f in empty_tbl.schema
+            ]
+            pq.write_table(empty_tbl.cast(pa.schema(norm_fields)), cleaned_abs, compression="snappy")
+        else:
             clean_writer.close()
 
     quarantine_rel = ""

@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-12-06T11:46:34Z",
+  "reference_version": "v5.2",
+  "overall_status": "WARNING",
+  "tasks_audited": 8,
+  "verdict_counts": {
+    "PASS_CLEAN": 3,
+    "PASS_WITH_CAVEATS": 5,
+    "FAIL_LEAKAGE_DETECTED": 0
+  },
+  "contracts_dir": "D:\\GridGuardAi\\reports\\v5_2\\contracts",
+  "tasks": [
+    {
+      "task_name": "demand_forecasting",
+      "prediction_horizon": "1h_ahead",
+      "target_column": "demand_mw",
+      "predictors": 21,
+      "train_rows": 23354,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_WITH_CAVEATS",
+      "findings": [
+        {
+          "severity": "WARNING",
+          "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+          "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+        }
+      ]
+    },
+    {
+      "task_name": "solar_forecasting",
+      "prediction_horizon": "1h_ahead",
+      "target_column": "solar_mw",
+      "predictors": 18,
+      "train_rows": 23275,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_WITH_CAVEATS",
+      "findings": [
+        {
+          "severity": "WARNING",
+          "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+          "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+        },
+        {
+          "severity": "WARNING",
+          "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+          "detail": "Upstream SOL-001 finding: nighttime residual solar > 0 present in Gold observations"
+        }
+      ]
+    },
+    {
+      "task_name": "wind_forecasting",
+      "prediction_horizon": "1h_ahead",
+      "target_column": "wind_mw",
+      "predictors": 16,
+      "train_rows": 23170,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_WITH_CAVEATS",
+      "findings": [
+        {
+          "severity": "WARNING",
+          "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+          "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+        }
+      ]
+    },
+    {
+      "task_name": "renewable_forecasting",
+      "prediction_horizon": "1h_ahead",
+      "target_column": "renewable_total_mw",
+      "predictors": 20,
+      "train_rows": 22687,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_WITH_CAVEATS",
+      "findings": [
+        {
+          "severity": "WARNING",
+          "type": "DOCUMENTED_PROXY_OR_UPSTREAM_CAVEAT",
+          "detail": "National target paired with single-cell weather proxy (Hyderabad MERRA-2)"
+        }
+      ]
+    },
+    {
+      "task_name": "anomaly_detection",
+      "prediction_horizon": "current_step",
+      "target_column": "is_anomalous",
+      "predictors": 26,
+      "train_rows": 257039,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_WITH_CAVEATS",
+      "findings": [
+        {
+          "severity": "WARNING",
+          "type": "SYNTHETIC_OUTLIER_LABEL_NO_CONFIRMED_FAULTS",
+          "detail": "Current-step predictors detect synthetic statistical outliers only (0 physical hardware fault labels)."
+        }
+      ]
+    },
+    {
+      "task_name": "grid_sentinel_demand_forecasting",
+      "prediction_horizon": "1h_ahead",
+      "target_column": "national_hourly_demand_mw",
+      "predictors": 33,
+      "train_rows": 32708,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_CLEAN",
+      "findings": []
+    },
+    {
+      "task_name": "godishala_feeder_substation_forecasting",
+      "prediction_horizon": "1h_ahead",
+      "target_column": "power_kw",
+      "predictors": 22,
+      "train_rows": 6131,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_CLEAN",
+      "findings": []
+    },
+    {
+      "task_name": "nasa_battery_soh_cell_grouped",
+      "prediction_horizon": "current_step",
+      "target_column": "soh_percent",
+      "predictors": 21,
+      "train_rows": 47741,
+      "chronological_or_group_ok": true,
+      "lag_causality_ok": true,
+      "verdict": "PASS_CLEAN",
+      "findings": []
+    }
+  ]
+}

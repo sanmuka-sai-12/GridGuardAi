@@ -13,7 +13,13 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from data_platform.config import PipelineConfig, dataset_version_major, ensure_platform_directories, load_pipeline_config
+from data_platform.config import (
+    PipelineConfig,
+    dataset_version_major,
+    ensure_platform_directories,
+    is_version_at_least,
+    load_pipeline_config,
+)
 from data_platform.db.postgres_sync import record_gold_products_pg, register_pipeline_run_pg, resolve_pg_sync_mode
 from data_platform.logging_utils import get_logger
 
@@ -63,7 +69,7 @@ def _to_naive_ist_series(series: pd.Series) -> pd.Series:
     return ts
 
 
-def _add_v4_hourly_quality_flags(out_hourly: Path, nasa_silver_path: Path | None = None) -> int:
+def _add_v4_hourly_quality_flags(out_hourly: Path, nasa_silver_path: Path | None = None, *, apply_v5_2_solar_remediation: bool = False) -> int:
     """Attach non-destructive per-target freeze, outage, twilight, and night corruption flags on v4 Gold hourly."""
     df = pq.read_table(out_hourly).to_pandas()
     if df.empty:
@@ -137,6 +143,14 @@ def _add_v4_hourly_quality_flags(out_hourly: Path, nasa_silver_path: Path | None
         ],
         default="consistent",
     )
+    if apply_v5_2_solar_remediation:
+        from data_platform.validation.energy_physics.solar_root_cause_analyzer import (
+            correct_confirmed_solar_errors,
+            investigate_solar_records,
+        )
+
+        analyzed = investigate_solar_records(df)
+        df = correct_confirmed_solar_errors(analyzed, analyzed["solar_night_positive"])
     pq.write_table(pa.Table.from_pandas(df, preserve_index=False), out_hourly, compression="snappy")
     return len(df)
 
@@ -304,7 +318,11 @@ def _build_gold_demand(
         rows = _copy_query_to_parquet(con, q, out_hourly)
         if is_v4:
             nasa_silver_p = config.silver_dir / "india" / "weather" / "nasa_weather_hourly.parquet"
-            rows = _add_v4_hourly_quality_flags(out_hourly, nasa_silver_path=nasa_silver_p)
+            rows = _add_v4_hourly_quality_flags(
+                out_hourly,
+                nasa_silver_path=nasa_silver_p,
+                apply_v5_2_solar_remediation=is_version_at_least(config.dataset_version, 5, 2),
+            )
         rel = out_hourly.relative_to(config.project_root).as_posix()
         lineage.append({"domain": "demand", "gold_path": rel, "row_count": rows, "sources": ["nldc_generation_hourly.parquet"]})
         pg_summaries.append({"domain": "demand", "dataset_id": "gold_india_demand_hourly", "gold_parquet_path": rel, "metrics": {"rows": rows}, "published_at": published_at})
@@ -435,6 +453,12 @@ def _build_gold_renewable(
                 "solar_irradiance_missing_flag",
                 "solar_twilight_corruption_flag",
                 "solar_physical_consistency_flag",
+                "solar_mw_raw",
+                "solar_mw_corrected",
+                "solar_correction_flag",
+                "solar_correction_reason",
+                "max_india_solar_elevation_deg",
+                "astronomic_night_verified",
             ):
                 if is_v4 and v4_flag in dem_cols:
                     extra_solar += f"\n                {v4_flag},"
@@ -788,6 +812,10 @@ def run_milestone9(
         _build_gold_battery(con, config, started_at, lineage, pg_summaries, eq_refs)
         _build_gold_diesel(con, config, started_at, lineage, pg_summaries, eq_refs)
         _build_gold_grid(con, config, started_at, lineage, pg_summaries)
+        if is_version_at_least(config.dataset_version, 5, 1):
+            from data_platform.transformations.gold_v5_1_extensions import build_v5_1_gold_extensions
+
+            build_v5_1_gold_extensions(con, config, started_at, lineage, pg_summaries)
     finally:
         con.close()
 

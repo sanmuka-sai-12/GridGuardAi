@@ -15,8 +15,9 @@ frontend/.vite/
 !.env.example
 .pytest_cache/
 
-# Generated versioned pipeline runtime outputs & local database state
-data/versions/
+# Datasets, generated versioned pipeline runtime outputs & local database state
+data/
+archive/
 logs/versions/
 metadata/versions/v*/
 metadata/*.db

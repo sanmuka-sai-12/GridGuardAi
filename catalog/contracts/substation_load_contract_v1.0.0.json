@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "substation_load",
+  "tables": {
+    "default": {
+      "required_columns": [
+        "DATE",
+        "TIME",
+        "VOLTAGE",
+        "CURRENT",
+        "PF",
+        "POWER (KW)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "dataset_family": "diesel_equipment_external",
+  "generated_at": "2026-12-05T18:53:17Z",
+  "tables_count": 2,
+  "unique_schema_fingerprints": [
+    "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7"
+  ],
+  "tables": {
+    "data/raw/india/diesel/operational_parameters/cat_c71/LEHE0709-06.pdf::pages": {
+      "dataset_id": "equipment_diesel_cat_c71_pdfs",
+      "schema_fingerprint": "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7",
+      "evolution_status": "initial",
+      "row_count": 2,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "page_number",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "char_count",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "text",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    },
+    "data/raw/india/diesel/operational_parameters/cat_c71/LEHE0711-08.pdf::pages": {
+      "dataset_id": "equipment_diesel_cat_c71_pdfs",
+      "schema_fingerprint": "ba32db5f7547a02d6615d8b3788775f2e30c97a2f0cadc6b65c0db87ce8af9b7",
+      "evolution_status": "initial",
+      "row_count": 2,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "page_number",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "char_count",
+          "inferred_type": "integer",
+          "semantic_role": "measurement",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        },
+        {
+          "name": "text",
+          "inferred_type": "string",
+          "semantic_role": "categorical",
+          "nullable": false,
+          "null_pct": 0.0,
+          "unique_count": 2,
+          "is_pk_candidate": false,
+          "fk_target": "",
+          "unit": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+dataset_family: battery
+trim_column_names: true
+trim_string_values: true
+remove_blank_rows: true
+remove_repeated_header_rows: true
+drop_empty_unnamed_columns: true
+column_renames:
+  "9": "TIME"
+  "Unnamed: 9": "Unnamed: 10"
+sentinel_values: ["NULL", "null", "None", ""]
+drop_exact_duplicate_rows: true
+essential_columns: ["TIME"]
+business_key_columns: ["TIME"]
+physical_bounds:
+  SOC_REAL: [0.0, 100.0]
+  ESS_MAX: [0.0001, 100000.0]
+  DOD(%): [0.0, 100.0]
+outlier_columns: ["P_BAT", "LOAD", "P_PV", "P_GRID"]

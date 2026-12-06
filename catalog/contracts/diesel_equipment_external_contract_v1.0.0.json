@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "dataset_family": "diesel_equipment_external",
+  "tables": {
+    "default": {
+      "required_columns": [
+        "page_number",
+        "char_count",
+        "text"
+      ],
+      "non_negative_columns": [
+        "page_number",
+        "char_count"
+      ]
+    }
+  }
+}

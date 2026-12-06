@@ -1,0 +1,85 @@
+{
+  "dataset_version": "v5.2",
+  "label": "GridGuardAI v5.2 SOL-001 & NASA SOH Leakage Remediation",
+  "generated_at": "2026-12-06T11:46:38Z",
+  "remediation_run_id": "rem_v5_2_20261206T114623Z",
+  "upstream_v5_1_verified": true,
+  "remediated_artifact_count": 15,
+  "artifacts": [
+    {
+      "path": "data/versions/v5.2/gold/demand/india_demand_hourly.parquet",
+      "size_bytes": 2124193,
+      "sha256": "09c5ef39b72857e691bc135ae5008be0c71313458a76de142ee5f49aff187d47"
+    },
+    {
+      "path": "data/versions/v5.2/gold/renewable/india_renewable_observations_hourly.parquet",
+      "size_bytes": 1840361,
+      "sha256": "71688f932f41cc457fb27098120090c288c27dc748f9e0d462da31c49664e6fe"
+    },
+    {
+      "path": "data/versions/v5.2/features/solar_features.parquet",
+      "size_bytes": 3411764,
+      "sha256": "a7e8f8ef3add873390589655b8de9a715958b5daedf1b9755d04831ce40d0bd0"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/solar_forecasting/train.parquet",
+      "size_bytes": 940214,
+      "sha256": "05503cde4d7e12ef729a0d24651d7455c7099a68007a7abe78abb0e37c117ad4"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/solar_forecasting/val.parquet",
+      "size_bytes": 205749,
+      "sha256": "ece17276b1565898383f8c98c44fc6662a54d77db03e2c622811418064d2742d"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/solar_forecasting/test.parquet",
+      "size_bytes": 205580,
+      "sha256": "856be63f5d0b916629ade26717adaf5a5a8daf839e3c367941ecde88c4543173"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/train.parquet",
+      "size_bytes": 4965315,
+      "sha256": "2f44518d62e5782b9d41f7b980704d617441024545928f0aa532a7a76998f2d0"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/val.parquet",
+      "size_bytes": 4888097,
+      "sha256": "4d99e1da6ed10b98aaad28c7b9ed4ba4f26b3e44f469f849ad67be89f6185464"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/test.parquet",
+      "size_bytes": 4880788,
+      "sha256": "5e70ea4fc271ae174532aa0c4b9e477d49d5db00b950815d7fe4c32cd22a0648"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/features.parquet",
+      "size_bytes": 13100938,
+      "sha256": "44e51468c420729efd45d12c2c079cc4bcba7b170a9393bf64cbe8b1dc978d19"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/target.parquet",
+      "size_bytes": 1199572,
+      "sha256": "0220a5c17f8751544fae22645730a310509966a065ea9e41a45b530fb8fec0c7"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/feature_contract.json",
+      "size_bytes": 1369,
+      "sha256": "e99bc630f251b7c29693db86a6f98e088601cd463f4acb2df79439a60c3b7d47"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/leakage_audit.json",
+      "size_bytes": 15123,
+      "sha256": "d699f9df907d9f2aad771fd3160ecd5ab0db79b304de2d42803bf9648de8393b"
+    },
+    {
+      "path": "data/versions/v5.2/model_ready/nasa_battery_soh_cell_grouped/split_manifest.json",
+      "size_bytes": 533,
+      "sha256": "06403f682eb6e41924b7bcc5ba760c59e86644639c1e322b408613d94590efd3"
+    },
+    {
+      "path": "data/versions/v5.2/quality_reports/model_ready_report.json",
+      "size_bytes": 47736,
+      "sha256": "22cb9883fcff0e86ec06e56e8467957ec37500b53bcc78b88065784f4a5662ae"
+    }
+  ]
+}

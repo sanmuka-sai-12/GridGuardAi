@@ -22,6 +22,19 @@ def dataset_version_major(dataset_version: str) -> int:
     return int(dataset_version.lstrip("v").split(".", 1)[0])
 
 
+def dataset_version_tuple(dataset_version: str) -> tuple[int, int]:
+    """Return ``(major, minor)`` version tuple from strings like 'v5' -> (5, 0), 'v5.1' -> (5, 1)."""
+    if not _VERSION_RE.match(dataset_version):
+        raise ValueError(f"Invalid dataset_version {dataset_version!r}")
+    parts = dataset_version.lstrip("v").split(".", 1)
+    return int(parts[0]), int(parts[1]) if len(parts) > 1 else 0
+
+
+def is_version_at_least(dataset_version: str, major: int, minor: int = 0) -> bool:
+    """Return True when ``dataset_version >= (major, minor)``."""
+    return dataset_version_tuple(dataset_version) >= (major, minor)
+
+
 def bronze_relative_subpath(config: "PipelineConfig", bronze_output_path: str | Path) -> tuple[str, ...]:
     """Return the subpath inside ``bronze_dir`` for any dataset version (v1..v4+)."""
     bronze_rel = Path(str(bronze_output_path))
@@ -121,6 +134,7 @@ class PipelineConfig:
     extension_to_format: dict[str, str]
     checksum_chunk_size_bytes: int
     classification_rules: tuple[ClassificationRule, ...]
+    exclude_patterns: tuple[str, ...] = ()
     ingestion: IngestionConfig = IngestionConfig()
     dataset_version: str = "v1"
 
@@ -376,6 +390,7 @@ def load_pipeline_config(
         extension_to_format=ext_map,
         checksum_chunk_size_bytes=int(discovery.get("checksum_chunk_size_bytes", 1_048_576)),
         classification_rules=rules,
+        exclude_patterns=tuple(str(p) for p in discovery.get("exclude_patterns", [])),
         ingestion=IngestionConfig(
             chunk_size_rows=int(ing.get("chunk_size_rows", 100_000)),
             large_file_threshold_bytes=int(ing.get("large_file_threshold_bytes", 26_214_400)),

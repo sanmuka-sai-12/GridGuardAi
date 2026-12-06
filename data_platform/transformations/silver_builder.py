@@ -947,6 +947,10 @@ def run_milestone6_7(
     )
     _build_simbench_silver(config, ctx, by_family["simbench"], lineage)
 
+    from data_platform.transformations.silver_v5_extensions import build_v5_extension_silvers
+
+    build_v5_extension_silvers(config, ctx, by_family, lineage)
+
     completed_at = _utc_now()
     total_rows = sum(int(item["row_count"]) for item in lineage)
     lineage_payload = {

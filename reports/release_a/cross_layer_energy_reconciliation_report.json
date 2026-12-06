@@ -1,0 +1,216 @@
+{
+  "generated_at": "2026-12-06T10:49:25Z",
+  "reference_version": "v5.1",
+  "overall_status": "PASS",
+  "total_checks": 33,
+  "counts": {
+    "PASS": 33,
+    "WARNING": 0,
+    "FAIL": 0
+  },
+  "v5_1_milestone8_reference": {
+    "total_checks": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "check_id": "REC-ROW-001",
+      "scope": "discovery_to_bronze",
+      "metric": "source_files=462, bronze_records=494, failed=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-002",
+      "scope": "godishala_33_11kv_hourly_to_godishala_substation_hourly",
+      "metric": "silver_rows=8,760, gold_rows=8,760, diff=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-003",
+      "scope": "grid_sentinel_scada_clean_to_grid_sentinel_scada_15min",
+      "metric": "silver_rows=70,044, gold_rows=70,044, diff=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-004",
+      "scope": "grid_sentinel_hourly_clean_to_india_grid_hourly",
+      "metric": "silver_rows=46,728, gold_rows=46,728, diff=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-DEMAND_FOREC",
+      "scope": "model_ready/demand_forecasting",
+      "metric": "train+val+test=33,363, reported_total=33,363",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-SOLAR_FORECA",
+      "scope": "model_ready/solar_forecasting",
+      "metric": "train+val+test=32,660, reported_total=32,660",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-WIND_FORECAS",
+      "scope": "model_ready/wind_forecasting",
+      "metric": "train+val+test=33,101, reported_total=33,101",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-RENEWABLE_FO",
+      "scope": "model_ready/renewable_forecasting",
+      "metric": "train+val+test=32,410, reported_total=32,410",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-ANOMALY_DETE",
+      "scope": "model_ready/anomaly_detection",
+      "metric": "train+val+test=367,200, reported_total=367,200",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-GRID_SENTINE",
+      "scope": "model_ready/grid_sentinel_demand_forecasting",
+      "metric": "train+val+test=46,727, reported_total=46,727",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-GODISHALA_FE",
+      "scope": "model_ready/godishala_feeder_substation_forecasting",
+      "metric": "train+val+test=8,759, reported_total=8,759",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ROW-MR-NASA_BATTERY",
+      "scope": "model_ready/nasa_battery_soh_cell_grouped",
+      "metric": "train+val+test=141,455, reported_total=141,455",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ENG-001",
+      "scope": "ceew_silver_to_gold_15min_and_hourly",
+      "metric": "silver_kwh=365,313.45, gold_15m_kwh=365,313.45 (diff=0.0000%), gold_hr_kwh=365,313.45 (diff=0.0000%)",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ENG-002",
+      "scope": "godishala_silver_to_gold_mwh",
+      "metric": "silver_mwh=18,658.68, gold_mwh=18,658.68, abs_diff=0.0000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ENG-003",
+      "scope": "nldc_demand_vs_renewable_gold_mu",
+      "metric": "solar_mu_diff=0.0000, wind_mu_diff=0.0000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ENG-004",
+      "scope": "grid_sentinel_15min_integral_mu",
+      "metric": "silver_mu=3,533,283.66, gold_mu=3,533,283.66, diff=0.0000",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-ENG-005",
+      "scope": "posoco_vs_grid_sentinel_overlap",
+      "metric": "pairs=2668, median_abs_rel_diff_pct=0.000%, within_10pct=2602/2668",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-001",
+      "scope": "weather_external_utc_ist_offset",
+      "metric": "offset_mismatches_neq_19800s=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-002",
+      "scope": "nasa_power_utc_ist_offset",
+      "metric": "tz_aware_instant_mismatches_gt_1s=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-SPLIT-ANOMALY_DE",
+      "scope": "model_ready/anomaly_detection",
+      "metric": "train_max=2019-09-17 11:58:00, val=[2019-09-17 11:59:00..2019-10-31 17:59:00], test_min=2019-10-31 18:00:00",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-SPLIT-DEMAND_FOR",
+      "scope": "model_ready/demand_forecasting",
+      "metric": "train_max=2024-05-02 12:00:00, val=[2024-05-02 13:00:00..2024-11-27 04:00:00], test_min=2024-11-27 05:00:00",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-SPLIT-GODISHALA_",
+      "scope": "model_ready/godishala_feeder_substation_forecasting",
+      "metric": "train_max=2021-09-13 12:00:00, val=[2021-09-13 13:00:00..2021-11-07 06:00:00], test_min=2021-11-07 07:00:00",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-SPLIT-GRID_SENTI",
+      "scope": "model_ready/grid_sentinel_demand_forecasting",
+      "metric": "train_max=2022-09-24 20:00:00, val=[2022-09-24 21:00:00..2023-07-13 21:00:00], test_min=2023-07-13 22:00:00",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-SPLIT-RENEWABLE_",
+      "scope": "model_ready/renewable_forecasting",
+      "metric": "train_max=2024-04-22 18:00:00, val=[2024-04-22 19:00:00..2024-11-23 15:00:00], test_min=2024-11-23 16:00:00",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-SPLIT-SOLAR_FORE",
+      "scope": "model_ready/solar_forecasting",
+      "metric": "train_max=2024-04-28 22:00:00, val=[2024-04-28 23:00:00..2024-11-22 06:00:00], test_min=2024-11-22 07:00:00",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-TZ-SPLIT-WIND_FOREC",
+      "scope": "model_ready/wind_forecasting",
+      "metric": "train_max=2024-04-27 04:00:00, val=[2024-04-27 05:00:00..2024-11-28 19:00:00], test_min=2024-11-28 20:00:00",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-UNT-001",
+      "scope": "india_demand_daily_mu_to_mwh",
+      "metric": "mismatches_gt_0.01_mwh=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-UNT-002",
+      "scope": "open_meteo_era5_kmh_to_ms",
+      "metric": "mismatches_gt_0.05_ms=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-UNT-003",
+      "scope": "godishala_degF_to_degC",
+      "metric": "mismatches_gt_0.1_C=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-UNT-004",
+      "scope": "diesel_fleet_gwh_to_mwh",
+      "metric": "mismatches_gt_0.01_mwh=0",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-AST-001",
+      "scope": "ceew_smart_meter_cities",
+      "metric": "silver_cities=['Bareilly', 'Mathura'], gold_cities=['Bareilly', 'Mathura']",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-AST-003",
+      "scope": "simbench_subnets",
+      "metric": "silver_subnets=1159, gold_subnets=1159",
+      "status": "PASS"
+    },
+    {
+      "check_id": "REC-AST-004",
+      "scope": "weather_external_cities",
+      "metric": "silver_cities=4, gold_cities=5",
+      "status": "PASS"
+    }
+  ]
+}
