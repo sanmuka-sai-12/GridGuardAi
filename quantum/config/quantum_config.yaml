@@ -1,0 +1,34 @@
+# GridGuardAI Quantum Optimization Configuration (Q1-Q11)
+project_version: "v5.2-q-1.0"
+default_problem_id: "discrete_recovery_v1"
+default_framework: "qiskit"
+default_simulator: "aer_qasm_simulator"
+default_optimizer: "COBYLA"
+default_reps: 2
+default_shots: 1024
+default_seed: 42
+max_local_simulation_qubits: 14
+max_optimizer_evals: 80
+solver_timeout_seconds: 30.0
+
+# Principled Penalty Scaling Multipliers relative to problem linear energy-cost span
+# Reference span = sum(|c_i|) across operational linear terms so penalties scale cleanly with scenario size
+penalties:
+  asset_unavailable_scale: 1.50        # lambda >= 1.5x linear cost span (hard lock on failed/disabled assets)
+  precedence_violation_scale: 0.90     # lambda * x_child * (1 - x_parent) enforces Crit -> T1 -> T2 hierarchy
+  thermal_adequacy_scale: 0.35         # quadratic deficit/overload balance around 160 kVA safe import limit
+  mutex_contradiction_scale: 0.60      # discourage mutually counterproductive recovery flags (e.g. heavy PV curtailment while diesel offline & unserved load)
+
+# Classical-to-Quantum Discrete Window Mapping
+recovery_tier_shares:
+  critical_share: 0.45
+  noncrit_t1_share: 0.30
+  noncrit_t2_share: 0.25
+
+# Optional Hardware Provider Config (env vars ONLY; zero secrets in code/DB)
+hardware:
+  enabled_env_var: "GRIDGUARDAI_ENABLE_QUANTUM_HW"
+  token_env_var: "QISKIT_IBM_TOKEN"
+  default_channel: "ibm_quantum_platform"
+  min_required_qubits: 6
+  default_backend_name: "ibm_brisbane"

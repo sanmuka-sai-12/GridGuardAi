@@ -1,10 +1,17 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.routers.auth import router as auth_router
+from backend.routers.digital_twin import router as digital_twin_router
+from backend.routers.jobs_and_ops import router as jobs_and_ops_router
+from backend.routers.ml_routes import router as ml_router
+from backend.routers.quantum import router as quantum_router
+from backend.routers.reports import router as reports_router
+
 app = FastAPI(
     title="GridGuardAi API",
-    version="0.1.0",
-    description="Backend API for GridGuardAi",
+    version="1.0.0",
+    description="Unified Decision-Support API for GridGuardAI ML, Digital Twin, MILP Dispatch, Hybrid QAOA, Auth & Exports",
 )
 
 app.add_middleware(
@@ -17,6 +24,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth_router)
+app.include_router(ml_router)
+app.include_router(digital_twin_router)
+app.include_router(quantum_router)
+app.include_router(jobs_and_ops_router)
+app.include_router(reports_router)
 
 
 @app.get("/")

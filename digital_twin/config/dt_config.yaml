@@ -1,0 +1,17 @@
+# GridGuardAI Digital Twin Configuration (DT-1 .. DT-8)
+project_version: "v5.2-dt-1.0"
+dataset_version: "v5.2"
+simbench_dir: "data/versions/v5.2/simulation_ready/simbench"
+optimization_input_dir: "data/versions/v5.2/simulation_ready/optimization_input"
+default_subnet: "LV1.101"
+default_asset_mode: "simbench_lv1_with_cat_backup"
+voltage_min_pu: 0.90
+voltage_max_pu: 1.10
+max_branch_loading_pct: 100.0
+nominal_frequency_hz: 50.0
+default_horizon_hours: 24
+dt_step_hours: 1.0
+random_seed: 42
+solver_name: "appsi_highs"
+solver_time_limit_seconds: 30.0
+solver_mip_rel_gap: 0.005

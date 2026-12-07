@@ -1,0 +1,88 @@
+# Explicit Separation of Validated v5.2 Equipment Specs vs Configurable Operational Assumptions
+# Every non-measured parameter MUST remain tagged as 'configurable_assumption'.
+
+verified_sources:
+  diesel_cat_c7_1:
+    source: "data/versions/v5.2/simulation_ready/optimization_input/diesel.json"
+    unit_id: "cat_c7_1_200kw"
+    rated_kw: 200.0
+    min_load_kw: 40.0
+    emission_factor_ton_mwh: 0.68
+    fuel_cost_per_liter: 1.15
+    startup_cost_currency: 25.0
+    fuel_curve_points:
+      - {load_percent: 25.0, fuel_l_per_hour: 13.8}
+      - {load_percent: 50.0, fuel_l_per_hour: 31.6}
+      - {load_percent: 75.0, fuel_l_per_hour: 44.3}
+      - {load_percent: 100.0, fuel_l_per_hour: 56.4}
+
+  india_bess_reference:
+    source: "data/versions/v5.2/simulation_ready/optimization_input/battery.json"
+    ess_max_kwh: 30.72
+    max_charge_kw: 15.0
+    max_discharge_kw: 15.0
+    charge_efficiency: 0.95
+    discharge_efficiency: 0.95
+    soc_min_ratio: 0.15
+    soc_max_ratio: 0.95
+    soc_initial_ratio: 0.4188
+
+configurable_assumptions:
+  # Economic coefficients (currency/kWh) explicitly configurable when local utility tariff is absent from SimBench
+  grid_import_offpeak_cost_per_kwh:
+    value: 0.08
+    units: "currency/kWh"
+    source_tag: "configurable_assumption"
+    rationale: "Baseline off-peak utility tariff benchmark (~Rs 6.5/kWh equivalent)"
+  grid_import_peak_cost_per_kwh:
+    value: 0.15
+    units: "currency/kWh"
+    source_tag: "configurable_assumption"
+    rationale: "Evening/morning peak utility TOU tariff (18:00-22:00, 08:00-11:00)"
+  grid_export_credit_per_kwh:
+    value: 0.04
+    units: "currency/kWh"
+    source_tag: "configurable_assumption"
+    rationale: "Conservative net-metering export credit strictly below import cost"
+  battery_degradation_cost_per_kwh:
+    value: 0.03
+    units: "currency/kWh_throughput"
+    source_tag: "configurable_assumption"
+    rationale: "Amortized LFP/Li-ion cycle-aging penalty on charge/discharge kWh"
+  renewable_curtailment_cost_per_kwh:
+    value: 0.06
+    units: "currency/kWh"
+    source_tag: "configurable_assumption"
+    rationale: "Opportunity penalty encouraging renewable self-consumption"
+  non_critical_load_shed_penalty_per_kwh:
+    value: 1.50
+    units: "currency/kWh"
+    source_tag: "configurable_assumption"
+    rationale: "Moderate Value of Lost Load for deferrable non-critical demand"
+  critical_load_shed_penalty_per_kwh:
+    value: 12.00
+    units: "currency/kWh"
+    source_tag: "configurable_assumption"
+    rationale: "High VOLL ensuring critical feeders (45% default share) are served ahead of diesel/BESS cost"
+  diesel_ramp_rate_kw_per_hour:
+    value: 200.0
+    units: "kW/h"
+    source_tag: "configurable_assumption"
+    rationale: "100%/hr hourly dispatch ramp capability for fast-start 200 kW genset"
+  diesel_min_up_hours:
+    value: 1
+    units: "hours"
+    source_tag: "configurable_assumption"
+    rationale: "Minimum runtime commitment of 1 dispatch interval once started"
+  wind_microgrid_demo_kw:
+    value: 85.0
+    units: "kW"
+    source_tag: "india_equipment_scaled_estimate"
+    rationale: "Explicit IEA 3.4MW -> 85kW scaled microgrid option only enabled in hybrid wind/demo configs"
+  indian_microgrid_demo_ratings:
+    solar_kw: 95.0
+    wind_kw: 85.0
+    battery_kwh: 240.0
+    diesel_kw: 100.0
+    source_tag: "explicit_demo_configuration_only"
+    rationale: "Isolated demo preset; never silently applied to SimBench LV1.101 native asset ratings"
