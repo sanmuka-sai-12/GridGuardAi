@@ -17,7 +17,7 @@ from reportlab.pdfgen import canvas
 
 from backend.security.auth import UserContext, record_audit_log, require_role
 from digital_twin.core.config_loader import load_dt_config
-from digital_twin.services.dt_service import fetch_optimization_run
+from digital_twin.services.dt_service import fetch_optimization_run, fetch_optimization_validation
 from quantum.services import get_quantum_experiment
 
 router = APIRouter(tags=["reports-export"])
@@ -26,7 +26,7 @@ KNOWN_LIMITATIONS: list[str] = [
     "SimBench LV1.101 is a 50 Hz German distribution benchmark topology paired with normalized shape-scaled Indian ML forecasts.",
     "Electricity TOU tariffs, battery degradation, and VOLL tiers are configurable assumptions in optimization_assumptions.yaml.",
     "Empirical ML P10/P90 conformal interval test coverage is ~74.7%..77.8% (56.6% daytime solar) rather than guaranteed 80%.",
-    "All QAOA results are computed via local Qiskit Aer CPU simulation, never physical QPU hardware, with zero live grid actuation.",
+    "QAOA results use local Qiskit simulation. The workflow performs zero live grid actuation.",
 ]
 
 
@@ -47,12 +47,16 @@ def _collect_report_payload(report_type: str, ref_id: str | None) -> tuple[str, 
     if report_type == "milp":
         if not ref_id:
             raise HTTPException(status_code=400, detail="ref_id (MILP run_id) is required for milp report export.")
-        run_data = fetch_optimization_run(int(ref_id))
+        if not ref_id.isascii() or not ref_id.isdecimal() or len(ref_id) > 10:
+            raise HTTPException(status_code=400, detail="Invalid MILP run ID.")
+        run_id = int(ref_id)
+        run_data = fetch_optimization_run(run_id)
         if run_data is None:
             raise HTTPException(status_code=404, detail=f"MILP run {ref_id!r} not found.")
-        sched = run_data.get("schedule_json") or run_data
+        sched = run_data.get("schedule") or {}
         meta["scenario_id"] = run_data.get("scenario_id")
-        meta["validation_status"] = "VALIDATED_FEASIBLE" if run_data.get("feasible") else "WITH_VIOLATIONS_OR_INFEASIBLE"
+        validation = (fetch_optimization_validation(run_id) or {}).get("validation", {})
+        meta["validation_status"] = validation.get("validation_status", "UNVERIFIED")
         rows = sched.get("hourly_schedule", [])
         return f"GridGuardAI_MILP_Run_{ref_id}", rows, meta
 
@@ -118,6 +122,12 @@ def _collect_report_payload(report_type: str, ref_id: str | None) -> tuple[str, 
     raise HTTPException(status_code=400, detail=f"Unsupported report_type={report_type!r}.")
 
 
+def _spreadsheet_value(value: Any) -> Any:
+    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
+
+
 @router.get("/api/reports/export")
 def api_export_report(
     report_type: str = Query(default="benchmark"),
@@ -127,6 +137,7 @@ def api_export_report(
 ):
     """Export verified scenario, MILP, QAOA, forecast, benchmark, or resilience report (UI-16)."""
     title, rows, meta = _collect_report_payload(report_type, ref_id)
+    headers = list(dict.fromkeys(key for row in rows for key in row))
     record_audit_log(user.username, user.role, f"export_{report_type}_{export_format}", "/api/reports/export", 200, {"ref_id": ref_id})
 
     if export_format == "csv":
@@ -135,10 +146,9 @@ def api_export_report(
         writer.writerow(["# Project", meta["project"], "ReportID", meta["report_id"], "GeneratedUTC", meta["generated_at_utc"]])
         writer.writerow(["# Validation", meta.get("validation_status", "VERIFIED"), "Versions", json.dumps(meta["versions"])])
         if rows:
-            headers = list(rows[0].keys())
             writer.writerow(headers)
             for r in rows:
-                writer.writerow([r.get(h) for h in headers])
+                writer.writerow([_spreadsheet_value(r.get(h)) for h in headers])
         data_bytes = buf.getvalue().encode("utf-8")
         return StreamingResponse(
             io.BytesIO(data_bytes),
@@ -152,14 +162,17 @@ def api_export_report(
         ws_meta.title = "Provenance_and_Limits"
         ws_meta.append(["Key", "Value"])
         for k, v in meta.items():
-            ws_meta.append([k, json.dumps(v) if isinstance(v, (dict, list)) else str(v)])
+            ws_meta.append([k, _spreadsheet_value(json.dumps(v) if isinstance(v, (dict, list)) else str(v))])
 
         ws_data = wb.create_sheet(title="Results")
         if rows:
-            headers = list(rows[0].keys())
             ws_data.append(headers)
             for r in rows:
-                ws_data.append([r.get(h) if not isinstance(r.get(h), (list, dict)) else json.dumps(r.get(h)) for h in headers])
+                values = (r.get(h) for h in headers)
+                ws_data.append([
+                    _spreadsheet_value(json.dumps(value) if isinstance(value, (list, dict)) else value)
+                    for value in values
+                ])
         out = io.BytesIO()
         wb.save(out)
         out.seek(0)

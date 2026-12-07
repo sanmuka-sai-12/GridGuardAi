@@ -7,7 +7,6 @@ from typing import Any
 import numpy as np
 from qiskit import QuantumCircuit, transpile
 from qiskit.quantum_info import Statevector
-from qiskit_aer import AerSimulator
 
 from quantum.circuits.qaoa_circuit import QAOACircuitBundle, qiskit_bitstring_to_canonical
 from quantum.core.exceptions import QAOAExecutionError
@@ -25,7 +24,12 @@ def prepare_transpiled_qaoa(
     if simulator_name == "statevector":
         return "statevector", bundle.statevector_circuit
     if simulator_name == "aer_qasm_simulator":
-        sim = AerSimulator(method="automatic")
+        try:
+            from qiskit_aer import AerSimulator
+
+            sim = AerSimulator(method="automatic")
+        except (ImportError, OSError) as exc:
+            raise QAOAExecutionError("Qiskit Aer is unavailable. Select the Statevector simulator.") from exc
         transpiled = transpile(bundle.circuit, backend=sim, optimization_level=1)
         return sim, transpiled
     raise QAOAExecutionError(

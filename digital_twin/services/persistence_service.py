@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import desc, select
+from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
 from data_platform.db.models import OptimizationResult, ScenarioRecord, SimulationRecord
@@ -32,7 +32,8 @@ def upsert_scenario(scenario: ScenarioDefinition, *, use_db: bool = True) -> dic
         "parameters_json": scenario.to_dict(),
         "created_at": _utc_now(),
     }
-    _MEMORY_SCENARIOS[scenario.scenario_id] = payload
+    result = {**payload, "parameters": payload["parameters_json"]}
+    _MEMORY_SCENARIOS[scenario.scenario_id] = result
 
     if use_db and is_postgres_available():
         try:
@@ -48,7 +49,7 @@ def upsert_scenario(scenario: ScenarioDefinition, *, use_db: bool = True) -> dic
                 sess.commit()
         except SQLAlchemyError:
             pass
-    return payload
+    return result
 
 
 def list_scenarios(*, use_db: bool = True) -> list[dict[str, Any]]:
@@ -200,18 +201,20 @@ def get_optimization_validation(run_id: int, *, use_db: bool = True) -> dict[str
     if use_db and is_postgres_available():
         try:
             with get_session_factory()() as sess:
-                rows = sess.execute(
-                    select(SimulationRecord).order_by(desc(SimulationRecord.simulation_id))
-                ).scalars().all()
-                for sim in rows:
-                    if isinstance(sim.results_json, dict) and sim.results_json.get("optimization_id") == run_id:
-                        return {
-                            "simulation_id": sim.simulation_id,
-                            "run_id": run_id,
-                            "scenario_id": sim.scenario_id,
-                            "validation": sim.results_json,
-                            "simulated_at": sim.simulated_at,
-                        }
+                sim = sess.execute(
+                    select(SimulationRecord)
+                    .where(SimulationRecord.results_json["optimization_id"].as_integer() == run_id)
+                    .order_by(SimulationRecord.simulation_id.desc())
+                    .limit(1)
+                ).scalar_one_or_none()
+                if sim is not None:
+                    return {
+                        "simulation_id": sim.simulation_id,
+                        "run_id": run_id,
+                        "scenario_id": sim.scenario_id,
+                        "validation": sim.results_json,
+                        "simulated_at": sim.simulated_at,
+                    }
         except SQLAlchemyError:
             pass
     return _MEMORY_VALIDATIONS.get(run_id)

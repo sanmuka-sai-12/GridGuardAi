@@ -54,10 +54,11 @@ class _UnionFind:
 
 def _read_parquet(cfg: DTConfig, rel_path: str, where_subnet: str | None = None) -> pd.DataFrame:
     path = (cfg.simbench_dir / rel_path).as_posix()
-    sql = f"SELECT * FROM '{path}'"
-    if where_subnet is not None:
-        sql += f" WHERE subnet = '{where_subnet}'"
-    return duckdb.sql(sql).df()
+    with duckdb.connect(":memory:") as con:
+        sql = "SELECT * FROM read_parquet(?)"
+        if where_subnet is None:
+            return con.execute(sql, [path]).df()
+        return con.execute(sql + " WHERE subnet = ?", [path, where_subnet]).df()
 
 
 def load_simbench_network(
@@ -103,9 +104,12 @@ def load_simbench_network(
     ext_node_names = sorted(all_node_ids - set(nodes_df["id"].astype(str)))
     ext_nodes_df = pd.DataFrame()
     if ext_node_names:
-        in_list = ", ".join(f"'{n}'" for n in ext_node_names)
         path = (cfg.simbench_dir / "network/Node.parquet").as_posix()
-        ext_nodes_df = duckdb.sql(f"SELECT * FROM '{path}' WHERE id IN ({in_list})").df()
+        with duckdb.connect(":memory:") as con:
+            ext_nodes_df = con.execute(
+                "SELECT * FROM read_parquet(?) WHERE id IN (SELECT unnest(?))",
+                [path, ext_node_names],
+            ).df()
     combined_nodes = pd.concat([nodes_df, ext_nodes_df], ignore_index=True).drop_duplicates(subset=["id"]).set_index("id")
 
     uf = _UnionFind(list(all_node_ids))

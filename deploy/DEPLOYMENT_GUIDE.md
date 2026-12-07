@@ -33,6 +33,8 @@ npm run dev
 
 ---
 
+Mount the versioned runtime datasets at `/app/data` and the trained model artifacts at `/app/artifacts` for the backend container. The build context excludes both directories and local `.env` files. Supply environment variables through the hosting platform.
+
 ## 3. Health Checks, Backups & Security Checklist
 
 - **Liveness / Subsystem Telemetry:** `GET /api/health` and `GET /api/monitoring/health`

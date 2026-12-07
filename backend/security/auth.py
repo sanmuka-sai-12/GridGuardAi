@@ -17,11 +17,13 @@ import jwt
 from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy import Boolean, Integer, JSON, String, select
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from data_platform.db.models import Base
 from data_platform.db.session import get_session_factory, is_postgres_available
+
+BOOTSTRAP_USERNAMES = frozenset({"admin", "operator", "analyst", "viewer"})
 
 VALID_ROLES: tuple[str, ...] = ("administrator", "operator", "analyst", "viewer")
 
@@ -83,8 +85,21 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def is_production() -> bool:
+    return os.getenv("GRIDGUARD_ENV", "").strip().lower() == "production"
+
+
+def strict_auth_enabled() -> bool:
+    return is_production() or os.getenv("GRIDGUARD_REQUIRE_AUTH", "").strip().lower() in {"1", "true", "yes"}
+
+
 def _auth_secret() -> str:
-    return (os.getenv("GRIDGUARD_AUTH_SECRET") or "").strip() or _EPHEMERAL_SECRET
+    secret = os.getenv("GRIDGUARD_AUTH_SECRET", "").strip()
+    if secret.startswith("replace_with_"):
+        secret = ""
+    if is_production() and len(secret.encode("utf-8")) < 32:
+        raise HTTPException(status_code=503, detail="Authentication is not configured.")
+    return secret or _EPHEMERAL_SECRET
 
 
 def hash_password(password: str) -> str:
@@ -113,6 +128,7 @@ def ensure_user_exists(
     role: str = "viewer",
     display_name: str | None = None,
     overwrite_password: bool = False,
+    create_only: bool = False,
 ) -> dict[str, Any]:
     """Create or upsert user cleanly in PostgreSQL ``gridguard.users`` (PBKDF2 hashed, never plaintext)."""
     uname = username.strip().lower()
@@ -134,10 +150,12 @@ def ensure_user_exists(
             with get_session_factory()() as sess:
                 existing = sess.execute(select(UserDB).where(UserDB.username == uname)).scalar_one_or_none()
                 if existing is not None:
+                    if create_only:
+                        raise HTTPException(status_code=409, detail="Username already exists.")
                     if overwrite_password:
                         existing.password_hash = pw_hash
-                    existing.role = role
-                    existing.display_name = display_name or existing.display_name
+                        existing.role = role
+                        existing.display_name = display_name or existing.display_name
                     sess.commit()
                     row = {
                         "user_id": existing.user_id,
@@ -147,13 +165,21 @@ def ensure_user_exists(
                         "is_active": existing.is_active,
                         "created_at": existing.created_at,
                     }
-                    _MEM_USERS[uname] = {**row, "password_hash": existing.password_hash}
                     return row
                 sess.add(UserDB(**row))
                 sess.commit()
+                return {k: v for k, v in row.items() if k != "password_hash"}
+        except IntegrityError as exc:
+            raise HTTPException(status_code=409, detail="Username already exists.") from exc
         except SQLAlchemyError:
             pass
 
+    if is_production():
+        raise HTTPException(status_code=503, detail="Account storage is unavailable.")
+    if create_only:
+        if _MEM_USERS.setdefault(uname, row) is not row:
+            raise HTTPException(status_code=409, detail="Username already exists.")
+        return {k: v for k, v in row.items() if k != "password_hash"}
     if uname in _MEM_USERS and not overwrite_password:
         existing_mem = _MEM_USERS[uname]
         return {k: v for k, v in existing_mem.items() if k != "password_hash"}
@@ -171,8 +197,12 @@ def bootstrap_env_users() -> None:
     ]
     for uname, role, env_key, label in mapping:
         pw = (os.getenv(env_key) or "").strip()
-        if pw and len(pw) >= 6:
-            ensure_user_exists(uname, pw, role=role, display_name=label, overwrite_password=False)
+        if pw and len(pw) >= 6 and not pw.startswith("replace_with_") and get_user_record(uname) is None:
+            try:
+                ensure_user_exists(uname, pw, role=role, display_name=label, create_only=True)
+            except HTTPException as exc:
+                if exc.status_code != 409:
+                    raise
 
 
 def get_user_record(username: str) -> dict[str, Any] | None:
@@ -191,8 +221,11 @@ def get_user_record(username: str) -> dict[str, Any] | None:
                         "is_active": u.is_active,
                         "created_at": u.created_at,
                     }
+                return None
         except SQLAlchemyError:
             pass
+    if is_production():
+        raise HTTPException(status_code=503, detail="Account storage is unavailable.")
     return _MEM_USERS.get(uname)
 
 
@@ -214,6 +247,8 @@ def list_all_users() -> list[dict[str, Any]]:
                 ]
         except SQLAlchemyError:
             pass
+    if is_production():
+        raise HTTPException(status_code=503, detail="Account storage is unavailable.")
     return [{k: v for k, v in u.items() if k != "password_hash"} for u in _MEM_USERS.values()]
 
 
@@ -237,8 +272,11 @@ def update_user_role(username: str, new_role: str) -> dict[str, Any] | None:
                         "role": u.role,
                         "is_active": u.is_active,
                     }
+                return None
         except SQLAlchemyError:
             pass
+    if is_production():
+        raise HTTPException(status_code=503, detail="Account storage is unavailable.")
     if uname in _MEM_USERS:
         _MEM_USERS[uname]["role"] = new_role
         return {k: v for k, v in _MEM_USERS[uname].items() if k != "password_hash"}
@@ -276,18 +314,17 @@ def create_access_token(user: UserContext, *, expires_hours: int = 8) -> str:
 
 
 def decode_access_token(token: str) -> UserContext:
+    secret = _auth_secret()
     try:
-        payload = jwt.decode(token, _auth_secret(), algorithms=["HS256"])
-        role = str(payload.get("role", "viewer"))
-        return UserContext(
-            user_id=str(payload["uid"]),
-            username=str(payload["sub"]),
-            display_name=str(payload.get("name", payload["sub"])),
-            role=role,
-            permissions=ROLE_PERMISSIONS.get(role, {"view"}),
-        )
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=401, detail=f"Invalid or expired authentication token: {exc}") from exc
+        payload = jwt.decode(token, secret, algorithms=["HS256"], options={"require": ["sub", "uid", "exp"]})
+    except jwt.InvalidTokenError as exc:
+        raise HTTPException(status_code=401, detail="Invalid or expired authentication token.") from exc
+
+    record = get_user_record(payload["sub"])
+    if not record or not record["is_active"] or record["user_id"] != payload["uid"]:
+        raise HTTPException(status_code=401, detail="Account is unavailable.")
+    role = record["role"]
+    return UserContext(record["user_id"], record["username"], record["display_name"], role, ROLE_PERMISSIONS.get(role, {"view"}))
 
 
 def get_current_user_optional(
@@ -316,6 +353,17 @@ def require_role(*allowed_roles: str):
         return user
 
     return _dep
+
+
+def require_simulation_role(*allowed_roles: str):
+    def check(user: UserContext | None = Depends(get_current_user_optional)) -> None:
+        if user is None:
+            if strict_auth_enabled():
+                raise HTTPException(status_code=401, detail="Authentication required.")
+        elif user.role not in allowed_roles:
+            raise HTTPException(status_code=403, detail="Insufficient permissions.")
+
+    return check
 
 
 def require_rate_limit(bucket: str = "default", *, max_requests: int = 60, window_seconds: int = 60):

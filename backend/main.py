@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -7,6 +10,8 @@ from backend.routers.jobs_and_ops import router as jobs_and_ops_router
 from backend.routers.ml_routes import router as ml_router
 from backend.routers.quantum import router as quantum_router
 from backend.routers.reports import router as reports_router
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
 
 app = FastAPI(
     title="GridGuardAi API",

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from datetime import datetime, timezone
 from typing import Any
 
@@ -13,6 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.security.auth import (
+    BOOTSTRAP_USERNAMES,
     ROLE_PERMISSIONS,
     VALID_ROLES,
     UserContext,
@@ -20,7 +20,7 @@ from backend.security.auth import (
     create_access_token,
     ensure_user_exists,
     get_current_user_required,
-    get_user_record,
+    strict_auth_enabled,
     list_all_users,
     record_audit_log,
     require_rate_limit,
@@ -97,19 +97,18 @@ def api_login(req: LoginRequest) -> dict[str, Any]:
 
 
 @router.post("/api/auth/register", status_code=201, dependencies=[Depends(require_rate_limit("auth_register", max_requests=20, window_seconds=60))])
-def api_register(
-    req: RegisterRequest,
-    current: UserContext | None = Depends(lambda creds=None: None),
-) -> dict[str, Any]:
+def api_register(req: RegisterRequest) -> dict[str, Any]:
     """Self-registration strictly creates 'viewer' accounts; elevated roles require Admin CLI or PATCH /users/{u}/role."""
     uname = req.username.strip().lower()
-    if get_user_record(uname) is not None:
-        raise HTTPException(status_code=409, detail=f"Username {uname!r} already exists.")
+    if len(uname) < 2:
+        raise HTTPException(status_code=422, detail="Username is too short after trimming.")
+    if uname in BOOTSTRAP_USERNAMES:
+        raise HTTPException(status_code=409, detail="Username is reserved.")
     assigned_role = "viewer"
     if req.role != "viewer":
         # Deny self-privilege escalation unconditionally
         raise HTTPException(status_code=403, detail="Self-registration only permits 'viewer' role; Administrator approval required for elevated roles.")
-    created = ensure_user_exists(uname, req.password, role=assigned_role, display_name=req.display_name or uname.title())
+    created = ensure_user_exists(uname, req.password, role=assigned_role, display_name=req.display_name or uname.title(), create_only=True)
     record_audit_log(uname, assigned_role, "register", "/api/auth/register", 201)
     return {"status": "created", "user": created}
 
@@ -136,7 +135,7 @@ def api_auth_capabilities() -> dict[str, Any]:
     """Public auth metadata describing supported roles and whether env bootstrap accounts are active (zero secrets!)."""
     return {
         "roles": {k: sorted(v) for k, v in ROLE_PERMISSIONS.items()},
-        "strict_auth_mode": os.getenv("GRIDGUARD_REQUIRE_AUTH", "false").strip().lower() in ("1", "true", "yes"),
+        "strict_auth_mode": strict_auth_enabled(),
         "self_registration_role": "viewer",
     }
 

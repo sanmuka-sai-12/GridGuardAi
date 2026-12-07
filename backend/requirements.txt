@@ -6,3 +6,9 @@ reportlab>=4.2.0
 psutil>=5.9.0
 pyyaml>=6.0
 sqlalchemy>=2.0.0
+
+# Dispatch optimization and quantum simulation
+pyomo==6.11.0
+highspy==1.16.1
+qiskit==2.6.3
+qiskit-aer==0.18.4

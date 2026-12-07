@@ -22,8 +22,10 @@ from backend.security.auth import (
     record_audit_log,
     require_rate_limit,
     require_role,
+    require_simulation_role,
+    get_current_user_optional,
 )
-from data_platform.db.models import Base, OptimizationResult
+from data_platform.db.models import Base, OptimizationResult, SimulationRecord
 from data_platform.db.session import get_session_factory, is_postgres_available
 from digital_twin.core.config_loader import load_dt_config
 from digital_twin.services.dt_service import execute_optimization_pipeline
@@ -210,7 +212,7 @@ def api_submit_qaoa_job(
     return row
 
 
-@router.get("/api/jobs")
+@router.get("/api/jobs", dependencies=[Depends(require_simulation_role("administrator", "operator"))])
 def api_list_jobs(limit: int = Query(default=30, ge=1, le=200)) -> dict[str, Any]:
     if is_postgres_available():
         try:
@@ -239,7 +241,7 @@ def api_list_jobs(limit: int = Query(default=30, ge=1, le=200)) -> dict[str, Any
     return {"jobs": list(reversed(list(_MEM_JOBS.values())))[:limit]}
 
 
-@router.get("/api/jobs/{job_id}")
+@router.get("/api/jobs/{job_id}", dependencies=[Depends(require_simulation_role("administrator", "operator"))])
 def api_get_job(job_id: str) -> dict[str, Any]:
     if is_postgres_available():
         try:
@@ -293,8 +295,19 @@ def api_unified_experiment_history(
     if kind in ("all", "milp") and is_postgres_available():
         try:
             with get_session_factory()() as sess:
-                mrows = sess.execute(select(OptimizationResult).order_by(OptimizationResult.optimization_id.desc()).limit(200)).scalars().all()
-                for mr in mrows:
+                validation_query = (
+                    select(SimulationRecord.results_json)
+                    .where(SimulationRecord.results_json["optimization_id"].as_integer() == OptimizationResult.optimization_id)
+                    .order_by(SimulationRecord.simulation_id.desc())
+                    .limit(1)
+                    .scalar_subquery()
+                )
+                mrows = sess.execute(
+                    select(OptimizationResult, validation_query).order_by(OptimizationResult.optimization_id.desc()).limit(200)
+                ).all()
+                for mr, validation in mrows:
+                    evidence = validation or {}
+                    grid_feasible = evidence.get("grid_feasible")
                     mode_val = mr.schedule_json.get("mode", "baseline_economic") if isinstance(mr.schedule_json, dict) else "milp"
                     items.append({
                         "experiment_uid": f"milp-{mr.optimization_id}",
@@ -302,8 +315,8 @@ def api_unified_experiment_history(
                         "scenario_id": mr.scenario_id,
                         "model_or_problem": mode_val,
                         "solver_or_backend": mr.solver_name,
-                        "status": "VALIDATED_FEASIBLE" if mr.feasible else "VIOLATION_OR_INFEASIBLE",
-                        "feasible": bool(mr.feasible),
+                        "status": evidence.get("validation_status", "UNVERIFIED"),
+                        "feasible": grid_feasible,
                         "objective_cost": mr.objective_value,
                         "runtime_seconds": mr.solve_time_seconds,
                         "created_at": mr.created_at,
@@ -328,7 +341,7 @@ def api_unified_experiment_history(
 
 
 @router.get("/api/monitoring/health")
-def api_system_monitoring() -> dict[str, Any]:
+def api_system_monitoring(user: UserContext | None = Depends(get_current_user_optional)) -> dict[str, Any]:
     """Real live service, DB, ML registry, HiGHS, Qiskit, job, and audit status (UI-12 — zero fabricated uptime)."""
     pg_ok = is_postgres_available()
     try:
@@ -375,6 +388,6 @@ def api_system_monitoring() -> dict[str, Any]:
         },
         "recent_jobs_count": len(jobs),
         "failed_jobs_count": len(failed_jobs),
-        "recent_jobs": jobs[:10],
-        "recent_audit_logs": list_audit_logs(limit=15),
+        "recent_jobs": jobs[:10] if user and user.role in {"administrator", "operator"} else [],
+        "recent_audit_logs": list_audit_logs(limit=15) if user and user.role == "administrator" else [],
     }

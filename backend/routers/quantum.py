@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
 import qiskit
-import qiskit_aer
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
+
+from backend.security.auth import require_rate_limit, require_simulation_role
 from pydantic import BaseModel, Field
 
 from data_platform.db.session import is_postgres_available
@@ -68,10 +70,14 @@ def _resolve_api_scenario(scenario_id: str, subnet: str) -> ScenarioDefinition:
 @router.get("/api/quantum/status")
 def api_quantum_status() -> dict[str, Any]:
     q_cfg = load_quantum_config()
+    try:
+        aer_version = version("qiskit-aer")
+    except PackageNotFoundError:
+        aer_version = "not installed"
     return {
         "status": "operational",
         "project_version": q_cfg.project_version,
-        "framework": {"qiskit": str(qiskit.__version__), "qiskit_aer": str(qiskit_aer.__version__)},
+        "framework": {"qiskit": str(qiskit.__version__), "qiskit_aer": aer_version},
         "supported_problems": list(SUPPORTED_QUANTUM_PROBLEMS),
         "supported_simulators": list(SUPPORTED_SIMULATORS),
         "supported_optimizers": list(SUPPORTED_OPTIMIZERS),
@@ -82,7 +88,9 @@ def api_quantum_status() -> dict[str, Any]:
     }
 
 
-@router.post("/api/quantum/qubo/generate")
+@router.post("/api/quantum/qubo/generate", dependencies=[
+    Depends(require_rate_limit("qubo_generate", max_requests=20)),
+])
 def api_generate_qubo(req: QUBOGenerateRequest) -> dict[str, Any]:
     if req.problem_id not in SUPPORTED_QUANTUM_PROBLEMS:
         raise HTTPException(status_code=400, detail=f"Unsupported problem_id={req.problem_id!r}.")
@@ -104,7 +112,10 @@ def api_generate_qubo(req: QUBOGenerateRequest) -> dict[str, Any]:
     }
 
 
-@router.post("/api/quantum/qaoa/run")
+@router.post("/api/quantum/qaoa/run", dependencies=[
+    Depends(require_simulation_role("administrator", "operator")),
+    Depends(require_rate_limit("qaoa_direct", max_requests=10)),
+])
 def api_run_qaoa(req: QAOARunRequest) -> dict[str, Any]:
     if req.problem_id not in SUPPORTED_QUANTUM_PROBLEMS:
         raise HTTPException(status_code=400, detail=f"Unsupported problem_id={req.problem_id!r}.")

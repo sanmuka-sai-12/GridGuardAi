@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import time
+from importlib.metadata import version
 from typing import Any
 
 import numpy as np
 import qiskit
-import qiskit_aer
 from scipy.optimize import minimize
 
 from quantum.circuits import build_qaoa_ansatz
@@ -170,7 +170,7 @@ def run_qaoa_optimization(
         measurement_counts=dict(sorted(final_sample["counts"].items(), key=lambda kv: -kv[1])),
         software_versions={
             "qiskit": str(qiskit.__version__),
-            "qiskit_aer": str(qiskit_aer.__version__),
+            "qiskit_aer": version("qiskit-aer") if simulator_name == "aer_qasm_simulator" else "not used",
         },
         hardware_metadata={
             "is_real_quantum_hardware": False,

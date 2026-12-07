@@ -63,12 +63,12 @@ export const MilpPage: React.FC = () => {
         }
         const runRow = await apiFetch<Record<string, unknown>>(`/api/optimization/${done.result_id}`);
         const valRow = await apiFetch<Record<string, unknown>>(`/api/optimization/${done.result_id}/validation`);
-        const schedJson = (runRow.schedule_json || {}) as Record<string, unknown>;
+        const schedJson = (runRow.schedule || {}) as Record<string, unknown>;
         setResult({
           run_id: done.result_id,
           is_optimal: schedJson.is_optimal,
           is_feasible: runRow.feasible,
-          grid_feasible: runRow.feasible,
+          grid_feasible: (valRow.validation as Record<string, unknown> | undefined)?.grid_feasible === true,
           objective_value: runRow.objective_value,
           solve_time_seconds: runRow.solve_time_seconds,
           termination_condition: schedJson.termination_condition,

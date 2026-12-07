@@ -9,7 +9,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from backend.security.auth import UserContext, get_current_user_optional, record_audit_log
+from backend.security.auth import require_rate_limit, require_simulation_role
 from digital_twin.core.config_loader import load_dt_config
 from digital_twin.core.exceptions import DigitalTwinError
 from digital_twin.core.models import ScenarioDefinition
@@ -84,7 +84,10 @@ def api_list_scenarios():
     return {"scenarios": list_all_scenarios()}
 
 
-@router.post("/api/scenarios", status_code=201)
+@router.post("/api/scenarios", status_code=201, dependencies=[
+    Depends(require_simulation_role("administrator", "operator")),
+    Depends(require_rate_limit("scenario_create", max_requests=25)),
+])
 def api_create_scenario(req: ScenarioCreateRequest):
     sc = ScenarioDefinition(
         scenario_id=req.scenario_id,
@@ -106,7 +109,10 @@ def api_create_scenario(req: ScenarioCreateRequest):
     return {"status": "created", "scenario": saved}
 
 
-@router.post("/api/optimization/run")
+@router.post("/api/optimization/run", dependencies=[
+    Depends(require_simulation_role("administrator", "operator")),
+    Depends(require_rate_limit("milp_direct", max_requests=10)),
+])
 def api_run_optimization(req: OptimizationRunRequest):
     if req.mode not in VALID_OPTIMIZATION_MODES:
         raise HTTPException(
@@ -166,7 +172,9 @@ class SimulateSnapshotRequest(BaseModel):
     asset_mode: str = Field(default="simbench_lv1_hybrid_india_wind")
 
 
-@router.post("/api/digital-twin/simulate")
+@router.post("/api/digital-twin/simulate", dependencies=[
+    Depends(require_rate_limit("digital_twin_simulate", max_requests=30)),
+])
 def api_simulate_digital_twin_snapshot(req: SimulateSnapshotRequest) -> dict[str, Any]:
     """Compare Normal vs Disturbed SimBench AC Newton-Raphson power-flow snapshot at a target hour (UI-5)."""
     cfg = load_dt_config()

@@ -133,7 +133,7 @@ class SQLiteDatasetRegistry:
 
     def _connect(self) -> sqlite3.Connection:
         if self.read_only:
-            uri = f"file:{self.db_path.resolve().as_posix()}?mode=ro"
+            uri = f"{self.db_path.resolve().as_uri()}?mode=ro"
             conn = sqlite3.connect(uri, uri=True)
         else:
             conn = sqlite3.connect(self.db_path)
