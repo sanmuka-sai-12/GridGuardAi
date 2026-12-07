@@ -1,0 +1,58 @@
+task_id: solar_generation_hourly
+task_name: India National Hourly Solar Generation Forecasting
+task_type: regression
+readiness_status: READY_WITH_CAVEATS
+business_objective: Forecast India national measured hourly solar generation (MW) 1 hour ahead using v5.2 SOL-001 remediated series and lagged meteorological inputs.
+source_type: model_ready_splits
+physical_source_table: model_ready/solar_forecasting
+target_column: solar_mw
+timestamp_column: timestamp_hour
+group_split_column: null
+geographic_identity: India National Aggregate (Hyderabad MERRA-2 Spatial Weather Proxy)
+units: MW
+forecast_horizon: 1h_ahead
+input_frequency: hourly
+target_frequency: hourly
+data_coverage: "2021-09-01 01:00 to 2025-06-24 23:00 IST (33,250 hours; SOL-001 v5.2 remediated)"
+split_strategy: chronological
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - day_of_week
+  - is_weekend
+  - month
+  - quarter
+  - sin_doy
+  - cos_doy
+  - hour
+  - sin_hour
+  - cos_hour
+  - irradiance_lag_1h
+  - irradiance_rolling_3h
+  - is_daylight
+  - solar_lag_1h
+  - solar_lag_24h
+  - solar_rolling_24h_mean_24
+  - temperature_2m_lag_1h
+  - is_monsoon_season
+  - is_summer_season
+excluded_features:
+  - solar_mw
+  - solar_mw_raw
+  - solar_raw_mw
+  - solar_mw_corrected
+  - solar_correction_flag
+  - solar_correction_reason
+  - astronomic_night_flag
+  - solar_night_corrupt_flag
+evaluation_metrics: [mae, rmse, r2, mbe, smape]
+subgroups: [all_hours, daylight_only, nighttime, extreme_p90_daylight, low_generation, high_generation, season]
+known_limitations:
+  - Uses Hyderabad MERRA-2 proxy weather rather than utility corridor weather (Rajasthan/Gujarat/Karnataka).
+  - National PV capacity tripled from 2021 to 2025 causing non-stationary peak amplitude shifts.
+  - Extreme P90 daylight slice exhibits negative conditional R2 under linear Ridge due to narrow P90 target variance and morning/cloud ramp shocks.
+acceptance_criteria:
+  beat_persistence_rmse: true
+  nighttime_max_actual_zero: true
+  require_explicit_p90_investigation: true
+  require_zero_leakage: true

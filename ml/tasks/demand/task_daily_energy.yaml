@@ -1,0 +1,52 @@
+task_id: demand_daily_energy_mu
+task_name: India National Daily Electricity Energy Demand Forecasting
+task_type: regression
+readiness_status: READY
+business_objective: Forecast total daily Indian electricity energy met (MU) 1 day ahead separately from peak MW demand.
+source_type: feature_parquet
+physical_source_table: features/demand_daily_features.parquet
+target_column: total_energy_mu
+timestamp_column: date
+group_split_column: null
+geographic_identity: India National Aggregate
+units: MU
+forecast_horizon: 1d_ahead
+input_frequency: daily
+target_frequency: daily
+data_coverage: "2013-01-01 to 2024-04-28 (3,888 unique dates after warmup lag drop)"
+split_strategy: chronological
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - day_of_week
+  - is_weekend
+  - month
+  - quarter
+  - sin_doy
+  - cos_doy
+  - lag_1d
+  - lag_7d
+  - lag_14d
+  - rolling_7d_mean_7
+  - rolling_7d_std_7
+  - rolling_30d_mean_30
+  - rolling_30d_std_30
+excluded_features:
+  - total_energy_mu
+  - total_energy_mwh
+  - peak_demand_mw
+  - telangana_energy_mu
+  - telangana_peak_mw
+  - load_factor
+  - is_peak_demand_day
+  - source
+  - quality_flag
+evaluation_metrics: [mae, rmse, r2, mbe, smape]
+subgroups: [season, high_demand_p90, weekend_vs_weekday]
+known_limitations:
+  - Daily energy MU must not be conflated with instantaneous peak MW or hourly SCADA series.
+  - Exogenous weather not joined at national aggregate level in this table.
+acceptance_criteria:
+  beat_persistence_rmse: true
+  min_r2: 0.85
+  require_zero_leakage: true

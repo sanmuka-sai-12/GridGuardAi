@@ -1,0 +1,28 @@
+task_id: diesel_and_simbench_research_only
+task_name: Excluded Datasets — CHETNA Diesel Fleet & SimBench Network
+task_type: research_only
+readiness_status: RESEARCH_ONLY
+business_objective: Document formal exclusion of Diesel Fleet Daily (unverified prediction_flag origin) and SimBench (German static network benchmark) from India forecasting ML.
+source_type: feature_parquet
+physical_source_table: features/simbench_grid_features.parquet
+target_column: null
+timestamp_column: null
+group_split_column: null
+geographic_identity: Non-ML / Simulation Digital Twin Only
+units: MW_or_MWh
+forecast_horizon: none
+input_frequency: static_or_daily
+target_frequency: none
+data_coverage: "Diesel: 2018-04-01..2025-10-04; SimBench: static 1,159 subnets"
+split_strategy: research_only
+approved_features: []
+excluded_features:
+  - actual_mwh
+  - emissions_tonnes
+  - prediction_flag
+  - total_load_mw
+known_limitations:
+  - Diesel: 6,225/24,729 rows carry unverified S/PS/P prediction_flag labels with value_origin='unknown'.
+  - SimBench: 0 timestamps, German distribution grid reference benchmark; must never mix with India demand/grid ground truth.
+acceptance_criteria:
+  blocked_from_production_training: true

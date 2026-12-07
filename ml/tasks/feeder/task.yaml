@@ -1,0 +1,58 @@
+task_id: feeder_godishala_hourly
+task_name: Godishala 33/11 kV Substation Feeder Load Forecasting
+task_type: regression
+readiness_status: READY_WITH_CAVEATS
+business_objective: Forecast hourly substation active load (kW) 1 hour ahead for Telangana local grid support using past substation electrical & ambient weather lags.
+source_type: model_ready_splits
+physical_source_table: model_ready/godishala_feeder_substation_forecasting
+target_column: power_kw
+timestamp_column: timestamp
+group_split_column: null
+geographic_identity: Godishala 33/11 kV Substation, Telangana, India
+units: kW
+forecast_horizon: 1h_ahead
+input_frequency: hourly
+target_frequency: hourly
+data_coverage: "2021-01-01 02:00 to 2022-01-01 00:00 IST (8,759 hours)"
+split_strategy: chronological
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - hour
+  - power_lag_1h
+  - power_lag_24h
+  - power_lag_168h
+  - voltage_kv_lag_1h
+  - current_a_lag_1h
+  - power_factor_lag_1h
+  - temp_c_lag_1h
+  - humidity_pct_lag_1h
+  - power_rolling_mean_24h
+  - power_rolling_std_24h
+  - day_of_week
+  - is_weekend
+  - month
+  - quarter
+  - sin_doy
+  - cos_doy
+  - sin_hour
+  - cos_hour
+  - is_holiday
+  - is_monsoon_season
+  - is_summer_season
+excluded_features:
+  - power_kw
+  - power_kw_expected
+  - power_physics_residual_kw
+  - f1_load_kw
+  - f2_load_kw
+  - f3_load_kw
+  - f4_load_kw
+evaluation_metrics: [mae, rmse, r2, mbe, smape]
+subgroups: [peak_evening, high_load_p90, shutdown_zero]
+known_limitations:
+  - Covers exactly 1 calendar year (2021); test partition falls solely in Nov–Dec winter months.
+acceptance_criteria:
+  beat_persistence_rmse: true
+  min_r2: 0.80
+  require_zero_leakage: true

@@ -1,0 +1,50 @@
+task_id: demand_daily_peak_mw
+task_name: India National Daily Peak Demand Forecasting
+task_type: regression
+readiness_status: READY_WITH_CAVEATS
+business_objective: Forecast national daily peak electricity demand (MW) 1 day ahead separately from daily energy MU.
+source_type: feature_parquet
+physical_source_table: features/demand_daily_features.parquet
+target_column: peak_demand_mw
+timestamp_column: date
+group_split_column: null
+geographic_identity: India National Aggregate
+units: MW
+forecast_horizon: 1d_ahead
+input_frequency: daily
+target_frequency: daily
+data_coverage: "2013-01-01 to 2024-04-28 (causal peak lags built in memory)"
+split_strategy: chronological
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - day_of_week
+  - is_weekend
+  - month
+  - quarter
+  - sin_doy
+  - cos_doy
+  - peak_lag_1d
+  - peak_lag_7d
+  - peak_lag_14d
+  - peak_rolling_7d_mean
+  - peak_rolling_7d_std
+  - peak_rolling_30d_mean
+excluded_features:
+  - peak_demand_mw
+  - total_energy_mu
+  - total_energy_mwh
+  - telangana_energy_mu
+  - telangana_peak_mw
+  - load_factor
+  - is_peak_demand_day
+  - lag_1d
+  - lag_7d
+evaluation_metrics: [mae, rmse, r2, mbe, smape]
+subgroups: [season, high_demand_p90, weekend_vs_weekday]
+known_limitations:
+  - Peak demand lags engineered cleanly at ML runtime in ml.data_access without altering frozen v5.2 Parquet files.
+acceptance_criteria:
+  beat_persistence_rmse: true
+  min_r2: 0.80
+  require_zero_leakage: true

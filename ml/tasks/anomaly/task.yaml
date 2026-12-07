@@ -1,0 +1,62 @@
+task_id: anomaly_battery_microgrid
+task_name: Microgrid Battery Telemetry Anomaly Detection (Statistical & Unsupervised)
+task_type: binary_unsupervised
+readiness_status: READY_WITH_CAVEATS
+business_objective: Detect anomalous microgrid PV/load/battery operating states via robust statistical limits and unsupervised classical ML without claiming confirmed hardware faults.
+source_type: model_ready_splits
+physical_source_table: model_ready/anomaly_detection
+target_column: is_anomalous
+timestamp_column: timestamp
+group_split_column: null
+geographic_identity: India 2019 Microgrid Reference Site (30.72 kWh ESS)
+units: anomaly_score_and_flag
+forecast_horizon: current_step
+input_frequency: 1min
+target_frequency: 1min
+data_coverage: "2019-02-13 00:00 to 2019-12-22 23:59 (367,200 1-minute steps; 0 confirmed faults)"
+split_strategy: chronological
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - pv_power_kw
+  - load_power_kw
+  - battery_power_kw
+  - grid_power_kw
+  - state_of_charge_pct
+  - available_charge_kwh
+  - available_discharge_kwh
+  - ess_stored_energy_kwh
+  - true_delta_ess_kwh
+  - instantaneous_dod_pct
+  - day_of_week
+  - is_weekend
+  - month
+  - quarter
+  - sin_doy
+  - cos_doy
+  - hour
+  - sin_hour
+  - cos_hour
+  - remaining_energy_kwh
+  - net_microgrid_kw
+  - soc_lag_1
+  - load_lag_1
+  - pv_lag_1
+  - net_load_rolling_12
+  - degradation_cycle_equiv
+excluded_features:
+  - is_anomalous
+  - is_statistical_anomaly
+  - is_confirmed_fault
+  - quality_flag
+  - outlier_flag
+  - anomaly_label_source
+evaluation_metrics: [flag_rate_stability, train_val_test_drift, reference_statistical_overlap_f1]
+subgroups: [nighttime_pv, soc_extremes, net_load_spikes]
+known_limitations:
+  - Target `is_anomalous` reflects statistical outliers only (`has_confirmed_fault_labels = False`; `is_confirmed_fault = 0` on all 367,200 rows).
+  - Unsupervised Isolation Forest / LOF outputs must never be reported as confirmed hardware failure classification.
+acceptance_criteria:
+  is_confirmed_fault_always_false: true
+  train_only_fit: true
+  require_zero_leakage: true

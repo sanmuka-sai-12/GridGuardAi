@@ -1,0 +1,65 @@
+task_id: battery_soh_rw
+task_name: Battery State of Health (SOH) Estimation — NASA Randomized Walk
+task_type: regression
+readiness_status: READY
+business_objective: Estimate Lithium-ion battery State of Health (%) using purely electro-thermal pulse telemetry on unseen held-out battery cells (RW9 -> RW10 -> RW11).
+source_type: model_ready_splits
+physical_source_table: model_ready/nasa_battery_soh_cell_grouped
+target_column: soh_percent
+timestamp_column: event_timestamp
+group_split_column: cell_group_id
+geographic_identity: NASA Prognostics Lab Cells RW9/RW10/RW11 (Cell-Grouped Benchmark)
+units: percent
+forecast_horizon: current_step
+input_frequency: pulse_event
+target_frequency: pulse_event
+data_coverage: "2014-01-07 to 2014-06-02 (141,455 pulse events; v5.2 leakage-safe contract)"
+split_strategy: cell_group
+train_ratio: 0.34
+val_ratio: 0.33
+approved_features:
+  - event_type_discharge
+  - sample_count
+  - duration_s
+  - current_mean_a
+  - current_abs_mean_a
+  - current_throughput_signed_ah
+  - throughput_magnitude_ah
+  - energy_signed_wh
+  - energy_magnitude_wh
+  - power_mean_signed_w
+  - power_mean_magnitude_w
+  - voltage_start
+  - voltage_end
+  - voltage_delta_signed
+  - dq_dv_max_ahpv
+  - voltage_pdf_std
+  - voltage_pdf_min
+  - voltage_pdf_q75
+  - voltage_pdf_q90
+  - voltage_pdf_max
+  - voltage_pdf_skew
+excluded_features:
+  - soh_percent
+  - mat_step_index
+  - event_order_type
+  - event_order_chronological
+  - capacity_ah
+  - initial_capacity_ah
+  - assigned_checkpoint_cycle
+  - label_charge_count
+  - start_abs_time_s
+  - end_abs_time_s
+  - battery
+  - event_type
+  - source_file
+  - is_initial_capacity_available_at_prediction_time
+evaluation_metrics: [mae, rmse, r2, mbe]
+subgroups: [soh_regime, event_type_discharge]
+known_limitations:
+  - Limited to 3 distinct physical cells (RW9 train, RW10 val, RW11 test), so cross-chemistry generalization beyond NASA 18650 cells is not established.
+  - Pulse-end features (duration_s, throughput_magnitude_ah, dq_dv_max_ahpv) assume completed pulse segment measurement at inference.
+acceptance_criteria:
+  require_zero_leakage: true
+  min_r2: 0.45
+  max_mae_pct: 8.5

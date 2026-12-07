@@ -1,0 +1,63 @@
+task_id: demand_grid_sentinel_hourly
+task_name: India National Hourly Demand Forecasting (Grid Sentinel Flagship)
+task_type: regression
+readiness_status: READY
+business_objective: Forecast national hourly electricity demand (MW) 1 hour ahead using lagged demand, 4-metro ERA5 weather, Indian holidays, and lagged domestic CEA outages.
+source_type: model_ready_splits
+physical_source_table: model_ready/grid_sentinel_demand_forecasting
+target_column: national_hourly_demand_mw
+timestamp_column: timestamp_hour
+group_split_column: null
+geographic_identity: India National Aggregate (4-City Metro Weather Weighted)
+units: MW
+forecast_horizon: 1h_ahead
+input_frequency: hourly
+target_frequency: hourly
+data_coverage: "2019-01-01 01:00 to 2024-04-30 23:00 IST (46,727 hours)"
+split_strategy: chronological
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - demand_lag_1h
+  - demand_lag_3h
+  - demand_lag_6h
+  - demand_lag_24h
+  - demand_lag_48h
+  - demand_lag_168h
+  - demand_rolling_mean_6h
+  - demand_rolling_mean_24h
+  - demand_rolling_mean_168h
+  - demand_rolling_std_24h
+  - day_of_week
+  - is_weekend
+  - month
+  - quarter
+  - sin_doy
+  - cos_doy
+  - hour
+  - sin_hour
+  - cos_hour
+  - is_holiday
+  - is_monsoon
+  - era5_4city_mean_temp_lag_1h
+  - era5_4city_mean_ghi_lag_1h
+  - era5_4city_mean_wind100m_lag_1h
+  - delhi_temp_lag_1h
+  - mumbai_temp_lag_1h
+  - chennai_temp_lag_1h
+  - kolkata_temp_lag_1h
+  - outage_mw_lag_1d
+  - outage_mw_rolling_7d
+  - thermal_outage_rate_lag_1d
+  - is_monsoon_season
+  - is_summer_season
+excluded_features:
+  - national_hourly_demand_mw
+evaluation_metrics: [mae, rmse, r2, mbe, smape]
+subgroups: [season, peak_evening, high_demand_p90]
+known_limitations:
+  - Historical Grid Sentinel series ends 2024-04-30.
+acceptance_criteria:
+  beat_persistence_rmse: true
+  min_r2: 0.95
+  require_zero_leakage: true

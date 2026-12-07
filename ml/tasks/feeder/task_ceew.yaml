@@ -1,0 +1,58 @@
+task_id: feeder_ceew_bareilly
+task_name: CEEW Bareilly Smart Meter Aggregate Load Forecasting
+task_type: regression
+readiness_status: READY_WITH_CAVEATS
+business_objective: Forecast hourly smart-meter aggregate consumption (kWh) in Bareilly 1 hour ahead using lagged load, voltage quality/power-cut counts, and calendar features.
+source_type: feature_parquet
+physical_source_table: features/ceew_smart_meter_features.parquet
+target_column: total_energy_kwh
+timestamp_column: timestamp
+group_split_column: null
+geographic_identity: Bareilly, Uttar Pradesh, India (CEEW Residential Smart Meter Sample)
+units: kWh
+forecast_horizon: 1h_ahead
+input_frequency: hourly
+target_frequency: hourly
+data_coverage: "2019-05-09 to 2021-10-31 IST (21,240 hours)"
+split_strategy: chronological
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - active_meter_count
+  - energy_lag_1h
+  - energy_lag_24h
+  - energy_lag_168h
+  - energy_rolling_mean_24h
+  - zero_voltage_count_lag_1h
+  - under_voltage_count_lag_1h
+  - over_voltage_count_lag_1h
+  - freq_excursion_count_lag_1h
+  - mean_voltage_v_lag_1h
+  - day_of_week
+  - is_weekend
+  - month
+  - quarter
+  - sin_doy
+  - cos_doy
+  - hour
+  - sin_hour
+  - cos_hour
+  - is_holiday
+excluded_features:
+  - total_energy_kwh
+  - average_energy_per_meter_kwh
+  - zero_voltage_count
+  - under_voltage_count
+  - over_voltage_count
+  - frequency_excursion_count
+  - mean_voltage_v
+  - min_voltage_v
+  - interval_coverage_pct
+evaluation_metrics: [mae, rmse, r2, mbe, smape]
+subgroups: [season, zero_voltage_lagged_recovery]
+known_limitations:
+  - Sample size (~31.8 active meters on average) represents a residential cohort rather than full feeder capacity.
+acceptance_criteria:
+  beat_persistence_rmse: true
+  min_r2: 0.70
+  require_zero_leakage: true

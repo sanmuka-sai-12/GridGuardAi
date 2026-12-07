@@ -1,0 +1,33 @@
+task_id: renewable_derived_hourly
+task_name: Derived India Renewable Generation Estimation (Solar + Wind)
+task_type: derived_aggregation
+readiness_status: READY_WITH_CAVEATS
+business_objective: Compute total renewable generation as predicted_solar_mw + predicted_wind_mw with analytical error propagation instead of training an uncoupled direct total model.
+source_type: model_ready_splits
+physical_source_table: model_ready/renewable_forecasting
+target_column: renewable_total_mw
+timestamp_column: timestamp_hour
+group_split_column: null
+geographic_identity: India National Aggregate (Derived Solar + Wind Sum)
+units: MW
+forecast_horizon: 1h_ahead
+input_frequency: hourly
+target_frequency: hourly
+data_coverage: "2021-09-01 to 2025-06-24 IST (evaluated on aligned test hours)"
+split_strategy: derived
+train_ratio: 0.70
+val_ratio: 0.15
+approved_features:
+  - irradiance_lag_1h
+  - wind_speed_lag_1h
+excluded_features:
+  - renewable_total_mw
+  - solar_mw
+  - wind_mw
+evaluation_metrics: [mae, rmse, r2, interval_coverage_90]
+subgroups: [daylight_vs_night, season]
+known_limitations:
+  - Uncertainty bounds combine solar and wind residual variance empirically over the aligned evaluation horizon.
+acceptance_criteria:
+  derived_from_solar_plus_wind: true
+  require_zero_leakage: true
